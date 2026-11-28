@@ -365,3 +365,9 @@
 - CHANGED /padel-grip: grip size merge (large/small hands card, no numbered sizes note, 2 FAQs). Targets 'padel grip size', 'do padel rackets come in grip sizes'. Sources: Red Bull 'How to choose a padel racket', Decathlon grip-size method.
 - Links: footer (2), /rules rest-times section -> match length, /pickleball-rules serve card -> serve rules.
 - IndexNow pending https://padelglassbox.com/padel-match-length https://padelglassbox.com/pickleball-serve-rules https://padelglassbox.com/padel-grip https://padelglassbox.com/pickleball-rules https://padelglassbox.com/rules
+
+## 2026-11-28 (run 23, demand-first)
+- NEW /padel-knee-pain: knee pain checker (where it hurts, how it started, red flags -> NHS 111 / A&E advice), common padel knee problems table, home care, prevention. Targets 'padel knee pain', 'knee pain after padel', 'is padel bad for your knees', 'jumper's knee padel'. Sources: NHS Knee pain, NHS 111 Wales, nidirect, The Padel Paper (Paul Deane), Chinmay Gupte, The Padel School physio series, HCA Healthcare UK. Linked from /padel-injuries + footer.
+- NEW /premier-padel-finals: countdown, session times converted to your time zone, ticket cost estimator (under 6 free, 6-14 half, 10 per order), who qualifies, 1,500 points, venue rules. Targets 'premier padel finals 2026', 'premier padel finals barcelona tickets/dates/time'. Sources: premierpadel.com/tourfinals + ticket FAQ, padelfip 17 Nov 2026, Red Bull season so far. Linked from /padel-rankings, /premier-padel-mexico-major + footer.
+- CHANGED /padel-court-surfaces: H2 'Indoor vs outdoor padel: how does your game change?' + FAQ 'Is indoor or outdoor padel better for beginners?' (Padel Browser, Padel School, Zona de Padel).
+- IndexNow pending https://padelglassbox.com/padel-knee-pain https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/padel-court-surfaces

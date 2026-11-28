@@ -1,8 +1,15 @@
+## RADAR 28 Nov (demand-first build run 23; web search: 'padel j/k/l' (jargon, knee pain, left side, lessons), 'padel knee pain prevention tips', 'Premier Padel Finals 2026 Barcelona dates qualified pairs', 'indoor vs outdoor padel differences', NHS knee pain)
+Z1. DONE 28 Nov https://padelglassbox.com/padel-knee-pain — 'padel knee pain' / 'is padel bad for your knees' / 'knee pain after padel': 10+ dedicated results (The Padel Paper physio, Zamst, RecoverFit, Tienda Padel Point, Disc-me, knee surgeon Chinmay Gupte, Padel School physio series, Whitehouse Clinic, HCA, padel-rules). Built: knee checker (where + how + red flags) on NHS / NHS 111 Wales / nidirect advice.
+Z2. DONE 28 Nov https://padelglassbox.com/premier-padel-finals — closes N4 (dates 10-13 Dec confirmed by padelfip 17 Nov, premierpadel.com/tourfinals, Red Bull; Mexico page already said 10-13 Dec, no fix needed). Built: countdown, session times in your time zone, ticket cost estimator (official child rules). TODO after 29 Nov: add the 8+8 qualified pairs (padelfip + 1 more), then results after 13 Dec.
+Z3. DONE 28 Nov (merge) Y4 indoor vs outdoor padel -> H2 'Indoor vs outdoor padel: how does your game change?' + FAQ on https://padelglassbox.com/padel-court-surfaces (Padel Browser, Padel School, Zona de Padel agree).
+Z4. OPEN 'padel left side' / 'padel jargon' showed in 'padel j-l' results: already covered by /which-side-padel and /glossary; only refresh if GSC shows impressions.
+Z5. OPEN 'padel knee brace / knee support' (Zamst, RecoverFit selling supports): only an AFF box if Padel Market sells supports and 2 trusted sources back them; else none.
+
 ## RADAR 28 Nov (demand-first build run 22; web search: 'how long does a padel match last average duration', 'padel h' (hand/grip size: Tienda Padel Point x10 grip-size articles, Decathlon, padelshop x4 locales), 'padel grip size how to choose', 'padel i' (injuries, indoor vs outdoor), 'Premier Padel Mexico Major 2026 results', 'USA Pickleball 2026 serve rules')
 Y1. DONE 28 Nov https://padelglassbox.com/padel-match-length — see X4.
 Y2. DONE 28 Nov https://padelglassbox.com/pickleball-serve-rules — 'pickleball how to serve' (autocomplete), 2026 serve-rule explainers (justpaddles, thekitchenpickle, playpickleball, pickleball.com, mypickleballconnect 'serve rules 2026', 'drop serve vs volley serve 2026').
 Y3. DONE 28 Nov (merge) grip size on /padel-grip — see X5.
-Y4. OPEN 'indoor vs outdoor padel' (Tienda Padel Point 'differences indoor outdoor padel performance injuries'): H2 on /padel-court-surfaces or /padel-weather if a second source agrees.
+Y4. DONE 28 Nov (merge, see Z3) 'indoor vs outdoor padel' (Tienda Padel Point 'differences indoor outdoor padel performance injuries'): H2 on /padel-court-surfaces or /padel-weather if a second source agrees.
 Y5. OPEN 'padel for dummies' / 'how to get started with padel' (dummies.com cheat sheet, SheerLuxe, Tom's Guide first-time piece): check /beginners covers a 'first session' checklist; else H2.
 
 ## RADAR 28 Nov (demand-first build run 21; web search: 'how to find a padel partner open matches', 'padel league format how to run a padel league promotion relegation', 'padel g' (grip size, glasses, game length), 'how long does a padel match last', 'padel eye injury protective glasses eyewear')

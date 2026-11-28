@@ -4498,4 +4498,90 @@
     calc();
   })();
 
+  /* ---------- padel knee pain checker ---------- */
+  (function () {
+    var root = $("#kn"), out = $("#kn-out"); if (!root || !out) return;
+    var cfg = store.get("pgb-kn", { where: "front", how: "slow" });
+    $$("[data-kn]", root).forEach(function (g) {
+      var k = g.dataset.kn;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-kn", cfg); calc(); });
+    });
+    var flags = $$("#kn-flags input", root);
+    flags.forEach(function (c) { c.addEventListener("change", calc); });
+    var R = {
+      front_slow: ["Front-of-knee pain (patellofemoral pain)", "The most common padel knee problem. It usually comes from playing more than your legs are used to.", "Cut back for a week or two, then build leg strength with wall sits and split squats. Add sessions slowly."],
+      below_slow: ["Jumper's knee (patellar tendinopathy)", "Pain on the tendon just below the kneecap, often from lots of jumping and smashing.", "Fewer jumps and smashes for a while. Tendons like steady, gradual loading: a physio can give you a plan."],
+      inside_slow: ["Overload or early cartilage (meniscus) wear", "Slow pain on the inside joint line can be overload, or a meniscus problem, more often in older players.", "Ease off and build strength. If it catches, swells or lasts a few weeks, see a physio or GP."],
+      outside_slow: ["Overload of the outer knee", "Slow pain on the outside of the knee often means the tissues are overloaded by too much play.", "Ease off, check your shoes, and build hip and thigh strength. See a physio if it lasts."],
+      back_slow: ["Back-of-knee pain", "This has many possible causes, from a tight or overloaded hamstring tendon to a fluid swelling called a Baker's cyst.", "Ease off. If it lasts a few weeks or you see swelling, get it checked."],
+      all_slow: ["A swollen knee", "Swelling that builds without an injury needs a proper look, as it can come from the joint itself.", "Rest it and see a GP, especially if it is hot or red."],
+      front_twist: ["Kneecap or ligament strain", "A sudden twist can strain the tissues around the kneecap, and sometimes the kneecap slips out of place.", "Stop playing and ice it. If the kneecap moved, it swells or gives way, get it checked."],
+      below_twist: ["Tendon strain below the kneecap", "A sudden landing can strain the tendon below the kneecap.", "Stop playing, ice it and rest. If you can't straighten the leg or it swells fast, get urgent advice."],
+      inside_twist: ["Possible MCL sprain or meniscus tear", "The inside ligament (MCL) and the inner meniscus are often hurt when the foot stays planted while you turn.", "Stop playing. Ice wrapped in a towel and take weight off it. Get it checked by a physio or doctor."],
+      outside_twist: ["Possible meniscus tear or ligament sprain", "A twist can tear the outer meniscus or sprain a ligament.", "Stop playing and get it checked, sooner if it catches, locks or swells."],
+      back_twist: ["Possible hamstring or ligament injury", "A sudden pain at the back of the knee on a lunge can be a hamstring strain or a ligament injury.", "Stop playing and get it checked."],
+      all_twist: ["Possible ligament (ACL) or meniscus injury", "Fast swelling after a twist can mean bleeding in the joint from a ligament or meniscus injury.", "Get urgent advice today."],
+      knock: ["Bruise from the knock", "Running into the glass, fence or net post often bruises the knee.", "Ice and rest. Get it checked if the swelling lasts more than 2 days or you can't bend it."]
+    };
+    function calc() {
+      var red = flags.some(function (c) { return c.checked; });
+      var r = cfg.how === "knock" ? R.knock : (R[cfg.where + "_" + cfg.how] || R.front_slow);
+      var h = red ? '<span class="pill a">Get advice now</span><h2 style="margin-top:10px">Get it checked today</h2><p>What you ticked can mean a more serious injury. In the UK call <strong>NHS 111</strong> or go to an urgent treatment centre; go to A&amp;E if the pain is very bad or sudden, or the knee is badly swollen or out of shape. Elsewhere, see a doctor today.</p><p class="muted" style="color:#9fb0e0">Pattern you picked: ' + r[0] + '.</p>'
+        : '<span class="pill b">Often linked with</span><h2 style="margin-top:10px">' + r[0] + '</h2><p>' + r[1] + '</p><p><strong>What helps:</strong> ' + r[2] + '</p><p class="muted" style="color:#9fb0e0">At home: take weight off it and use ice wrapped in a towel for up to 20 minutes every 2 to 3 hours. See a GP or physio if it is not better within a few weeks. This is not a diagnosis.</p>';
+      out.innerHTML = h;
+    }
+    calc();
+  })();
+
+  /* ---------- Premier Padel Finals countdown, local times, tickets ---------- */
+  (function () {
+    var left = $("#ppf-left"), tz = $("#ppf-tz");
+    if (left) {
+      var start = new Date("2026-12-10T13:00:00+01:00").getTime(), end = new Date("2026-12-13T23:00:00+01:00").getTime();
+      var tick = function () {
+        var n = Date.now(), d = start - n;
+        if (n > end) { left.textContent = "The 2026 Finals are over"; return; }
+        if (d <= 0) { left.textContent = "On now in Barcelona"; return; }
+        var dd = Math.floor(d / 864e5), hh = Math.floor(d % 864e5 / 36e5), mm = Math.floor(d % 36e5 / 6e4);
+        left.textContent = dd + " days " + hh + " h " + mm + " min";
+      };
+      tick(); setInterval(tick, 30000);
+    }
+    if (tz) {
+      try {
+        var mine = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        if (mine && !$$("option", tz).some(function (o) { return o.value === mine; })) {
+          var o = document.createElement("option"); o.value = mine; o.textContent = "Your device (" + mine.replace(/_/g, " ") + ")"; tz.insertBefore(o, tz.firstChild);
+        }
+        tz.value = store.get("pgb-pf-tz", mine || "Europe/London");
+        if (!tz.value) tz.value = "Europe/London";
+      } catch (e) {}
+      var draw = function () {
+        $$("#ppf-sess tr").forEach(function (r) {
+          var c = $(".ppf-loc", r);
+          try {
+            c.textContent = new Date(r.dataset.t).toLocaleString("en-GB", { timeZone: tz.value, weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+          } catch (e) {}
+        });
+      };
+      tz.addEventListener("change", function () { store.set("pgb-pf-tz", tz.value); draw(); });
+      draw();
+    }
+    var out = $("#ppf-out"); if (!out) return;
+    var ids = ["p", "s", "a", "k", "u"];
+    function num(i) { var v = parseFloat($("#ppf-" + i).value); return isNaN(v) || v < 0 ? 0 : v; }
+    function calc() {
+      var p = num("p"), s = Math.max(1, Math.round(num("s"))), a = Math.round(num("a")), k = Math.round(num("k")), u = Math.round(num("u"));
+      var per = a * p + k * p / 2, tot = per * s, n = a + k + u;
+      var h = '<h2>€' + Math.round(tot).toLocaleString() + '</h2><p>' + n + ' ticket' + (n === 1 ? "" : "s") + ' per session (' + a + ' adult, ' + k + ' half price, ' + u + ' free) for ' + s + ' session' + (s === 1 ? "" : "s") + '. €' + Math.round(per).toLocaleString() + ' per session.</p>';
+      if (n > 10) h += '<p><strong>Note:</strong> the official site allows up to 10 tickets per purchase, so you need more than one order.</p>';
+      if ((k + u) > 0 && a === 0) h += '<p><strong>Note:</strong> under-16s must be with an adult.</p>';
+      h += '<p class="muted" style="color:#9fb0e0">A guide only. Check the real price for your zone on the official site.</p>';
+      out.innerHTML = h;
+    }
+    ids.forEach(function (i) { $("#ppf-" + i).addEventListener("input", calc); });
+    calc();
+  })();
+
 })();

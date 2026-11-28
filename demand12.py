@@ -42,6 +42,15 @@ cs = f'''<header class="hero"><div class="wrap"><h1>Padel court surfaces: what y
 <tr><td>Base</td><td>Usually a level slab</td><td>Free-draining stone and porous asphalt so rain drains through</td></tr>
 <tr><td>How it plays</td><td>The same every day; balls stay lively; dust can make sand pack hard</td><td>Changes with rain, cold, wind and sun: see the <a href="{href("padel-weather.html")}">weather checker</a></td></tr>
 </tbody></table></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Indoor vs outdoor padel: how does your game change?</h2></div>
+<div class="tbl"><table><thead><tr><th>Thing</th><th>Indoor</th><th>Outdoor</th></tr></thead><tbody>
+<tr><td>Bounce</td><td>Steady from day to day, because the court stays dry and the temperature changes little</td><td>Higher and faster in heat, lower in cold, heavy and slow when the court is wet</td></tr>
+<tr><td>Lobs</td><td>Limited by the ceiling; a lob that touches it or the lights loses the point</td><td>No ceiling, but wind can push a lob long or short. Hit softer with the wind behind you, firmer into it</td></tr>
+<tr><td>Sun and glare</td><td>None</td><td>Hard to see smashes when you face the sun. Lob more when your opponents look into it</td></tr>
+<tr><td>Tactics</td><td>Precise, patient patterns work well</td><td>Keep the ball lower and flatter in wind, move your feet more and play a few safe balls first</td></tr>
+<tr><td>Learning</td><td>Easier for beginners, since conditions don't change</td><td>Fine too: playing often matters more than where. Expect a few games to adjust if you usually play indoors</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Sources, checked 28 Nov 2026: Padel Browser "Indoor vs outdoor padel: differences" (Apr 2026: steady indoor bounce, heat and cold, wind on lobs, sun, flatter shots outdoors, slight indoor edge for beginners), The Padel School "Padel tactics for outside" (wind and lobs, sun, hot and cold bounce, wet court, extra footwork), Zona de Padel "Indoor vs outdoor padel courts" (Aug 2025: consistent indoor conditions, wind, sun, heat). Ceiling rule: FIP rules. In our own words.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which shoes for which padel surface?</h2></div>
 <div class="tbl"><table><thead><tr><th>Surface</th><th>Sole to look for</th><th>Why</th></tr></thead><tbody>
 <tr><td>Grass with lots of sand</td><td>Herringbone (zig-zag)</td><td>The grooves let sand pass through, so the sole bites</td></tr>
@@ -70,6 +79,7 @@ cs_faq = [
     ("Why is there sand on a padel court?", "The sand holds the grass fibres up, gives an even bounce and lets rain drain. More sand makes the court slower and the bounce lower."),
     ("What is the difference between monofilament and fibrillated padel grass?", "Monofilament has separate straight fibres and plays slower with a more even bounce; it lasts longer. Fibrillated has flat, split ribbons, plays a bit faster and wears out sooner."),
     ("What colour should a padel court be?", "Green, blue or terracotta, in one even colour that contrasts with the walls. Black is allowed only on indoor courts."),
+    ("Is indoor or outdoor padel better for beginners?", "Indoor has a small edge because the bounce stays the same and there is no wind or sun, but outdoor is fine. Playing often matters more than where you play."),
     ("Are indoor padel courts faster than outdoor courts?", "Often a little, because they stay dry and the balls stay lively, but the surface and the amount of sand matter more than the roof."),
     ("How often should a padel court be resurfaced?", "About every 5 years on a busy court, according to LTA Padel guidance, with weekly brushing and sand top-ups in between."),
     ("What shoes are best for a sandy padel court?", "Padel shoes with a herringbone (zig-zag) sole. On courts with little sand, an omni or hybrid sole grips better."),

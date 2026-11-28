@@ -141,3 +141,4 @@ page("pickleball-serve-rules.html", "Pickleball Serve Rules 2026: Volley vs Drop
      "Pickleball serve rules for 2026: volley serve (paddle upward, below wrist, below waist), drop serve, spin, kitchen line, net serves, and a free legal-serve checker.",
      ps, ps_faq, "Pickleball serve rules")
 DEMAND_PAGES += ["pickleball-serve-rules.html"]
+exec((ROOT / "demand22.py").read_text())
