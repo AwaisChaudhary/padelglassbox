@@ -385,3 +385,9 @@
 - Remaining: none.
 - Checked 390px render: /padel-league, /premier-padel-mexico-major: no JS errors, no overflow.
 - IndexNow pending: https://padelglassbox.com/how-to-watch-premier-padel https://padelglassbox.com/padel-backhand https://padelglassbox.com/padel-benefits https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-knee-pain https://padelglassbox.com/padel-league https://padelglassbox.com/padel-match-length https://padelglassbox.com/pickleball-serve-rules https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/premier-padel-mexico-major https://padelglassbox.com/padel-rankings
+
+## 2026-11-29 (run 25, early UTC) demand-first build
+- NEW https://padelglassbox.com/padel-defence — defence picker (smash, bandeja, víbora, hard volley, corner, low ball x time). Targets 'how to defend smash padel', 'padel block volley', 'padel defence'. Sources: The Padel School, LTA ClubSpark Ely Padel Club, Padel Browser (28 Sep 2026), Padel Magazine. Linked from /padel-lob, /padel-back-glass, /padel-volley, footer.
+- NEW https://padelglassbox.com/how-long-does-a-padel-racket-last — racket lifespan checker + signs + warranty + AFF box. Targets 'how long does a padel racket last', 'how often to replace padel racket'. Sources: Padel Speed, Padel USA, Tennis Express, All for Padel, Justpadel (all shops, labelled). Linked from /racket-care, footer.
+- CHANGED /padel-rankings: new H2 'How do LTA Padel rankings work in the UK?' (LTA vs FIP table) + FAQ. Sources: LTA support centre, LTA Padel rankings page.
+- IndexNow pending https://padelglassbox.com/padel-defence https://padelglassbox.com/how-long-does-a-padel-racket-last https://padelglassbox.com/padel-rankings https://padelglassbox.com/racket-care

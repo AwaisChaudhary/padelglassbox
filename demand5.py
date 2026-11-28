@@ -53,7 +53,7 @@ lb = f'''<header class="hero"><div class="wrap"><h1>How to hit a lob in padel, a
 <div class="card"><h3>Let the deep ones go</h3><p>A deep lob that will hit the back glass is often easier after the glass. Run back, let it come off the wall and lob back yourself to win the net again.</p></div>
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>When should you lob in padel?</h2></div><div class="grid">
-<div class="card"><h3>When both opponents are at the net</h3><p>The lob is the main way to move them back so your pair can take the net. Learn the rest of the plan in <a href="{href("padel-tactics.html")}">padel tactics</a>.</p></div>
+<div class="card"><h3>When both opponents are at the net</h3><p>The lob is the main way to move them back so your pair can take the net. Learn the rest of the plan in <a href="{href("padel-tactics.html")}">padel tactics</a>. When to lob and when to block: <a href="{href("padel-defence.html")}">defence picker</a>.</p></div>
 <div class="card"><h3>When you need time</h3><p>A high defensive lob buys time to get back into position after a hard ball. See <a href="{href("positioning.html")}">where to stand</a>.</p></div>
 <div class="card"><h3>Against tired or slow players</h3><p>Lobs make the net pair turn and run back again and again. Over a match, that tires them out.</p></div>
 <div class="card"><h3>Not when they are both back</h3><p>If both opponents are already at the back, a lob just gives them the net. Play a low ball or a <a href="{href("padel-chiquita.html")}">chiquita</a> at their feet instead. See <a href="{href("shots.html")}">padel shots</a>.</p></div>

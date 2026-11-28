@@ -146,3 +146,4 @@ page("padel-nutrition.html", "What to Eat Before and After Padel: Match-Day Fuel
      "What to eat before, during and after padel: free match-day planner with meal times, snacks, drinks and recovery food for 60-minute games to tournament days.",
      nu, nu_faq, "Padel nutrition")
 DEMAND_PAGES += ["padel-nutrition.html"]
+exec((ROOT / "demand24.py").read_text())

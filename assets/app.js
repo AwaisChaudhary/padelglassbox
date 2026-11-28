@@ -4660,4 +4660,86 @@
     calc();
   })();
 
+  /* ---------- padel defence picker ---------- */
+  (function () {
+    var root = $("#df"), out = $("#df-out"); if (!root || !out) return;
+    var cfg = store.get("pgb-df", { "in": "flat", time: "little" });
+    $$("[data-df]", root).forEach(function (g) {
+      var k = g.dataset.df;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-df", cfg); calc(); });
+    });
+    var D = {
+      flat: { lots: ["Let it off the glass, then lob", "Stand about a metre off the back glass, or a step further back. Let the smash bounce and come off the glass, then lob high and deep.", "Running forward to block it early.", "padel-back-glass"],
+              little: ["Block it", "Relax your grip, no backswing: just put the racket face in the way. Aim low and deep, or at the net players' feet. If it bounces over the side wall, chase it only where out-of-court play is allowed.", "Swinging hard at a fast smash.", "padel-back-glass"] },
+      band: { lots: ["Deep lob", "A bandeja is slow and sliced, so you have time. Hold near the service line, let it come off the glass if it gets there, and lob high to the back corner.", "Blocking it: a soft block lets them stay at the net.", "padel-lob"],
+              little: ["Soft low ball at their feet", "Step forward into the rebound and play a soft ball low at the feet of the net players, so they must volley up. Then look for a lob.", "Trying a winner through them.", "padel-chiquita"] },
+      vib: { lots: ["Move wide, then lob", "A víbora kicks sideways off the side glass. Move wider, to where it will come out, not where it lands. Then lob deep.", "Standing in the middle and getting jammed by the glass.", "padel-back-glass"],
+             little: ["Move wide and block", "Get width early, let it come off the side glass, and block it low and deep down the line or the middle.", "Waiting in the middle until it is too late.", "padel-back-glass"] },
+      drive: { lots: ["Block volley into space", "Racket up and in front, short punch, aim at the open space or a corner. Then get ready for the next ball.", "A big swing at the net.", "padel-volley"],
+               little: ["Block volley", "Racket in front of your chest, relaxed grip, no backswing. Let the pace of the ball do the work and aim at the middle or the feet.", "Pulling the racket back.", "padel-volley"] },
+      corner: { lots: ["Wait for both walls, then lob", "Let the ball hit the back glass and the side glass. Stay low and patient, and hit after it comes out: a lob is the safest reply.", "Hitting it before it comes off the second wall.", "padel-back-glass"],
+                little: ["Lift it high and deep", "Get the racket under the ball and lift it high and deep. A high ball gives your team time to recover.", "Trying a fast low shot from the corner.", "padel-lob"] },
+      low: { lots: ["Soft ball back, or a lob", "Bend your knees, open the racket face a little and play a soft ball low over the net, or lob if they come close.", "Hitting up hard: it gives them an easy volley.", "padel-chiquita"],
+             little: ["Lift it safely", "Bend your knees, keep the face open and lift the ball high and deep. Get back in position with your partner.", "Bending at the back instead of the knees.", "padel-lob"] }
+    };
+    var names = { "padel-back-glass": "playing off the back glass", "padel-lob": "how to hit a lob", "padel-chiquita": "the chiquita", "padel-volley": "how to volley" };
+    function calc() {
+      var r = (D[cfg["in"]] || D.flat)[cfg.time] || D.flat.little;
+      var pre = location.protocol === "file:" ? "" : "/", ext = location.protocol === "file:" ? ".html" : "";
+      var h = '<span class="pill b">Best answer</span><h2 style="margin-top:10px">' + r[0] + '</h2><p>' + r[1] + '</p>';
+      h += '<p><strong>Avoid:</strong> ' + r[2] + '</p>';
+      h += '<p><strong>Partner:</strong> the player the ball is aimed at commits; the partner covers the middle and calls early.</p>';
+      h += '<p class="muted" style="color:#9fb0e0">Learn it step by step: <a href="' + pre + r[3] + ext + '">' + names[r[3]] + '</a>.</p>';
+      out.innerHTML = h;
+    }
+    calc();
+  })();
+
+  /* ---------- padel racket lifespan checker ---------- */
+  (function () {
+    var root = $("#rl"), out = $("#rl-out"), age = $("#rl-age"); if (!root || !out || !age) return;
+    var cfg = store.get("pgb-rl", { freq: "2", style: "social", core: "dk", face: "dk", store: "good", age: 6 });
+    age.value = cfg.age != null ? cfg.age : 6;
+    $$("[data-rl]", root).forEach(function (g) {
+      var k = g.dataset.rl;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-rl", cfg); calc(); });
+    });
+    age.addEventListener("input", function () { cfg.age = age.value; store.set("pgb-rl", cfg); calc(); });
+    var ss = $$("#rl-s input", root);
+    ss.forEach(function (c) { c.addEventListener("change", calc); });
+    function calc() {
+      var base = { "1": [24, 36], "2": [12, 18], "4": [6, 12] }[cfg.freq] || [12, 18];
+      var f = 1;
+      if (cfg.style === "comp") f *= 0.7;
+      if (cfg.core === "soft") f *= 0.85;
+      if (cfg.face === "fg") f *= 0.9;
+      if (cfg.store === "bad") f *= 0.8;
+      var lo = Math.max(3, Math.round(base[0] * f)), hi = Math.max(lo + 2, Math.round(base[1] * f));
+      var m = parseFloat(age.value); if (isNaN(m) || m < 0) m = 0;
+      var s = ss.map(function (c) { return c.checked; });
+      var broken = s[0] || s[1] || s[2] || s[3], tired = s[4] || s[5];
+      var verdict, pill;
+      if (broken) { pill = "Replace"; verdict = "Stop using it and replace it. A crack, rattle, soft spot or open edge can get worse fast and the racket may break. If it is young, ask the shop about the warranty first."; }
+      else if (tired && m >= lo) { pill = "Near the end"; verdict = "It is in the normal age range to replace and feels tired. Start looking for the next one."; }
+      else if (tired) { pill = "Check it"; verdict = "It feels tired early. Check the balls first (dead balls feel like a dead racket), then ask a shop or coach to try it."; }
+      else if (m > hi) { pill = "Past typical life"; verdict = "Older than most rackets last at your level, but with no signs it is fine to keep playing. Hit with a new racket in the shop to compare."; }
+      else { pill = "Keep playing"; verdict = "No warning signs and within its typical life. Keep it in a cover and check it every month."; }
+      var left = Math.max(0, lo - m), left2 = Math.max(0, hi - m);
+      var h = '<span class="pill b">' + pill + '</span><h2 style="margin-top:10px">Typical life: ' + lo + ' to ' + hi + ' months</h2>';
+      h += '<p>' + (m > hi ? "It is " + Math.round(m) + " months old: past the typical range." : "At " + Math.round(m) + " months, about " + (left === 0 ? "0" : left) + " to " + left2 + " months left in the typical range.") + '</p>';
+      h += '<p><strong>Verdict:</strong> ' + verdict + '</p>';
+      if (s[6] && !broken) h += '<p><strong>Smooth face:</strong> less spin, but not a reason to replace by itself.</p>';
+      var tips = [];
+      if (cfg.store === "bad") tips.push("Keep it out of the car: heat and cold are hard on the foam.");
+      if (cfg.style === "comp") tips.push("Hard hitters wear the core faster; some keep a second racket for matches.");
+      if (cfg.core === "soft") tips.push("Soft cores feel great but can soften sooner than hard ones.");
+      if (tips.length) h += '<ul class="check">' + tips.map(function (t) { return "<li>" + t + "</li>"; }).join("") + '</ul>';
+      h += '<p class="muted" style="color:#9fb0e0">An estimate from racket shop ranges, adjusted for your answers. Real rackets vary.</p>';
+      out.innerHTML = h;
+    }
+    calc();
+  })();
+
 })();
