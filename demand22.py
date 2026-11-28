@@ -139,3 +139,4 @@ page("premier-padel-finals.html", "Premier Padel Finals 2026 Barcelona: Dates, T
      "Premier Padel Finals 2026: 10-13 December, Palau Sant Jordi, Barcelona. Countdown, session times in your time zone, ticket cost estimate, who qualifies and points.",
      pf, pf_faq, "Premier Padel Finals 2026")
 DEMAND_PAGES += ["premier-padel-finals.html"]
+exec((ROOT / "demand23.py").read_text())

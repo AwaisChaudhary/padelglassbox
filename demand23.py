@@ -1,0 +1,148 @@
+# ---------------- DEMAND RUN 24 (29 Nov 2026): padel for over 50s + starter planner, padel nutrition + match-day fuel planner, mixed doubles merge ----------------
+# Executed from demand22.py (shares page(), quick(), href(), e(), AD, go(), AFF_ATTR, AFF_NOTE, _bq2, _cards).
+
+# ---------- 1. PADEL FOR OVER 50s / SENIORS (starter planner) ----------
+# Evidence: 'padel over 50 / older players' 28 Nov 2026: LTA Padel 'Padel for older people: from beginner to competition' (29 Apr 2026),
+# Age UK 'why are so many over 60s hooked on padel' (reviewed Jan 2026), Saga magazine, Yours magazine 'in my 50s and addicted',
+# Hello! 'over-40s can't stop playing', Tienda Padel Point x5 senior/veteran guides, Padel Speed 'retired people', okdiario 'over 60s'.
+# No page on the site for this audience.
+sn_age = [("50", "50 to 59"), ("60", "60 to 69"), ("70", "70 or older")]
+sn_act = [("low", "Mostly inactive"), ("some", "Some activity (walks, gardening)"), ("fit", "Active (sport or gym weekly)")]
+sn_goal = [("social", "Fun and friends"), ("fit", "Get fitter"), ("comp", "Play competitions")]
+sn_joints = ["Knees", "Back", "Elbow or shoulder", "Balance or past falls", "A heart or lung condition"]
+sn = f'''<header class="hero"><div class="wrap"><h1>Padel for over 50s: how to start safely and keep playing</h1>
+<p class="lead">Padel is one of the easiest racket sports to start later in life. Answer four questions and get a starting plan: how often and how long to play, which format to try first, what racket and shoes to look for, and how padel fits the weekly activity advice for your age.</p>
+{quick("Yes, padel suits most people over 50, 60 and 70. It is played in doubles on a small court, the walls keep the ball in play, and placement matters more than power, so you don't need to be very fit to enjoy it. Start with a beginner lesson or a club intro session, play 1 to 2 times a week for 60 minutes, warm up every time, wear padel shoes and use a light, round racket with a soft feel. In the UK, age-group competitions run from 35+ up to 80+.", "2026-11-29")}</div></header>
+<section style="padding-top:10px"><div class="wrap"><div class="quiz" id="sr">
+<div>
+{_bq2("sr", "age", "How old are you?", sn_age, "60")}
+{_bq2("sr", "act", "How active are you now?", sn_act, "some")}
+{_bq2("sr", "goal", "What do you want from padel?", sn_goal, "social")}
+<div class="q"><h3>Anything to look after?</h3><ul class="check pick" id="sr-j">{"".join(f'<li><label><input type="checkbox" value="{i}"><span>{e(x)}</span></label></li>' for i, x in enumerate(sn_joints))}</ul></div>
+</div>
+<aside class="result" id="sr-out" aria-live="polite"><h2>Your padel start</h2><p>Answer the questions to see your plan.</p></aside>
+</div>
+<p class="muted" style="margin-top:12px">A general guide, not medical advice. If you have a heart, lung or joint condition, or haven't exercised for a long time, ask your GP or physio before you start. Your answers stay on this device.</p>
+</div></section>
+{AD.format("sr-mid")}
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Why is padel popular with over 50s?</h2></div><div class="grid">{_cards([
+    ("Quick to learn", "The court is small, the serve is underarm and the walls give you a second chance. Most beginners have long rallies in their first session."),
+    ("Doubles, so less running", "You cover half a small court. You need less speed and stamina than in singles tennis or squash."),
+    ("Placement beats power", "Solid rackets and a slower ball reward smart, steady shots. Experience and patience count."),
+    ("Very sociable", "Four players, short breaks and club social sessions. LTA Padel points to it as a good way to meet people and feel less alone."),
+    ("All year round", "Most UK courts are covered, so rain doesn't stop you. Cold or hot days: see <a href='" + href("padel-weather.html") + "'>padel weather</a>."),
+    ("Good for health", "Regular padel counts as moderate to vigorous activity. Read the research on <a href='" + href("padel-benefits.html") + "'>padel benefits</a>."),
+])}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do I start playing padel at 50, 60 or 70?</h2></div><div class="grid">{_cards([
+    ("Book a beginner lesson", "Many clubs run intro sessions and sessions for older age groups. Clubs usually lend you a racket and balls. Find options in <a href='" + href("padel-lessons.html") + "'>padel lessons</a>."),
+    ("Ask to be matched", "Ask club staff to pair you with players of a similar age and level. Booking apps also let you filter by level: see <a href='" + href("padel-booking-apps.html") + "'>padel booking apps</a>."),
+    ("Learn the basics first", "The rules in 2 minutes: <a href='" + href("rules.html") + "'>padel rules</a>. A day-by-day start: <a href='" + href("padel-beginner-plan.html") + "'>30-day beginner plan</a>."),
+    ("Warm up every time", "10 minutes of easy movement before you hit hard. Use the <a href='" + href("warm-up.html") + "'>warm-up timer</a> and stretch afterwards with the <a href='" + href("padel-cool-down.html") + "'>cool-down timer</a>."),
+    ("Build up slowly", "Add one session at a time. If something aches the next day, keep the load the same for a week. Sore knees? Try the <a href='" + href("padel-knee-pain.html") + "'>knee pain checker</a>."),
+    ("Know your level", "After a few weeks, find your level with the <a href='" + href("level-calculator.html") + "'>level calculator</a> so matches stay close and fun."),
+])}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What padel racket and shoes are best for older players?</h2></div>
+<div class="tbl"><table><thead><tr><th>Choice</th><th>Usually best for older beginners</th><th>Why</th></tr></thead><tbody>
+<tr><td>Shape</td><td>Round</td><td>Biggest sweet spot, most control, easiest on the arm</td></tr>
+<tr><td>Weight</td><td>Light: about 340 to 360 g</td><td>Less strain on the elbow and shoulder; easier to react at the net</td></tr>
+<tr><td>Balance</td><td>Low (towards the handle)</td><td>Feels lighter and easier to move</td></tr>
+<tr><td>Core and face</td><td>Soft EVA or foam core, fibreglass face</td><td>Softer feel, less vibration, more forgiving</td></tr>
+<tr><td>Shoes</td><td>Padel shoes with a herringbone or mixed sole</td><td>Grip on sandy turf; running shoes slip and twist</td></tr>
+<tr><td>Balls</td><td>A fresh tube for matches</td><td>Old balls bounce low, so you bend more</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Work out your exact weight with the <a href="{href("padel-racket-weight.html")}">racket weight calculator</a>, or compare shapes on <a href="{href("padel-racket-shapes.html")}">racket shapes</a>. Arm already sore? Read <a href="{href("padel-elbow.html")}">padel elbow</a>.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="aff-box"><h3>Gentle kit for a good start</h3><p>Look for a round racket around 340 to 360 g with a soft core, and padel shoes with a grippy sole. Check each racket's weight, balance and core on the product page.</p><ul class="aff-links"><li><a href="{go("padel-round-rackets")}" {AFF_ATTR}>Round rackets</a></li><li><a href="{go("padel-shoes")}" {AFF_ATTR}>Padel shoes</a></li><li><a href="{go("padel-balls")}" {AFF_ATTR}>Padel balls</a></li><li><a href="{go("padel-overgrips")}" {AFF_ATTR}>Overgrips</a></li></ul>{AFF_NOTE}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Are there padel competitions for over 50s?</h2><p class="muted">Yes. In the UK there is a full senior pathway, from first events to international championships.</p></div>
+<div class="tbl"><table><thead><tr><th>Competition</th><th>Age groups</th><th>Notes</th></tr></thead><tbody>
+<tr><td>LTA age-group events</td><td>35+ up to 80+</td><td>Men and women, all year. Graded 5 (new to competition) to 1 (advanced)</td></tr>
+<tr><td>LTA senior rankings</td><td>40+, 50+, 60+</td><td>Men's and women's rankings</td></tr>
+<tr><td>LTA Padel National Championships</td><td>50+ and 60+ draws</td><td>First held in December 2025 in Bristol</td></tr>
+<tr><td>UK Padel County Championships</td><td>40+, 50+, 60+</td><td>Men's, women's and mixed draws</td></tr>
+<tr><td>Legends Padel</td><td>60+</td><td>Events for older players</td></tr>
+<tr><td>UK Padel Four Nations</td><td>40+, 50+, 60+</td><td>England, Scotland, Wales and Ireland teams</td></tr>
+<tr><td>FIP European and World senior championships</td><td>Age groups by FIP</td><td>Every two years</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">New to competing? Start with a social <a href="{href("americano.html")}">Americano</a> or a club <a href="{href("padel-league.html")}">league</a> first.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
+<div class="card"><h3>Get stronger off court</h3><p>Two short strength sessions a week protect knees and back: <a href="{href("padel-workout.html")}">padel workout builder</a>.</p></div>
+<div class="card"><h3>Avoid common injuries</h3><p>Calves, knees, elbows and backs: <a href="{href("padel-injuries.html")}">padel injuries and prevention</a>.</p></div>
+<div class="card"><h3>Fuel and drink well</h3><p>What to eat and drink on match day: <a href="{href("padel-nutrition.html")}">padel nutrition planner</a>.</p></div>
+</div>
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 29 Nov 2026: LTA Padel "Padel for older people: from beginner to competition" (29 Apr 2026: low impact, short learning curve, doubles, sociable; intro and older age-group sessions; ask staff to match you; age-group events 35+ to 80+, grades 5 to 1, senior rankings 40+/50+/60+, National Championships 50+ and 60+ first held Dec 2025 in Bristol, County Championships 40+/50+/60+ incl. mixed, Legends Padel 60+, Four Nations 40+/50+/60+, FIP senior championships every two years); Age UK "What is padel and why are so many over 60s hooked on it?" (reviewed Jan 2026: placement over power, covered courts, equipment lent by clubs, take lessons, stretch before and after); WHO guidelines on physical activity (2020: 150 to 300 minutes moderate or 75 to 150 minutes vigorous a week, muscle strengthening on 2+ days, and for 65+ balance and strength activities on 3+ days); NHS "Physical activity guidelines for older adults" (strength, balance and flexibility on at least 2 days a week). Racket advice matches our <a href="{href("padel-elbow.html")}">arm-friendly racket guide</a>. The planner and wording are our own.</p></div></section>'''
+sn_faq = [
+    ("Is padel good for over 50s?", "Yes, for most people. It is doubles on a small court, the walls keep the ball in play and placement matters more than power. It is sociable and counts as moderate to vigorous activity. Start slowly and warm up every time."),
+    ("Can you start padel at 60 or 70?", "Yes. Many clubs run beginner intro sessions and sessions for older age groups. If you have a heart, lung or joint condition, or haven't exercised for a long time, ask your GP first."),
+    ("Is padel easier than tennis for older players?", "Usually yes. The court is smaller, the serve is underarm, you only cover half the court and the walls give you a second chance, so rallies come quickly."),
+    ("What racket should an older beginner use?", "A light round racket of about 340 to 360 g with a low balance, a soft EVA or foam core and a fibreglass face. It is forgiving and easier on the elbow and shoulder."),
+    ("How often should over 50s play padel?", "Start with 1 to 2 sessions of about 60 minutes a week, with a day of rest between. Add more slowly if you feel fine the next day, and add strength and balance work on other days."),
+    ("Are there padel competitions for over 50s?", "Yes. In the UK, LTA age-group events run from 35+ to 80+, with senior rankings for 40+, 50+ and 60+, a National Championships with 50+ and 60+ draws, and County Championships with mixed draws."),
+    ("Is padel bad for your knees when you're older?", "Not by itself, but quick stops and lunges load the knees. Build up slowly, strengthen your legs, wear padel shoes and use the knee pain checker if you get pain."),
+]
+page("padel-for-seniors.html", "Padel for Over 50s and Seniors: How to Start + Planner",
+     "Padel for over 50s, 60s and 70s: is it safe, how to start, best racket and shoes, senior competitions (35+ to 80+) and a free starter planner for your age and fitness.",
+     sn, sn_faq, "Padel for over 50s")
+DEMAND_PAGES += ["padel-for-seniors.html"]
+
+# ---------- 2. PADEL NUTRITION (match-day fuel planner) ----------
+# Evidence: 'what to eat before padel' 28 Nov 2026: Tienda Padel Point x10 nutrition articles (before match, tournament energy, long rallies,
+# FAQ 'what to eat before paddle'), Padel Pro Shop x2 ('food tips before a padel match', 'nutrition tips before a match'), Jean Galea
+# 'eat before and after padel', LTA 'Nutrition guide: what to eat on competition day', Clif Bar tennis nutrition. No page on the site.
+nu = f'''<header class="hero"><div class="wrap"><h1>What to eat before and after padel: match-day fuel planner</h1>
+<p class="lead">Enter when your match starts and how long you will play. The planner gives you a simple timeline: when to eat your main meal, a snack, what to drink on court and how to recover, with easy food ideas for each step.</p>
+{quick("Eat a meal based on carbohydrate (porridge, pasta, rice, a sandwich) about <strong>2 to 3 hours before</strong> you play, and avoid lots of fat or fibre just before. Have a small easy snack such as a banana about an hour before if you are hungry. Sip water at each change of ends. For long matches or tournament days, keep simple carb snacks courtside (banana, dried fruit, a cereal bar). After playing, have carbs plus some protein and drink to replace sweat, especially if you play again within 24 hours.", "2026-11-29")}</div></header>
+<section style="padding-top:10px"><div class="wrap"><div class="quiz" id="nu">
+<div>
+<div class="q"><h3><label for="nu-t">Match start time</label></h3><input class="search" id="nu-t" type="time" value="18:00" style="margin:0;max-width:200px"></div>
+{_bq2("nu", "len", "How long will you play?", [("60", "60 minutes"), ("90", "90 minutes"), ("120", "2 hours"), ("day", "Tournament day (several matches)")], "90")}
+{_bq2("nu", "heat", "How warm is it?", [("cool", "Cool or indoors"), ("warm", "Warm"), ("hot", "Hot (25°C / 77°F or more)")], "cool")}
+{_bq2("nu", "next", "Playing again within 24 hours?", [("no", "No"), ("yes", "Yes")], "no")}
+</div>
+<aside class="result" id="nu-out" aria-live="polite"><h2>Your match-day plan</h2><p>Enter your start time.</p></aside>
+</div>
+<p class="muted" style="margin-top:12px">General guidance for healthy adults, not personal diet advice. If you have diabetes, a food allergy or another medical condition, follow your own doctor's or dietitian's advice. Your answers stay on this device.</p>
+</div></section>
+{AD.format("nu-mid")}
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What should I eat before playing padel?</h2></div>
+<div class="tbl"><table><thead><tr><th>When</th><th>What</th><th>Easy ideas</th></tr></thead><tbody>
+<tr><td>2 to 3 hours before</td><td>A main meal, mostly carbohydrate, with some protein</td><td>Porridge with fruit; cereal with banana; pasta salad with chicken; rice with chicken; a tuna wrap</td></tr>
+<tr><td>About 1 hour before</td><td>A small, easy snack if you are hungry</td><td>A banana; yoghurt with fruit; a rice cake with honey</td></tr>
+<tr><td>Just before</td><td>Water, not a big meal</td><td>A few sips of water</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Just before playing, avoid big portions and very fatty, spicy or high-fibre food: they digest slowly and can upset your stomach when you run and lunge.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What should I eat and drink during a padel match?</h2></div><div class="grid">{_cards([
+    ("Sip at changes of ends", "Padel has a short break every two games. Take a few sips of water each time, rather than a lot at once."),
+    ("Long matches: add carbs", "For a long match or several matches in a day, keep simple carb snacks courtside: bananas, dried fruit, cereal bars or a jam or honey sandwich."),
+    ("Test gels and drinks first", "Energy gels, bars and sports drinks are an option, but try them in training first. Some upset the stomach."),
+    ("Hot day? Drink more", "You sweat more in the heat, so drink more and take shade at breaks. See <a href='" + href("padel-weather.html") + "'>playing padel in the heat</a>."),
+])}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What should I eat after padel?</h2></div>
+<div class="tbl"><table><thead><tr><th>Goal</th><th>What</th><th>Easy ideas</th></tr></thead><tbody>
+<tr><td>Refuel</td><td>Carbohydrate</td><td>Rice, pasta, bread, potatoes, fruit</td></tr>
+<tr><td>Repair muscles</td><td>Some protein</td><td>Egg or tuna sandwich; chicken with rice; yoghurt; flavoured milk</td></tr>
+<tr><td>Rehydrate</td><td>Fluids, plus salts after a very sweaty session</td><td>Water; milk; a sports drink after long, hot matches</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Playing again tomorrow, or later today? Eat your recovery food soon after you come off court: there may be only about 12 hours between matches. Then stretch with the <a href="{href("padel-cool-down.html")}">cool-down timer</a>.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do I know if I'm drinking enough?</h2></div><div class="grid">{_cards([
+    ("Check the colour", "The NHS says pale yellow pee is a sign you are drinking enough. Dark yellow, strong-smelling pee means drink more."),
+    ("Don't wait for thirst on hot days", "Start the match well hydrated by drinking during the day, not only on court."),
+    ("Signs to stop", "Dizziness, a headache, feeling very tired or confused on a hot day can be signs of dehydration or heat exhaustion. Stop, cool down and drink."),
+])}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
+<div class="card"><h3>How much energy do you burn?</h3><p>Work it out for your weight and match: <a href="{href("padel-calories.html")}">padel calories calculator</a>.</p></div>
+<div class="card"><h3>How long will you be on court?</h3><p>Plan food and drink for your format: <a href="{href("padel-match-length.html")}">match length calculator</a>.</p></div>
+<div class="card"><h3>Warm up properly</h3><p>Ten minutes that lower injury risk: <a href="{href("warm-up.html")}">warm-up timer</a>.</p></div>
+</div>
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 29 Nov 2026: LTA "Nutrition guide: what to eat on competition day" (main meal 2 to 3 hours before, focus on carbohydrate, avoid too much fibre; meal and snack examples; simple carb snacks courtside during matches; test gels, bars and drinks first; after play carbs plus protein with fluids and electrolytes; about 12 hours between matches on back-to-back days); NHS "Water, drinks and your health" and "Dehydration" (pale yellow pee, signs of dehydration); NHS "Heat exhaustion and heatstroke" (signs and cooling down); Padel Pro Shop "Food tips before a padel match" and Tienda Padel Point nutrition guides (light carbohydrate meal before, avoid heavy fatty food, hydrate before and during). Food ideas are examples, written in our own words.</p></div></section>'''
+nu_faq = [
+    ("What should I eat before padel?", "A meal based on carbohydrate, such as porridge, pasta, rice or a sandwich, about 2 to 3 hours before. If you are hungry closer to the match, a banana or yoghurt about an hour before. Avoid big, fatty or high-fibre meals just before playing."),
+    ("How long before padel should I eat?", "About 2 to 3 hours before for a main meal, and up to about an hour before for a small snack. A bigger meal needs more time."),
+    ("What should I drink during a padel match?", "Water, in small sips at each change of ends. For long or hot matches, a sports drink can help replace salts, but test it in training first."),
+    ("What should I eat after padel?", "Carbohydrate plus some protein, such as chicken with rice, an egg or tuna sandwich, or yoghurt and fruit, and enough fluid. Eat soon after if you play again within 24 hours."),
+    ("Is a banana good before padel?", "Yes. It is easy to digest and gives quick carbohydrate, so it is a good snack before a match or between matches on a tournament day."),
+    ("What should I eat on a padel tournament day?", "A carb-based breakfast 2 to 3 hours before your first match, simple carb snacks between and during matches (bananas, dried fruit, cereal bars), plenty of water, and a proper meal with carbs and protein after your last match."),
+    ("Should I play padel on an empty stomach?", "For a short, easy session many people feel fine, but for a hard match or a long session you will usually play better after a light carb snack or a meal 2 to 3 hours before."),
+]
+page("padel-nutrition.html", "What to Eat Before and After Padel: Match-Day Fuel Planner",
+     "What to eat before, during and after padel: free match-day planner with meal times, snacks, drinks and recovery food for 60-minute games to tournament days.",
+     nu, nu_faq, "Padel nutrition")
+DEMAND_PAGES += ["padel-nutrition.html"]

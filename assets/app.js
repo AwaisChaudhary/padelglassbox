@@ -4584,4 +4584,80 @@
     calc();
   })();
 
+  /* ---------- padel for over 50s starter planner ---------- */
+  (function () {
+    var root = $("#sr"), out = $("#sr-out"); if (!root || !out) return;
+    var cfg = store.get("pgb-sr", { age: "60", act: "some", goal: "social" });
+    $$("[data-sr]", root).forEach(function (g) {
+      var k = g.dataset.sr;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-sr", cfg); calc(); });
+    });
+    var js = $$("#sr-j input", root);
+    js.forEach(function (c) { c.addEventListener("change", calc); });
+    function calc() {
+      var j = js.map(function (c) { return c.checked; });
+      var low = cfg.act === "low", old = cfg.age === "70";
+      var per = low ? "1 session a week" : (cfg.act === "fit" && cfg.goal !== "social" ? "2 to 3 sessions a week" : "1 to 2 sessions a week");
+      var mins = low || old ? "45 to 60 minutes" : (cfg.act === "fit" ? "60 to 90 minutes" : "60 minutes");
+      var fmt = low ? "a beginner lesson or club intro session (rackets are usually lent)" : cfg.goal === "comp" ? "a club league or graded age-group event (grade 5 is for new competitors)" : cfg.goal === "fit" ? "lessons plus friendly matches with players of your level" : "a social session or Americano for your age group";
+      var h = '<span class="pill b">Your start</span><h2 style="margin-top:10px">' + per + ', ' + mins + '</h2>';
+      h += '<p><strong>Start with:</strong> ' + fmt + '. Rest a day between sessions and add one more only when you feel fine the next day.</p>';
+      h += '<p><strong>Racket:</strong> round, about ' + (old || j[2] ? "340 to 355 g" : "340 to 360 g") + ', low balance, soft core' + (j[2] ? ", fibreglass face (kinder to a sore elbow or shoulder)" : "") + '. <strong>Shoes:</strong> padel shoes, not running shoes.</p>';
+      var tips = [];
+      if (j[0]) tips.push("Knees: warm up 10 minutes, use small steps instead of big lunges, and add wall sits on other days.");
+      if (j[1]) tips.push("Back: bend your knees for low balls instead of your back, and let lobs go off the back glass if turning hurts.");
+      if (j[2]) tips.push("Elbow or shoulder: relax your grip, skip hard smashes at first and use a light racket.");
+      if (j[3]) tips.push("Balance: stay away from the glass on fast balls and practise single-leg balance on non-padel days.");
+      if (j[4]) tips.push("Heart or lungs: ask your GP before you start and keep the first sessions gentle.");
+      if (tips.length) h += '<ul class="check">' + tips.map(function (t) { return "<li>" + t + "</li>"; }).join("") + '</ul>';
+      var sess = low ? 1 : (cfg.act === "fit" && cfg.goal !== "social" ? 2.5 : 1.5);
+      var m = Math.round(sess * (low || old ? 52 : cfg.act === "fit" ? 75 : 60) * 0.6);
+      h += '<p class="muted" style="color:#9fb0e0">Weekly activity check: about ' + m + ' active minutes of padel a week (about 60% of court time is active play). The WHO advises 150 to 300 moderate minutes a week, plus strength work on 2 or more days' + (cfg.age !== "50" ? ' and, from 65, balance and strength activities on 3 or more days' : '') + '. ' + (m >= 150 ? "Padel covers it." : "Add walks, cycling or a strength session to reach it.") + '</p>';
+      out.innerHTML = h;
+    }
+    calc();
+  })();
+
+  /* ---------- padel match-day nutrition planner ---------- */
+  (function () {
+    var root = $("#nu"), out = $("#nu-out"), t = $("#nu-t"); if (!root || !out || !t) return;
+    var cfg = store.get("pgb-nu", { len: "90", heat: "cool", next: "no", t: "18:00" });
+    t.value = cfg.t || "18:00";
+    $$("[data-nu]", root).forEach(function (g) {
+      var k = g.dataset.nu;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-nu", cfg); calc(); });
+    });
+    t.addEventListener("input", function () { cfg.t = t.value; store.set("pgb-nu", cfg); calc(); });
+    function fmt(m) { m = ((m % 1440) + 1440) % 1440; var hh = Math.floor(m / 60), mm = m % 60; return (hh < 10 ? "0" : "") + hh + ":" + (mm < 10 ? "0" : "") + mm; }
+    function calc() {
+      var p = (t.value || "18:00").split(":"), s = parseInt(p[0], 10) * 60 + parseInt(p[1] || "0", 10);
+      if (isNaN(s)) s = 1080;
+      var day = cfg.len === "day", len = day ? 0 : parseInt(cfg.len, 10), end = s + len;
+      var meal = s - 180, mealTo = s - 120;
+      var mealName = meal < 600 ? "breakfast" : meal < 900 ? "lunch" : "an early dinner or big snack";
+      var ideas = meal < 600 ? "Porridge with fruit, cereal with banana, or toast or a muffin with eggs" : "Pasta salad with chicken, rice with chicken or fish, or a tuna wrap";
+      var rows = [];
+      if (s < 480) rows.push([fmt(s - 60), "Early start: no time for a big meal, so have a light breakfast now", "A banana, toast with honey, or yoghurt and fruit"]);
+      else rows.push([fmt(meal) + " to " + fmt(mealTo), "Main meal: " + mealName + ", mostly carbohydrate", ideas + ". Not too fatty or high in fibre"]);
+      if (s >= 480) rows.push([fmt(s - 60), "Small snack if hungry", "A banana, yoghurt, or a rice cake with honey"]);
+      rows.push([fmt(s - 30), "Drink", cfg.heat === "hot" ? "A glass of water; fill two bottles for court" : "A few sips of water; fill a bottle for court"]);
+      if (day) {
+        rows.push([fmt(s), "First match", "Sip water at every change of ends"]);
+        rows.push(["Between matches", "Snack and drink", "Banana, dried fruit, cereal bar or a jam sandwich; water" + (cfg.heat !== "cool" ? " and a sports drink to replace salts" : "")]);
+        rows.push(["After the last match", "Recovery meal", "Carbs plus protein: chicken with rice, an egg or tuna sandwich, or flavoured milk and fruit"]);
+      } else {
+        rows.push([fmt(s) + " to " + fmt(end), "On court", "Sip water at each change of ends" + (len >= 120 || cfg.heat === "hot" ? "; a banana or a few dried fruits at a set break" : "") + (cfg.heat === "hot" ? "; use shade at breaks" : "")]);
+        rows.push([fmt(end) + " to " + fmt(end + 60), cfg.next === "yes" ? "Recovery: eat soon, you play again" : "Recovery meal or snack", "Carbs plus protein: chicken with rice, an egg or tuna sandwich, or yoghurt and fruit; drink water" + (len >= 90 && cfg.heat !== "cool" ? " and something with salts" : "")]);
+      }
+      var h = '<h2>Your match-day plan</h2><div class="tbl"><table><thead><tr><th>Time</th><th>What</th><th>Ideas</th></tr></thead><tbody>' + rows.map(function (r) { return "<tr><td>" + r[0] + "</td><td>" + r[1] + "</td><td>" + r[2] + "</td></tr>"; }).join("") + '</tbody></table></div>';
+      if (cfg.next === "yes") h += '<p><strong>Playing again soon:</strong> recovery food straight after counts most. There may be only about 12 hours between matches.</p>';
+      if (cfg.heat === "hot") h += '<p><strong>Hot day:</strong> start well hydrated (pale yellow pee). Stop and cool down if you feel dizzy, sick or confused.</p>';
+      h += '<p class="muted" style="color:#9fb0e0">A guide for healthy adults. Try any new gel or sports drink in training first.</p>';
+      out.innerHTML = h;
+    }
+    calc();
+  })();
+
 })();

@@ -53,7 +53,7 @@ wx = f'''<header class="hero"><div class="wrap"><h1>Can you play padel in the ra
 {AD.format("wx-mid")}
 <section><div class="wrap"><div class="sh"><h2>Playing padel in winter and cold weather</h2></div><div class="grid">{_cards(wx_cold)}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you play padel in the wind?</h2></div><div class="grid">{_cards(wx_wind)}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Playing padel in hot weather</h2></div><div class="grid">{_cards(wx_heat)}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Playing padel in hot weather</h2></div><div class="grid">{_cards(wx_heat)}</div><p class="muted" style="margin-top:12px">What to eat and drink on a hot match day: <a href="{href("padel-nutrition.html")}">padel nutrition planner</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What happens to padel balls in the rain, cold and heat?</h2></div>
 <div class="tbl"><table><thead><tr><th>Condition</th><th>What the ball does</th><th>What to do</th></tr></thead><tbody>
 <tr><td>Cold (under about 12°C)</td><td>Less bounce, feels slow and dead</td><td>Keep the tube warm in your bag; use a fresh tube</td></tr>
