@@ -70,7 +70,7 @@ kn_faq = [
     ("What exercises help knee pain from padel?", "Padel physios often use wall sits, Bulgarian split squats and split-stance Romanian deadlifts to build the thighs, hips and hamstrings, plus single-leg balance work. Start easy and stop if an exercise makes the pain worse."),
 ]
 page("padel-knee-pain.html", "Padel Knee Pain: Causes, What Helps + Knee Checker",
-     "Padel knee pain explained: front-of-knee pain, jumper's knee, meniscus and ligament injuries. Free checker by where it hurts, home care, red flags and prevention.",
+     "Padel knee pain explained: front-of-knee pain, jumper's knee, meniscus and ligament injuries. Free checker by where it hurts, home care and red flags.",
      kn, kn_faq, "Padel knee pain")
 DEMAND_PAGES += ["padel-knee-pain.html"]
 
@@ -136,7 +136,7 @@ pf_faq = [
     ("Can I take food into the Palau Sant Jordi?", "Only packaged food that needs no cutlery. Glass and alcohol are not allowed, and drinks must be in plastic bottles without caps of up to 50 cl."),
 ]
 page("premier-padel-finals.html", "Premier Padel Finals 2026 Barcelona: Dates, Times, Tickets",
-     "Premier Padel Finals 2026: 10-13 December, Palau Sant Jordi, Barcelona. Countdown, session times in your time zone, ticket cost estimate, who qualifies and points.",
+     "Premier Padel Finals 2026: 10-13 December, Palau Sant Jordi, Barcelona. Countdown, session times in your time zone, ticket cost estimate and who qualifies.",
      pf, pf_faq, "Premier Padel Finals 2026")
 DEMAND_PAGES += ["premier-padel-finals.html"]
 exec((ROOT / "demand23.py").read_text())

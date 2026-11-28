@@ -78,8 +78,8 @@ lg_faq = [
     ("How long should a padel league season be?", "About 4 to 8 weeks. Roehampton Club runs leagues of about six weeks. Shorter seasons mean more promotion and relegation and fresher divisions."),
     ("What is the difference between a padel league and a ladder?", "A league has a fixed fixture list and season, then promotion and relegation. A ladder has no end: pairs challenge the pair above them and swap places if they win."),
 ]
-page("padel-league.html", "Padel League Generator: Divisions, Fixtures, Table, Promotion",
-     "Free padel league generator: split pairs into divisions, get week-by-week fixtures, a live league table with 4-3-2-1 or 3-point scoring, and promotion and relegation.",
+page("padel-league.html", "Padel League Generator: Divisions, Fixtures and Table",
+     "Free padel league generator: split pairs into divisions, get week-by-week fixtures, a live table with 4-3-2-1 or 3-point scoring, promotion and relegation.",
      lg, lg_faq, "Padel league generator")
 
 DEMAND_PAGES += ["padel-league.html"]

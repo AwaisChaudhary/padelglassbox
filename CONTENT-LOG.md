@@ -378,3 +378,10 @@
 - CHANGED /padel-tactics: H2 'Mixed doubles padel tactics: what changes?' + 2 FAQs (Wilson, The Padel School, LTA Padel).
 - Links: footer (2), /padel-benefits over-50 H2 -> seniors, /padel-weather heat H2 -> nutrition, seniors <-> nutrition. CSS: .check.pick (no strike-through for option checkboxes).
 - IndexNow pending https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-nutrition https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-benefits https://padelglassbox.com/padel-weather
+
+## 2026-11-29 AUDIT (daily technical SEO pass)
+- Found (seo_audit.py + extended checks, 111 pages): 3 titles at 61-62 chars (/padel-backhand, /padel-benefits, /padel-league), 7 meta descriptions at 162-167 chars (/how-to-watch-premier-padel, /padel-for-seniors, /padel-knee-pain, /padel-league, /padel-match-length, /pickleball-serve-rules, /premier-padel-finals), 1 page under 3 inbound links (/how-to-watch-premier-padel, 2). No broken links, orphans, dup titles/descriptions, missing breadcrumbs, FAQ JSON-LD mismatches, noindex or image attribute gaps. robots.txt + sitemap.xml valid (109 URLs).
+- Fixed at source (demand9/18-23.py, build.py): 3 titles to <=60, 7 descriptions to 120-160; links to /how-to-watch-premier-padel added from /premier-padel-mexico-major (earlier rounds card) and /padel-rankings (Finals card). Re-audit clean.
+- Remaining: none.
+- Checked 390px render: /padel-league, /premier-padel-mexico-major: no JS errors, no overflow.
+- IndexNow pending: https://padelglassbox.com/how-to-watch-premier-padel https://padelglassbox.com/padel-backhand https://padelglassbox.com/padel-benefits https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-knee-pain https://padelglassbox.com/padel-league https://padelglassbox.com/padel-match-length https://padelglassbox.com/pickleball-serve-rules https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/premier-padel-mexico-major https://padelglassbox.com/padel-rankings

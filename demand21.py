@@ -61,7 +61,7 @@ ml_faq = [
     ("How long is a padel game?", "One game (to 4 points) usually takes about 2 to 3 minutes for club players, longer at 40-40 with advantage scoring."),
 ]
 page("padel-match-length.html", "How Long Is a Padel Match? Match Length Calculator",
-     "How long does a padel match last? Best of 3 sets is usually 60-90 minutes. Free calculator by format, golden point or advantage, level and warm-up, with booking fit.",
+     "How long does a padel match last? Best of 3 sets is usually 60-90 minutes. Free calculator by format, golden point or advantage, level and warm-up.",
      ml, ml_faq, "Padel match length")
 DEMAND_PAGES += ["padel-match-length.html"]
 
@@ -138,7 +138,7 @@ ps_faq = [
     ("Is a serve on the kitchen line in?", "No. The kitchen line is part of the non-volley zone, so a serve that lands on it is a fault. A serve on the sideline, centreline or baseline is in."),
 ]
 page("pickleball-serve-rules.html", "Pickleball Serve Rules 2026: Volley vs Drop Serve + Checker",
-     "Pickleball serve rules for 2026: volley serve (paddle upward, below wrist, below waist), drop serve, spin, kitchen line, net serves, and a free legal-serve checker.",
+     "Pickleball serve rules for 2026: volley serve (paddle upward, below wrist, below waist), drop serve, spin, kitchen line, net serves and a free serve checker.",
      ps, ps_faq, "Pickleball serve rules")
 DEMAND_PAGES += ["pickleball-serve-rules.html"]
 exec((ROOT / "demand22.py").read_text())

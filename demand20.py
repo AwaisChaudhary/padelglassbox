@@ -28,7 +28,7 @@ hw_faq = [
     ("How do I watch Premier Padel on my TV?", "Download the free Red Bull TV app on your smart TV, streaming device or console, or cast from your phone. Early rounds are on YouTube, which every smart TV has."),
 ]
 page("how-to-watch-premier-padel.html", "How to Watch Premier Padel: Red Bull TV, YouTube, Free",
-     "How to watch Premier Padel free: early rounds on YouTube, quarter-finals to final live on Red Bull TV (web, app, smart TV), replays, and countries where it is blocked.",
+     "How to watch Premier Padel free: early rounds on YouTube, quarter-finals to final live on Red Bull TV (web, app, smart TV), replays and blocked countries.",
      hw, hw_faq, "How to watch Premier Padel")
 DEMAND_PAGES += ["how-to-watch-premier-padel.html"]
 exec((ROOT / "demand21.py").read_text())

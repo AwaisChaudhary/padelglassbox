@@ -79,7 +79,7 @@ sn_faq = [
     ("Is padel bad for your knees when you're older?", "Not by itself, but quick stops and lunges load the knees. Build up slowly, strengthen your legs, wear padel shoes and use the knee pain checker if you get pain."),
 ]
 page("padel-for-seniors.html", "Padel for Over 50s and Seniors: How to Start + Planner",
-     "Padel for over 50s, 60s and 70s: is it safe, how to start, best racket and shoes, senior competitions (35+ to 80+) and a free starter planner for your age and fitness.",
+     "Padel for over 50s, 60s and 70s: is it safe, how to start, best racket and shoes, senior events (35+ to 80+) and a free starter planner for your age.",
      sn, sn_faq, "Padel for over 50s")
 DEMAND_PAGES += ["padel-for-seniors.html"]
 

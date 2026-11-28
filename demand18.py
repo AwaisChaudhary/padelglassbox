@@ -64,7 +64,7 @@ pb_faq = [
     ("How do you hit a backhand off the back glass?", "Let the ball hit the glass, turn sideways early, move with it towards the net and wait until it drops to about waist height. Then play a short, controlled swing deep or cross-court."),
     ("Is a two-handed backhand allowed in padel?", "Yes. The rules do not limit how many hands you use. It is just less common because padel rewards reach and quick volleys."),
 ]
-page("padel-backhand.html", "Padel Backhand: How to Hit It, One vs Two Hands + Fault Fixer",
+page("padel-backhand.html", "Padel Backhand: How to Hit It, One vs Two Hands + Fixer",
      "How to hit a padel backhand in 4 steps, one-handed vs two-handed, how to play it off the back glass, common mistakes, drills and a free backhand fault fixer.",
      pb, pb_faq, "Padel backhand")
 
@@ -169,7 +169,7 @@ bn_faq = [
     ("Is padel good for weight loss?", "It burns a fair amount of energy and is easy to do often, which helps. Check your number with our padel calories calculator; diet matters too."),
     ("Is padel safe for older people?", "For most people, yes, because you can control the pace. Warm up, start with social games and check with your doctor if you have a health condition."),
 ]
-page("padel-benefits.html", "Benefits of Padel: Health, Fitness and Mood (What Studies Say)",
+page("padel-benefits.html", "Benefits of Padel: Health, Fitness and Mood (Studies)",
      "The benefits of padel for fitness, heart, strength, mood and social life, what the research does not show yet, and a free check of your weekly activity.",
      bn, bn_faq, "Benefits of padel")
 
