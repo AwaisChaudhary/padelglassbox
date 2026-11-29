@@ -15,6 +15,21 @@
   }
   var head = $(".head"), bg = $(".burger");
   if (bg) bg.addEventListener("click", function () { var o = head.classList.toggle("open"); bg.setAttribute("aria-expanded", o); });
+  // mega menu (29 Nov): click/tap toggles a group, Esc or a click outside closes, one open at a time
+  var groups = $$(".nav-g");
+  function closeAll(except) { groups.forEach(function (g) { if (g !== except) { g.classList.remove("open"); var t = $(".nav-t", g); if (t) t.setAttribute("aria-expanded", "false"); } }); }
+  groups.forEach(function (g) {
+    var t = $(".nav-t", g); if (!t) return;
+    g.addEventListener("focusout", function (ev) { if (ev.relatedTarget && !g.contains(ev.relatedTarget)) { g.classList.remove("open"); t.setAttribute("aria-expanded", "false"); } });
+    t.addEventListener("click", function (ev) { ev.stopPropagation(); var o = !g.classList.contains("open"); closeAll(g); g.classList.toggle("open", o); t.setAttribute("aria-expanded", o); });
+  });
+  document.addEventListener("click", function (ev) { if (!ev.target.closest || !ev.target.closest(".nav-g")) closeAll(); });
+  document.addEventListener("keydown", function (ev) {
+    if (ev.key !== "Escape") return;
+    var g = document.activeElement && document.activeElement.closest ? document.activeElement.closest(".nav-g") : null;
+    closeAll(); if (g) { var t = $(".nav-t", g); if (t) t.focus(); }
+    if (head && head.classList.contains("open")) { head.classList.remove("open"); if (bg) { bg.setAttribute("aria-expanded", "false"); bg.focus(); } }
+  });
 
   function choose(group, cb) {
     $$("button", group).forEach(function (b) {

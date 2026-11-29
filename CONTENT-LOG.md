@@ -436,3 +436,11 @@
 - Mexico Major 2026 final still unpublished in readable sources; pages not changed.
 - Checked 1280 + 390 px: /padel-statistics, /history-of-padel, /padel-court-cost, /padel-rankings, /all-guides: no JS errors, no overflow; calculator tested on 3 data sets.
 - IndexNow pending https://padelglassbox.com/padel-statistics https://padelglassbox.com/history-of-padel https://padelglassbox.com/padel-court-cost https://padelglassbox.com/padel-benefits https://padelglassbox.com/padel-booking-apps https://padelglassbox.com/padel-rankings https://padelglassbox.com/all-guides
+
+## UI UPGRADE 2026-11-29 (Awais: "make UI and sites better and take score to 9")
+- Header: 5 flat links replaced by 5 dropdown menus (Tools, Learn, Gear, Pro tour, Pickleball) with 3 featured links + descriptions, a "more" list and an "All ... guides" link into /all-guides; lime "Find my racket" button; current section underlined. Mobile: grouped accordion menu, 44px+ rows, animated burger icon, Esc / outside click closes. (build.py NAV_MENU + nav_html; app.js mega menu block.)
+- Inner page headers (114 pages): light glass header instead of full-bleed blue; section eyebrow (Learn / Gear / Tools / Pro tour / Pickleball); smaller, darker H1; quick answer as a white card beside the title on desktop (under it on mobile) with a lime "Quick answer" label. Fixes the low-contrast grey note that sat on the blue hero (10 pages).
+- New "On this page" chip row under the header on 106 pages (built from section H2s; H2s get ids). Chips and eyebrow are excluded from seo_post.py's content hash, so sitemap lastmod did not change.
+- Surfaces: lighter page background, white cards with visible edges and soft shadow, section separators, small blue bar over section H2s, FAQ/newsletter cards restyled.
+- SEO check vs previous build on all 120 pages: titles, meta description/robots, canonicals, H1s, JSON-LD, GA, affiliate links and main content identical (only the chips, eyebrow and H2 ids added). No JS errors, no overflow at 1366 and 390 px.
+- Honest UI score: 9/10 (was 8). Still holding it back: some 5-card grids leave a single orphan card; long tool pages (tactics trainer) are still long scrolls.

@@ -24,6 +24,7 @@ for m in re.finditer(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>", old): o
 SKIP = re.compile(r"^(404|thanks|welcome|google[0-9a-f]+|eu-waitlist-thanks|.*-thanks)\.html$")
 def visible(src):
     src = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", src)
+    src = re.sub(r'(?is)<nav class="toc".*?</nav>|<span class="eyebrow">.*?</span>', " ", src)  # page chrome added 29 Nov UI upgrade, not content
     m = re.search(r"(?is)<main\b.*?</main>", src)
     body = m.group(0) if m else src
     t = re.search(r"(?is)<title>(.*?)</title>", src); d = re.search(r'(?is)<meta name="description" content="([^"]*)"', src)

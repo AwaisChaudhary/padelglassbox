@@ -26,6 +26,92 @@ NAV = [("racket-finder.html", "Racket finder"), ("score.html", "Score keeper"), 
 LOGO = '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="17" cy="15" rx="12" ry="13" fill="#1747c9"/><g fill="#f4f6f1"><circle cx="13" cy="11" r="1.6"/><circle cx="19" cy="11" r="1.6"/><circle cx="13" cy="17" r="1.6"/><circle cx="19" cy="17" r="1.6"/><circle cx="16" cy="14" r="1.6"/></g><rect x="14" y="26" width="6" height="12" rx="3" fill="#1747c9"/><circle cx="31" cy="29" r="6" fill="#d4f53c" stroke="#0b1530" stroke-width="1.5"/></svg>'
 AD = '<div class="ad-slot" data-ad="{}"><!-- AdSense ad unit goes here --></div>'
 
+# ---- Mega menu (UI upgrade 29 Nov: 5 grouped dropdowns instead of 5 flat links) ----
+# Each group: (key, label, featured [(file, label, one-line desc)], more [(file, label)], "see all" (href-file, text))
+NAV_MENU = [
+    ("tools", "Tools", [
+        ("racket-finder.html", "Racket finder", "Six questions, three racket picks"),
+        ("score.html", "Score keeper", "Big scoreboard with golden point"),
+        ("level-calculator.html", "Level calculator", "Your level on the 1 to 7 scale"),
+    ], [("americano.html", "Americano generator"), ("round-robin.html", "Round robin generator"), ("padel-tournament-bracket.html", "Tournament bracket"),
+        ("padel-team-generator.html", "Team generator"), ("padel-league.html", "League generator"), ("padel-match-tracker.html", "Match tracker"),
+        ("padel-training-plan.html", "Training plan generator"), ("fix-my-padel.html", "Fix my padel"), ("padel-rules-quiz.html", "Rules quiz")],
+     ("all-guides.html#ag-0", "All free tools")),
+    ("learn", "Learn", [
+        ("beginners.html", "Beginners", "Everything for your first games"),
+        ("rules.html", "Rules", "Tap the court, see the rule"),
+        ("shots.html", "Shots", "Every shot, when to play it"),
+    ], [("padel-tactics.html", "Tactics trainer"), ("glossary.html", "Glossary"), ("serve-rules.html", "Serve rules"), ("wall-rules.html", "Wall and fence rules"),
+        ("golden-point-star-point.html", "Golden point and Star Point"), ("positioning.html", "Where to stand"), ("padel-smash.html", "How to smash"),
+        ("padel-improvement-guide.html", "How to get better"), ("drills.html", "Drills planner"), ("court-dimensions.html", "Court dimensions")],
+     ("all-guides.html#ag-2", "All shots and tactics guides")),
+    ("gear", "Gear", [
+        ("best-padel-rackets-2026.html", "Best rackets 2026", "Our picks by level and budget"),
+        ("best-padel-racket-for-beginners.html", "Rackets for beginners", "Forgiving, light and cheap"),
+        ("padel-black-friday.html", "Cyber Monday deals", "What a real discount looks like"),
+    ], [("intermediate-padel-racket.html", "Intermediate rackets"), ("cheap-padel-rackets.html", "Cheap rackets"), ("control-vs-power-padel-racket.html", "Control vs power"),
+        ("padel-racket-shapes.html", "Racket shapes"), ("padel-racket-for-women.html", "Rackets for women"), ("padel-racket-for-kids.html", "Rackets for kids"),
+        ("padel-shoes.html", "Padel shoes"), ("padel-bags.html", "Padel bags"), ("padel-balls.html", "Padel balls"), ("padel-equipment.html", "Equipment and what to wear")],
+     ("all-guides.html#ag-3", "All gear and cost guides")),
+    ("pro", "Pro tour", [
+        ("premier-padel-2027.html", "Premier Padel 2027", "Calendar and the new format"),
+        ("padel-rankings.html", "World rankings", "Men's and women's top players"),
+        ("how-to-watch-premier-padel.html", "How to watch", "TV and streaming by country"),
+    ], [("premier-padel-finals.html", "Premier Padel Finals"), ("premier-padel-mexico-major.html", "Mexico Major"), ("is-padel-an-olympic-sport.html", "Is padel Olympic?"),
+        ("padel-statistics.html", "Padel statistics 2026"), ("history-of-padel.html", "History of padel")],
+     ("all-guides.html#ag-1", "All rules, courts and pro padel")),
+    ("pickleball", "Pickleball", [
+        ("pickleball-rules.html", "Pickleball rules", "The rules in plain English"),
+        ("pickleball-score.html", "Pickleball score keeper", "Calls the score for you"),
+        ("pickleball-court-dimensions.html", "Court dimensions", "Sizes, lines and kitchen"),
+    ], [("pickleball-serve-rules.html", "Serve rules"), ("dupr-rating.html", "How to get a DUPR rating"), ("padel-vs-tennis-vs-pickleball.html", "Padel vs tennis vs pickleball"),
+        ("court-sizes-compared.html", "Court sizes compared")],
+     ("all-guides.html#ag-5", "Padel vs other sports")),
+]
+MENU_GROUP = {}
+for _k, _lab, _feat, _more, _all in NAV_MENU:
+    for _x in _feat + _more: MENU_GROUP.setdefault(_x[0], _lab)
+
+
+def nav_html(file):
+    out = []
+    for key, lab, feat, more, (af, at) in NAV_MENU:
+        files = [x[0] for x in feat + more]
+        cur = ' data-current="1"' if file in files else ""
+        f_html = "".join(f'<li><a class="mm-f" href="{href(f)}"{" aria-current=\"page\"" if f == file else ""}><b>{e(n)}</b><span>{e(d)}</span></a></li>' for f, n, d in feat)
+        m_html = "".join(f'<li><a href="{href(f)}"{" aria-current=\"page\"" if f == file else ""}>{e(n)}</a></li>' for f, n in more)
+        a_file, _, a_hash = af.partition("#")
+        out.append(f'<li class="nav-g"{cur}><button class="nav-t" type="button" aria-expanded="false" aria-controls="mm-{key}">{lab}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
+                   f'<div class="mega" id="mm-{key}"><ul class="mm-feat">{f_html}</ul><ul class="mm-more">{m_html}</ul>'
+                   f'<a class="mm-all" href="{href(a_file)}{"#" + a_hash if a_hash else ""}">{e(at)} <span aria-hidden="true">→</span></a></div></li>')
+    return "".join(out)
+
+
+def eyebrow(file):
+    g = MENU_GROUP.get(file)
+    if not g:
+        n = file.lower()
+        g = ("Pickleball" if "pickleball" in n or "dupr" in n else "Gear" if any(k in n for k in ("racket", "shoe", "bag", "ball", "gift", "equipment", "overgrip", "cost", "black-friday")) else
+             "Pro tour" if any(k in n for k in ("premier", "ranking", "olympic", "statistic")) else
+             "Compare" if "-vs-" in n or "dimensions" in n or "compared" in n else "Guide")
+    return g
+
+
+def toc_html(body):
+    """'On this page' chips from the section headers (div.sh > h2). Adds ids to those h2s."""
+    import re as _re
+    items = []
+    def _id(m):
+        t = _re.sub(r"<[^>]+>", "", m.group(1))
+        slug = _re.sub(r"[^a-z0-9]+", "-", html.unescape(t).lower()).strip("-")[:48].strip("-") or "s"
+        while any(slug == s for s, _ in items): slug += "-2"
+        items.append((slug, t))
+        return f'<div class="sh"><h2 id="{slug}">{m.group(1)}</h2>'
+    new = _re.sub(r'<div class="sh"><h2>(.*?)</h2>', _id, body)
+    if len(items) < 3: return body, ""
+    chips = "".join(f'<a href="#{s}">{t}</a>' for s, t in items[:8])
+    return new, f'<nav class="toc" aria-label="On this page"><div class="wrap"><span>On this page</span><div class="toc-row">{chips}</div></div></nav>'
+
 
 def faq_html(faqs):
     if not faqs: return ""
@@ -153,7 +239,14 @@ def page(file, title, desc, body, faqs=None, crumb=None):
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faqs]})
     ga = (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GA_ID}");</script>' if GA_ID else "")
     crumbs_html = (f'<nav class="crumbs" aria-label="Breadcrumb"><div class="wrap"><ol><li><a href="{href("index.html")}">Home</a></li><li aria-current="page">{e(crumb)}</li></ol></div></nav>' if crumb else "")
-    nav = "".join(f'<li><a href="{href(f)}"{" aria-current=\"page\"" if f == file else ""}>{n}</a></li>' for f, n in NAV)
+    nav = nav_html(file)
+    toc = ""
+    if '<header class="hero' in body:
+        body, toc = toc_html(body)
+        body = body.replace('<div class="wrap"><h1>', f'<div class="wrap"><span class="eyebrow">{e(eyebrow(file))}</span><h1>', 1)
+        if toc:
+            _i = body.find("</header>") + len("</header>")
+            body = body[:_i] + toc + body[_i:]
     doc = f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -177,8 +270,8 @@ def page(file, title, desc, body, faqs=None, crumb=None):
 <body>
 <header class="head"><div class="wrap">
 <a class="brand" href="{href("index.html")}">{LOGO}Padel <b>Glass Box</b></a>
-<button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-<ul class="nav" id="nav">{nav}</ul>
+<button class="burger" type="button" aria-expanded="false" aria-controls="nav"><span class="bg-i" aria-hidden="true"></span>Menu</button>
+<ul class="nav" id="nav">{nav}<li class="nav-cta"><a href="{href("racket-finder.html")}">Find my racket</a></li></ul>
 </div></header>
 <main>
 {crumbs_html}{AFF_TOP if '/go/' in body else ''}{body}
