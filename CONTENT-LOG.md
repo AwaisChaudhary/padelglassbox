@@ -399,3 +399,9 @@
 - CSS: .result a uses ball yellow (contrast on dark result panels).
 - IndexNow pending https://padelglassbox.com/best-padel-rackets-2026 https://padelglassbox.com/padel-vs-tennis-vs-pickleball https://padelglassbox.com/beginners https://padelglassbox.com/intermediate-padel-racket https://padelglassbox.com/racket-finder
 - 2026-11-29 04:35 UTC IndexNow FLUSHED (daily traffic check 29 Nov)
+
+## 2026-11-29 (run 27, demand-first)
+- NEW https://padelglassbox.com/is-padel-an-olympic-sport — games checker (Paris 2024, LA 2028, Brisbane 2032, European Games 2023/2027, Asian Games 2026), status table, why-not cards, Asian Games 2026 results H2, 6 FAQs. Targets 'is padel an olympic sport', 'padel olympics 2028/2032', 'padel asian games'. Sources: OCA (17 Nov 2025), Wikipedia (Padel at the 2026 Asian Games), QNA + New Straits Times (3 Oct 2026 men's final), FIP (Oct 2026), The Padel Paper (18 Mar 2026), Valencia Plaza (Aug 2022). Linked from /history-of-padel, footer.
+- NEW https://padelglassbox.com/padel-fitness-test — six home tests (10x5 m shuttle, jump and reach, side hops L/R, sit-ups, 60 s heart-rate drop) with 30/60 s countdown, stopwatch and saved history tracker (localStorage), reference values. Targets 'padel fitness test', 'padel agility test', 'what fitness do you need for padel'. Sources: Pradas et al. Biology of Sport 2025; Ryman Augustsson et al. Sports 2024; Courel-Ibáñez & Herrera-Gálvez Science & Sports 2020. Linked from /padel-injuries, training-plan card (demand13), footer.
+- CHANGED /premier-padel-2027: H2 'What is the Hexagon World Series 2027 and how does the format work?' + FAQ (FIP 21 Oct 2026, Sportcal 12 Aug 2026).
+- IndexNow pending https://padelglassbox.com/is-padel-an-olympic-sport https://padelglassbox.com/padel-fitness-test https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/history-of-padel https://padelglassbox.com/padel-injuries

@@ -121,7 +121,7 @@ ht = f'''<header class="hero"><div class="wrap"><h1>History of padel: who invent
 <section><div class="wrap"><div class="sh"><h2>Who invented padel?</h2></div><div class="grid">
 <div class="card"><h3>Enrique Corcuera</h3><p>In 1969 he built a court with walls and a net at his home in Acapulco, Mexico. LTA says he called it "Paddle Corcuera".</p></div>
 <div class="card"><h3>Viviana Corcuera</h3><p>FIP says his wife wrote the first set of rules. The court size, 20 x 10 m, is still the size used today: see our <a href="{href("court-dimensions.html")}">court dimensions</a>.</p></div>
-<div class="card"><h3>Alfonso de Hohenlohe</h3><p>A Spanish prince who discovered the game in Mexico and built the first courts in Spain at the Marbella Club. That is how padel reached Europe.</p></div>
+<div class="card"><h3>Alfonso de Hohenlohe</h3><p>A Spanish prince who discovered the game in Mexico and built the first courts in Spain at the Marbella Club. That is how padel reached Europe. Today padel is a medal sport at the Asian and European Games: <a href="{href("is-padel-an-olympic-sport.html")}">is padel an Olympic sport?</a></p></div>
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Why is padel so big in Spain and Argentina?</h2></div><div class="grid">
 <div class="card"><h3>Argentina first</h3><p>Argentina founded the first national association in 1988 and introduced the movable glass court in 1989. LTA says it has more than 10,000 courts.</p></div>

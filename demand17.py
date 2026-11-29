@@ -17,6 +17,12 @@ pp = f'''<header class="hero"><div class="wrap"><h1>Premier Padel 2027 calendar:
 <tr><td>All other Premier Padel Majors, P1 and P2 events</td><td>To be announced</td><td>To be announced</td><td>Expected in the December calendar release</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">Hexagon is a team competition (eight teams) run under FIP. It is separate from the Premier Padel ranking tournaments, but it sits on the same calendar.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What is the Hexagon World Series 2027 and how does the format work?</h2></div>
+<div class="grid">
+<div class="card"><h3>Eight teams, four events</h3><p>Madrid (21 to 24 January), North America (March), Scandinavia (June) and the finale in Abu Dhabi (21 to 24 October). Each event now runs over four days instead of five. One season ranking links all four, and the overall champion is crowned in Abu Dhabi.</p></div>
+<div class="card"><h3>Men and women count the same</h3><p>Each team has one men's pair and one women's pair. Every team clash is one men's match and one women's match with equal weight, and FIP says prize money is equal. Seven teams are named so far, including AD/vantage (2024 and 2026 champions), KRÜ Padel (2025 champions), the Rafa Nadal Academy team and the new UAE team Dalma.</p></div>
+<div class="card"><h3>Super tie-breaks, not sets</h3><p>Matches are the best of five super tie-breaks. The first four go to 10 points and a deciding fifth to 6. At 10-10 the <a href="{href("golden-point-star-point.html")}">Star Point</a> decides it. Teams play in two groups of four, then a final round by group place. Points per event: 25 for the winner, then 18, 15, 12, 9, 6, 3 and 0.</p></div>
+</div></div></section>
 {AD.format("pp27-mid")}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How the Premier Padel tour works</h2></div>
 <div class="grid">
@@ -26,11 +32,12 @@ pp = f'''<header class="hero"><div class="wrap"><h1>Premier Padel 2027 calendar:
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Before 2027 starts</h2></div>
 <p>The 2026 season ends with the <strong>Premier Padel Finals in Barcelona, 10 to 13 December 2026</strong>. The last Major of the year was in Acapulco: see <a href="{href("premier-padel-mexico-major.html")}">Premier Padel Mexico Major 2026</a>. New to watching? Learn how scoring works, including the golden point, in <a href="{href("golden-point-star-point.html")}">golden point and star point</a>, and the basics in our <a href="{href("rules.html")}">padel rules</a> guide. Where to stream it: <a href="{href("how-to-watch-premier-padel.html")}">how to watch Premier Padel</a>.</p>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 28 Nov 2026: FIP (2026 calendar announcement, Hexagon World Series 2027 announcements, 2027 ranking changes), Red Bull and Padel Addict (2026 calendar), Sportcal (Hexagon 2027), Padeli (2027 calendar status), Miami Premier Padel official site. We add each 2027 tournament when it is officially announced.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 28 Nov 2026: FIP (2026 calendar announcement, Hexagon World Series 2027 announcements, 2027 ranking changes), Red Bull and Padel Addict (2026 calendar), Sportcal (Hexagon 2027, 12 Aug 2026), FIP 21 Oct 2026 (Hexagon 2027 format, teams and points), Padeli (2027 calendar status), Miami Premier Padel official site. We add each 2027 tournament when it is officially announced.</p></div></section>'''
 pp_faq = [
     ("When will the Premier Padel 2027 calendar be released?", "It has not been published yet. The last two calendars came out in December (23 December 2024 and 18 December 2025), so mid to late December 2026 is likely, but no date has been given."),
     ("When does the 2027 padel season start?", "The first confirmed pro event of 2027 is the Hexagon Cup Madrid, 21 to 24 January 2027, at the Caja Mágica. The first Premier Padel ranking event will be known when the calendar is published."),
     ("Is there a Premier Padel event in Miami in 2027?", "Yes. The Miami Premier Padel P1 is set for March 2027 at the Miami Beach Convention Center, according to the event's official site. Exact days are still to be confirmed."),
+    ("What is the Hexagon Cup format?", "In 2027 the Hexagon World Series has eight teams, each with a men's and a women's pair. Matches are the best of five super tie-breaks (four to 10 points, a fifth to 6), with the Star Point at 10-10. Four events (Madrid, North America, Scandinavia, Abu Dhabi) count towards one season ranking."),
     ("How many tournaments are on the Premier Padel tour?", "The 2026 tour had 26 tournaments in 18 countries. The 2027 number will be confirmed with the calendar."),
     ("Where can I watch Premier Padel?", "In 2026, Red Bull TV showed every event from the quarter-finals on, and earlier rounds were on Premier Padel's YouTube channel. We will update this for 2027 when broadcasters are confirmed."),
 ]

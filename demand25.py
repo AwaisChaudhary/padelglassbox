@@ -90,3 +90,4 @@ page("best-padel-rackets-2026.html", "Best Padel Rackets 2026: Shortlist by Leve
      "Best padel rackets 2026: free shortlist builder by level, style and budget, using only rackets two or more 2026 reviews agree on, with shape, weight and price.",
      br, br_faq, "Best padel rackets 2026")
 DEMAND_PAGES += ["best-padel-rackets-2026.html"]
+exec((ROOT / "demand26.py").read_text())

@@ -4783,4 +4783,65 @@
     calc();
   })();
 
+  /* ---------- is padel an olympic sport: games checker ---------- */
+  (function () {
+    var root = $("#og"), out = $("#og-out"); if (!root || !out || !window.OG) return;
+    var g = $("[data-og]", root); if (!g) return;
+    var lab = { yes: "Yes", no: "No", tbc: "Not decided yet" };
+    function show(id) {
+      var r = window.OG.filter(function (x) { return x.id === id; })[0]; if (!r) return;
+      out.innerHTML = '<span class="pill b">' + lab[r.s] + '</span><h2 style="margin-top:10px">' + r.n + '</h2><p><strong>' + r.h + '</strong> (' + r.w + ')</p><p>' + r.d + '</p>';
+    }
+    choose(g, show);
+    var on = $('button[aria-pressed="true"]', g); show(on ? on.dataset.v : window.OG[0].id);
+  })();
+
+  /* ---------- padel fitness test tracker ---------- */
+  (function () {
+    var root = $("#ft"), out = $("#ft-out"); if (!root || !out || !window.FT) return;
+    var hist = store.get("pgb-ft", []);
+    var clock = $("#ft-clock"), timer = null, t0 = 0;
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function run(limit) {
+      stop(); t0 = Date.now();
+      timer = setInterval(function () {
+        var el = (Date.now() - t0) / 1000;
+        if (limit) { var left = Math.max(0, limit - el); clock.textContent = left.toFixed(1) + " s"; if (left <= 0) { stop(); clock.textContent = "Time!"; } }
+        else clock.textContent = el.toFixed(1) + " s";
+      }, 100);
+    }
+    var sw = $("#ft-sw");
+    $("#ft-t30").addEventListener("click", function () { sw.textContent = "Stopwatch"; run(30); });
+    $("#ft-t60").addEventListener("click", function () { sw.textContent = "Stopwatch"; run(60); });
+    sw.addEventListener("click", function () {
+      if (timer && sw.textContent === "Stop") { stop(); sw.textContent = "Stopwatch"; }
+      else { run(0); sw.textContent = "Stop"; }
+    });
+    function fmt(v) { return Math.round(v * 10) / 10; }
+    function render() {
+      if (!hist.length) { out.innerHTML = '<h2>Your results</h2><p>Enter a score for any test and save it. Your history stays on this device.</p>'; return; }
+      var last = hist[hist.length - 1], prev = hist.length > 1 ? hist[hist.length - 2] : null;
+      var h = '<span class="pill b">Saved ' + hist.length + ' test day' + (hist.length > 1 ? 's' : '') + '</span><h2 style="margin-top:10px">Latest: ' + last.d + '</h2><ul style="padding-left:18px">';
+      window.FT.forEach(function (t) {
+        if (last.v[t.id] == null) return;
+        var line = '<li><strong>' + t.n + ':</strong> ' + fmt(last.v[t.id]) + ' ' + t.u;
+        if (prev && prev.v[t.id] != null) {
+          var diff = last.v[t.id] - prev.v[t.id], better = t.b === "lower" ? diff < 0 : diff > 0;
+          line += diff === 0 ? ' (same as last time)' : ' (' + (diff > 0 ? '+' : '') + fmt(diff) + ', ' + (better ? 'better' : 'worse') + ' than ' + prev.d + ')';
+        }
+        h += line + '</li>';
+      });
+      h += '</ul><p>Retest in 6 to 8 weeks, after the same warm-up.</p>';
+      out.innerHTML = h;
+    }
+    $("#ft-save").addEventListener("click", function () {
+      var v = {}, any = false;
+      $$("[data-ft]", root).forEach(function (i) { var n = parseFloat(i.value); if (!isNaN(n) && n >= 0) { v[i.dataset.ft] = n; any = true; } });
+      if (!any) { out.innerHTML = '<h2>Nothing to save</h2><p>Enter at least one score first.</p>'; return; }
+      hist.push({ d: new Date().toISOString().slice(0, 10), v: v }); hist = hist.slice(-20); store.set("pgb-ft", hist); render();
+    });
+    $("#ft-clear").addEventListener("click", function () { hist = []; store.set("pgb-ft", hist); render(); });
+    render();
+  })();
+
 })();
