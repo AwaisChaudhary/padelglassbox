@@ -398,3 +398,4 @@
 - CHANGED /beginners: H2 'Is padel hard to learn?' + first-6-months timeline + 2 FAQs. Targets 'is padel hard to learn', 'how long to get good at padel'.
 - CSS: .result a uses ball yellow (contrast on dark result panels).
 - IndexNow pending https://padelglassbox.com/best-padel-rackets-2026 https://padelglassbox.com/padel-vs-tennis-vs-pickleball https://padelglassbox.com/beginners https://padelglassbox.com/intermediate-padel-racket https://padelglassbox.com/racket-finder
+- 2026-11-29 04:35 UTC IndexNow FLUSHED (daily traffic check 29 Nov)
