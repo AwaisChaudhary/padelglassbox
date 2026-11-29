@@ -5059,4 +5059,24 @@
     });
   })();
 
+  // Christmas Americano round planner (americano page)
+  (function () {
+    var rows = document.getElementById("xm-rows");
+    if (!rows) return;
+    var pl = document.getElementById("xm-players"), co = document.getElementById("xm-courts"), mi = document.getElementById("xm-mins"), note = document.getElementById("xm-note");
+    function num(el, lo, hi, d) { var v = parseInt(el.value, 10); if (isNaN(v)) v = d; return Math.max(lo, Math.min(hi, v)); }
+    function calc() {
+      var n = num(pl, 4, 24, 12), c = num(co, 1, 6, 3), m = num(mi, 45, 300, 120);
+      var used = Math.min(Math.floor(n / 4), c), onCourt = used * 4, rest = n - onCourt, play = m - 10;
+      rows.innerHTML = [12, 16, 21, 24, 32].map(function (p) {
+        var r = Math.max(0, Math.floor(play / (p * 0.5 + 3)));
+        var each = r * onCourt / n;
+        return "<tr><td>" + p + " points</td><td>" + r + " rounds</td><td>" + (rest ? "about " + (Math.round(each * 10) / 10) : r) + "</td></tr>";
+      }).join("");
+      note.textContent = onCourt + " players on " + used + (used === 1 ? " court" : " courts") + " each round" + (rest ? ", " + rest + " resting each round (the draw shares the rests)." : ", nobody rests.") + (c > used ? " You only need " + used + (used === 1 ? " court." : " courts.") : "");
+    }
+    [pl, co, mi].forEach(function (el) { el.addEventListener("input", calc); });
+    calc();
+  })();
+
 })();

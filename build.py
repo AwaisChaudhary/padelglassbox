@@ -445,6 +445,18 @@ score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><
 <tr><td>A match</td><td>Usually best of 3 sets</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Social nights often use other formats, scored by points or by rounds instead of sets.</p></div></section>
+<section style="padding-top:0" id="score-app"><div class="wrap"><div class="sh"><h2>Do you need a padel score app?</h2><p class="muted">No. The score keeper above runs in your phone's browser, so there is nothing to download and no account to make.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Option</th><th scope="col">Good for</th><th scope="col">Watch out for</th></tr></thead><tbody>
+<tr><td>This web score keeper</td><td>Free, no sign-up, golden point and Star Point, saved on your phone</td><td>Needs the page open on a phone at the net post</td></tr>
+<tr><td>A score app from the app store</td><td>Some add match history, stats or sharing</td><td>Many need an account, show ads or charge for extras</td></tr>
+<tr><td>A smartwatch app</td><td>Score from your wrist without walking to the phone</td><td>Small screen, and you need a supported watch</td></tr>
+<tr><td>Counting out loud</td><td>Nothing to carry</td><td>Easy to lose the score after a long point</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Make it feel like an app</h3><p>Open this page and add it to your home screen. iPhone (Safari): tap Share, then Add to Home Screen. Android (Chrome): tap the menu, then Add to home screen or Install. It then opens with one tap.</p></div>
+<div class="card"><h3>Keep the screen on</h3><p>Turn auto-lock up to 5 minutes or longer for the match, or tap the screen between points. The score is saved, so a locked screen does not lose it.</p></div>
+<div class="card"><h3>Track more than the score</h3><p>Want to know how points are won and lost? Use the <a href="{href("padel-match-tracker.html")}">match tracker</a> alongside it.</p></div>
+</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Not playing a normal match?</h2></div><div class="grid">
 <div class="card"><h3>Americano or Mexicano</h3><p>Each match is a set number of points, such as 24, and you keep every point you win. Use the <a href="{href("americano.html")}">Americano draw maker</a>.</p></div>
 <div class="card"><h3>King of the Court</h3><p>Short timed rounds where winners move up a court and losers move down. Run it with the <a href="{href("king-of-the-court.html")}">King of the Court generator</a>.</p></div>
@@ -464,6 +476,8 @@ score_faq = [
     ("What happens at 6-6 in padel?", "A tie-break is played. The first team to 7 points with a 2-point lead wins the tie-break, and the set ends 7-6."),
     ("How many sets are in a padel match?", "Most padel matches are best of three sets. Social games and leagues sometimes play one set or a timed match instead."),
     ("Why is zero called love in padel?", "Padel took its scoring from tennis, where zero is called love. So 15-0 is said as fifteen-love."),
+    ("Is there a free padel score app?", "Yes. This score keeper is free and runs in your phone's browser with no download or account. Add it to your home screen and it opens like an app."),
+    ("Do I need to download an app to keep score in padel?", "No. Open this page on your phone, set the deuce rule and tap the team that wins each point. The score is saved on your phone between points."),
 ]
 page("score.html", "Padel Score Keeper: Free Scoreboard for Your Phone | Padel Glass Box",
      "Free padel score keeper for your phone. Tap to score with advantage, golden point or Star Point, plus tie-breaks, sets, undo and server tracking. No app needed.", score, score_faq, "Score keeper")
@@ -788,6 +802,22 @@ amer = f'''<header class="hero"><div class="wrap"><h1>Americano and Mexicano dra
 <tr><td><a href="{href("round-robin.html")}">Round robin</a></td><td>Fixed pairs</td><td>Teams that want to play together all night</td></tr><tr><td><a href="{href("padel-tournament-bracket.html")}">Knockout bracket</a></td><td>Fixed pairs</td><td>A quick winner with lots of pairs</td></tr>
 <tr><td><a href="{href("ladder.html")}">Ladder</a></td><td>Fixed pairs or players</td><td>A league that runs for weeks</td></tr>
 </tbody></table></div></div></section>
+<section style="padding-top:0" id="christmas"><div class="wrap"><div class="sh"><h2>How do you run a Christmas padel Americano?</h2><p class="muted">December is the busiest month for club socials. Pick a theme, plan the time, then make the draw above.</p></div>
+<div class="card" style="margin-bottom:14px"><h3 style="margin-top:0">How many rounds fit your booking?</h3>
+<div class="gen-nums" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="q"><h3><label for="xm-players">Players</label></h3><input class="search" id="xm-players" type="number" min="4" max="24" value="12" inputmode="numeric"></div>
+<div class="q"><h3><label for="xm-courts">Courts</label></h3><input class="search" id="xm-courts" type="number" min="1" max="6" value="3" inputmode="numeric"></div>
+<div class="q"><h3><label for="xm-mins">Minutes</label></h3><input class="search" id="xm-mins" type="number" min="45" max="300" step="15" value="120" inputmode="numeric"></div></div>
+<div class="tbl"><table class="mt mt-plain"><thead><tr><th scope="col">Points</th><th scope="col">Rounds</th><th scope="col">Matches each</th></tr></thead><tbody id="xm-rows"></tbody></table></div>
+<p class="muted" id="xm-note" aria-live="polite" style="margin:10px 0 0"></p></div>
+<div class="grid">
+<div class="card"><h3>Christmas jumper Americano</h3><p>Players wear a festive top for the warm-up. Give a small prize for the best one as well as for the most points, so everyone has a reason to dress up.</p></div>
+<div class="card"><h3>Secret Santa partners</h3><p>Use Americano, not fixed pairs: the draw gives everyone a new partner each round, which works like a partner swap. Read the next round out loud as a reveal.</p></div>
+<div class="card"><h3>12 rounds of Christmas</h3><p>Short matches give more rounds and more partners. On a two-hour booking, 12-point matches fit about 12 rounds, one for each day of Christmas. Check the table above for your numbers.</p></div>
+<div class="card"><h3>Bring-a-friend night</h3><p>Pick Mexicano when levels are mixed. After round one, newer players meet players with similar scores, so the games stay close and nobody feels out of place.</p></div>
+<div class="card"><h3>Winners and prizes</h3><p>Use points per match on the leaderboard if some players rest, so the winner is fair. Small prizes work well: a tube of balls, overgrips or a mince pie for last place.</p></div>
+<div class="card"><h3>Playing outside in December?</h3><p>Warm up for longer and keep the ball tubes warm in a bag between rounds. Check our <a href="{href("padel-weather.html")}#winter">winter padel tips</a> and the <a href="{href("padel-gifts.html")}">padel gift ideas</a> for prizes.</p></div>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">The round planner assumes about 30 seconds per point (a 24-point match is often 10 to 15 minutes) plus 3 minutes to change partners and courts, with 10 minutes held back for the warm-up. Real speed depends on level and long rallies.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Players of mixed level?</h3><p>Ask everyone to try the <a href="{href("level-calculator.html")}">level calculator</a>, then play Mexicano so levels sort themselves out.</p></div>
 <div class="card"><h3>Warm up first</h3><p>Start the night with the <a href="{href("warm-up.html")}">10-minute warm-up timer</a> on court.</p></div>
@@ -802,6 +832,8 @@ amer_faq = [
     ("How are teams picked in Mexicano padel?", "Round one is random. After each round the players are ranked by total points, and the top four play on court 1 with 1st and 4th against 2nd and 3rd. The next four play on court 2 the same way, and so on."),
     ("Who wins a padel Americano?", "The player with the most points in total after the last round. If players have played a different number of matches because of rests, compare points per match."),
     ("How long does a padel Americano take?", "It depends on the points per match and the number of rounds. Seven rounds of 24 points usually fits a two-hour court booking, with short breaks to change partners."),
+    ("How do you run a Christmas padel Americano?", "Pick a theme (Christmas jumpers, short 12- or 16-point rounds, or a bring-a-friend Mexicano), check how many rounds fit your court time with the planner on this page, then make the draw. Give prizes for most points per match and for the best festive top."),
+    ("How many rounds of Americano fit in two hours?", "With 24 points per match, about 7 rounds. With 16 points, about 10 rounds. That allows roughly 30 seconds per point, 3 minutes to change partners and 10 minutes to warm up."),
 ]
 page("americano.html", "Padel Americano and Mexicano Generator: Draw + Leaderboard",
      "Free padel Americano and Mexicano generator for 4 to 24 players: every round with partners and courts, points entry, a live leaderboard and format tips.", amer, amer_faq, "Americano generator")
