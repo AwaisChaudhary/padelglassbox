@@ -4971,4 +4971,32 @@
     sel.value = "m5"; hit("m5");
   })();
 
+  /* ---------- smash speed converter ---------- */
+  (function () {
+    var inp = $("#smspd-in"), seg = $("#smspd-u"), out = $("#smspd-out"); if (!inp || !seg || !out) return;
+    var unit = "kmh";
+    function render() {
+      var v = parseFloat(inp.value);
+      if (!(v > 0) || v > 400) { out.textContent = "Type a speed between 20 and 250."; return; }
+      var kmh = unit === "kmh" ? v : v * 1.609344, mph = kmh / 1.609344, ms = kmh / 3.6, t = 10 / ms;
+      var cmp = kmh >= 133 ? "faster than the semi-pro average in the study (133 km/h)" :
+        kmh >= 121 ? "between the semi-pro average with opponents (121) and without (133 km/h)" :
+        kmh >= 105 ? "in the amateur range from the study (105 to 125 km/h)" :
+        "below the amateur average with opponents (105 km/h): a controlled smash or a bandeja speed";
+      out.textContent = Math.round(kmh) + " km/h = " + Math.round(mph) + " mph = " + ms.toFixed(1) + " m/s. The ball crosses 10 m in about " + t.toFixed(2) + " seconds. That is " + cmp + ".";
+    }
+    $$("button", seg).forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (b.dataset.v === unit) return;
+        var v = parseFloat(inp.value);
+        if (v > 0) inp.value = Math.round(b.dataset.v === "mph" ? v / 1.609344 : v * 1.609344);
+        unit = b.dataset.v;
+        $$("button", seg).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        render();
+      });
+    });
+    inp.addEventListener("input", render);
+    render();
+  })();
+
 })();

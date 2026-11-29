@@ -89,6 +89,42 @@ def write_redirects(root):
     (root / "_redirects").write_text(lines)
 
 
+# Contextual "Related guides" links (29 Nov 2026 indexing-first pass: 2+ contextual links into weakly linked pages)
+RELATED = {
+    "golden-point-star-point.html": [("padel-mental-game.html", "Nerves on the deciding point?", "Build a calm routine for golden point and Star Point moments with the {a}.", "pressure plan and 15-second reset timer")],
+    "tie-break.html": [("padel-mental-game.html", "Tight at 6-6?", "Tie-breaks are where nerves show. Make a plan in the {a}.", "padel pressure plan builder")],
+    "padel-match-tracker.html": [("padel-mental-game.html", "Lose leads in matches?", "If your tracker shows lost leads, try the {a}.", "padel mental game guide")],
+    "junior-padel.html": [("padel-coach.html", "Want to coach juniors?", "UK and US courses, including a route for coaching children: {a}.", "how to become a padel coach"),
+                          ("padel-racket-for-kids.html", "The right junior racket", "Weight and size by age: {a}.", "padel racket for kids")],
+    "drills.html": [("padel-coach.html", "Running sessions for others?", "Turn your drills into a qualification: {a}.", "how to become a padel coach")],
+    "padel-training-plan.html": [("padel-coach.html", "Planning for a group?", "Qualifications that let you coach at a club: {a}.", "padel coaching courses")],
+    "padel-rankings.html": [("is-padel-an-olympic-sport.html", "Padel at the big games", "Asian Games 2026 results and the Olympic bid: {a}.", "is padel an Olympic sport?")],
+    "premier-padel-2027.html": [("is-padel-an-olympic-sport.html", "Beyond the tour", "Where padel stands for LA 2028 and Brisbane 2032: {a}.", "padel and the Olympics")],
+    "history-of-padel.html": [("padel-trivia.html", "Test what you learned", "Twenty questions on history, gear and the pro game: {a}.", "padel trivia quiz")],
+    "padel-injuries.html": [("padel-knee-pain.html", "Sore knees?", "Find the likely cause and what to change with the {a}.", "padel knee pain checker"),
+                            ("padel-elbow.html", "Sore elbow?", "Check your arm load with the {a}.", "padel elbow guide")],
+    "padel-shoes.html": [("padel-knee-pain.html", "Knees hurt after playing?", "Shoes are one cause among several. Check them all with the {a}.", "knee pain checker")],
+    "padel-for-seniors.html": [("padel-knee-pain.html", "Look after your knees", "Common causes and simple changes: {a}.", "padel knee pain checker"),
+                               ("padel-benefits.html", "Why it is worth it", "Fitness, social and balance benefits: {a}.", "benefits of padel")],
+    "padel-racket-for-kids.html": [("junior-padel.html", "Getting a child started", "Courses, competitions and first steps: {a}.", "junior padel guide")],
+    "padel-forehand.html": [("padel-backhand.html", "The other side", "Grip, swing and drills for the backhand: {a}.", "how to hit a padel backhand")],
+    "padel-grip.html": [("padel-backhand.html", "Grip in action", "How the continental grip works on the backhand: {a}.", "padel backhand guide"),
+                        ("padel-forehand.html", "And the forehand", "Same grip, other side: {a}.", "padel forehand guide")],
+    "shots.html": [("padel-backhand.html", "Backhand trouble?", "Step-by-step help: {a}.", "how to hit a backhand")],
+    "padel-equipment.html": [("padel-bags.html", "Which bag do you need?", "Backpack, racket bag or one with a thermal pocket: the {a}.", "padel bag picker")],
+    "padel-gifts.html": [("padel-bags.html", "A bag as a gift", "Match the bag to how they play: {a}.", "padel bag picker")],
+    "padel-calories.html": [("padel-benefits.html", "More than calories", "Heart, social and mental benefits: {a}.", "benefits of padel")],
+    "padel-vs-tennis-vs-pickleball.html": [("padel-benefits.html", "Why people switch to padel", "What the research says: {a}.", "benefits of padel"),
+                                           ("pickleball-serve-rules.html", "Pickleball serving", "Underhand, below the waist, diagonal: {a}.", "pickleball serve rules")],
+    "pickleball-rules.html": [("pickleball-serve-rules.html", "Serve rules in detail", "Volley serve, drop serve and faults: {a}.", "pickleball serve rules")],
+    "pickleball-score.html": [("pickleball-serve-rules.html", "Who serves next?", "Serve order and the serve itself: {a}.", "pickleball serve rules")],
+}
+def related_html(file):
+    rows = RELATED.get(file)
+    if not rows: return ""
+    cards = "".join(f'<div class="card"><h3>{h}</h3><p>{t.replace("{a}", f"<a href=\"{href(f)}\">{a}</a>")}</p></div>' for f, h, t, a in rows)
+    return f'<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Related guides</h2></div><div class="grid">{cards}</div></div></section>'
+
 def page(file, title, desc, body, faqs=None, crumb=None):
     if len(title) > 60 and title.endswith(" | " + SITE): title = title[:-len(" | " + SITE)]  # Google shows the site name anyway; keep titles <=60
     _og = og_image(file, title, DOMAIN)
@@ -132,7 +168,7 @@ def page(file, title, desc, body, faqs=None, crumb=None):
 </div></header>
 <main>
 {crumbs_html}{AFF_TOP if '/go/' in body else ''}{body}
-{faq_html(faqs)}
+{related_html(file)}{faq_html(faqs)}
 {signup(file)}
 {AD.format(file)}
 </main>
@@ -482,6 +518,18 @@ beg = f'''<header class="hero"><div class="wrap"><h1>Your first padel match.</h1
 <div class="card"><h3>Follow a 30-day plan</h3><p>One short task a day for your first month, with court sessions and rest days: the <a href="{href("padel-beginner-plan.html")}">30-day padel beginner plan</a>.</p></div>
 <div class="card"><h3>What will it cost?</h3><p>Court hire is usually split four ways. Work out your cost per game and per month with the <a href="{href("padel-cost.html")}">padel cost calculator</a>.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="first-session"><div class="wrap"><div class="sh"><h2>What happens in your first padel session?</h2><p class="muted">Usually four players, one court, and a lot of balls off the glass.</p></div>
+<p style="max-width:760px">Your first session is about fun, not rules. You play doubles, four people on a court about a third the size of a tennis court. You warm up, rally, learn the underarm serve and start letting the ball come off the back glass. Most points at this level are won by the pair that keeps the ball in play, not the pair that hits hardest.</p>
+<div class="grid">
+<div class="card"><h3>1. Warm up</h3><p>Five to ten minutes of easy movement for arms, shoulders, thighs and calves. Then soft rallies. Use the <a href="{href("warm-up.html")}">warm-up timer</a>.</p></div>
+<div class="card"><h3>2. Strap on, short swing</h3><p>Put the racket strap round your wrist and keep it there all session. Hold the racket loosely and use a short backswing on both sides.</p></div>
+<div class="card"><h3>3. Rally half-court</h3><p>Rally cross-court in one half. Aim for a target, say 10 shots in a row without a mistake, before you add more.</p></div>
+<div class="card"><h3>4. Try the glass</h3><p>Stand side-on, give yourself space, and wait for the ball to come off the back glass in front of your leading foot. Slow ball? Move closer to the glass.</p></div>
+<div class="card"><h3>5. Learn the serve</h3><p>Drop the ball, let it bounce, and hit it underarm into the opposite service box. Miss the first and you get a second serve. Check yours with the <a href="{href("serve-rules.html")}">serve checker</a>.</p></div>
+<div class="card"><h3>6. Play some points</h3><p>Keep score loosely, move up and back with your partner and call "mine" for middle balls. Lost count? The <a href="{href("score.html")}">score keeper</a> does it for you.</p></div>
+</div>
+<p class="muted" style="margin-top:12px">Control beats power: hitting softer keeps rallies going and makes the glass easier to read. Nervous about the first game? Book a <a href="{href("padel-lessons.html")}">beginner lesson</a> or follow the <a href="{href("padel-beginner-plan.html")}">30-day plan</a>.</p>
+<p class="muted" style="margin-top:8px;font-size:.9rem">Sources, checked 29 Nov 2026: LTA Padel "What to expect from your first padel session" (16 Oct 2026: four players, court a third of a tennis court, underarm serve with a second serve, keep the ball in play, less power more control, side-on to the glass with the ball in front of the leading foot, strap round the wrist); LTA Padel "Six padel tips for beginners" (warm-up, short backswing, read the ball speed off the glass, short side steps, practise one skill at a time with a target). Steps and wording are our own.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Is padel hard to learn?</h2></div>
 <p style="max-width:760px">No. Padel is one of the easiest racket sports to start. The serve is underhand, the court is small and the walls keep the ball in play, so most beginners have fun rallies in their first session. The hard part is the glass: learning to let the ball bounce off the back wall before you hit it usually takes a few weeks. Here is what a typical start looks like if you play about once a week.</p>
 <div class="tbl"><table><thead><tr><th>When</th><th>What usually happens</th><th>Focus on</th></tr></thead><tbody>
@@ -511,6 +559,8 @@ beg = f'''<header class="hero"><div class="wrap"><h1>Your first padel match.</h1
 <div class="card"><h3>Book a first lesson</h3><p>See typical prices and what a first lesson covers: <a href="{href("padel-lessons.html")}">padel lessons guide and cost checker</a>.</p></div>
 </div></div></section>'''
 beg_faq = [
+    ("What happens in a first padel session?", "You play doubles with three others, warm up, rally cross-court, learn the underarm serve and start letting the ball come off the back glass, then play a few points. LTA Padel's advice for the first time: have fun, keep the ball in play and use control rather than power."),
+    ("What should I focus on in my first padel game?", "Keeping the ball in play. Most beginner points are lost on mistakes, so hit softer, stand side-on to the glass and let the ball come off it in front of your leading foot. Keep the racket strap round your wrist."),
     ("Is padel hard to learn?", "No. Padel is one of the easiest racket sports to start: the serve is underhand, the court is small and the walls keep the ball in play, so most people rally in their first session. Learning to use the back glass usually takes a few weeks."),
     ("How long does it take to get good at padel?", "Playing about once a week, many beginners can play a full match after 2 to 3 months, and start real tactics like the bandeja and partner calls after 3 to 6 months. Lessons and playing more often speed this up."),
     ("What do I need for my first padel game?", "A racket, padel balls, court shoes with grip, comfy sports clothes and water. Many clubs rent rackets if you don't have one yet."),
