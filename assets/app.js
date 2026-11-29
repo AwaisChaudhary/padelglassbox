@@ -4999,4 +4999,49 @@
     render();
   })();
 
+  /* ---------- padel statistics: growth chart + calculator ---------- */
+  (function () {
+    var box = $("#pst"); if (!box || !window.PST) return;
+    var set = $("#pst-set"), ch = $("#pst-chart"), a = $("#pst-a"), b = $("#pst-b"), out = $("#pst-out"), rows = $("#pst-rows"), cur = "gbp";
+    function fmt(n) { return n >= 1e6 ? String(Number((n / 1e6).toFixed(2))) + "M" : n.toLocaleString("en-GB"); }
+    function draw() {
+      var d = window.PST[cur], p = d.pts, n = p.length, W = 640, H = 250, top = 26, bot = 34, gap = 10;
+      var max = Math.max.apply(null, p.map(function (x) { return x[2]; })), bw = (W - gap * (n + 1)) / n;
+      var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" style="display:block;max-width:100%;height:auto">';
+      svg += '<line x1="0" y1="' + (H - bot) + '" x2="' + W + '" y2="' + (H - bot) + '" stroke="#0e2468" stroke-opacity=".25"/>';
+      p.forEach(function (x, i) {
+        var h = Math.max(2, (H - top - bot) * x[2] / max), X = gap + i * (bw + gap), Y = H - bot - h;
+        svg += '<rect x="' + X.toFixed(1) + '" y="' + Y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="5" fill="' + (i === n - 1 ? "#1e46c8" : "#7a8ba8") + '"/>';
+        svg += '<text x="' + (X + bw / 2).toFixed(1) + '" y="' + (Y - 7).toFixed(1) + '" text-anchor="middle" font-size="' + (n > 8 ? 12 : 14) + '" font-weight="700" fill="#0b1a46">' + fmt(x[2]) + '</text>';
+        svg += '<text x="' + (X + bw / 2).toFixed(1) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="' + (n > 8 ? 11 : 13) + '" fill="#4d5d80">' + x[0] + '</text>';
+      });
+      ch.innerHTML = svg + "</svg>";
+      $("#pst-title").textContent = d.name; $("#pst-note").textContent = d.note;
+      rows.innerHTML = p.map(function (x) { return "<tr><td>" + x[0] + "</td><td>" + x[2].toLocaleString("en-GB") + " " + d.unit + "</td></tr>"; }).join("");
+      var opts = p.map(function (x, i) { return '<option value="' + i + '">' + x[0] + "</option>"; }).join("");
+      a.innerHTML = opts; b.innerHTML = opts; a.value = "0"; b.value = String(n - 1); calc();
+    }
+    function calc() {
+      var d = window.PST[cur], p = d.pts, x = p[+a.value], y = p[+b.value];
+      if (+a.value >= +b.value) { out.textContent = "Pick a 'To' date after the 'From' date."; return; }
+      var ratio = y[2] / x[2], yrs = y[1] - x[1], pct = (ratio - 1) * 100, cagr = (Math.pow(ratio, 1 / yrs) - 1) * 100;
+      out.textContent = d.name + ": " + fmt(x[2]) + " (" + x[0] + ") to " + fmt(y[2]) + " (" + y[0] + ") = " + ratio.toFixed(ratio < 10 ? 1 : 0) + " times bigger, +" + Math.round(pct).toLocaleString("en-GB") + "% in about " + yrs.toFixed(1) + " years" + (yrs >= 0.9 ? ", about +" + Math.round(cagr) + "% a year on average." : ".");
+    }
+    $$("button", set).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        cur = btn.dataset.v;
+        $$("button", set).forEach(function (z) { z.setAttribute("aria-pressed", z === btn ? "true" : "false"); });
+        draw();
+      });
+    });
+    a.addEventListener("change", calc); b.addEventListener("change", calc);
+    draw();
+    var cp = $("#pst-copy");
+    if (cp) cp.addEventListener("click", function () {
+      var t = $("#pst-cite").textContent, m = $("#pst-copied");
+      try { navigator.clipboard.writeText(t).then(function () { m.textContent = "Copied."; }, function () { m.textContent = "Select the text above and copy it."; }); }
+      catch (err) { m.textContent = "Select the text above and copy it."; }
+    });
+  })();
+
 })();

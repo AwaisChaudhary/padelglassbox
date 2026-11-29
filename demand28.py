@@ -97,3 +97,4 @@ page("padel-coach.html", "How to Become a Padel Coach: UK and US Courses, Step b
      "How to become a padel coach: LTA Padel Instructor (5 days) in the UK, USA Padel endorsed RSPA and USPTA courses in the US. Free route planner and readiness checklist.",
      pc, pc_faq, "How to become a padel coach")
 DEMAND_PAGES += ["padel-coach.html"]
+exec((ROOT / "demand29.py").read_text())
