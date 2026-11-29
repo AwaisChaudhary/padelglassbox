@@ -4934,4 +4934,41 @@
     if (hb) { hb.click(); } else start("all");
   })();
 
+  /* ---------- padel coach route planner + readiness checklist ---------- */
+  (function () {
+    var root = $("#pc"), out = $("#pc-out"); if (!root || !out || !window.PC) return;
+    var st = { where: "uk", goal: "club" };
+    function render() {
+      var r = window.PC.r[st.where], g = window.PC.g[st.goal]; if (!r) return;
+      out.innerHTML = '<span class="pill b">Your route</span><h2 style="margin-top:10px">' + r.h + '</h2><ol style="padding-left:20px;margin:8px 0">' +
+        r.steps.map(function (x) { return '<li style="margin-bottom:6px">' + x + '</li>'; }).join("") + '</ol><p><strong>For your goal:</strong> ' + g + '</p><p class="muted" style="font-size:.85rem">' + r.src + '</p>';
+    }
+    $$("[data-pc]", root).forEach(function (g) { choose(g, function (v) { st[g.dataset.pc] = v; render(); }); });
+    render();
+    var list = $("#pc-list"), sc = $("#pc-score");
+    if (list && sc) list.addEventListener("change", function () {
+      var all = $$("input", list), n = all.filter(function (x) { return x.checked; }).length;
+      sc.textContent = n + " of " + all.length + " ticked" + (n === all.length ? ": you look ready to book a course." : n >= 4 ? ": nearly there." : ": keep playing and helping at sessions first.");
+    });
+  })();
+
+  /* ---------- level scales converter (MATCHi vs LTA) ---------- */
+  (function () {
+    var sel = $("#lvc-pick"), out = $("#lvc-out"), t = $("#lvc-t"); if (!sel || !out || !t) return;
+    var rows = $$("tbody tr", t);
+    function hit(v) {
+      var kind = v.charAt(0), val = v.slice(1), row = null;
+      rows.forEach(function (r) {
+        var ok = kind === "m" ? r.dataset.m === val : r.dataset.l.split(" to ").indexOf(val) > -1 ||
+          (r.dataset.l.indexOf(" to ") > -1 && parseFloat(val) > parseFloat(r.dataset.l) && parseFloat(val) < parseFloat(r.dataset.l.split(" to ")[1]));
+        r.style.background = ok ? "rgba(232,248,74,.18)" : ""; if (ok && !row) row = r;
+      });
+      if (!row) { out.textContent = ""; return; }
+      var c = row.children;
+      out.textContent = kind === "m" ? "MATCHi " + val + " is roughly LTA " + c[1].textContent + " (" + c[2].textContent + ")." : "LTA " + val + " is roughly MATCHi " + c[0].textContent + " (" + c[2].textContent + ").";
+    }
+    sel.addEventListener("change", function () { hit(sel.value); });
+    sel.value = "m5"; hit("m5");
+  })();
+
 })();
