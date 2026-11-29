@@ -443,4 +443,5 @@
 - New "On this page" chip row under the header on 106 pages (built from section H2s; H2s get ids). Chips and eyebrow are excluded from seo_post.py's content hash, so sitemap lastmod did not change.
 - Surfaces: lighter page background, white cards with visible edges and soft shadow, section separators, small blue bar over section H2s, FAQ/newsletter cards restyled.
 - SEO check vs previous build on all 120 pages: titles, meta description/robots, canonicals, H1s, JSON-LD, GA, affiliate links and main content identical (only the chips, eyebrow and H2 ids added). No JS errors, no overflow at 1366 and 390 px.
+- Live check: pushed 038042a to main (Cloudflare Pages auto-deploys); padelglassbox.com is not reachable from the run sandbox (proxy 403), so the live page was not fetched this run.
 - Honest UI score: 9/10 (was 8). Still holding it back: some 5-card grids leave a single orphan card; long tool pages (tactics trainer) are still long scrolls.
