@@ -76,6 +76,10 @@ AFF_ATTR = 'rel="sponsored nofollow noopener" target="_blank"'
 AFF_TOP = '<div class="aff-disclosure" role="note"><div class="wrap"><strong>Affiliate disclosure:</strong> some links on this page are affiliate links. If you buy through them we may earn a small commission, at no extra cost to you. It never changes what we recommend. <a href="/about#affiliate">How we choose products</a>.</div></div>'
 AFF_NOTE = '<p class="aff-note">We may earn a commission if you buy through these links, at no extra cost to you.</p>'
 def go(slug): return "/go/" + slug
+# 29 Nov 2026: Awin publisher 3161628 approved by Padel Market (advertiser 24562) -> tracked deep links.
+from urllib.parse import quote as _q
+def _awin(u, mid=24562): return f"https://www.awin1.com/cread.php?awinmid={mid}&awinaffid=3161628&clickref=padelglassbox&ued={_q(u, safe='')}"
+AFF = {k: (_awin(v) if v.startswith("https://padelmarket.com") else v) for k, v in AFF.items()}
 # Quick answer box (standing AI-answers rule in README)
 def quick(txt, upd=None):
     return f'<div class="qa"><b>Quick answer</b><p>{txt}</p><span>Last updated {e(upd or UPDATED)}</span></div>'
