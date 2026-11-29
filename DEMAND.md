@@ -155,6 +155,10 @@ O5. NOTE N5/L4 heat: /padel-weather already has 'Playing padel in hot weather' H
 
 ## RADAR 27 Nov late night (demand-first build run 13; web search: 'padel bandeja how to hit', 'padel juniors how to start kids', 'padel junior tour LTA youth 2026', 'padel quiz rules test yourself', 'padel heat hydration', 'kick smash por tres', 'Premier Padel Finals Barcelona 2026')
 
+## EVENING RADAR 2026-11-29 (18:45 PKT, Trends past 24h + Google autocomplete US)
+- E-R3 OPEN 'premier padel hoy' (+50%) / 'premier padel mexico 2026' (+40%): today's order of play + results box on /premier-padel-mexico-major (Spanish searchers: add a short 'Premier Padel hoy' line + times in CET/CST); results once 2 sources agree.
+- E-R4 OPEN 'pickleball court size in meters' (+70%) and 'paddle ball vs pickleball' (+60%): metres table at the top of court-sizes-compared.html; H2 + FAQ 'paddleball vs pickleball' on padel-vs-tennis-vs-pickleball.html.
+
 ## EVENING RADAR 27 Nov 2026 (18:40 PKT)
 E1. DONE 28 Nov https://padelglassbox.com/glossary#pronounce 'padel how to' -> pronounce, say (#2-3 autocomplete), no page: short /how-to-pronounce-padel (PAH-del, Spanish origin, why not 'paddle'), 2+ sources.
 E2. DONE 28 Nov (title) Trends 'padel deals' +100%, 'esprit padel shop' +110%, 'french padel shop' +60% (Black Friday): /padel-black-friday title/H2 should say 'padel deals'.
