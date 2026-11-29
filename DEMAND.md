@@ -10,6 +10,13 @@ We have 117 pages (racket-finder, compare-padel-rackets by entered specs, level-
 4. NEWS (today): Mexico Major finals Sun 29 Nov Acapulco; results not yet published at check time. Plan 30 Nov: update /premier-padel-mexico-major, /padel-rankings, /premier-padel-finals qualifiers (premierpadel.com + Padel Addict).
 5. BETTER-THAN-THEM: arm-health filter. None of the finders weigh injuries: our database marks soft-core, head-light, under-365 g rackets as 'elbow friendly' and links /padel-elbow; finder asks 'any elbow or wrist pain?' first.
 
+## RADAR 29 Nov run 31 (indexing-first: 0 new pages; web search: 'Mexico Major 2026 Acapulco final result' (Padel Addict R32, Analistas Padel x2, padelfip draws (fetch failed), Wikipedia Premier Padel 2026 (no result), SCUD preview), 'padel Cyber Monday 2026 racket deals' (All for Padel, Padelnuestro UK + INT, mypadellife and Padel Market Cyber Monday/sale collections, Decathlon UK sale, Padel Browser 'when to buy padel gear 2026', padelgear.co.za 'Cyber Monday vs Black Friday for padel gear', Wowcher racket deal x5 papers), 'padel h/i/j' sweep (hitting technique: LTA Padel, Babolat x5 locales, Head x4; indoor vs outdoor courts, court installation time (Padel Addict), padel jobs (ZipRecruiter x2), opening hours/FAQs (Bannatyne, Places Leisure)))
+- G1 DONE (refresh, time-sensitive P7) 'padel cyber monday' / 'cyber monday vs black friday padel' / 'when are padel rackets cheapest' -> H2s + sale-status line + 3 FAQs on https://padelglassbox.com/padel-black-friday#cyber-monday (Padel Browser 15 Sep 2026 + Padel Market/All for Padel/Padelnuestro Cyber Monday collections). 4 new Related-guides links into it (/padel-shoes, /padel-balls, /padel-bags, /best-padel-rackets-2026).
+- G2 OPEN 'how long does it take to build a padel court' (Padel Addict 11 Jul 2024: 4-5 working days for the court on a ready slab; sponsored by NXPadel): add an H2 to /padel-court-cost once a second, neutral source (e.g. LTA Padel 'Padel construction, installation & costs' page) confirms build/groundwork time.
+- G3 OPEN 'padel jobs' (ZipRecruiter x2): no page; /padel-coach covers the coaching route.
+- G4 NEXT RUN (after 30 Nov): turn /padel-black-friday copy to 'after the sales' (Dec-Jan clearance), keep the page for 2027.
+- M1 still OPEN: Mexico Major 2026 final (23-29 Nov) not reported in any readable source at 17:50 UTC 29 Nov (Wikipedia row blank; padelfip blocked).
+
 ## RADAR 29 Nov run 30 (indexing-first: 0 new pages; web search: Mexico Major final (beIN R16 + QF draw, Publimetro semis, Wikipedia stale; no final result at 14:45 UTC), 'padel e/f/g' rules/questions sweep (On x18 locales 'padel rules for beginners', Red Bull 'questions answered' x3, LTA Padel rules, Babolat, Padel Aus, Bannatyne, Padel USA, Village Gym), 'padel for beginners first game what to expect' (LTA Padel 16 Oct 2026 'What to expect from your first padel session' + On x18), 'padel smash speed km/h' (Kinesiology 2019 x4 repositories), 'padel forearm/wrist exercises' (Tienda Padel Point x12, Men's Fitness, The Padel School))
 - F1 DONE (merge) 'what to expect first padel session' / 'padel first time tips' -> H2 'What happens in your first padel session?' + 2 FAQs on https://padelglassbox.com/beginners#first-session (LTA Padel x2).
 - F2 DONE (merge) 'how fast is a padel smash' -> https://padelglassbox.com/padel-smash#speed (see C3).
@@ -382,7 +389,7 @@ Biggest padel search cluster = LOCAL: 'padel <city>' (where to play). Build genu
 
 ## DAILY RADAR 2026-11-28 (06:40 PKT)
 Yesterday built from queues: NC 31, DOD 19, Pitchside 22, Padel 18, Purl 22, ZAWN 10 new pages. Revenue rule: at least half of new pages buying-intent.
-- [OPEN] P7 BUYING: /black-friday-padel-racket-deals refresh now (GSC pos 18, time-sensitive through Cyber Monday 30 Nov).
+- [DONE 29 Nov run 31, see G1] P7 BUYING: /black-friday-padel-racket-deals refresh now (GSC pos 18, time-sensitive through Cyber Monday 30 Nov).
 - [DONE 28 Nov https://padelglassbox.com/padel-racket-for-spin] P8 BUYING: /padel-racket-for-spin (autocomplete "padel racket for spin").
 - [DONE 28 Nov https://padelglassbox.com/padel-racket-for-tennis-players] P9 BUYING: /padel-racket-for-tennis-players (autocomplete).
 - [NOTE] Trends 7d rising: Premier Padel +850%; German "padel WM" celeb show (ProSieben) - off-brand, skip.
