@@ -115,7 +115,7 @@ ht = f'''<header class="hero"><div class="wrap"><h1>History of padel: who invent
 <div class="sh"><h2>Padel history timeline</h2><p class="muted" id="ht-age"></p></div>
 <div class="q" style="margin-bottom:12px">{_bq2("ht", "era", "Show", [("all", "Everything"), ("start", "The beginning"), ("fed", "Federations and rules"), ("pro", "Pro tours"), ("uk", "Padel in Britain")], "all")}</div>
 <ol id="ht-list" style="padding:0;margin:0">{ht_list}</ol>
-<p class="muted" style="margin-top:12px">Sources: LTA Padel "History of padel" and the International Padel Federation (FIP) "History" page, both checked 26 Nov 2026. Where they give different years we show both. FIP says the first court had 3 m walls; LTA says walls and fencing of up to 4 m.</p>
+<p class="muted" style="margin-top:12px">Sources: LTA Padel "History of padel" and the International Padel Federation (FIP) "History" page, both checked 26 Nov 2026. Where they give different years we show both. FIP says the first court had 3 m walls; LTA says walls and fencing of up to 4 m. Know it all now? Test yourself with the <a href="{href("padel-trivia.html")}">padel trivia quiz</a>.</p>
 </div></section>
 {AD.format("ht-mid")}
 <section><div class="wrap"><div class="sh"><h2>Who invented padel?</h2></div><div class="grid">

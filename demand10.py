@@ -69,7 +69,7 @@ rqz = f'''<header class="hero"><div class="wrap"><h1>Padel rules quiz: how well 
 <div class="card"><h3>Club social</h3><p>Pairs answer together and compare scores. Use "Copy my score" to post results in your club chat.</p></div>
 <div class="card"><h3>Settle an argument</h3><p>For a real call in a real match, the step-by-step checkers are faster: <a href="{href("serve-rules.html")}">serve</a>, <a href="{href("wall-rules.html")}">walls</a>, <a href="{href("net-rules.html")}">net</a> and <a href="{href("out-of-court-play.html")}">out of court</a>.</p></div>
 </div>
-<p class="muted" style="margin-top:14px">All the rules on one page: <a href="{href("rules.html")}">padel rules explained</a>. Keep score while you play with the <a href="{href("score.html")}">padel score keeper</a>.</p></div></section>'''
+<p class="muted" style="margin-top:14px">All the rules on one page: <a href="{href("rules.html")}">padel rules explained</a>. Keep score while you play with the <a href="{href("score.html")}">padel score keeper</a>. For a fun round on history, gear and the pro tour, try the <a href="{href("padel-trivia.html")}">padel trivia quiz</a>.</p></div></section>'''
 rqz_faq = [
     ("What are the main rules of padel?", "Serve underhand after one bounce, at or below the waist, diagonally into the box. The receiver lets it bounce. In the rally your shot must bounce on the other side before touching their walls. You may use your own glass but not your own fence. Scoring is like tennis."),
     ("Is a serve that hits the fence a fault in padel?", "Yes, if it bounces in the service box and then hits the metal fence. If it bounces in the box and hits the glass, the serve is good."),

@@ -125,3 +125,4 @@ page("padel-fitness-test.html", "Padel Fitness Test: 6 Simple Tests and a Free T
      "Padel fitness test: six home tests (shuttle run, jump, side hops, sit-ups, heart-rate recovery) with a timer, a results tracker and pro reference scores.",
      ft, ft_faq, "Padel fitness test")
 DEMAND_PAGES += ["padel-fitness-test.html"]
+exec((ROOT / "demand27.py").read_text())

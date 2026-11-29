@@ -4844,4 +4844,94 @@
     render();
   })();
 
+  /* ---------- padel mental game: pressure plan + reset timer ---------- */
+  (function () {
+    var root = $("#mg"), out = $("#mg-out"); if (!root || !out || !window.MG) return;
+    var st = { sit: "big", sym: "tight" };
+    function render() {
+      var a = window.MG.sit[st.sit], b = window.MG.sym[st.sym]; if (!a || !b) return;
+      out.innerHTML = '<span class="pill b">Your plan</span><h2 style="margin-top:10px">' + a.h + '</h2><p>' + a.p + '</p>' +
+        '<p><strong>Shot choice:</strong> ' + a.t + '</p><p><strong>' + b.h + ':</strong> ' + b.p + '</p>' +
+        '<p><strong>Between points:</strong> use the 15-second reset below (let go, breathe, plan, ready).</p>';
+    }
+    $$("[data-mg]", root).forEach(function (g) { choose(g, function (v) { st[g.dataset.mg] = v; render(); }); });
+    render();
+    var go = $("#mgt-go"), stopb = $("#mgt-stop"), step = $("#mgt-step"), clock = $("#mgt-clock"), tm = null;
+    if (!go || !stopb) return;
+    var steps = [[0, "Let go: turn away"], [4, "Breathe out slowly"], [8, "Plan with your partner"], [12, "Ready: cue word"]];
+    function halt(msg) { if (tm) { clearInterval(tm); tm = null; } step.textContent = msg; }
+    go.addEventListener("click", function () {
+      halt("Let go: turn away"); var t0 = Date.now();
+      tm = setInterval(function () {
+        var el = (Date.now() - t0) / 1000, left = Math.max(0, 15 - el);
+        clock.textContent = Math.ceil(left);
+        for (var i = steps.length - 1; i >= 0; i--) { if (el >= steps[i][0]) { step.textContent = steps[i][1]; break; } }
+        if (left <= 0) { halt("Play!"); clock.textContent = "0"; }
+      }, 200);
+    });
+    stopb.addEventListener("click", function () { halt("Ready"); clock.textContent = "15"; });
+  })();
+
+  /* ---------- padel trivia quiz ---------- */
+  (function () {
+    var box = $("#tv"); if (!box) return;
+    var lk = function (f, t) { return '<a href="' + (location.protocol === "file:" ? f + ".html" : "/" + f) + '" style="color:#e8f84a">' + t + "</a>"; };
+    var all = $$(".tv-q", box), qs = all, cur = 0, right = 0, done = 0, wrong = [];
+    function show() { $("#tv-h").textContent = right + " / " + done; $("#tv-bar").style.width = Math.round(done / qs.length * 100) + "%"; }
+    function start(cat) {
+      qs = all.filter(function (q) { return cat === "all" || q.dataset.cat === cat; });
+      all.forEach(function (q) { q.hidden = true; });
+      qs.forEach(function (q, i) { $(".tv-n", q).textContent = i + 1; $(".tv-of", q).textContent = qs.length; });
+      cur = 0; qs[0].hidden = false; $("#tv-next").hidden = true; show();
+    }
+    var cg = $("#tv-cat");
+    choose(cg, function (v) { if (done) { location.hash = v; location.reload(); return; } start(v); });
+    all.forEach(function (q) {
+      $$(".opts button", q).forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (q.dataset.done) return;
+          q.dataset.done = "1"; done++;
+          $$("button", cg).forEach(function (x) { x.disabled = true; });
+          var c = q.dataset.c, ok = b.dataset.v === c;
+          $$(".opts button", q).forEach(function (x) {
+            x.disabled = true; x.style.opacity = "1"; x.style.cursor = "default";
+            if (x.dataset.v === c) { x.style.background = "#eef9b8"; x.style.borderColor = "#9fb400"; x.style.color = "#0b1530"; x.textContent = "✓ " + x.textContent; }
+            else if (x === b) { x.textContent = "✗ " + x.textContent; x.style.borderColor = "#ff9b78"; }
+          });
+          if (ok) right++; else wrong.push(q.dataset.l);
+          var why = $(".tv-why", q); why.hidden = false;
+          why.innerHTML = "<strong>" + (ok ? "Right." : "Not quite.") + "</strong> " + why.textContent;
+          $("#tv-p").textContent = ok ? "Correct. Read the story, then go on." : "That one catches a lot of players. Read why, then go on.";
+          $("#tv-t").innerHTML = "Learn more: " + lk(q.dataset.l, q.dataset.l.replace(/-/g, " "));
+          show();
+          var idx = qs.indexOf(q);
+          if (idx < qs.length - 1) { $("#tv-next").hidden = false; $("#tv-next").focus(); }
+          else {
+            var pct = right / qs.length, msg;
+            if (pct === 1) msg = "Perfect score. You are the padel expert at your club.";
+            else if (pct >= 0.75) msg = "Great. You know padel better than most players.";
+            else if (pct >= 0.5) msg = "Not bad. A few facts to pick up.";
+            else msg = "Plenty of new facts to learn: start with the history of padel.";
+            $("#tv-pill").textContent = "Final score"; $("#tv-p").textContent = msg;
+            var seen = {}, rev = wrong.filter(function (x) { if (seen[x]) return false; seen[x] = 1; return true; });
+            $("#tv-t").innerHTML = rev.length ? "Read more: " + rev.map(function (x) { return lk(x, x.replace(/-/g, " ")); }).join(" · ") : "Next: " + lk("padel-rules-quiz", "padel rules quiz");
+            $("#tv-copy").hidden = false; $("#tv-again").hidden = false;
+          }
+        });
+      });
+    });
+    $("#tv-next").addEventListener("click", function () {
+      qs[cur].hidden = true; cur++; qs[cur].hidden = false; $("#tv-next").hidden = true;
+      var f = $(".opts button", qs[cur]); if (f) f.focus();
+    });
+    $("#tv-again").addEventListener("click", function () { location.reload(); });
+    $("#tv-copy").addEventListener("click", function () {
+      var txt = "I scored " + right + "/" + qs.length + " on the padel trivia quiz. Can you beat it? " + location.href.split("#")[0];
+      try { navigator.clipboard.writeText(txt).then(function () { toast("Score copied"); }, function () { toast(txt); }); } catch (e) { toast(txt); }
+    });
+    var h = (location.hash || "").slice(1);
+    var hb = h ? $$("button", cg).filter(function (x) { return x.dataset.v === decodeURIComponent(h); })[0] : null;
+    if (hb) { hb.click(); } else start("all");
+  })();
+
 })();
