@@ -177,6 +177,7 @@ def write_redirects(root):
 
 # Contextual "Related guides" links (29 Nov 2026 indexing-first pass: 2+ contextual links into weakly linked pages)
 RELATED = {
+    "padel-lessons.html": [("junior-padel.html", "Lessons for a child?", "Ages, junior sessions, kit and first competitions: {a}.", "junior padel guide for parents")],  # 30 Nov 2026 AUDIT
     "golden-point-star-point.html": [("padel-mental-game.html", "Nerves on the deciding point?", "Build a calm routine for golden point and Star Point moments with the {a}.", "pressure plan and 15-second reset timer")],
     "tie-break.html": [("padel-mental-game.html", "Tight at 6-6?", "Tie-breaks are where nerves show. Make a plan in the {a}.", "padel pressure plan builder")],
     "padel-match-tracker.html": [("padel-mental-game.html", "Lose leads in matches?", "If your tracker shows lost leads, try the {a}.", "padel mental game guide")],
@@ -190,7 +191,7 @@ RELATED = {
     "history-of-padel.html": [("padel-trivia.html", "Test what you learned", "Twenty questions on history, gear and the pro game: {a}.", "padel trivia quiz"),
                               ("padel-statistics.html", "How big is padel now?", "40 million players, 91,234 courts and a growth calculator: {a}.", "padel statistics 2026")],
     "padel-court-cost.html": [("padel-statistics.html", "Is there demand for a new court?", "Courts and players over time in Britain, the US and the world: {a}.", "padel statistics 2026")],
-    "padel-benefits.html": [("padel-statistics.html", "You are not alone", "How many people play padel worldwide and in the UK: {a}.", "padel statistics")],
+    "padel-benefits.html": [("junior-padel.html", "Good for children too", "When kids can start and how junior padel works: {a}.", "junior padel guide"), ("padel-statistics.html", "You are not alone", "How many people play padel worldwide and in the UK: {a}.", "padel statistics")],
     "padel-booking-apps.html": [("padel-statistics.html", "Why courts are hard to book", "In Britain, players have grown faster than courts since 2019: {a}.", "padel statistics 2026")],
     "padel-injuries.html": [("padel-knee-pain.html", "Sore knees?", "Find the likely cause and what to change with the {a}.", "padel knee pain checker"),
                             ("padel-elbow.html", "Sore elbow?", "Check your arm load with the {a}.", "padel elbow guide")],
@@ -3312,8 +3313,8 @@ bf_faq = [
     ("How much discount is normal on a padel racket?", "About 25% to 50% off is normal for a current or one-year-old racket from a big brand. 'Up to 70% off' offers are mostly old models that did not sell."),
     ("Should I buy padel shoes on Black Friday?", "If you know your size and the sole type you need, yes, but buy early: popular sizes sell out first."),
 ]
-page("padel-black-friday.html", "Padel Black Friday and Cyber Monday 2026: Deals, BLACK15 Code",
-     "Padel Black Friday 2026 is 27 Nov and Cyber Monday 30 Nov. Live padel deals, Padel Market's 15% BLACK15 code, Cyber Monday vs Black Friday, a discount calculator and when rackets are cheapest.",
+page("padel-black-friday.html", "Padel Black Friday & Cyber Monday 2026: Deals, BLACK15 Code",
+     "Padel Black Friday 2026 was 27 Nov, Cyber Monday is 30 Nov: live padel deals, Padel Market's 15% BLACK15 code, a discount calculator and when to buy.",
      bf, bf_faq, "Padel Black Friday")
 
 # ---------------- PADEL RACKET FOR KIDS (24 Nov 2026, DEMAND 4 "padel racket for kids") ----------------
@@ -3803,7 +3804,7 @@ ag_body = (f'<section class="sec"><div class="wrap"><h1>All Padel Glass Box guid
     + '<p class="ag-none" hidden>No guide matches that. Try a shorter word.</p></div></section>'
     '<script>(function(){var q=document.getElementById("ag-q");if(!q)return;q.addEventListener("input",function(){var v=q.value.trim().toLowerCase(),any=0;document.querySelectorAll(".ag-list").forEach(function(ul){var n=0;ul.querySelectorAll("li").forEach(function(li){var s=!v||li.textContent.toLowerCase().indexOf(v)>-1;li.hidden=!s;if(s)n++;});ul.hidden=!n;ul.previousElementSibling.hidden=!n;any+=n;});document.querySelector(".ag-none").hidden=!!any;});})();</script>')
 page("all-guides.html", f"All Padel Guides and Tools A to Z | {SITE}",
-     f"Every {SITE} page in one list: {_ag_n} free padel tools, rules, shot guides, racket buying guides and fitness tips.", ag_body)
+     f"Every {SITE} page in one list: {_ag_n} free padel tools, rules, shot guides, racket buying guides and fitness tips.", ag_body, crumb="All guides")
 
 urls = ["index.html", "all-guides.html", "cheap-padel-rackets.html", "padel-black-friday.html", "racket-finder.html", "score.html", "rules.html", "shots.html", "beginners.html", "glossary.html", "americano.html", "court-dimensions.html", "level-calculator.html", "golden-point-star-point.html", "positioning.html", "serve-rules.html", "warm-up.html", "padel-balls.html", "wall-rules.html", "padel-vs-tennis-vs-pickleball.html", "racket-balance.html", "round-robin.html", "padel-shoes.html", "padel-calories.html", "ladder.html", "net-rules.html", "racket-care.html", "drills.html", "king-of-the-court.html", "tie-break.html", "out-of-court-play.html", "padel-injuries.html", "padel-grip.html", "bandeja-vs-vibora.html", "intermediate-padel-racket.html", "padel-gifts.html", "padel-equipment.html", "padel-racket-for-kids.html", "padel-court-cost.html", "padel-lessons.html", "padel-rankings.html", "padel-racket-materials.html"] + COURT_PAGES + IMPROVE_PAGES + SKILL_PAGES + DEMAND_PAGES + ["about.html", "privacy.html"]
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(

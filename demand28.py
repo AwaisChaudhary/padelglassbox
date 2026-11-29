@@ -94,7 +94,7 @@ pc_faq = [
     ("What comes after the LTA Padel Instructor course?", "LTA padel coach accreditation and padel coach development (CPD) courses. The LTA also offers further qualifications to specialise, for example in performance or working with juniors."),
 ]
 page("padel-coach.html", "How to Become a Padel Coach: UK and US Courses, Step by Step",
-     "How to become a padel coach: LTA Padel Instructor (5 days) in the UK, USA Padel endorsed RSPA and USPTA courses in the US. Free route planner and readiness checklist.",
+     "How to become a padel coach: LTA Padel Instructor (5 days) in the UK, USA Padel endorsed RSPA and USPTA courses in the US. Free route planner and checklist.",
      pc, pc_faq, "How to become a padel coach")
 DEMAND_PAGES += ["padel-coach.html"]
 exec((ROOT / "demand29.py").read_text())

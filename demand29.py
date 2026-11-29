@@ -101,7 +101,7 @@ ps_faq = [
     ("Is padel growing?", "Yes. Worldwide the FIP counted about 18% more courts in a year. In Great Britain players went from 15,000 in 2019 to 1.5 million in October 2026, and courts from 68 to 2,445."),
     ("Are more men or women playing padel?", "The FIP World Padel Report 2026 gives a split of 53% men and 47% women."),
 ]
-page("padel-statistics.html", "Padel Statistics 2026: Players, Courts and Growth (World, UK, US)",
-     "Padel statistics 2026: 40M+ players and 91,234 courts worldwide (FIP), 1.5M players and 2,445 courts in Britain (LTA), 1.07M in the US. Growth chart and calculator.",
+page("padel-statistics.html", "Padel Statistics 2026: Players, Courts and Growth",
+     "Padel statistics 2026: 40M+ players and 91,234 courts worldwide (FIP), 1.5M players and 2,445 courts in Britain (LTA), 1.07M in the US. Growth chart.",
      ps, ps_faq, "Padel statistics 2026")
 DEMAND_PAGES += ["padel-statistics.html"]

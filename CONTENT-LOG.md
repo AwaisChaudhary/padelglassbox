@@ -445,3 +445,11 @@
 - SEO check vs previous build on all 120 pages: titles, meta description/robots, canonicals, H1s, JSON-LD, GA, affiliate links and main content identical (only the chips, eyebrow and H2 ids added). No JS errors, no overflow at 1366 and 390 px.
 - Live check: pushed 038042a to main (Cloudflare Pages auto-deploys); padelglassbox.com is not reachable from the run sandbox (proxy 403), so the live page was not fetched this run.
 - Honest UI score: 9/10 (was 8). Still holding it back: some 5-card grids leave a single orphan card; long tool pages (tactics trainer) are still long scrolls.
+
+## 2026-11-30 AUDIT (daily technical SEO pass, 04:30 PKT; Monday weekly extra)
+- Found (seo_audit.py + extended checks, 119 pages): 2 titles over 60 (/padel-statistics 65, /padel-black-friday 61), 4 meta descriptions at 162-192 chars (/padel-black-friday 192, /padel-coach 166, /padel-statistics 164, /padel-trivia 162), 1 page under 3 inbound links (/junior-padel, 2), /all-guides had no BreadcrumbList. No broken links, orphans, dup titles/descriptions, missing canonicals/H1, FAQ JSON-LD mismatches, noindex or image attribute gaps; robots.txt + sitemap.xml valid (119 URLs, clean URLs).
+- Fixed at source (build.py, demand27/28/29.py): 2 titles to <=60, 4 descriptions to 120-160 (Black Friday description now past tense for 27 Nov); all-guides page() call gets crumb="All guides"; RELATED cards link /junior-padel from /padel-lessons and /padel-benefits. Re-audit clean.
+- Remaining / acceptable: none.
+- Weekly CWV (10 heaviest HTML incl. inline): /fix-my-padel 51 KB, /padel-shoes 49, /padel-tactics 47, /padel-injuries 42, /drills 41, /padel-rankings 40, /padel-racket-materials 39, /padel-vs-tennis-vs-pickleball 39, /padel-grip 39, /level-calculator 38. All far under 300 KB.
+- Checked 390px render: /padel-lessons, /all-guides: no JS errors, no horizontal overflow.
+- IndexNow pending https://padelglassbox.com/all-guides https://padelglassbox.com/padel-benefits https://padelglassbox.com/padel-black-friday https://padelglassbox.com/padel-coach https://padelglassbox.com/padel-lessons https://padelglassbox.com/padel-statistics https://padelglassbox.com/padel-trivia 

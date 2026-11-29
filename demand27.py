@@ -170,7 +170,7 @@ tv_faq = [
     ("Is my score saved?", "No. The quiz runs in your browser and nothing is sent to us. Use 'Copy my score' to share it."),
 ]
 page("padel-trivia.html", "Padel Trivia Quiz: 20 Questions and Answers (Free)",
-     "Padel trivia quiz: 20 fun questions with answers on padel history, the court, gear, Spanish padel words and the pro tour. Play by topic or print for a quiz night.",
+     "Padel trivia quiz: 20 fun questions with answers on padel history, the court, gear, Spanish padel words and the pro tour. Play by topic or print it.",
      tv, tv_faq, "Padel trivia quiz")
 DEMAND_PAGES += ["padel-trivia.html"]
 exec((ROOT / "demand28.py").read_text())
