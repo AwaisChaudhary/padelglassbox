@@ -4742,4 +4742,45 @@
     calc();
   })();
 
+  /* ---------- best padel rackets 2026 shortlist ---------- */
+  (function () {
+    var root = $("#br"), out = $("#br-out"); if (!root || !out || !window.BR) return;
+    var cfg = store.get("pgb-br", { lv: "imp", st: "all", bud: "200" });
+    $$("[data-br]", root).forEach(function (g) {
+      var k = g.dataset.br;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-br", cfg); calc(); });
+    });
+    var near = { beg: ["imp"], imp: ["beg", "adv"], adv: ["imp"] };
+    var shop = { Round: "padel-round-rackets", Teardrop: "padel-teardrop-rackets", Diamond: "padel-diamond-rackets" };
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function calc() {
+      var max = cfg.bud === "any" ? 1e9 : parseInt(cfg.bud, 10);
+      var list = window.BR.map(function (r) {
+        var sc = 0;
+        if (r.lv.indexOf(cfg.lv) === 0) sc += 4; else if (r.lv.indexOf(cfg.lv) > 0) sc += 3; else if (r.lv.some(function (l) { return (near[cfg.lv] || []).indexOf(l) >= 0; })) sc += 1; else sc -= 5;
+        if (r.st === cfg.st) sc += 2; else if (r.st === "all" || cfg.st === "all") sc += 1;
+        if (cfg.lv === "beg" && r.st === "power") sc -= 3;
+        return { r: r, sc: sc, ok: r.p <= max };
+      });
+      var fit = list.filter(function (x) { return x.ok && x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc || a.r.p - b.r.p; }).slice(0, 3);
+      var h = '<span class="pill b">Your shortlist</span>';
+      if (!fit.length) {
+        h += '<h2 style="margin-top:10px">Nothing in that budget</h2><p>None of the rackets the reviews agree on fit this level and budget. Try a higher budget, or see <a href="' + (location.protocol === "file:" ? "cheap-padel-rackets.html" : "/cheap-padel-rackets") + '">cheap padel rackets</a>.</p>';
+        out.innerHTML = h; return;
+      }
+      h += '<ol style="padding-left:18px;margin:10px 0 0">';
+      fit.forEach(function (x) {
+        var r = x.r;
+        h += '<li style="margin-bottom:12px"><strong>' + esc(r.n) + '</strong><br><span class="muted" style="color:#9fb0e0">' + r.sh + ', ' + esc(r.w) + ', ' + esc(r.pt) + '</span><br>' + esc(r.why) + '<br><a href="/go/' + shop[r.sh] + '" rel="sponsored nofollow noopener" target="_blank">See ' + r.sh.toLowerCase() + ' rackets</a></li>';
+      });
+      h += '</ol>';
+      if (cfg.lv === "beg") h += '<p><strong>Tip:</strong> many clubs rent rackets. Try one before you buy your first.</p>';
+      if (cfg.st === "power" && cfg.lv !== "adv") h += '<p><strong>Note:</strong> hard, head-heavy power rackets are tough on the elbow until you hit cleanly.</p>';
+      h += '<p class="aff-note">Shop links are affiliate links: we may earn a commission at no extra cost to you. Prices change often.</p>';
+      out.innerHTML = h;
+    }
+    calc();
+  })();
+
 })();

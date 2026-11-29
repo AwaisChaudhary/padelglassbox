@@ -149,3 +149,4 @@ page("how-long-does-a-padel-racket-last.html", "How Long Does a Padel Racket Las
      "How long does a padel racket last? Free checker estimates months left from how often you play, core, face and storage, plus the signs it needs replacing.",
      rl, rl_faq, "Racket lifespan")
 DEMAND_PAGES += ["how-long-does-a-padel-racket-last.html"]
+exec((ROOT / "demand25.py").read_text())
