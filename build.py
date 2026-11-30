@@ -177,6 +177,8 @@ def write_redirects(root):
 
 # Contextual "Related guides" links (29 Nov 2026 indexing-first pass: 2+ contextual links into weakly linked pages)
 RELATED = {
+    "cheap-padel-rackets.html": [("padel-equipment.html", "Rent or buy first?", "Work out when a racket pays for itself compared with club hire in the {a}.", "rent or buy calculator")],  # 30 Nov 2026 run 38
+    "court-dimensions.html": [("padel-court-cost.html", "Building a court?", "Cost, build time, planning and how much space 1 to 12 courts need: {a}.", "padel court cost and build guide")],  # 30 Nov 2026 run 38
     "padel-lessons.html": [("junior-padel.html", "Lessons for a child?", "Ages, junior sessions, kit and first competitions: {a}.", "junior padel guide for parents")],  # 30 Nov 2026 AUDIT
     "golden-point-star-point.html": [("padel-mental-game.html", "Nerves on the deciding point?", "Build a calm routine for golden point and Star Point moments with the {a}.", "pressure plan and 15-second reset timer")],
     "tie-break.html": [("padel-mental-game.html", "Tight at 6-6?", "Tie-breaks are where nerves show. Make a plan in the {a}.", "padel pressure plan builder")],
@@ -1931,6 +1933,24 @@ cc = f"""<section class="hero" style="padding-bottom:20px"><div class="wrap" sty
 <div class="card"><h3>Turf and upkeep</h3><p>Sand-filled artificial turf is the standard surface. Plan to brush and top up sand regularly; LTA Padel guidance says to budget for new turf about every 5 years on a busy court. More on turf types: <a href="{href("padel-court-surfaces.html")}">padel court surfaces</a>.</p></div>
 <div class="card"><h3>Shipping and install crew</h3><p>Many court systems are made in Europe. Outside Europe, freight, import duty and a specialist install crew add to the bill.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="build-time"><div class="wrap" style="max-width:860px"><div class="sh"><h2>How long does it take to build a padel court?</h2><p class="muted">Last checked 30 Nov 2026.</p></div>
+<div class="card"><p style="margin:0"><strong>Quick answer:</strong> putting up the court itself (frame, glass, mesh, turf, net) takes an install crew about <strong>3 to 5 working days</strong> once the base is ready. The whole project takes much longer: planning consent, ground work and the concrete base come first, and no official body gives a fixed time for those because they depend on your council and your site.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><table class="mt mt-plain"><thead><tr><th scope="col">Step</th><th scope="col">What happens</th><th scope="col">How long</th></tr></thead><tbody>
+<tr><td>1. Planning consent</td><td>In the UK the LTA says outdoor courts need formal planning consent from the local authority. Homes within 50 m usually mean noise and light surveys too.</td><td>Set by your council, not the installer: ask your planning office early</td></tr>
+<tr><td>2. Design</td><td>A structural engineer designs the ring beam (the concrete edge the posts bolt to) and the drainage.</td><td>Varies</td></tr>
+<tr><td>3. Ground work and base</td><td>Dig, level, lay drainage, pour the concrete ring beam, then a free-draining stone sub-base and porous asphalt in two layers (LTA spec: about 250 mm stone + 65 mm asphalt, fall no steeper than 1:100).</td><td>Depends on the site and weather; let the concrete set as your engineer says before the frame goes on</td></tr>
+<tr><td>4. Court assembly</td><td>Steel frame, toughened glass, mesh panels and doors.</td><td>About 3 to 3.5 days (Sportsfield Specialties)</td></tr>
+<tr><td>5. Turf, net and lights</td><td>Lay the turf, fit the net and accessories. Lighting is often done alongside or just after.</td><td>About 1.5 days for turf and accessories; total install 4 to 5 days (Padel Addict)</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Sources: LTA Padel construction page and LTA Padel court construction guidance note 2025; Sportsfield Specialties install timeline (Nov 2026); Padel Addict (Jul 2024, installer-supplied figures). The assembly days are installer figures; the full project takes far longer because planning and ground work come first.</p>
+<div class="tool card" id="bt-tool" style="margin-top:14px"><h3 style="margin-top:0">How much space do your courts need?</h3><p class="muted">LTA 2025 guidance: one court needs an enclosure of at least 20.8 m × 10.8 m, and each extra court side by side adds 11.5 m of width.</p>
+<div class="q"><h3><label for="bt-n">Courts side by side</label></h3><input id="bt-n" type="number" min="1" max="12" value="2"></div>
+<div class="result" id="bt-out" aria-live="polite"></div></div>
+<script>(function(){{var n=document.getElementById('bt-n'),o=document.getElementById('bt-out');function r(){{var c=Math.min(12,Math.max(1,Math.round(+n.value||1))),w=10.8+11.5*(c-1),a=w*20.8;o.innerHTML='<h2>Minimum footprint</h2><p><strong>'+w.toFixed(1)+' m wide × 20.8 m long</strong> (about '+Math.round(a).toLocaleString()+' m², '+Math.round(a*10.764).toLocaleString()+' sq ft) for '+c+' court'+(c>1?'s':'')+'.</p><p class="muted">This is the court enclosure only. Add room for paths, lights, fencing, seating and a run-off for drainage. Indoors you also need at least 6 m of clear height over the court for lights (LTA).</p>'}}n.addEventListener('input',r);r()}})();</script>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><h3>LTA 2025 indicative costs (delivered, before VAT and fees)</h3><table class="mt mt-plain"><thead><tr><th scope="col">Outdoor courts with lights</th><th scope="col">Indicative cost</th></tr></thead><tbody>
+<tr><td>1 court</td><td>£71,000</td></tr><tr><td>2 courts</td><td>£148,000</td></tr><tr><td>3 courts</td><td>£210,000</td></tr><tr><td>4 courts</td><td>£268,000</td></tr>
+</tbody></table><p class="muted">The same LTA note suggests a sinking fund of about £1,500 per court per year for resurfacing (about every 5 years), and 300 lux of light for club play or 500 lux for national events.</p></div>
+</div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Before you build</h2></div><div class="grid">
 <div class="card"><h3>Check the footprint</h3><p>A doubles court is 20 m × 10 m inside the walls. See every measurement on the <a href="{href("court-dimensions.html")}">padel court dimensions diagram</a>.</p></div>
 <div class="card"><h3>Fill it from day one</h3><p>Run launch nights with the <a href="{href("americano.html")}">Americano generator</a> and keep members coming back with a <a href="{href("ladder.html")}">padel ladder</a>.</p></div>
@@ -1942,9 +1962,12 @@ cc_faq = [
     ("Is a panoramic padel court more expensive?", "Yes. Full glass side walls need more tempered glass and stronger engineering than a standard court with mesh sides, so panoramic courts sit at the top of the price range."),
     ("Can you build a padel court on a tennis court?", "Often, yes, if the old base is flat, sound and drains well. Reusing it can save most of the ground work cost; ask an installer to check it first."),
     ("How long does padel court turf last?", "Plan to replace sand-filled artificial turf every 5 to 10 years, depending on how much the court is used and how well it is brushed and topped up."),
+    ("How long does it take to build a padel court?", "Once the concrete base is ready, an install crew puts up the frame, glass, turf and net in about 3 to 5 working days. Planning consent, design and ground work come first and take much longer; the time depends on your council and site."),
+    ("How much space do you need for a padel court?", "The LTA's 2025 guidance gives a minimum enclosure of 20.8 m x 10.8 m for one court, and each extra court side by side adds 11.5 m of width (two courts: 22.3 m x 20.8 m). Add space for paths, lights and fencing."),
+    ("Do you need planning permission for a padel court?", "In the UK, yes: the LTA says outdoor courts need formal planning consent from the local authority, and a canopy or indoor building needs approval too. Homes within 50 m usually mean noise and light surveys."),
 ]
 page("padel-court-cost.html", "How Much Does a Padel Court Cost? UK and US Prices",
-     "A padel court costs about £45,000–£80,000 in the UK and $25,000–$65,000 in the US. See published price ranges, what changes the cost, and a free budget planner.",
+     "A padel court costs about £45,000–£80,000 in the UK and $25,000–$65,000 in the US. Price ranges, build time (3-5 days to install), space needed and a free budget planner.",
      cc, cc_faq, "Padel court cost")
 
 # ---------------- PADEL LADDER TRACKER ----------------
@@ -3237,6 +3260,20 @@ eq = f'''<header class="hero"><div class="wrap"><h1>Padel equipment: what you ne
 <div class="card"><h3>Shoes</h3><p>Ask the club whether it lends or rents shoes. For a first game, tennis or clay court shoes, or a borrowed pair of padel shoes, are fine.</p></div>
 </div>
 <p class="muted" style="margin-top:12px">Rental and prices differ from club to club. Check the club's own website or booking app.</p></div></section>
+<section style="padding-top:0" id="rent-or-buy"><div class="wrap"><div class="sh"><h2>Should you rent or buy a padel racket?</h2><p class="muted">Last checked 30 Nov 2026.</p></div>
+<div class="card"><p style="margin:0"><strong>Quick answer:</strong> rent for your first few games, then buy once you know you will play about every week. Club hire is often around <strong>£5 per player per session</strong> (for example Park Sports, London), so at one game a week a <strong>£60 to £100</strong> beginner racket pays for itself in about 3 to 5 months, and it is a racket you know and trust.</p></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Rent when</h3><p>It is your first game or two, you are not sure padel is for you, or you play only a few times a year. Renting costs nothing up front.</p></div>
+<div class="card"><h3>Buy when</h3><p>You play every week or two. Club rental rackets are rarely the best ones, you can't choose the model, and you don't know how worn they are. Foam cores lose some of their feel and comfort with age.</p></div>
+<div class="card"><h3>Try before you buy</h3><p>Some shops run test schemes: in parts of Europe you can try a racket for about €6 to €12 a week (Decathlon) or about €8 to €10 per racket for 14 days (Padel Point test), often with money off if you then buy.</p></div>
+</div>
+<div class="tool card" id="rb-tool" style="margin-top:14px"><h3 style="margin-top:0">Rent or buy calculator</h3><p class="muted">Enter what your club charges and the racket you are looking at.</p>
+<div class="q"><h3><label for="rb-hire">Racket hire per session</label></h3><input id="rb-hire" type="number" min="0" step="0.5" value="5"></div>
+<div class="q"><h3><label for="rb-n">Games per month</label></h3><input id="rb-n" type="number" min="0" max="40" value="4"></div>
+<div class="q"><h3><label for="rb-price">Racket price</label></h3><input id="rb-price" type="number" min="0" step="5" value="80"></div>
+<div class="result" id="rb-out" aria-live="polite"></div></div>
+<script>(function(){{var $=function(i){{return document.getElementById(i)}};function r(){{var h=Math.max(0,+$('rb-hire').value||0),n=Math.max(0,+$('rb-n').value||0),p=Math.max(0,+$('rb-price').value||0),m=h*n,o=$('rb-out');if(!h||!n){{o.innerHTML='<h2>Keep renting for now</h2><p>With no hire cost or no games booked, there is nothing to save yet. Rent or borrow until you play regularly.</p>';return}}var g=Math.ceil(p/h),mo=p/m,y=m*12,v=mo<=6?'Buy a racket':(mo<=12?'Rent a little longer, then buy':'Keep renting');o.innerHTML='<h2>'+v+'</h2><p>Renting costs you about <strong>'+m.toFixed(0)+' a month</strong> and <strong>'+y.toFixed(0)+' a year</strong>. The racket pays for itself after <strong>'+g+' games</strong>, about <strong>'+(mo<1?'1':mo.toFixed(1))+' month'+(mo>1?'s':'')+'</strong> at your pace.</p><p class="muted">How long will it last? Check the <a href="{href("how-long-does-a-padel-racket-last.html")}">racket lifespan checker</a>. Not sure which one? Try the <a href="{href("racket-finder.html")}">racket finder</a> or <a href="{href("cheap-padel-rackets.html")}">cheap rackets that are good</a>.</p>'}}['rb-hire','rb-n','rb-price'].forEach(function(i){{$(i).addEventListener('input',r)}});r()}})();</script>
+<p class="muted" style="margin-top:12px">Sources: Padel USA 'Should you rent padel rackets?'; LTA (some venues hire rackets and balls); Park Sports racket hire FAQ; padel.fyi racket test and rental programmes. Prices change, so check your club.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Ready for your first game?</h3><p>The <a href="{href("beginners.html")}">first match checklist</a> covers the four rules you need and how to book a court.</p></div>
 <div class="card"><h3>Buying a racket?</h3><p>Answer three questions in the <a href="{href("racket-finder.html")}">racket finder</a>, then compare <a href="{href("cheap-padel-rackets.html")}">cheap padel rackets</a>.</p></div>
@@ -3251,6 +3288,8 @@ eq_faq = [
     ("Can I play padel in running shoes?", "It is better not to. Running shoes have little side support and the wrong grip for sand-filled turf. Use padel shoes, or tennis or clay court shoes for your first games."),
     ("Can I wear tennis clothes for padel?", "Yes. Tennis clothes and padel clothes are almost the same: light, breathable and easy to move in."),
     ("Do I need to buy a racket to start padel?", "No. Many clubs rent rackets. Rent or borrow for a few games, then buy a round, light, forgiving racket when you know you'll keep playing."),
+    ("Should I rent or buy a padel racket?", "Rent for your first few games. Buy once you play about every week: at around £5 a session for hire, a £60 to £100 beginner racket pays for itself in 12 to 20 games, and you get a racket you know instead of a worn club one."),
+    ("How much does it cost to rent a padel racket?", "Often about £5 per player per session at UK clubs (for example Park Sports in London), and some clubs include rackets in beginner sessions. Shop test schemes in Europe cost about €6 to €12 a week."),
     ("What should I wear for padel in winter?", "Outdoors in the cold: a base layer, a light top, full-length leggings or joggers and a windproof jacket for the warm-up, with cushioned sports socks. Take layers off as you warm up."),
 ]
 page("padel-equipment.html", "Padel Equipment and What to Wear: Beginner Kit Checklist",
