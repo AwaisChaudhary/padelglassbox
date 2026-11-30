@@ -497,3 +497,10 @@
 - Links in: Related card on /cheap-padel-rackets -> /padel-equipment; Related card on /court-dimensions -> /padel-court-cost.
 - Checked 1280 + 390 px: /padel-equipment, /padel-court-cost, /cheap-padel-rackets, /court-dimensions: no JS errors (fixed an id clash with the court-surface checker: new tool uses bt-), no overflow.
 - IndexNow pending https://padelglassbox.com/padel-equipment https://padelglassbox.com/padel-court-cost https://padelglassbox.com/cheap-padel-rackets https://padelglassbox.com/court-dimensions
+
+## 2026-12-01 AUDIT (daily technical SEO pass, 04:22 PKT)
+- Found (seo_audit.py + extended checks, 127 files / 124 indexable): 1 meta description over 160 (/padel-court-cost 170); seo_audit.py reported /best-padel-players title at 244 chars, a false positive (it concatenated the inline SVG chart <title> tooltips; the real title is 47). No broken links, orphans, pages under 3 links in, dup titles/descriptions, missing canonicals/H1/breadcrumbs, FAQ JSON-LD mismatches, noindex or image attribute gaps; robots.txt + sitemap.xml valid (124 URLs, clean URLs).
+- Fixed: /padel-court-cost description to 159 (build.py page() call); seo_audit.py now reads only the first <title> so SVG tooltips no longer trip it. Re-audit clean (0 issues).
+- Remaining: none.
+- Checked 390px render: /padel-court-cost, /best-padel-players: no JS errors, no horizontal overflow.
+- IndexNow pending: https://padelglassbox.com/padel-court-cost

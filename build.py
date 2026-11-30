@@ -1967,7 +1967,7 @@ cc_faq = [
     ("Do you need planning permission for a padel court?", "In the UK, yes: the LTA says outdoor courts need formal planning consent from the local authority, and a canopy or indoor building needs approval too. Homes within 50 m usually mean noise and light surveys."),
 ]
 page("padel-court-cost.html", "How Much Does a Padel Court Cost? UK and US Prices",
-     "A padel court costs about £45,000–£80,000 in the UK and $25,000–$65,000 in the US. Price ranges, build time (3-5 days to install), space needed and a free budget planner.",
+     "A padel court costs about £45,000–£80,000 in the UK and $25,000–$65,000 in the US. Price ranges, build time (3-5 days), space needed and a free budget planner.",
      cc, cc_faq, "Padel court cost")
 
 # ---------------- PADEL LADDER TRACKER ----------------

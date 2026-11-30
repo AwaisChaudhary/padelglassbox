@@ -14,7 +14,7 @@ class P(HTMLParser):
         s.ld = []; s.in_ld = False; s.buf = ""; s.robots = ""; s.text = []; s.skip = 0
     def handle_starttag(s, t, a):
         a = dict(a)
-        if t == "title": s.in_title = True
+        if t == "title" and not s.title: s.in_title = True  # first <title> only (ignore inline SVG <title> tooltips)
         elif t == "meta":
             k = (a.get("name") or a.get("property") or "").lower()
             if k: s.meta[k] = a.get("content", "")
