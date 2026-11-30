@@ -89,3 +89,4 @@ page("best-pickleball-paddles.html", "Best Pickleball Paddles 2026: Picks Review
      "Best pickleball paddles 2026: only the models 2+ big roundups agree on, a free spec finder (weight, 14 vs 16 mm core, shape, grip size) and beginner picks.",
      pp, pp_faq, "Best pickleball paddles 2026")
 DEMAND_PAGES += ["best-pickleball-paddles.html"]
+exec((ROOT / "demand31.py").read_text())
