@@ -95,3 +95,4 @@ page("best-pickleball-shoes.html", "Best Pickleball Shoes 2026: Picks Reviews Ag
      "Best pickleball shoes 2026: the 5 models 2+ big roundups agree on, a free shoe finder (indoor vs outdoor, wide feet, cushioning) and when to replace them.",
      ps, ps_faq, "Best pickleball shoes 2026")
 DEMAND_PAGES += ["best-pickleball-shoes.html"]
+exec((ROOT / "demand33.py").read_text())

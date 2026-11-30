@@ -1,0 +1,186 @@
+# ---------------- DEMAND RUN 37 (30 Nov 2026): FIP Padel World Cup 2026 results + past winners; best padel players of all time ----------------
+# Executed from demand32.py (shares page(), quick(), href(), e(), AD, _bq2, _cards).
+# Demand: 'padel world cup 2026 results' (Red Bull results page in 7 locales, Peninsula, Kuwait Times, Qatar Tribune, News of Bahrain,
+# padelspeak): 0 pages on our site mention the World Cup. 'best padel player in the world' / 'best padel players of all time'
+# ('best padel' autocomplete #1 and #5, P12 open since 25 Nov; LTA Padel + Red Bull 'greatest of all time' articles in 3+ locales).
+
+# ---------- 1. FIP PADEL WORLD CUP ----------
+_wc_m = [
+    ("1", "Goñi / Lebrón (Spain)", "Di Nenno / Augsburger (Argentina)", "5-7 7-5 6-2", "Spain"),
+    ("2", "Navarro / Sanz (Spain)", "Tapia / Chingotto (Argentina)", "1-6 2-6", "Argentina"),
+    ("3", "Coello / Nieto (Spain)", "Alfonso / Libaak (Argentina)", "6-3 6-2", "Spain"),
+]
+_wc_w = [
+    ("1", "Sánchez / Ustero (Spain)", "Osoro / Fassio (Argentina)", "6-3 6-3", "Spain"),
+    ("2", "Triay / Josemaría (Spain)", "Brea / Jensen (Argentina)", "6-2 6-7 6-3", "Spain"),
+    ("3", "Not played", "", "", "Spain had already won 2-0"),
+]
+def _wc_rows(rows):
+    return "".join(f'<tr><td>{n}</td><td>{e(a)}</td><td>{e(b)}</td><td>{e(s)}</td><td>{e(w)}</td></tr>' for n, a, b, s, w in rows)
+
+def _tie_match(n):
+    return f'''<div class="card" style="padding:16px 18px"><h3 style="margin-bottom:8px">Match {n}</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<label class="muted" style="font-size:.85rem">Set 1<input class="search" id="wt-{n}-1" inputmode="numeric" placeholder="6-4" style="width:100%;margin:4px 0 0"></label>
+<label class="muted" style="font-size:.85rem">Set 2<input class="search" id="wt-{n}-2" inputmode="numeric" placeholder="3-6" style="width:100%;margin:4px 0 0"></label>
+<label class="muted" style="font-size:.85rem">Set 3<input class="search" id="wt-{n}-3" inputmode="numeric" placeholder="" style="width:100%;margin:4px 0 0"></label>
+</div></div>'''
+
+wc = f'''<header class="hero"><div class="wrap"><h1>FIP Padel World Cup 2026: results, past winners and how a team tie works.</h1>
+<p class="lead">Spain won both titles at the 2026 World Cup in Doha. Here are the final scores pair by pair, the medal places, the title records, the last three editions and a tie scorer you can use for your own club team matches.</p>
+{quick("Spain won the men's and women's FIP Padel World Cup 2026 in Doha (2-7 November 2026). The men beat Argentina 2-1 and the women beat Argentina 2-0. It was Spain's 5th men's world title and the women's 7th in a row (10th in all). Argentina still has the most men's titles, with 12. Each tie is three pairs matches: the first team to win two takes the tie.", "2026-11-30")}</div></header>
+<section style="padding-top:10px" id="results"><div class="wrap"><div class="sh"><h2>Who won the Padel World Cup 2026?</h2><p class="muted">Finals on Saturday 7 November 2026 at the Khalifa International Tennis and Squash Complex, Doha, Qatar. The men's final went past midnight.</p></div>
+<h3>Men's final: Spain 2-1 Argentina</h3>
+<div class="tbl"><table><thead><tr><th>Match</th><th>Spain</th><th>Argentina</th><th>Score (Spain first)</th><th>Point to</th></tr></thead><tbody>{_wc_rows(_wc_m)}</tbody></table></div>
+<h3 style="margin-top:18px">Women's final: Spain 2-0 Argentina</h3>
+<div class="tbl"><table><thead><tr><th>Match</th><th>Spain</th><th>Argentina</th><th>Score (Spain first)</th><th>Point to</th></tr></thead><tbody>{_wc_rows(_wc_w)}</tbody></table></div>
+<p class="muted" style="margin-top:12px">Andrea Ustero played her first World Cup. The Triay / Josemaría match lasted 2 hours 38 minutes. Sources, read 30 Nov 2026: The Peninsula (9 Nov 2026), Kuwait Times / KUNA, Qatar Tribune and News of Bahrain. All four agree on the final scores; name spellings differ a little between them.</p></div></section>
+<section style="padding-top:0" id="places"><div class="wrap"><div class="sh"><h2>Final placings 2026</h2></div>
+<div class="tbl"><table><thead><tr><th>Place</th><th>Men</th><th>Women</th></tr></thead><tbody>
+<tr><td>1st</td><td>Spain</td><td>Spain</td></tr>
+<tr><td>2nd</td><td>Argentina</td><td>Argentina</td></tr>
+<tr><td>3rd</td><td>Portugal (beat Italy 2-1)</td><td>Italy (beat France 2-0)</td></tr>
+<tr><td>4th</td><td>Italy</td><td>France</td></tr>
+<tr><td>5th</td><td>Sweden (beat Brazil 2-0)</td><td>-</td></tr>
+<tr><td>7th</td><td>Netherlands (beat Germany 2-0)</td><td>-</td></tr>
+<tr><td>9th</td><td>France (beat Paraguay 2-0)</td><td>-</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Places 3 to 9 come from one source, The Peninsula (9 Nov 2026); we did not find a second report of them, and no source we read listed the women's places below 4th.</p></div></section>
+{AD.format("wc-mid")}
+<section style="padding-top:0" id="tie-scorer"><div class="wrap"><div class="sh"><h2>Team tie scorer: who wins a three-match padel tie?</h2><p class="muted">The World Cup uses the same format as many club and inter-club team matches: three pairs play one match each, and the team that wins two matches wins the tie. Type set scores like 6-4 (your team first). Leave match 3 empty if it was not played.</p></div>
+<div class="quiz" id="wt"><div>
+<div class="card" style="padding:16px 18px;margin-bottom:12px"><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+<label class="muted" style="font-size:.85rem">Your team<input class="search" id="wt-a" value="Our club" style="width:100%;margin:4px 0 0"></label>
+<label class="muted" style="font-size:.85rem">Opponents<input class="search" id="wt-b" value="Visitors" style="width:100%;margin:4px 0 0"></label></div></div>
+<div class="grid" style="grid-template-columns:1fr;gap:12px">{_tie_match(1)}{_tie_match(2)}{_tie_match(3)}</div>
+<div class="btns" style="margin-top:12px"><button class="btn sm" type="button" id="wt-demo">Load the 2026 men's final</button> <button class="btn sm" type="button" id="wt-clear">Clear</button></div>
+</div>
+<aside class="result" id="wt-out" aria-live="polite"><span class="pill b">Tie result</span><h2 style="margin-top:10px">Enter scores</h2><p>Type the set scores of each match.</p></aside>
+</div>
+<p class="muted" style="margin-top:12px">Sets and games won are shown because many club leagues use them to split teams level on wins in a group. Check your own league's rules: they differ.</p></div></section>
+<section style="padding-top:0" id="records"><div class="wrap"><div class="sh"><h2>Which country has won the most padel world titles?</h2></div>
+<div class="grid">{_cards([
+    ("Men: Argentina, 12 titles", "Argentina has the most men's world titles: its 2024 win was its 12th (The Peninsula 2024, Qatar Tribune 2026, Wikipedia medal table)."),
+    ("Men: Spain, 5 titles", "Spain's 2026 win was its 5th men's title (Kuwait Times, Qatar Tribune), after 1998, 2008, 2010 and 2021 (Qatar Tribune). It ended Argentina's run of two in a row."),
+    ("Women: Spain, 10 titles", "Spain's women won their 10th world title and their 7th in a row in 2026 (News of Bahrain, Qatar Tribune, Kuwait Times)."),
+], pill="Record")}</div></div></section>
+<section style="padding-top:0" id="past-winners"><div class="wrap"><div class="sh"><h2>Padel World Cup winners: the last editions</h2></div>
+<div class="tbl"><table><thead><tr><th>Year</th><th>Host</th><th>Men's final</th><th>Women's final</th></tr></thead><tbody>
+<tr><td>2026</td><td>Doha, Qatar</td><td>Spain 2-1 Argentina</td><td>Spain 2-0 Argentina</td></tr>
+<tr><td>2024</td><td>Doha, Qatar</td><td>Argentina 2-1 Spain (deciding match: Augsburger / Libaak beat Yanguas / Navarro 3-6 7-5 7-6)</td><td>Spain 2-0 Argentina</td></tr>
+<tr><td>2022</td><td>Dubai, UAE</td><td>Argentina beat Spain</td><td>Spain (part of the 7-title run)</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">2024: The Peninsula (3 Nov 2024), Gulf Times and FIP. 2022: Dubai Media Office and Gulf News. The first World Championships were played in 1992, a year after the FIP was founded (see our <a href="{href("history-of-padel.html")}">history of padel</a>). Argentina's men, led by Alejandro Lasaigues and Roby Gattiker, won the early 1990s editions (Wikipedia, Red Bull). Older full-year lists we found disagree with each other, so we do not print them.</p></div></section>
+<section style="padding-top:0" id="pairs"><div class="wrap"><div class="sh"><h2>What is the FIP World Cup Pairs?</h2></div>
+<p>A separate event for pairs, not national teams, first played in Kuwait City in 2025. Pairs can mix countries.</p>
+<div class="tbl"><table><thead><tr><th>2025</th><th>Winners</th><th>Final</th></tr></thead><tbody>
+<tr><td>Men</td><td>Ale Galán (Spain) / Federico Chingotto (Argentina)</td><td>Beat Tapia / Coello 2-6 7-5 6-2</td></tr>
+<tr><td>Women</td><td>Ariana Sánchez / Paula Josemaría (Spain)</td><td>Beat Brea / Triay 6-3 6-3</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Sources: Wikipedia "Padel World Championship" and Red Bull "Best padel players of all time" (updated 12 Nov 2026).</p></div></section>
+<section style="padding-top:0" id="format"><div class="wrap"><div class="sh"><h2>How does the Padel World Cup work?</h2></div>
+<div class="grid">{_cards([
+    ("National teams", "Countries send a squad of players. Men's and women's events run side by side in the same week."),
+    ("Three matches per tie", "Each tie is three pairs matches, best of three sets each. Win two and the tie is yours; the third match is then usually not played."),
+    ("Places for everyone", "Teams that lose play classification matches, so every country finishes with a final place (Spain 1st down to the play-offs for 11th and 14th in 2026)."),
+], pill="Format")}</div>
+<p class="muted" style="margin-top:12px">From the 2026 match reports. Squad sizes and the number of teams were not given in the reports we read, so we leave them out.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">{_cards([
+    ("The greatest players", f'Belasteguín, Lebrón, Navarro, Triay and the world No.1 timeline: <a href="{href("best-padel-players.html")}">best padel players of all time</a>.'),
+    ("World rankings now", f'Men\'s and women\'s top 10 and how ranking points work: <a href="{href("padel-rankings.html")}">padel rankings</a>.'),
+    ("Padel at the big games", f'Asian Games 2026 results and the Olympic bid: <a href="{href("is-padel-an-olympic-sport.html")}">is padel an Olympic sport?</a>'),
+], pill="Next")}</div></div></section>'''
+wc_faq = [
+    ("Who won the Padel World Cup 2026?", "Spain won both. The men beat Argentina 2-1 and the women beat Argentina 2-0 in the finals in Doha on 7 November 2026."),
+    ("Where was the 2026 FIP Padel World Cup?", "In Doha, Qatar, at the Khalifa International Tennis and Squash Complex, from 2 to 7 November 2026. Doha also hosted in 2021 and 2024."),
+    ("Who won the men's padel world title in 2024?", "Argentina, beating Spain 2-1 in Doha. Augsburger and Libaak won the deciding match 7-6 in the third set."),
+    ("Which country has won the most padel World Cups?", "Argentina, with 12 men's titles. Spain's women have won 10 titles, including the last 7 in a row, and Spain's men have won 5."),
+    ("How many matches are in a padel World Cup tie?", "Three pairs matches. The first team to win two matches wins the tie, so the third match is often not played."),
+    ("What is the difference between the World Cup and the World Cup Pairs?", "The World Cup is for national teams. The World Cup Pairs, first played in Kuwait in 2025, is for pairs, who can come from different countries."),
+]
+page("padel-world-cup.html", "Padel World Cup 2026 Results, Past Winners + Tie Scorer",
+     "FIP Padel World Cup 2026 results: Spain won both finals in Doha. Scores match by match, placings, title records, past winners and a free team tie scorer.",
+     wc, wc_faq, "Padel World Cup 2026")
+DEMAND_PAGES += ["padel-world-cup.html"]
+
+# ---------- 2. BEST PADEL PLAYERS OF ALL TIME ----------
+# Facts: LTA Padel 'Who are the greatest padel players of all time?' (6 Aug 2025), Red Bull 'Best padel players of all time'
+# (updated 12 Nov 2026), Padel Addict 'These are the players who have been number 1 on the World Padel Tour' (31 May 2023),
+# FIP ranking of 23 Nov 2026 (our /padel-rankings), World Cup 2026 reports (above). Where sources disagree, we say so.
+_bp = [
+    ("Fernando Belasteguín", "m", "Argentina", "pio wpt", "LTA, RB", "World No.1 for 16 years in a row and 230 tournament titles (LTA Padel, Red Bull). Sources give different years for his retirement (2022 and 2024)."),
+    ("Juan Martín Díaz", "m", "Argentina", "pio wpt", "LTA, RB", "Belasteguín's partner for about 13 years from 2002; the pair ruled the game before and early in the World Padel Tour (LTA Padel, Red Bull, Padel Addict)."),
+    ("Roby Gattiker and Alejandro Lasaigues", "m", "Argentina", "pio", "RB", "The pair of the 1990s; they won the early men's World Championships (Red Bull, Wikipedia)."),
+    ("Pablo Lima", "m", "Brazil", "wpt", "RB", "World Padel Tour No.1 with Belasteguín from about 2015 to 2018 (Padel Addict, Red Bull)."),
+    ("Juan Lebrón", "m", "Spain", "wpt pp", "LTA, RB", "In 2019 the first Spanish-born world No.1. Won 33 titles with Ale Galán, and the 2026 World Cup with Spain (LTA Padel, Red Bull, World Cup reports)."),
+    ("Alejandro Galán", "m", "Spain", "wpt pp", "RB", "World No.1 from 2020 to 2023 with Lebrón (Padel Addict); 33 titles together. Won the first World Cup Pairs in 2025 with Chingotto."),
+    ("Agustín Tapia", "m", "Argentina", "wpt pp", "RB", "First reached No.1 in 2023 (Padel Addict, Red Bull). Joint men's No.1 in the FIP ranking of 23 Nov 2026."),
+    ("Arturo Coello", "m", "Spain", "pp", "LTA, RB", "Joint men's No.1 with Tapia (FIP ranking, 23 Nov 2026); the pair won at least nine titles in 2024 (LTA Padel, Red Bull). Won his World Cup 2026 match with Coki Nieto."),
+    ("Carolina Navarro", "w", "Spain", "pio wpt", "LTA, RB", "Women's No.1 for nine years in a row. Retired in 2025 after more than 30 years of competing (LTA Padel, Red Bull)."),
+    ("Icíar Montes", "w", "Spain", "pio", "LTA, RB", "A 21-year career that ended in 2015, with several world titles (sources give five and nine)."),
+    ("Alejandra Salazar", "w", "Spain", "wpt pp", "RB", "Several spells at No.1; her career title count was the women's record until 2026 (Red Bull)."),
+    ("Gemma Triay", "w", "Spain", "wpt pp", "LTA, RB", "Joint women's No.1 with Delfina Brea (FIP ranking, 23 Nov 2026). Red Bull calls her the most decorated woman in padel after the Kuwait Major in Oct 2026. Won the 2026 World Cup with Spain."),
+    ("Delfina Brea", "w", "Argentina", "pp", "RB", "Joint women's No.1 (FIP ranking, 23 Nov 2026) and year-end No.1 for 2025 with Triay (Red Bull)."),
+    ("Ariana Sánchez", "w", "Spain", "wpt pp", "RB", "Year-end No.1 in 2023 and 2024 with Paula Josemaría; 44 titles together. Won the first World Cup Pairs in 2025 (Red Bull, Wikipedia)."),
+    ("Paula Josemaría", "w", "Spain", "wpt pp", "RB", "Year-end No.1 in 2023 and 2024 with Sánchez; won World Cup ties for Spain in 2024 and 2026."),
+    ("Bea González", "w", "Spain", "pp", "RB", "Youngest player to reach a World Padel Tour final, at 17. Won the 2025 Premier Padel Finals (Red Bull)."),
+]
+_era = {"pio": "Before 2013", "wpt": "World Padel Tour", "pp": "Premier Padel"}
+_bp_rows = "".join(
+    f'<tr data-g="{g}" data-era="{er}"><th scope="row">{e(n)}</th><td>{e(c)}</td><td>{e(", ".join(_era[x] for x in er.split()))}</td><td>{e(t)}</td><td>{e(s.replace("RB", "Red Bull").replace("LTA", "LTA Padel"))}</td></tr>'
+    for n, g, c, er, s, t in _bp)
+
+# Men's world No.1 timeline (World Padel Tour years from Padel Addict 31 May 2023; 2024-2026 from the FIP ranking and Red Bull)
+_tl = [("Belasteguín", 2013, 2018), ("J. M. Díaz", 2013, 2015), ("Mieres", 2014, 2014), ("Lima", 2014, 2018), ("Maxi Sánchez", 2018, 2018),
+       ("Sanyo Gutiérrez", 2018, 2018), ("Lebrón", 2019, 2023), ("Paquito Navarro", 2019, 2019), ("Galán", 2020, 2023), ("Tapia", 2023, 2026), ("Coello", 2024, 2026)]
+def _tl_svg():
+    x0, w, y0, h = 120, 440 / 14, 26, 24
+    ticks = "".join(f'<text x="{x0 + (y - 2013) * w + w / 2:.1f}" y="16" font-size="10" text-anchor="middle" fill="currentColor" opacity=".7">{str(y)[2:]}</text>' for y in range(2013, 2027))
+    bars = ""
+    for i, (n, a, b) in enumerate(_tl):
+        y = y0 + i * h
+        bars += f'<text x="{x0 - 8}" y="{y + 15}" font-size="11.5" text-anchor="end" fill="currentColor">{e(n)}</text>'
+        bars += f'<rect x="{x0 + (a - 2013) * w + 1:.1f}" y="{y + 4}" width="{(b - a + 1) * w - 2:.1f}" height="14" rx="7" fill="{"#d4f53c" if b == 2026 else "#5b8cff"}"><title>{e(n)}: {a}{"" if a == b else "-" + str(b)}</title></rect>'
+    H = y0 + len(_tl) * h + 6
+    return f'<svg viewBox="0 0 570 {H}" role="img" aria-label="Timeline of men\'s world number 1 players, 2013 to 2026" style="width:100%;height:auto;max-width:720px;color:inherit">{ticks}{bars}</svg>'
+
+bp = f'''<header class="hero"><div class="wrap"><h1>Best padel players of all time, and who is number 1 now.</h1>
+<p class="lead">The names two big all-time lists agree on, a filter by men, women and era, and a timeline of every men's world No.1 since 2013. Facts only from the sources named on each row.</p>
+{quick("Fernando Belasteguín is the player most often called the best ever: world No.1 for 16 years in a row with 230 titles. Carolina Navarro holds the women's mark, nine years in a row at No.1. Today's best are Arturo Coello and Agustín Tapia (joint men's No.1) and Gemma Triay and Delfina Brea (joint women's No.1) in the FIP ranking of 23 November 2026.", "2026-11-30")}</div></header>
+<section style="padding-top:10px" id="list"><div class="wrap"><div class="sh"><h2>Who are the greatest padel players ever?</h2><p class="muted">16 players named by LTA Padel's or Red Bull's all-time list. Filter them, then read why each one is there.</p></div>
+<div id="bpl" class="card" style="padding:16px 18px;margin-bottom:12px">
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><div class="opts" role="group" aria-label="Men or women" data-bpl="g"><button type="button" class="opt" data-v="all" aria-pressed="true">All</button><button type="button" class="opt" data-v="m" aria-pressed="false">Men</button><button type="button" class="opt" data-v="w" aria-pressed="false">Women</button></div>
+<div class="opts" role="group" aria-label="Era" data-bpl="era"><button type="button" class="opt" data-v="all" aria-pressed="true">Every era</button><button type="button" class="opt" data-v="pio" aria-pressed="false">Before 2013</button><button type="button" class="opt" data-v="wpt" aria-pressed="false">World Padel Tour</button><button type="button" class="opt" data-v="pp" aria-pressed="false">Premier Padel</button></div></div>
+<p class="muted" id="bpl-n" style="margin:10px 0 0" aria-live="polite">Showing 16 players.</p></div>
+<div class="tbl"><table id="bpl-t"><thead><tr><th>Player</th><th>Country</th><th>Era</th><th>Why they are on the list</th><th>Named by</th></tr></thead><tbody>{_bp_rows}</tbody></table></div>
+<p class="muted" style="margin-top:12px">Sources read 30 Nov 2026: LTA Padel "Who are the greatest padel players of all time?" (6 Aug 2025), Red Bull "Best padel players of all time" (updated 12 Nov 2026), Padel Addict "These are the players who have been number 1 on the World Padel Tour" (31 May 2023), the FIP ranking of 23 Nov 2026 and the 2026 World Cup reports. Where they disagree (Díaz's and Belasteguín's dates, Montes's title count, whether Lebrón and Galán led for three or four seasons) we say so or leave the number out. The list is in era order, not a ranking.</p></div></section>
+{AD.format("bp-mid")}
+<section style="padding-top:0" id="number-1-timeline"><div class="wrap"><div class="sh"><h2>Every men's world number 1 since 2013</h2><p class="muted">Years each player held No.1 at some point (World Padel Tour ranking to 2023, then the FIP ranking). Yellow = joint No.1 in November 2026.</p></div>
+<div class="card" style="padding:18px">{_tl_svg()}</div>
+<p class="muted" style="margin-top:12px">2013 to 2023: Padel Addict (31 May 2023, 10 players had been No.1). 2024 to 2026: FIP ranking and Red Bull. Bars show the years a player was No.1 at any time, not a full year at the top.</p></div></section>
+<section style="padding-top:0" id="right-now"><div class="wrap"><div class="sh"><h2>Who is the best padel player in the world right now?</h2></div>
+<div class="grid">{_cards([
+    ("Men", f'Arturo Coello (Spain) and Agustín Tapia (Argentina) share No.1 with 20,211 points in the FIP ranking of 23 Nov 2026. Full top 10: <a href="{href("padel-rankings.html")}">padel rankings</a>.'),
+    ("Women", "Gemma Triay (Spain) and Delfina Brea (Argentina) share No.1 with 15,831 points in the same ranking."),
+    ("Next big test", f'The Premier Padel Finals in Barcelona, 10-13 December 2026: <a href="{href("premier-padel-finals.html")}">who qualified and how it works</a>.'),
+], pill="Now")}</div></div></section>
+<section style="padding-top:0" id="greatest"><div class="wrap"><div class="sh"><h2>Belasteguín, Lebrón or Coello: who is the GOAT?</h2></div>
+<p>There is no official answer, but the records point one way. Belasteguín's 16 straight years at No.1 and 230 titles are numbers no one else is close to, which is why both lists name him. Lebrón changed the game for Spain in 2019 as the first Spanish-born No.1, and Coello and Tapia are the dominant pair of the Premier Padel years. For women, Carolina Navarro's nine years at No.1 is the long-run record, while Gemma Triay leads the current era.</p>
+<p class="muted">Play padel yourself? Find out <a href="{href("which-side-padel.html")}">which side you should play</a> or test your knowledge in the <a href="{href("padel-trivia.html")}">padel trivia quiz</a>.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">{_cards([
+    ("World Cup 2026", f'Spain won both titles in Doha: scores and past winners on <a href="{href("padel-world-cup.html")}">Padel World Cup 2026</a>.'),
+    ("How padel began", f'Mexico 1969, Spain, Argentina and the first World Championships: <a href="{href("history-of-padel.html")}">history of padel</a>.'),
+    ("Watch the pros", f'TV and streaming by country: <a href="{href("how-to-watch-premier-padel.html")}">how to watch Premier Padel</a>.'),
+], pill="Next")}</div></div></section>'''
+bp_faq = [
+    ("Who is the best padel player of all time?", "Fernando Belasteguín of Argentina is named most often: he was world No.1 for 16 years in a row and won 230 titles. Among women, Carolina Navarro was No.1 for nine years in a row."),
+    ("Who is the number 1 padel player in the world?", "In the FIP ranking of 23 November 2026, Arturo Coello and Agustín Tapia share men's No.1, and Gemma Triay and Delfina Brea share women's No.1."),
+    ("Who was the first Spanish world number 1 in padel?", "Juan Lebrón, in 2019, together with Paquito Navarro. He then stayed at the top with Ale Galán."),
+    ("How many players have been world number 1 in padel?", "Ten men were No.1 on the World Padel Tour from 2013 to May 2023 (Padel Addict), from Belasteguín and Díaz to Tapia. Arturo Coello joined them later as joint No.1 with Tapia."),
+    ("Who is the best female padel player?", "Gemma Triay and Delfina Brea share women's No.1 in November 2026. Carolina Navarro holds the record of nine years in a row at No.1."),
+    ("Is Belasteguín still playing?", "No, he has retired from the pro tour. Sources give different years (2022 and 2024), so check his own channels for the exact date."),
+]
+page("best-padel-players.html", "Best Padel Players of All Time + Who Is No.1 Now",
+     "Best padel players of all time: Belasteguín, Navarro, Lebrón, Coello, Triay and more, filtered by era, plus every men's world No.1 since 2013 and today's No.1s.",
+     bp, bp_faq, "Best padel players of all time")
+DEMAND_PAGES += ["best-padel-players.html"]

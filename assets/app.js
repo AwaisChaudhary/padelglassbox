@@ -5149,4 +5149,56 @@
     calc();
   })();
 
+  /* ---------- World Cup team tie scorer ---------- */
+  (function () {
+    var root = $("#wt"), out = $("#wt-out"); if (!root || !out) return;
+    var ids = []; [1, 2, 3].forEach(function (m) { [1, 2, 3].forEach(function (k) { ids.push("wt-" + m + "-" + k); }); });
+    function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function parse(v) { var m = String(v || "").trim().match(/^(\d{1,2})\s*[-:\/ ]\s*(\d{1,2})/); return m ? [+m[1], +m[2]] : null; }
+    function calc() {
+      var A = ($("#wt-a").value || "Your team").trim(), B = ($("#wt-b").value || "Opponents").trim();
+      var wa = 0, wb = 0, sa = 0, sb = 0, ga = 0, gb = 0, lines = [], open = [];
+      [1, 2, 3].forEach(function (m) {
+        var a = 0, b = 0, any = false;
+        [1, 2, 3].forEach(function (k) { var p = parse($("#wt-" + m + "-" + k).value); if (!p) return; any = true; ga += p[0]; gb += p[1]; if (p[0] > p[1]) a++; else if (p[1] > p[0]) b++; });
+        sa += a; sb += b;
+        if (!any) { open.push(m); lines.push("Match " + m + ": not played"); return; }
+        if (a >= 2 || (a > b && a + b >= 2)) { wa++; lines.push("Match " + m + ": " + esc(A) + " (" + a + "-" + b + " sets)"); }
+        else if (b >= 2 || (b > a && a + b >= 2)) { wb++; lines.push("Match " + m + ": " + esc(B) + " (" + b + "-" + a + " sets)"); }
+        else { open.push(m); lines.push("Match " + m + ": not finished (" + a + "-" + b + " sets)"); }
+      });
+      var h, txt;
+      if (wa >= 2 || wb >= 2) {
+        var W = wa > wb ? A : B; h = esc(W) + " win " + Math.max(wa, wb) + "-" + Math.min(wa, wb);
+        txt = (wa + wb === 2 && open.length ? "Two matches won, so the tie is decided and match " + open.join(" and ") + " is usually not played." : "Decided in the third match.");
+        out.className = "result good";
+      } else if (wa + wb === 0) { h = "Enter scores"; txt = "Type the set scores of each match, your team first (e.g. 6-4)."; out.className = "result"; }
+      else { h = "Tie level or open: " + wa + "-" + wb; txt = "A team needs two match wins. Keep going."; out.className = "result mid"; }
+      out.innerHTML = '<span class="pill b">Tie result</span><h2 style="margin-top:10px">' + h + "</h2><p>" + txt + '</p><dl class="spec"><dt>Matches</dt><dd>' + wa + "-" + wb + "</dd><dt>Sets</dt><dd>" + sa + "-" + sb + "</dd><dt>Games</dt><dd>" + ga + "-" + gb + "</dd></dl><p>" + lines.join("<br>") + "</p>";
+    }
+    ids.concat(["wt-a", "wt-b"]).forEach(function (i) { $("#" + i).addEventListener("input", calc); });
+    $("#wt-demo").addEventListener("click", function () {
+      var d = { "wt-a": "Spain", "wt-b": "Argentina", "wt-1-1": "5-7", "wt-1-2": "7-5", "wt-1-3": "6-2", "wt-2-1": "1-6", "wt-2-2": "2-6", "wt-2-3": "", "wt-3-1": "6-3", "wt-3-2": "6-2", "wt-3-3": "" };
+      Object.keys(d).forEach(function (k) { $("#" + k).value = d[k]; }); calc();
+    });
+    $("#wt-clear").addEventListener("click", function () { ids.forEach(function (i) { $("#" + i).value = ""; }); calc(); });
+    calc();
+  })();
+
+  /* ---------- best players filter ---------- */
+  (function () {
+    var root = $("#bpl"), t = $("#bpl-t"); if (!root || !t) return;
+    var F = { g: "all", era: "all" };
+    $$("[data-bpl]", root).forEach(function (g) { choose(g, function (v) { F[g.dataset.bpl] = v; run(); }); });
+    function run() {
+      var n = 0;
+      $$("tbody tr", t).forEach(function (r) {
+        var ok = (F.g === "all" || r.dataset.g === F.g) && (F.era === "all" || (" " + r.dataset.era + " ").indexOf(" " + F.era + " ") > -1);
+        r.hidden = !ok; if (ok) n++;
+      });
+      $("#bpl-n").textContent = "Showing " + n + " player" + (n === 1 ? "" : "s") + ".";
+    }
+    run();
+  })();
+
 })();
