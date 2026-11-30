@@ -1,3 +1,10 @@
+## COMPETITOR WATCH 30 Nov 2026 (daily; re-checked racketguide/PadelReference gaps from 29 Nov, Premier Padel Mexico Major 2026 results search (only 2025 results indexed: Coello/Tapia and Gonzalez/Fernandez won in 2025), padelspeak Acapulco Major 2026 draw page exists)
+We have 124 html pages; level-calculator already mentions MATCHi (29 Nov gap 3 partly covered).
+1. GAP: racket model database: racketguide has 2,512 searchable rackets, we have 0 models (open since 27 Nov). Plan: /padel-rackets-database v1 with the 60 most-searched 2026 models (shape, weight, balance, core, face, price band; maker page + 1 retailer each), feeding /racket-finder and /compare-padel-rackets. Fits WEEKLY FOCUS (money pages): each model row gets the Padel Market Awin link.
+2. GAP: 'change racket' / similar racket (racketguide + PadelReference; open since 25 Nov). Plan: on the database: pick your racket + what to improve -> top 3 nearest specs.
+3. NEWS GAP: Mexico Major 2026 (Acapulco) final results still not in any readable source on 30 Nov morning; competitors (padelspeak) already have a 2026 results/draw page. Plan: next run updates /premier-padel-mexico-major, /padel-rankings and /premier-padel-finals as soon as premierpadel.com + 1 more publish.
+4. BETTER-THAN-THEM: arm-health filter (open since 29 Nov): database marks soft-core, head-light, under-365 g rackets 'elbow friendly' and the finder asks about elbow/wrist pain first; no finder does this.
+
 ## WEEKLY FOCUS 2026-11-30 (Monday scorecard) - READ FIRST
 Last 7 days 63 sessions vs 106; Google impressions still rising (207 on 28 Nov). Dec target 1,500 (~350/week). ONE CHANGE THIS WEEK: money pages. Put Padel Market (Awin) links on every racket/shoe/ball/bag page, add 'rackets on sale' (P14) and 'best pickleball paddles' (P15); when US Padel Market / Tennis-Point Awin approvals land (applied 30 Nov), add their deep links.
 
