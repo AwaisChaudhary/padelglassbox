@@ -482,3 +482,4 @@
 - Links in: /pickleball hub card, Pickleball mega menu, footer/all-guides, Related card on /best-pickleball-paddles and /padel-shoes.
 - Checked 1280 + 390 px: /best-pickleball-shoes, /padel-shoes, /pickleball, /best-pickleball-paddles: no JS errors, no overflow; finder tested (wide + joint pain -> cushioned, 1 match: Skechers Viper Court Pro).
 - IndexNow pending https://padelglassbox.com/best-pickleball-shoes https://padelglassbox.com/padel-shoes https://padelglassbox.com/pickleball https://padelglassbox.com/best-pickleball-paddles
+- IndexNow FLUSHED 2026-11-30 16:05 PKT (afternoon push; new pages since 09:40, HTTP 200)
