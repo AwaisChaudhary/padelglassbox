@@ -163,16 +163,29 @@ vr = f'''<header class="hero"><div class="wrap"><h1>Padel vs racquetball vs plat
 <div class="card"><h3>Court and walls</h3><p>A padel court is bigger (20 x 10 m) with glass back walls. A platform tennis court is 44 x 20 ft inside tight wire screens on a raised deck.</p></div>
 <div class="card"><h3>Serve and season</h3><p>Padel serves are underarm with 2 tries. Platform tennis allows an overarm serve, but only one in doubles. Platform tennis is mostly a winter outdoor game in the north-east US.</p></div>
 </div>
+</div></section>
+<section style="padding-top:0" id="paddleball"><div class="wrap"><div class="sh"><h2>Is padel the same as paddleball?</h2><p class="muted">No. The names sound alike, but paddleball has no net. It is a wall game, much closer to racquetball and handball than to padel.</p></div>
+<div class="tbl"><table><thead><tr><th></th><th>Padel</th><th>Paddleball</th></tr></thead><tbody>
+<tr><td>Net</td><td>Yes, across the middle of the court</td><td>No net: you hit the ball against a wall</td></tr>
+<tr><td>Court</td><td>20 x 10 m, glass and mesh walls all round</td><td>One-wall: a single wall, open behind. Four-wall: a closed room with a ceiling, like racquetball</td></tr>
+<tr><td>Players</td><td>Almost always doubles (2 v 2)</td><td>Singles or doubles; four-wall can also be played with 3</td></tr>
+<tr><td>Ball</td><td>Felt ball, a little softer than a tennis ball</td><td>Small rubber ball</td></tr>
+<tr><td>Paddle</td><td>Solid, stringless racket with holes</td><td>Solid paddle, usually with holes</td></tr>
+<tr><td>Where it is big</td><td>Spain, Argentina, Sweden, now the UK, Middle East and US</td><td>Mostly the United States</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Four-wall paddleball was started at the University of Michigan in 1930. Sources, checked 30 Nov 2026: Pickleheads (paddleball vs pickleball guide) and Pickleball Fire (pickleball vs paddleball vs padel). Pickleball is a third, different game: see <a href="{href("padel-vs-tennis-vs-pickleball.html")}">padel vs tennis vs pickleball</a>.</p>
 <p class="muted" style="margin-top:12px">Comparing with other sports too? See <a href="{href("padel-vs-squash.html")}">padel vs squash</a>, <a href="{href("padel-vs-tennis-vs-pickleball.html")}">padel vs tennis vs pickleball</a>, <a href="{href("squash-court-dimensions.html")}">squash court dimensions</a> and <a href="{href("court-sizes-compared.html")}">all court sizes to scale</a>.</p></div></section>'''
 vr_faq = [
     ("Is padel the same as racquetball?", "No. Padel is played over a net on a glass-walled court, mostly in doubles. Racquetball has no net: players hit the front wall of a closed room and every surface, including the ceiling, is in play."),
     ("Is platform tennis the same as padel?", "No, but they are close. Both are doubles with solid paddles, tennis scoring and walls or screens in play after the bounce. Platform tennis is on a smaller 44 x 20 ft court inside wire screens and has only one serve in doubles."),
     ("Is padel easier than racquetball?", "Most beginners find padel easier to start: the underarm serve, slower ball and doubles court make rallies come quickly. Racquetball is faster and more tiring from the first game."),
+    ("Is padel the same as paddleball?", "No. Paddleball has no net: players hit a small rubber ball against one wall, or around a closed four-wall room like racquetball. Padel is a doubles game over a net on a 20 x 10 m court with glass walls."),
+    ("What is the difference between padel, paddleball and paddle tennis?", "Padel is played over a net inside glass walls. Paddleball is a wall game with no net, mostly played in the US. Paddle tennis usually means platform tennis, a US winter game on a small court inside wire screens."),
     ("How big is a racquetball court?", "40 ft long, 20 ft wide and 20 ft high (about 12.2 x 6.1 x 6.1 m), under the USA Racquetball rules."),
     ("How big is a platform tennis court?", "The playing court is 44 x 20 ft on a 60 x 30 ft deck, surrounded by 12 ft wire screens (APTA rules)."),
 ]
-page("padel-vs-racquetball.html", "Padel vs Racquetball vs Platform Tennis: Differences | Padel Glass Box",
-     "Padel vs racquetball vs platform tennis: court size, walls, net, racket, ball, serve and scoring side by side, plus a quick quiz on which one to try.",
+page("padel-vs-racquetball.html", "Padel vs Racquetball, Platform Tennis, Paddleball | Padel Glass Box",
+     "Padel vs racquetball, platform tennis and paddleball: court, walls, net, racket, ball, serve and scoring side by side, plus a quiz on which one to try.",
      vr, vr_faq, "Padel vs racquetball")
 
 DEMAND_PAGES += ["padel-tournament-bracket.html", "best-padel-racket-for-beginners.html", "padel-vs-racquetball.html"]

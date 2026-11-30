@@ -461,3 +461,10 @@
 - Mexico Major 2026 final still unpublished in readable sources; pages not changed.
 - Checked 1280 + 390 px: /americano, /score, /padel-weather: no JS errors, no overflow; planner tested (12 players 3 courts 120 min -> 7 rounds at 24 points; 10 players -> 2 courts, 2 resting).
 - IndexNow pending https://padelglassbox.com/padel-weather https://padelglassbox.com/americano https://padelglassbox.com/score
+
+## 2026-11-30 run 34 (demand-first, indexing-first: 0 new pages, 3 merges)
+- Changed /premier-padel-mexico-major: rain delay (semis Sun 29, finals Mon 30 Nov), quarter-final results table, semi-final line-up, final start times (Acapulco, New York, London, Madrid, Dubai), 2 FAQs, new title/description. Targets: 'mexico major 2026 results', 'mexico major final time', 'mexico major semifinals'. Sources: Padel Addict (28 Nov QF results + schedule change), Padel Magazine ES, Red Bull event page. Home 'On this week' card updated.
+- Changed /padel-balls: H2 'Padel ball vs tennis ball vs pickleball ball' with 3-column table, to-scale SVG, 2 FAQs. Targets: 'padel ball vs pickleball ball', 'padel ball vs tennis ball', 'can you use pickleball balls for padel'. Sources: LTA Padel FAQ, USA Pickleball Equipment Standards Manual (2.D), pickleball.com.
+- Changed /padel-vs-racquetball: H2 'Is padel the same as paddleball?' table + 2 FAQs, title now includes paddleball, footer label. Targets: 'padel vs paddleball', 'padel paddleball difference'. Sources: Pickleheads, Pickleball Fire.
+- Internal links: /padel-vs-tennis-vs-pickleball 'Which ball?' card -> /padel-balls#ball-compare and /padel-vs-racquetball#paddleball.
+- IndexNow pending https://padelglassbox.com/premier-padel-mexico-major https://padelglassbox.com/padel-balls https://padelglassbox.com/padel-vs-racquetball https://padelglassbox.com/padel-vs-tennis-vs-pickleball

@@ -194,18 +194,48 @@ DEMAND_PAGES += ["compare-padel-rackets.html", "padel-footwork.html", "padel-com
 # padelspeak (dates, Acapulco, finals Sunday 29 Nov, 2,000 pts, Barcelona Finals next); 2025 champions: FIP (padelfip.com), Outlook India, Red Bull.
 mx = f'''<header class="hero"><div class="wrap"><h1>Premier Padel Mexico Major 2026 in Acapulco.</h1>
 <p class="lead">Dates, how to watch, what is at stake and who won last year. This is the last Major of the season and the last big chance to qualify for the Barcelona Finals.</p>
-{quick("The GNP Mexico Major runs from <strong>Monday 23 to Sunday 29 November 2026</strong> in <strong>Acapulco, Mexico</strong>. The men's and women's finals are on <strong>Sunday 29 November</strong>. Quarter-finals to finals are live on <strong>Red Bull TV</strong>; earlier rounds are on Premier Padel's YouTube channel. Winners get 2,000 ranking points. Last year Coello and Tapia won the men's title, and Bea González and Claudia Fernández the women's.", "2026-11-27")}</div></header>
+{quick("The GNP Mexico Major runs from <strong>23 November 2026</strong> in <strong>Acapulco, Mexico</strong>. Rain on Saturday 28 November pushed the schedule back one day: the semi-finals were played on <strong>Sunday 29 November</strong> and the men's and women's <strong>finals are on Monday 30 November</strong>, from 18:00 Acapulco time (00:00 UK and 01:00 Spain on Tuesday 1 December). Quarter-finals to finals are live on <strong>Red Bull TV</strong>; earlier rounds are on Premier Padel's YouTube channel. Winners get 2,000 ranking points. Last year Coello and Tapia won the men's title, and Bea González and Claudia Fernández the women's.", "2026-11-30")}</div></header>
 <section><div class="wrap"><div class="sh"><h2>Mexico Major 2026 at a glance</h2></div>
 <div class="tbl"><table><tbody>
-<tr><th>Dates</th><td>23 to 29 November 2026</td></tr>
+<tr><th>Dates</th><td>23 to 30 November 2026 (one day later than planned because of rain)</td></tr>
 <tr><th>Where</th><td>Acapulco, Guerrero, Mexico</td></tr>
 <tr><th>Category</th><td>Major (the top tier of Premier Padel, four a season)</td></tr>
 <tr><th>Ranking points for the winners</th><td>2,000</td></tr>
-<tr><th>Finals day</th><td>Sunday 29 November 2026</td></tr>
+<tr><th>Semi-finals</th><td>Sunday 29 November 2026 (moved from Saturday)</td></tr>
+<tr><th>Finals day</th><td>Monday 30 November 2026 (moved from Sunday)</td></tr>
 <tr><th>Next on the tour</th><td>Premier Padel Finals, Barcelona, 10 to 13 December 2026</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">Acapulco is on Mexico City time (UTC-6), so evening matches there are played overnight in Europe and in the early morning in the UK.</p></div></section>
 {AD.format("mx-mid")}
+<section style="padding-top:0" id="results"><div class="wrap"><div class="sh"><h2>Mexico Major 2026 results so far</h2></div>
+<p>Last updated 30 November 2026. Quarter-final scores, winners first:</p>
+<div class="tbl"><table><thead><tr><th>Draw</th><th>Quarter-final</th><th>Score</th></tr></thead><tbody>
+<tr><td>Men</td><td>Coello / Tapia beat Valenzuela / Gil</td><td>6-4 6-2</td></tr>
+<tr><td>Men</td><td>Bautista / Bergamini beat Di Nenno / Navarro</td><td>5-7 6-4 6-3</td></tr>
+<tr><td>Men</td><td>Alfonso / Libaak beat Leal / Guerrero</td><td>2 sets to 0 (first set on a tie-break)</td></tr>
+<tr><td>Men</td><td>Jofre / Esbrí beat Lebrón / Augsburger</td><td>6-2 6-7 7-6</td></tr>
+<tr><td>Women</td><td>Triay / Brea beat Caldera / Goenaga</td><td>6-2 4-6 7-5</td></tr>
+<tr><td>Women</td><td>Josemaría / González beat Icardo / Jensen</td><td>6-1 6-0</td></tr>
+<tr><td>Women</td><td>Sánchez / Ustero beat Guinart / Alonso</td><td>6-3 6-2</td></tr>
+<tr><td>Women</td><td>Calvo / Fernández beat Ortega / Araújo</td><td>6-2 6-1</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:22px">Semi-finals (Sunday 29 November)</h3>
+<div class="tbl"><table><thead><tr><th>Draw</th><th>Semi-final</th></tr></thead><tbody>
+<tr><td>Men</td><td>Coello / Tapia v Bautista / Bergamini</td></tr>
+<tr><td>Men</td><td>Alfonso / Libaak v Jofre / Esbrí</td></tr>
+<tr><td>Women</td><td>Triay / Brea v Calvo / Fernández</td></tr>
+<tr><td>Women</td><td>Josemaría / González v Sánchez / Ustero</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:22px">What time is the Mexico Major final?</h3>
+<div class="tbl"><table><thead><tr><th>Where you are</th><th>First final starts</th></tr></thead><tbody>
+<tr><td>Acapulco / Mexico City</td><td>Monday 30 Nov, 18:00</td></tr>
+<tr><td>New York</td><td>Monday 30 Nov, 19:00</td></tr>
+<tr><td>London</td><td>Tuesday 1 Dec, 00:00</td></tr>
+<tr><td>Madrid / Paris</td><td>Tuesday 1 Dec, 01:00</td></tr>
+<tr><td>Dubai</td><td>Tuesday 1 Dec, 04:00</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px;font-size:.9rem">The second final follows straight after the first. Sources, checked 30 Nov 2026: Padel Addict (quarter-final results and the new schedule, 28 Nov), Padel Magazine and Red Bull (event page). The finalists and champions will be added here as soon as two sources report them. Already qualified for Barcelona, as reported: Gonza Alfonso, Ale Salazar and Vero Virseda.</p></div></section>
+
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How to watch the Mexico Major</h2></div>
 <div class="grid">
 <div class="card"><h3>Quarter-finals to finals</h3><p>Live on Red Bull TV, which covers every 2026 Premier Padel event from the quarter-finals on, for both the men's and women's draws. The app works on phones and smart TVs.</p></div>
@@ -222,14 +252,15 @@ mx = f'''<header class="hero"><div class="wrap"><h1>Premier Padel Mexico Major 2
 <p>Only the top eight men's and top eight women's pairs of the season play the <strong>Premier Padel Finals in Barcelona (10 to 13 December)</strong> (<a href="{href("premier-padel-finals.html")}">dates, times and tickets</a>). As the last Major, Acapulco carries the most points of the closing weeks, so it can decide who makes it. See how the points work in <a href="{href("padel-rankings.html")}">padel rankings explained</a>, and how matches are scored, including the golden point, in <a href="{href("golden-point-star-point.html")}">golden point and star point</a>.</p>
 <p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: Red Bull (GNP Mexico Major event page, 2026 Premier Padel calendar and 2026 FAQ), padelspeak (Mexico Major 2026 guide), FIP and Outlook India (2025 finals). We will add the 2026 results after the finals. Looking ahead: <a href="{href("premier-padel-2027.html")}">Premier Padel 2027 calendar</a>.</p></div></section>'''
 mx_faq = [
-    ("When is the Mexico Major 2026?", "From 23 to 29 November 2026 in Acapulco. The men's and women's finals are on Sunday 29 November."),
+    ("When is the Mexico Major 2026 final?", "On Monday 30 November 2026, one day later than planned because rain stopped play on Saturday 28 November. The first final starts at 18:00 in Acapulco, which is 00:00 UK time and 01:00 in Spain on Tuesday 1 December."),
+    ("Who is in the Mexico Major 2026 semi-finals?", "Men: Coello and Tapia v Bautista and Bergamini, and Alfonso and Libaak v Jofre and Esbrí. Women: Triay and Brea v Calvo and Fernández, and Josemaría and González v Sánchez and Ustero."),
     ("Where can I watch the Premier Padel Mexico Major?", "Quarter-finals, semi-finals and finals are live on Red Bull TV. Earlier rounds are on Premier Padel's YouTube channel. Red Bull TV's live stream is not available in every country."),
     ("Who won the Mexico Major 2025?", "Arturo Coello and Agustín Tapia won the men's title against Chingotto and Galán. Bea González and Claudia Fernández won the women's title against Gemma Triay and Delfina Brea."),
     ("How many points is a Premier Padel Major worth?", "2,000 ranking points for the winning pair, the most of any regular tour event."),
     ("What comes after the Mexico Major?", "The Premier Padel Finals in Barcelona, 10 to 13 December 2026, for the top eight pairs of the season."),
 ]
-page("premier-padel-mexico-major.html", "Premier Padel Mexico Major 2026: Dates, How to Watch",
-     "Premier Padel Mexico Major 2026 in Acapulco, 23-29 November: finals on Sunday 29 Nov, how to watch on Red Bull TV and YouTube, and last year's winners.",
+page("premier-padel-mexico-major.html", "Mexico Major 2026: Results, Final Time, How to Watch",
+     "Mexico Major 2026 in Acapulco: rain moved the finals to Monday 30 Nov. Quarter-final scores, semi-final line-up, final start time and how to watch.",
      mx, mx_faq, "Mexico Major 2026")
 
 DEMAND_PAGES += ["premier-padel-mexico-major.html"]
