@@ -468,3 +468,4 @@
 - Changed /padel-vs-racquetball: H2 'Is padel the same as paddleball?' table + 2 FAQs, title now includes paddleball, footer label. Targets: 'padel vs paddleball', 'padel paddleball difference'. Sources: Pickleheads, Pickleball Fire.
 - Internal links: /padel-vs-tennis-vs-pickleball 'Which ball?' card -> /padel-balls#ball-compare and /padel-vs-racquetball#paddleball.
 - IndexNow pending https://padelglassbox.com/premier-padel-mexico-major https://padelglassbox.com/padel-balls https://padelglassbox.com/padel-vs-racquetball https://padelglassbox.com/padel-vs-tennis-vs-pickleball
+- IndexNow FLUSHED 2026-11-30 09:40 PKT (daily traffic run; 39 URLs, HTTP 200)
