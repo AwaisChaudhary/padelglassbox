@@ -980,6 +980,50 @@
   var pgbLk = function (f, t) { return '<a href="' + (location.protocol === "file:" ? f + ".html" : "/" + f) + '" style="color:#e8f84a">' + t + "</a>"; };
   var pgbSpec = function (id, rows) { $(id).innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + r[1] + "</dd>"; }).join(""); };
 
+  /* ---------- pickleball paddle spec finder (30 Nov 2026) ---------- */
+  if ($("#pp-out")) pgbPicker("pp", "pgb-pp", { lvl: "new", sty: "all", arm: "no", hand: "m", bud: "md" }, function (v) {
+    var sty = v.lvl === "new" ? "ctl" : v.sty;
+    var wt = v.arm === "yes" ? "Mid-weight, 7.5 to 8.0 oz (213 to 227 g)" : (sty === "pow" && v.lvl !== "new" ? "Mid to heavy, 7.8 to 8.4 oz (221 to 238 g)" : (sty === "ctl" ? "Light to mid, 7.2 to 7.8 oz (204 to 221 g)" : "Mid-weight, 7.3 to 8.0 oz (207 to 227 g)"));
+    var core = v.lvl === "new" || sty === "ctl" || v.arm === "yes" ? "16 mm (softer, more control)" : (sty === "pow" ? "14 mm or a 16 mm foam core (more pop)" : "16 mm, or 14 mm if you want more pop");
+    var shape = v.lvl === "new" || sty === "ctl" ? "Standard (wide), about 8 in wide: biggest sweet spot" : (sty === "pow" ? "Elongated or hybrid, 16.5 to 17 in long: more reach and power" : "Hybrid: a mix of reach and sweet spot");
+    var face = v.bud === "lo" ? "Fibreglass or graphite" : (sty === "pow" ? "Carbon fibre, or carbon with a foam core" : "Raw carbon fibre for control and spin");
+    var grip = v.hand === "s" ? "Small, 4 to 4.125 in" : (v.hand === "l" ? "Large, 4.5 in" : "Medium, 4.25 in");
+    var price = v.bud === "lo" ? "About $60 to $100" : (v.bud === "md" ? "About $100 to $200" : "About $200 to $333");
+    var names = { ctl: "Control paddle", all: "All-court paddle", pow: "Power paddle" };
+    $("#pp-h").textContent = (v.lvl === "new" ? "Beginner " + (v.sty === "pow" ? "all-round" : "control") + " paddle" : names[sty]);
+    $("#pp-p").textContent = v.lvl === "new" ? "While you learn, control and a big sweet spot win more points than power. Most new players do best with a forgiving, mid-weight, 16 mm paddle." : (sty === "ctl" ? "You win with dinks and resets, so you want a soft feel and quick hands." : (sty === "pow" ? "You like to drive and finish points, so a thinner or foam core and a longer face add pop." : "You do a bit of everything, so a balanced paddle that is not too light or too heavy fits best."));
+    pgbSpec("#pp-spec", [["Weight", wt], ["Core", core], ["Shape", shape], ["Face", face], ["Grip", grip], ["Price", price]].concat(v.arm === "yes" ? [["Arm", "Avoid very light, very stiff paddles. If pain lasts, see a doctor or physio"]] : []));
+    var key = v.lvl === "new" ? "" : sty, n = 0;
+    $$("#agreed tr[data-pps]").forEach(function (tr) { var on = key && tr.getAttribute("data-pps") === key; tr.style.background = on ? "rgba(232,248,74,.28)" : ""; if (on) n++; });
+    $("#pp-m").innerHTML = v.lvl === "new" ? "Models: you do not need a $200+ paddle yet. See the " + '<a href="#beginner" style="color:#e8f84a">beginner picks</a>.' : (v.bud === "lo" ? "Models: the agreed 2026 picks start at about $170, so look at the " + '<a href="#beginner" style="color:#e8f84a">budget picks</a>.' : "Models: " + n + " agreed 2026 picks match your style, marked in the " + '<a href="#agreed" style="color:#e8f84a">table below</a>.');
+    $("#pp-t").innerHTML = "Next: " + pgbLk("pickleball-rules", "pickleball rules") + " · " + pgbLk("pickleball-score", "score keeper") + " · " + pgbLk("dupr-rating", "get a DUPR rating");
+  });
+
+  /* ---------- padel racket sale deal checker (30 Nov 2026) ---------- */
+  if ($("#rs-out")) (function () {
+    var cur = store.get("pgb-rs", { yr: "25", sh: "r", lv: "b" });
+    var calc = function (v) {
+      cur = v;
+      var was = parseFloat($("#rs-was").value), now = parseFloat($("#rs-now").value);
+      if (!(was > 0) || !(now > 0)) { $("#rs-h").textContent = "Type both prices"; $("#rs-p").textContent = ""; pgbSpec("#rs-spec", []); return; }
+      var off = Math.round((1 - now / was) * 100), save = Math.max(0, was - now);
+      var bad = [], verdict, why;
+      if (v.lv === "b" && v.sh === "d") bad.push("a diamond racket is hard to control for a beginner: look for a round one");
+      if (v.lv === "b" && v.sh === "t") bad.push("a teardrop is fine, but round is the most forgiving first shape");
+      if (v.lv === "a" && v.sh === "r") bad.push("round rackets give less power than you may want");
+      if (now >= was) { verdict = "Not a discount"; why = "The sale price is not below the normal price."; }
+      else if (off > 55 && v.yr === "24") { verdict = "Cheap, but old stock"; why = "Big cuts like this are usually on rackets two or more seasons old. Fine for a casual player if it suits you."; }
+      else if (off >= 25) { verdict = bad.length && v.sh === "d" && v.lv === "b" ? "Good price, wrong racket" : "Good deal"; why = off + "% off is in the normal range for a real padel racket sale (about 25% to 50%)."; }
+      else if (off >= 15) { verdict = "Fair deal"; why = "A 15% to 25% cut is a fair saving, often a code on top of a normal price."; }
+      else { verdict = "Small discount"; why = "Under 15% off: you may find it cheaper in the January sales."; }
+      $("#rs-h").textContent = verdict; $("#rs-p").textContent = why;
+      pgbSpec("#rs-spec", [["Discount", off + "%"], ["You save", save.toFixed(save % 1 ? 2 : 0)], ["Model year", v.yr === "26" ? "Current: discounts are smaller" : (v.yr === "25" ? "Last season: often the best value" : "Older: check it has been stored well")], ["Fit for you", bad.length ? bad.join("; ") : "Shape suits your level"]]);
+      $("#rs-t").innerHTML = "Next: " + pgbLk("racket-finder", "racket finder") + " · " + pgbLk("best-padel-racket-for-beginners", "beginner racket checker") + " · " + pgbLk("compare-padel-rackets", "compare two rackets");
+    };
+    pgbPicker("rs", "pgb-rs", cur, calc);
+    ["#rs-was", "#rs-now"].forEach(function (id) { $(id).addEventListener("input", function () { calc(cur); }); });
+  })();
+
   /* ---------- padel bag picker ---------- */
   if ($("#bg-out")) pgbPicker("bg", "pgb-bg", { rk: "1", go: "walk", kit: "shoe", lvl: "1" }, function (v) {
     var type, size, why;

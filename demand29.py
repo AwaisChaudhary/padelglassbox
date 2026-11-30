@@ -105,3 +105,5 @@ page("padel-statistics.html", "Padel Statistics 2026: Players, Courts and Growth
      "Padel statistics 2026: 40M+ players and 91,234 courts worldwide (FIP), 1.5M players and 2,445 courts in Britain (LTA), 1.07M in the US. Growth chart.",
      ps, ps_faq, "Padel statistics 2026")
 DEMAND_PAGES += ["padel-statistics.html"]
+
+exec((ROOT / "demand30.py").read_text())
