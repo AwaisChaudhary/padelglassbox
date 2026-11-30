@@ -8,6 +8,7 @@ _pb_links = [
     ("pickleball-score.html", "Score keeper", "Tap who won the rally; it calls 0-0-2, server number and side-outs for you."),
     ("pickleball-court-dimensions.html", "Court dimensions", "20 x 44 ft, the 7 ft kitchen, net height and the space to leave around it."),
     ("best-pickleball-paddles.html", "Best paddles 2026", "Only the models 2+ big roundups agree on, plus a paddle spec finder."),
+    ("best-pickleball-shoes.html", "Best shoes 2026", "Court shoes, not runners: the 5 pairs reviews agree on, plus a shoe finder."),
     ("dupr-rating.html", "DUPR rating", "How to get a DUPR rating and what the numbers mean."),
     ("padel-vs-tennis-vs-pickleball.html", "Padel vs tennis vs pickleball", "Court, ball, scoring and which is easiest to start."),
     ("court-sizes-compared.html", "Court sizes compared", "Pickleball next to padel, tennis and badminton courts."),
@@ -43,3 +44,4 @@ page("pickleball.html", "Pickleball Guide: Rules, Court Size, Scoring and Paddle
      "Pickleball in one place: the rules in plain English, court dimensions, a free score keeper, serve rules and the best pickleball paddles of 2026.",
      pb, pb_faq, "Pickleball")
 DEMAND_PAGES += ["pickleball.html"]
+exec((ROOT / "demand32.py").read_text())

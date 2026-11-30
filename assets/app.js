@@ -999,6 +999,32 @@
     $("#pp-t").innerHTML = "Next: " + pgbLk("pickleball-rules", "pickleball rules") + " · " + pgbLk("pickleball-score", "score keeper") + " · " + pgbLk("dupr-rating", "get a DUPR rating");
   });
 
+  /* ---------- pickleball shoe finder (30 Nov 2026, run 36) ---------- */
+  if ($("#ps-out")) pgbPicker("ps", "pgb-ps", { surf: "out", freq: "mid", pri: "all", wid: "m", jt: "no", bud: "md" }, function (v) {
+    var pri = v.jt === "yes" && v.pri !== "stab" ? "cush" : v.pri;
+    var where = { out: "outdoor", "in": "indoor", both: "all-court" }[v.surf];
+    var names = { all: "All-round " + where + " court shoe", cush: "Cushioned " + where + " court shoe", stab: "Stable " + where + " court shoe", light: "Light, quick " + where + " court shoe" };
+    $("#ps-h").textContent = names[pri];
+    $("#ps-p").textContent = (v.jt === "yes" ? "With aches in your joints, cushioning and a stable base come first, and a light, minimal shoe is the wrong trade. " : "") +
+      (pri === "light" ? "Light shoes feel fast at the kitchen line, but they usually give less support, so they suit players with healthy ankles." : (pri === "stab" ? "A firm, wide base and a snug heel help on hard stops and side steps." : (pri === "cush" ? "Extra midsole foam takes the sting out of hard courts on long sessions." : "A court shoe that does everything well: side support, a grippy flat sole and enough cushioning.")));
+    var sole = v.surf === "in" ? "Non-marking gum rubber for gym floors. Keep these shoes for indoors" : (v.surf === "out" ? "Hard, deep-tread outdoor rubber (herringbone or multi-direction); an outsole warranty is a plus" : "All-court outsole" + (v.freq === "hi" ? "; at 4+ times a week, think about one indoor and one outdoor pair" : ""));
+    var sup = pri === "stab" || v.jt === "yes" ? "Firm heel counter and wide base; avoid soft, tall running-style heels" : (pri === "light" ? "Lighter upper; check the ankle still feels locked in on side steps" : "Firm sides and toe guard");
+    var cush = pri === "cush" || v.jt === "yes" ? "Plenty of midsole cushioning" : (pri === "light" ? "Light, lower cushioning" : "Medium cushioning");
+    var fit = v.wid === "w" ? "Buy a wide (2E) model, don't just size up" : (v.wid === "n" ? "Look for a snug heel; roomy models (some with wide toe boxes) may feel loose" : "True to size, about a thumbnail of room at the toe");
+    var price = v.bud === "lo" ? "Under $100: older models on sale" : (v.bud === "md" ? "About $100 to $150" : "About $150 to $180");
+    var life = v.freq === "lo" ? "About a year or more" : (v.freq === "mid" ? "About 6 to 10 months" : "About 4 to 6 months");
+    pgbSpec("#ps-spec", [["Sole", sole], ["Support", sup], ["Cushioning", cush], ["Fit", fit], ["Price", price], ["New pair in", life + ". Check the tread first"]].concat(v.jt === "yes" ? [["Pain", "If it keeps coming back, see a doctor or physio"]] : []));
+    var n = 0;
+    $$("#agreed tr[data-pss]").forEach(function (tr) {
+      var p = tr.getAttribute("data-pss"), w = tr.getAttribute("data-psw") === "w";
+      var on = v.wid === "w" ? w && (pri === "all" || p === pri || pri === "stab") : (p === pri || (pri === "all" && p === "all"));
+      if (v.jt === "yes" && p === "light") on = false;
+      tr.style.background = on ? "rgba(232,248,74,.28)" : ""; if (on) n++;
+    });
+    $("#ps-m").innerHTML = v.bud === "lo" ? "Models: the agreed 2026 picks list at about $115 to $180, so look for last year's version of a " + '<a href="#agreed" style="color:#e8f84a">table pick</a> on sale.' : (n ? "Models: " + n + " agreed 2026 pick" + (n > 1 ? "s match" : " matches") + " your answers, marked in the " + '<a href="#agreed" style="color:#e8f84a">table below</a>.' : "Models: no agreed pick fits all your answers; start with the " + '<a href="#agreed" style="color:#e8f84a">all-round picks</a> and try them on.');
+    $("#ps-t").innerHTML = "Next: " + pgbLk("best-pickleball-paddles", "paddle finder") + " · " + pgbLk("pickleball-rules", "pickleball rules") + " · " + pgbLk("pickleball-score", "score keeper");
+  });
+
   /* ---------- padel racket sale deal checker (30 Nov 2026) ---------- */
   if ($("#rs-out")) (function () {
     var cur = store.get("pgb-rs", { yr: "25", sh: "r", lv: "b" });
