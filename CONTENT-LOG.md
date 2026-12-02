@@ -504,3 +504,10 @@
 - Remaining: none.
 - Checked 390px render: /padel-court-cost, /best-padel-players: no JS errors, no horizontal overflow.
 - IndexNow pending: https://padelglassbox.com/padel-court-cost
+
+## 2026-12-03 AUDIT (daily technical SEO pass, 04:16 PKT)
+- Found (seo_audit.py + extended checks, 127 files / 124 indexable, sitemap 124 URLs): 0 new issues. No titles over 60, descriptions outside 120-160, dup titles/descriptions, orphans, pages under 3 links in, missing canonicals/H1/breadcrumbs, FAQ JSON-LD mismatches, images missing alt/width/height, invalid JSON-LD, noindex pages in the sitemap or canonical/sitemap URL mismatches; robots.txt + sitemap.xml valid.
+- Fixed: nothing needed. Fresh build.py run matched the committed output (only cache-busting ?v= / regenerated binaries differed; not committed).
+- Remaining / acceptable: none.
+- Checked 390px render: /padel-court-cost, /cheap-padel-rackets: no JS errors, no horizontal overflow.
+- IndexNow pending: none (no page changed).
