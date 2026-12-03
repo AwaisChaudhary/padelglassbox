@@ -5235,4 +5235,47 @@
     });
   })();
 
+  /* ---------- racket database: filter + similar racket (padel-racket-database) ---------- */
+  (function () {
+    var root = $("#rdb"), t = $("#rdb-t"), dEl = $("#rdb-data"); if (!root || !t || !dEl) return;
+    var D = []; try { D = JSON.parse(dEl.textContent); } catch (x) { return; }
+    var F = { sh: "all", lv: "all", st: "all", w: "all" }, br = $("#rdb-br");
+    $$("[data-rdb]", root).forEach(function (g) { choose(g, function (v) { F[g.dataset.rdb] = v; run(); }); });
+    br.addEventListener("change", run);
+    function run() {
+      var n = 0;
+      $$("tbody tr", t).forEach(function (r) {
+        var ok = (F.sh === "all" || r.dataset.sh === F.sh) && (F.st === "all" || r.dataset.st === F.st) &&
+          (F.lv === "all" || (" " + r.dataset.lv + " ").indexOf(" " + F.lv + " ") > -1) &&
+          (F.w === "all" || +r.dataset.w <= +F.w) && (br.value === "all" || r.dataset.br === br.value);
+        r.hidden = !ok; if (ok) n++;
+      });
+      $("#rdb-n").textContent = n ? "Showing " + n + " racket" + (n === 1 ? "" : "s") + "." : "No racket matches all of that. Try 'Any' on one filter.";
+    }
+    run();
+    var me = $("#rdb-me"), out = $("#rdb-out"), wg = $('[data-rdb="want"]'), want = "same"; if (!me || !out || !wg) return;
+    choose(wg, function (v) { want = v; sim(); }); me.addEventListener("change", sim);
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    function dist(a, b) { return Math.abs(a.p - b.p) * 1.2 + Math.abs(a.l - b.l) * 1.5 + Math.abs(a.w - b.w) / 8 + (a.sh === b.sh ? 0 : 0.6); }
+    function sim() {
+      var a = null; D.forEach(function (r) { if (r.id === me.value) a = r; }); if (!a) return;
+      var c = D.filter(function (r) { return r.id !== a.id; }), why;
+      if (want === "control") { c = c.filter(function (r) { return r.p < a.p; }); why = "lower power score (shape + balance + style)"; }
+      else if (want === "power") { c = c.filter(function (r) { return r.p > a.p; }); why = "higher power score (shape + balance + style)"; }
+      else if (want === "light") { c = c.filter(function (r) { return r.w <= a.w - 5; }); why = "at least 5 g lighter on average"; }
+      else if (want === "cheap") { c = a.eur ? c.filter(function (r) { return r.eur && r.eur < a.eur; }) : []; why = "lower typical euro price"; }
+      else why = "closest overall";
+      c.sort(function (x, y) { return dist(a, x) - dist(a, y); });
+      var top = c.slice(0, 3), h = '<span class="pill b">' + esc(a.n) + "</span>";
+      if (!top.length) {
+        out.innerHTML = h + '<h2 style="margin-top:10px">Nothing in the list</h2><p>' + (want === "cheap" && !a.eur ? "We have no euro price for this racket yet, so we can't rank cheaper ones." : "No racket here goes further in that direction. It is already at the end of the range.") + '</p><p class="wr-src">Try the ' + pgbLk("racket-finder", "racket finder") + ".</p>";
+        return;
+      }
+      out.innerHTML = h + '<h2 style="margin-top:10px">' + top.length + " nearest match" + (top.length > 1 ? "es" : "") + "</h2><ol style=\"padding-left:18px;margin:8px 0\">" + top.map(function (r) {
+        return '<li style="margin-bottom:10px"><strong><a href="#r-' + r.id + '" style="color:#e8f84a">' + esc(r.n) + "</a></strong><br>" + esc(r.sh.charAt(0).toUpperCase() + r.sh.slice(1)) + ", " + esc(r.wt) + ", balance " + esc(r.bal.toLowerCase()) + ", " + esc(r.face) + ". " + esc(r.lvl) + (r.sty === "not stated" ? "" : ", " + esc(r.sty)) + ". " + esc(r.price) + (r.aff ? ' <a href="' + r.aff + '" rel="sponsored nofollow noopener" target="_blank" style="color:#e8f84a">Check price</a>' : "") + "</li>";
+      }).join("") + '</ol><p style="font-size:.9rem">Ranked by ' + why + ', then by level and weight. Your racket: ' + esc(a.sh) + ", " + esc(a.wt) + ", " + esc(a.sty) + '.</p><p class="wr-src">Next: ' + pgbLk("compare-padel-rackets", "compare two rackets") + " or the " + pgbLk("racket-finder", "racket finder") + ".</p>";
+    }
+    sim();
+  })();
+
 })();

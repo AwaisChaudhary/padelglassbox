@@ -184,3 +184,4 @@ page("best-padel-players.html", "Best Padel Players of All Time + Who Is No.1 No
      "Best padel players of all time: Belasteguín, Navarro, Lebrón, Coello, Triay and more, filtered by era, plus every men's world No.1 since 2013 and today's No.1s.",
      bp, bp_faq, "Best padel players of all time")
 DEMAND_PAGES += ["best-padel-players.html"]
+exec((ROOT / "demand34.py").read_text())
