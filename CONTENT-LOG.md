@@ -532,3 +532,10 @@
 - CHANGED /padel-black-friday: sale-over copy, BLACK15 in past tense, Black Friday 2027 dates FAQ (DEMAND G4).
 - CSS: red-flag/habit ticks on the knee and shoulder checkers no longer strike through.
 - IndexNow pending https://padelglassbox.com/padel-shoulder-pain https://padelglassbox.com/padel-black-friday https://padelglassbox.com/padel-injuries
+
+## 2026-12-04 AUDIT (daily technical SEO pass, 04:22 PKT)
+- Found (seo_audit.py + extended checks, 129 files / 126 indexable, sitemap 126 URLs): 1 issue. /padel-black-friday meta description 162 chars (from the 3 Dec run 41 after-the-sales rewrite). No titles over 60, dup titles/descriptions, orphans, pages under 3 links in, missing canonicals/H1/breadcrumbs, FAQ JSON-LD mismatches, images missing alt/width/height, invalid JSON-LD, noindex pages in the sitemap or canonical/sitemap mismatches; robots.txt + sitemap.xml valid. New /padel-shoulder-pain passes all checks.
+- Fixed (build.py page() call): /padel-black-friday description 162 -> 159 ('27 to 30 Nov' -> '27-30 Nov'; wording otherwise unchanged).
+- Remaining / acceptable: none. Regenerated tools/__pycache__ not committed.
+- Checked 390px render: /padel-black-friday, /padel-shoulder-pain: no JS errors, no horizontal overflow. Re-audit: 0 issues.
+- IndexNow pending https://padelglassbox.com/padel-black-friday

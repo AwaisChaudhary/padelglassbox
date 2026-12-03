@@ -3460,7 +3460,7 @@ bf_faq = [
     ("Should I buy padel shoes on Black Friday?", "If you know your size and the sole type you need, yes, but buy early: popular sizes sell out first."),
 ]
 page("padel-black-friday.html", "Padel Black Friday & Cyber Monday 2026: Deals, BLACK15 Code",
-     "Padel Black Friday 2026 is over (27 to 30 Nov). What is still worth buying in the December and January padel sales, a discount calculator and when to buy in 2027.",
+     "Padel Black Friday 2026 is over (27-30 Nov). What is still worth buying in the December and January padel sales, a discount calculator and when to buy in 2027.",
      bf, bf_faq, "Padel Black Friday")
 
 # ---------------- PADEL RACKET FOR KIDS (24 Nov 2026, DEMAND 4 "padel racket for kids") ----------------
