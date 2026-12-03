@@ -5201,4 +5201,38 @@
     run();
   })();
 
+  /* ---------- racket legal size checker (racket-balance #legal) ---------- */
+  (function () {
+    var out = $("#rz-out"); if (!out) return;
+    var F = [["rz-len", "Length", 45.5, "cm", "45.5 cm"], ["rz-wid", "Width", 26, "cm", "26 cm"], ["rz-thk", "Thickness", 38 * 1.025, "mm", "38 mm (+2.5%)"], ["rz-cord", "Wrist cord", 35, "cm", "35 cm"]];
+    function num(id) { var v = $("#" + id).value.trim(); return v === "" ? null : parseFloat(v); }
+    function calc() {
+      var rows = [], bad = 0, done = 0;
+      F.forEach(function (f) {
+        var v = num(f[0]); if (v === null || isNaN(v)) return; done++;
+        var ok = v <= f[2] + 1e-9; if (!ok) bad++;
+        rows.push("<dt>" + f[1] + "</dt><dd>" + v + " " + f[3] + (ok ? " &#10003; within " : " &#10007; over ") + f[4] + "</dd>");
+      });
+      var h = num("rz-hole");
+      if (h !== null && !isNaN(h) && h > 0) { done++; var hok = h >= 9 && h <= 13; if (!hok) bad++; rows.push("<dt>Holes</dt><dd>" + h + " mm" + (hok ? " &#10003; within 9 to 13 mm" : " &#10007; outside 9 to 13 mm") + "</dd>"); }
+      var t = num("rz-thk"), note = "";
+      if (t !== null && !isNaN(t) && t <= 38.95) note = t >= 37.5 ? "A standard 38 mm profile: the most common adult size." : t >= 35.5 ? "A thinner profile: usually a little quicker to swing." : "A slim profile, common on junior rackets.";
+      if (!done) { out.className = "result"; out.innerHTML = "<h2>Your check</h2><p>Enter your racket's sizes.</p>"; return; }
+      out.className = bad ? "result bad" : "result";
+      out.innerHTML = '<span class="pill ' + (bad ? "i" : "b") + '">Size check</span><h2 style="margin-top:10px">' + (bad ? bad + " size" + (bad > 1 ? "s" : "") + " outside the rules" : "Within the FIP size limits") + '</h2><dl class="spec">' + rows.join("") + "</dl><p>" + (bad ? "A racket outside these limits can't be used in official competition. Measure again at the widest or thickest point to be sure." : "Fine for club and tournament play on size. The rules set no weight or balance limit.") + (note ? " " + note : "") + '</p><p class="wr-src">Next: <a href="#thickness">36 vs 38 mm</a>, <a href="#measure">measure your balance</a> or the ' + pgbLk("racket-finder", "racket finder") + '.</p>';
+    }
+    ["rz-len", "rz-wid", "rz-thk", "rz-cord", "rz-hole"].forEach(function (i) { $("#" + i).addEventListener("input", calc); });
+    calc();
+  })();
+
+  /* ---------- Finals qualifiers men/women toggle ---------- */
+  (function () {
+    var g = $("#ppq-seg"), m = $("#ppq-m"), w = $("#ppq-w"); if (!g || !m || !w) return;
+    g.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button"); if (!b) return;
+      $$("button", g).forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      m.hidden = b.dataset.v !== "m"; w.hidden = b.dataset.v !== "w";
+    });
+  })();
+
 })();

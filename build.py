@@ -1676,6 +1676,28 @@ rb = f'''<header class="hero"><div class="wrap"><h1>Padel racket weight and bala
 <tr><td>Weight and balance</td><td>No limit. You can choose any weight and balance</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">If your cord breaks or you drop the racket during a point, your pair loses that point. More in our <a href="{href("rules.html")}">padel rules guide</a>.</p></div></section>
+<section style="padding-top:0" id="legal"><div class="wrap"><div class="sh"><h2>Is my padel racket legal for tournaments?</h2><p class="muted">Measure your racket and check it against the FIP size limits. Lengths in cm, thickness and holes in mm.</p></div>
+<div class="quiz"><div>
+<div class="gen-nums"><div class="q"><h3><label for="rz-len">Total length (cm)</label></h3><input class="search" id="rz-len" type="number" min="30" max="60" step="0.1" value="45.5" inputmode="decimal" style="margin:0"></div>
+<div class="q"><h3><label for="rz-wid">Head width (cm)</label></h3><input class="search" id="rz-wid" type="number" min="15" max="35" step="0.1" value="26" inputmode="decimal" style="margin:0"></div></div>
+<div class="gen-nums"><div class="q"><h3><label for="rz-thk">Head thickness (mm)</label></h3><input class="search" id="rz-thk" type="number" min="20" max="50" step="0.1" value="38" inputmode="decimal" style="margin:0"></div>
+<div class="q"><h3><label for="rz-cord">Wrist cord length (cm)</label></h3><input class="search" id="rz-cord" type="number" min="0" max="60" step="0.5" value="30" inputmode="decimal" style="margin:0"></div></div>
+<div class="gen-nums"><div class="q"><h3><label for="rz-hole">Hole size in the middle (mm)</label></h3><input class="search" id="rz-hole" type="number" min="0" max="30" step="0.5" value="12" inputmode="decimal" style="margin:0"></div><div></div></div>
+<p class="muted" style="font-size:.9rem">Measure thickness across the frame at its thickest point with a ruler or calliper. Leave a box empty to skip it.</p>
+</div><aside class="result" id="rz-out" aria-live="polite"><h2>Your check</h2><p>Enter your racket's sizes.</p></aside></div>
+<div class="sh" style="margin-top:28px" id="thickness"><h2>36 mm or 38 mm: does racket thickness matter?</h2></div>
+<div class="tbl"><table><thead><tr><th>Thickness</th><th>What you'll find</th><th>How it tends to play</th></tr></thead><tbody>
+<tr><td>38 mm</td><td>The most common adult size and the most the rules allow</td><td>The standard feel most rackets are designed around; a little more power on full swings</td></tr>
+<tr><td>36 to 37 mm</td><td>A thinner profile on some adult models</td><td>A bit easier and quicker to swing; often sold for control and fast hands at the net</td></tr>
+<tr><td>Under 36 mm</td><td>Mostly junior rackets</td><td>Lighter and easier to handle for children</td></tr>
+<tr><td>Over 38 mm (beyond the small allowance)</td><td>Not allowed</td><td>Can't be used in official competition</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>It matters less than weight and balance</h3><p>A 2 mm difference is small next to the shape, weight, balance and core. One buying guide calls 38 mm the standard and says it is not something most players need to think about. Choose by the specs in the <a href="{href("racket-finder.html")}">racket finder</a> first.</p></div>
+<div class="card"><h3>When thinner can help</h3><p>If your racket feels slow at the net, or you are coming from tennis and like a quick, light swing, a 36 to 37 mm model of the same weight may feel a touch easier to move. Try one before you buy if you can.</p></div>
+<div class="card"><h3>Don't file or sand a racket</h3><p>Changing the frame can crack it and voids the warranty. A frame protector adds only a fraction of a millimetre, and the rules allow a small 2.5% allowance on thickness (about 38.9 mm).</p></div>
+</div>
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 3 Dec 2026: FIP Rules of Padel (in force 1 January 2026: 45.5 cm length, 26 cm width, 38 mm thickness with 2.5% tolerance, handle limits, 9 to 13 mm holes in the central zone, non-elastic cord up to 35 cm); LTA Rules of Padel; Red Bull "How to choose a padel racket" (updated 2 Oct 2026: up to 38 mm, no weight limit); PriceSpy UK "How to choose the right padel racket" (20 May 2026: rackets are normally 36 or 38 mm, thinner easier to swing, thicker more power, over 38 mm not approved for competition). The feel column is general guidance, not a lab test. The checker covers size only; tournament organisers can also check racket approval lists.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Not sure what weight?</h3><p>Get a gram range for your level, strength and arm with the <a href="{href("padel-racket-weight.html")}">padel racket weight calculator</a>.</p></div>
 <div class="card"><h3>Ready to upgrade?</h3><p>Moving on from your first racket? The <a href="{href("intermediate-padel-racket.html")}">intermediate racket upgrade check</a> shows which specs to keep and which to change.</p></div>
@@ -1697,10 +1719,13 @@ rb_faq = [
     ("What weight padel racket should a woman use?", "Most women club players start at about 345 to 360 g. Go lighter, about 340 to 355 g, if you are new or have a sore arm, and heavier, 360 to 370 g or more, if you are strong and hit hard. Choose by strength and arm health, not by gender alone."),
     ("Are women's padel rackets different?", "Usually only lighter or a different colour. The rules are the same for every racket. A light men's or unisex racket can suit a woman just as well, so compare the weight and balance, not the label."),
     ("Is there a weight limit for padel rackets?", "No. The FIP rules limit the size of the racket, 45.5 cm long, 26 cm wide and 38 mm thick at most, but not its weight or balance."),
+    ("What is the maximum thickness of a padel racket?", "38 mm. The FIP rules allow a small 2.5% tolerance when measuring, so about 38.9 mm at most. Most adult rackets are 38 mm; some are 36 or 37 mm."),
+    ("Is a 36 mm or 38 mm padel racket better?", "Neither is better for everyone. 38 mm is the standard and gives a little more power on full swings; 36 mm can feel slightly quicker and easier to swing. Weight, balance and shape matter much more."),
+    ("How do I know if my padel racket is legal?", "Check it is no longer than 45.5 cm, no wider than 26 cm, no thicker than 38 mm (plus 2.5% tolerance), that the holes in the middle are 9 to 13 mm across, and that the wrist cord is not stretchy and no longer than 35 cm. Use the checker on this page."),
 ]
 RB_PRE = {"round": [355, 255, "round"], "teardrop": [362, 265, "teardrop"], "diamond": [368, 275, "diamond"]}
 page("racket-balance.html", "Padel Racket Weight and Balance Explained: Free Spec Decoder | Padel Glass Box",
-     "What is a good padel racket weight and balance? Balance in mm, weight bands in grams, and a free decoder that shows the balance point on a to-scale racket.",
+     "Padel racket weight and balance explained, plus a free spec decoder, a tournament size checker and whether a 36 mm or 38 mm racket suits you.",
      rb + f'<script>window.RB={json.dumps(RB_PRE)};</script>', rb_faq, "Racket weight and balance")
 
 # ---------------- ROUND ROBIN (FIXED PAIRS) ----------------
@@ -3179,7 +3204,7 @@ gf = f'''<header class="hero"><div class="wrap"><h1>Padel gifts: what to buy a p
 <p class="muted" style="margin-top:12px">Booking a lesson or court? Ask the club whether it sells its own gift vouchers or court credit. Running a padel night? Use our <a href="{href("americano.html")}">Americano draw maker</a> to set the games.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Buying a racket?</h3><p>Start with the <a href="{href("racket-finder.html")}">racket finder</a>, check any racket with the <a href="{href("best-padel-racket-for-beginners.html")}">beginner racket checker</a>, then compare budget picks in <a href="{href("cheap-padel-rackets.html")}">cheap padel rackets</a>.</p></div>
-<div class="card"><h3>Shopping this week?</h3><p>Cyber Monday is 30 November, the last day of most padel sales. See what is worth buying in our <a href="{href("padel-black-friday.html")}#cyber-monday">padel Black Friday and Cyber Monday guide</a>.</p></div>
+<div class="card"><h3>Buying for Christmas?</h3><p>The big November sales are over, but some shops still discount older models. Check a deal before you buy with the <a href="{href("cheap-padel-rackets.html")}#on-sale">racket sale checker</a>.</p></div>
 <div class="card"><h3>New to padel yourself?</h3><p>The <a href="{href("beginners.html")}">beginner's guide</a> covers what to bring and the rules you need for a first game together.</p></div>
 </div></div></section>
 <section><div class="wrap"><div class="aff-box"><h3>Shop padel gifts</h3><p>The gifts players use most: balls, overgrips, bags and shoes, plus rackets by shape.</p><ul class="aff-links"><li><a href="{go("padel-balls")}" {AFF_ATTR}>Padel balls</a></li><li><a href="{go("padel-overgrips")}" {AFF_ATTR}>Overgrips</a></li><li><a href="{go("padel-bags")}" {AFF_ATTR}>Bags</a></li><li><a href="{go("padel-shoes")}" {AFF_ATTR}>Padel shoes</a></li><li><a href="{go("padel-round-rackets")}" {AFF_ATTR}>Round rackets</a></li><li><a href="{go("padel-black-friday")}" {AFF_ATTR}>Black Friday deals</a></li></ul>{AFF_NOTE}</div></div></section>'''
@@ -3669,7 +3694,7 @@ RK_JS = {"pts": RK_PTS, "men": [[r, n, p] for r, n, c, p in RK_MEN], "women": [[
 rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings: the world top 10 and how FIP points work.</h1>
 <p class="lead">Who is the best padel player in the world right now? See the men's and women's FIP top 10, learn how ranking points are won and lost, and work out what a run of results is worth with our points calculator.</p>
 {quick(f"In the FIP ranking of {RK_DATE}, Arturo Coello and Agustín Tapia share men's number 1 with 20,211 points each. Gemma Triay and Delfina Brea share women's number 1 with 15,831 points each. The ranking adds up each player's best 22 results over the last 52 weeks. Winning a Major is worth 2,000 points, a P1 1,000 and a P2 600.")}</div></header>
-<section style="padding-top:10px"><div class="wrap"><div class="sh"><h2>Who is number 1 in padel right now?</h2><p class="muted">FIP world ranking of {RK_DATE}. It changes after each tournament week; the Mexico Major (23 to 29 Nov) and the season Finals in December will move it again.</p></div>
+<section style="padding-top:10px"><div class="wrap"><div class="sh"><h2>Who is number 1 in padel right now?</h2><p class="muted">FIP world ranking of {RK_DATE}. It changes after each tournament week. Since this table: Coello and Tapia won the Mexico Major (30 Nov), Triay and Brea made sure of finishing 2026 as women's No.1, and the season Finals in Barcelona (10 to 13 Dec) come next.</p></div>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
 <div><h3 style="margin:0 0 10px">Men's top 10</h3>{_rk_table(RK_MEN)}</div>
 <div><h3 style="margin:0 0 10px">Women's top 10</h3>{_rk_table(RK_WOMEN)}</div>
@@ -3709,7 +3734,7 @@ rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings: the world to
 <div class="card"><h3>21 results, not 22</h3><p>From 2027 the ranking counts each player's best 21 results instead of 22.</p></div>
 <div class="card"><h3>Top players out of small events</h3><p>Higher-ranked players can no longer enter the main draw of lower CUPRA FIP events (Gold, Silver, Bronze), leaving more room for rising players.</p></div>
 </div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid"><div class="card"><h3>On this week</h3><p>The last Major of 2026, in Acapulco, ends with the finals on Monday 30 November after a rain delay. Results so far, final times and how to watch: <a href="{href("premier-padel-mexico-major.html")}">Premier Padel Mexico Major 2026</a>. Next season: <a href="{href("premier-padel-2027.html")}">Premier Padel 2027 calendar</a>.</p></div>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid"><div class="card"><h3>Latest results</h3><p>Coello and Tapia won the Mexico Major to complete all four 2026 Majors, and Bea González and Paula Josemaría won the women's title: <a href="{href("premier-padel-mexico-major.html")}">Mexico Major 2026 results</a>. Who plays next: <a href="{href("premier-padel-finals.html")}#qualified">Premier Padel Finals qualifiers</a>. Next season: <a href="{href("premier-padel-2027.html")}">Premier Padel 2027 calendar</a>.</p></div>
 <div class="card"><h3>Play like the pros</h3><p>Learn the overheads you see on the tour in <a href="{href("bandeja-vs-vibora.html")}">bandeja vs víbora vs smash</a> and the <a href="{href("shots.html")}">shot library</a>.</p></div>
 <div class="card"><h3>Know your own level</h3><p>Answer a few questions in the <a href="{href("level-calculator.html")}">level calculator</a> to see where you sit on the 1 to 7 club scale.</p></div>
 <div class="card"><h3>Run your own ranking</h3><p>Keep a club or friends ranking with the <a href="{href("ladder.html")}">padel ladder tracker</a>, or run a social night with the <a href="{href("americano.html")}">Americano generator</a>.</p></div>
