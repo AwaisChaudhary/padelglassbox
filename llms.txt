@@ -1,0 +1,27 @@
+# Padel Glass Box
+> Independent padel tools and guides for new and improving players: a racket finder and racket database, a free score keeper and match tracker, clear padel rules (FIP), court sizes and costs, tournament formats (Americano, brackets), Premier Padel calendar, plus pickleball basics. Free, no sign-up. Facts come from FIP rules, national federations or two trusted sources.
+
+## Most useful pages
+- [Padel Racket Finder: Which Racket Suits You?](https://padelglassbox.com/racket-finder)
+- [Best Padel Racket for Beginners: Free Spec Checker (2026)](https://padelglassbox.com/best-padel-racket-for-beginners)
+- [Compare Padel Rackets Side by Side: Free Tool](https://padelglassbox.com/compare-padel-rackets)
+- [Padel Racket Database 2026: Specs for 29 Rackets](https://padelglassbox.com/padel-racket-database)
+- [Padel Score Keeper: Free Scoreboard for Your Phone](https://padelglassbox.com/score)
+- [Padel Match Tracker: Free Stats App for Winners and Errors](https://padelglassbox.com/padel-match-tracker)
+- [Padel Rules (Padel Tennis) Explained: Scoring, Serve, Walls](https://padelglassbox.com/rules)
+- [Padel Serve Rules: Is My Serve Legal? Free Serve Checker](https://padelglassbox.com/serve-rules)
+- [Padel Court Dimensions and Size: Measured Diagram (m and ft)](https://padelglassbox.com/court-dimensions)
+- [How Much Does a Padel Court Cost? UK and US Prices](https://padelglassbox.com/padel-court-cost)
+- [How Much Does Padel Cost? Free Padel Cost Calculator](https://padelglassbox.com/padel-cost)
+- [Padel Level Calculator: What Is My Padel Level (1 to 7)?](https://padelglassbox.com/level-calculator)
+- [Padel Americano and Mexicano Generator: Draw + Leaderboard](https://padelglassbox.com/americano)
+- [Padel Tournament Bracket Generator: Free Knockout Draw](https://padelglassbox.com/padel-tournament-bracket)
+- [Premier Padel 2027 Calendar: Dates Confirmed So Far](https://padelglassbox.com/premier-padel-2027)
+- [Padel Rankings 2026: Best Padel Players in the World](https://padelglassbox.com/padel-rankings)
+- [Pickleball Guide: Rules, Court Size, Scoring and Paddles](https://padelglassbox.com/pickleball)
+- [Padel vs Tennis vs Pickleball: Differences + Courts to Scale](https://padelglassbox.com/padel-vs-tennis-vs-pickleball)
+- [Padel for Beginners: First Match Checklist | Padel Glass Box](https://padelglassbox.com/beginners)
+- [Padel Training Plan Generator: Free 4-Week Plan](https://padelglassbox.com/padel-training-plan)
+
+## Full page list
+- [Sitemap](https://padelglassbox.com/sitemap.xml)
