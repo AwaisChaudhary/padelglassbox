@@ -526,3 +526,9 @@
 - Links in: Related cards on /best-padel-rackets-2026, /compare-padel-rackets, /padel-racket-shapes; footer Buying column; /all-guides.
 - Checked 1280 + 390 px: /padel-racket-database, /compare-padel-rackets, /best-padel-rackets-2026, /padel-racket-shapes: no JS errors, no overflow; filters tested (diamond + intermediate -> 3), finder tested (AT10 more control -> Radical Pro, Neuron 02, Counter Viper; cheaper -> Diablo Pro, Pegasus Pro, Neuron 02).
 - IndexNow pending https://padelglassbox.com/padel-racket-database https://padelglassbox.com/court-dimensions https://padelglassbox.com/best-padel-rackets-2026 https://padelglassbox.com/compare-padel-rackets https://padelglassbox.com/padel-racket-shapes
+
+## 2026-12-03 run 41 (demand-first)
+- NEW /padel-shoulder-pain (padel-shoulder-pain.html, demand35.py + app.js shoulder checker): targets 'padel shoulder pain', 'shoulder pain after padel', 'padel shoulder exercises', 'padel shoulder injury'. Sources: Benenden Hospital (Apr 2025), HCA Healthcare UK (Dr Leon Creaney), Aspetar Sports Medicine Journal vol 12 (2023), Padel New Zealand, The Padel Paper (Paul Deane, Jun 2025), NHS Shoulder pain, BMJ Open SEM 2023 review, LTA Padel overheads. Related cards added on /padel-injuries, /padel-elbow, /padel-smash, /bandeja-vs-vibora, /padel-workout; injuries table row links it; all-guides lists it.
+- CHANGED /padel-black-friday: sale-over copy, BLACK15 in past tense, Black Friday 2027 dates FAQ (DEMAND G4).
+- CSS: red-flag/habit ticks on the knee and shoulder checkers no longer strike through.
+- IndexNow pending https://padelglassbox.com/padel-shoulder-pain https://padelglassbox.com/padel-black-friday https://padelglassbox.com/padel-injuries

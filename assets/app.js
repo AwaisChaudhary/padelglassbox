@@ -5278,4 +5278,46 @@
     sim();
   })();
 
+  /* ---------- padel shoulder pain checker ---------- */
+  (function () {
+    var root = $("#sh"), out = $("#sh-out"); if (!root || !out) return;
+    var cfg = store.get("pgb-sh", { where: "front", when: "over", how: "slow" });
+    $$("[data-sh]", root).forEach(function (g) {
+      var k = g.dataset.sh;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-sh", cfg); calc(); });
+    });
+    var flags = $$("#sh-flags input", root), habits = $$("#sh-habits input", root);
+    flags.concat(habits).forEach(function (c) { c.addEventListener("change", calc); });
+    var HT = [
+      "You play more than 2 months ago: hold your weekly load steady for a week or two, then add one session at a time.",
+      "You skip the warm-up: do 15 to 20 minutes with arm circles, shoulder rotations and shadow swings before any smash.",
+      "No shoulder strength work: add band rotations and T and Y raises 2 or 3 times a week (see the exercise table below).",
+      "You smash most high balls: play more bandejas and lobs; save the smash for easy balls near the net.",
+      "Heavy or head-heavy racket: a lighter or more even-balanced racket may ease the load while you recover."
+    ];
+    var R = {
+      over: ["Rotator cuff overload or impingement", "Pain on overheads at the front, top or outside of the shoulder is the classic padel pattern. The cuff tendons get irritated by many high, fast swings.", "Stop smashes for 1 to 2 weeks and play high balls as lobs or soft bandejas. Keep the arm moving gently, then start band rotations and T and Y raises once it settles."],
+      after: ["Tendon overload (rotator cuff tendinopathy)", "An ache after playing or the next morning usually means the tendons did more than they are ready for.", "Cut back overheads and total playing time for a week or two, then build up again slowly with strength work 2 or 3 times a week."],
+      night: ["Irritated tendon or bursa", "Pain at night or lying on that side often goes with an irritated rotator cuff tendon or the bursa (a small fluid sac) above it.", "Rest from overheads, sleep on the other side or your back with a pillow under the arm, and see a GP or physio if it lasts more than 2 weeks."],
+      all: ["Ongoing shoulder pain", "Pain most of the time is less typical of simple overload and is worth a proper check.", "Rest from padel and see a GP or physio, sooner if the shoulder is stiff in every direction or weak."],
+      back: ["Shoulder-blade control or the back of the cuff", "Pain at the back of the shoulder or around the shoulder blade is often linked with tired shoulder-blade muscles or tightness at the back of the joint.", "Shoulder-blade exercises such as T and Y raises and pull-downs usually help. A physio can check your movement and may add a sleeper stretch."],
+      deep: ["Possible joint or labrum problem", "Deep pain that is hard to point to, especially with clicking or catching, can come from inside the joint.", "Stop overheads and get it checked by a physio or doctor."],
+      shot: ["Possible strain or tear", "Sudden pain on one shot can be a strained or torn rotator cuff tendon or a labrum injury, especially with weakness afterwards.", "Stop playing and ice it. If you can't lift the arm or it stays weak for more than a few days, get it checked."],
+      fall: ["Possible sprain, AC joint injury or dislocation", "A fall or a hit against the glass can sprain the joint at the top of the shoulder or push it out of place.", "Stop playing. If it looks out of shape or you can't move it, go to A&amp;E. Otherwise ice it and get it checked if it isn't easing in a few days."]
+    };
+    function calc() {
+      var red = flags.some(function (c) { return c.checked; });
+      var chest = flags[flags.length - 1].checked;
+      var r = cfg.how === "fall" ? R.fall : cfg.how === "shot" ? R.shot : cfg.where === "deep" ? R.deep : (cfg.where === "back" && (cfg.when === "over" || cfg.when === "after")) ? R.back : (R[cfg.when] || R.over);
+      var tips = habits.map(function (c, i) { return c.checked ? "<li>" + HT[i] + "</li>" : ""; }).join("");
+      var h;
+      if (chest) h = '<span class="pill a">Emergency</span><h2 style="margin-top:10px">Call 999 now</h2><p>Chest pain, or pain that spreads to the arm, back, neck or jaw, can be a heart attack. In the UK call <strong>999</strong>; elsewhere call your emergency number. Don\'t drive yourself.</p>';
+      else if (red) h = '<span class="pill a">Get advice now</span><h2 style="margin-top:10px">Get it checked today</h2><p>What you ticked can mean a more serious injury. In the UK go to A&amp;E if you can\'t move your arm, it changed shape or the pain is sudden and very bad; otherwise call <strong>NHS 111</strong>. Elsewhere, see a doctor today.</p><p class="muted" style="color:#9fb0e0">Pattern you picked: ' + r[0] + '.</p>';
+      else h = '<span class="pill b">Often linked with</span><h2 style="margin-top:10px">' + r[0] + '</h2><p>' + r[1] + '</p><p><strong>What helps:</strong> ' + r[2] + '</p>' + (tips ? '<p><strong>From your habits:</strong></p><ul>' + tips + '</ul>' : '') + '<p class="muted" style="color:#9fb0e0">At home: keep it moving gently, ice wrapped in a towel for up to 20 minutes, and see a GP or physio if it is not better in about 2 weeks. This is not a diagnosis.</p>';
+      out.innerHTML = h;
+    }
+    calc();
+  })();
+
 })();

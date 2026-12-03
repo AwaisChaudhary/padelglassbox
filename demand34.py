@@ -147,3 +147,4 @@ page("padel-racket-database.html", "Padel Racket Database 2026: Specs for 29 Rac
      "Padel racket database: weight, balance, shape, core, face and price for 29 current rackets, checked on two sources. Filter by level and find a similar racket.",
      rdb, rdb_faq, "Padel racket database")
 DEMAND_PAGES += ["padel-racket-database.html"]
+exec((ROOT / "demand35.py").read_text())
