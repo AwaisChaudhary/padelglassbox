@@ -104,3 +104,4 @@ page("padel-shoulder-pain.html", "Padel Shoulder Pain: Causes, Exercises + Shoul
      "Padel shoulder pain explained: rotator cuff, impingement and overhead overload. Free checker by where and when it hurts, physio exercises and a return plan.",
      sh, sh_faq, "Padel shoulder pain")
 DEMAND_PAGES += ["padel-shoulder-pain.html"]
+exec((ROOT / "demand36.py").read_text())

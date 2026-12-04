@@ -5320,4 +5320,44 @@
     calc();
   })();
 
+  /* ---------- padel wrist pain checker ---------- */
+  (function () {
+    var root = $("#wp"), out = $("#wp-out"); if (!root || !out) return;
+    var cfg = store.get("pgb-wp", { where: "little", when: "hit", how: "slow" });
+    $$("[data-wp]", root).forEach(function (g) {
+      var k = g.dataset.wp;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-wp", cfg); calc(); });
+    });
+    var flags = $$("#wp-flags input", root), habits = $$("#wp-habits input", root);
+    flags.concat(habits).forEach(function (c) { c.addEventListener("change", calc); });
+    var HT = [
+      "You play more than 2 months ago: hold your weekly padel steady for a week or two, then add one session at a time.",
+      "You squeeze hard: hold the racket loosely between shots and firm up only at contact.",
+      "Thin or unchecked grip: add one or two overgrips so you don't have to squeeze to control the racket.",
+      "Heavy, head-heavy or stiff racket: a lighter, more head-light racket can ease the wrist while it recovers.",
+      "Wrist flicks: punch volleys with a firm wrist and make power from your body and shoulder. A coach can check it.",
+      "Bent-wrist gym lifts: swap to neutral-grip or lighter versions of presses and press-ups until the wrist settles."
+    ];
+    var R = {
+      little: ["Little-finger side: tendon or TFCC", "Pain on the little-finger side that is worse on forehands, twisting or pushing up is often a tendon on that side or the TFCC, a cartilage pad that cushions the wrist.", "Cut back on forehands with heavy topspin and on push-ups for a while, relax your grip and start light strength work. If it clicks, clunks or feels unstable, see a doctor or hand therapist."],
+      thumb: ["Thumb side: tendon overload", "Thumb-side pain that is worse gripping and twisting usually means the tendons that run to the thumb are irritated, often after playing or lifting more.", "Ease off the shots and lifts that hurt, check your grip size, and start slow, light wrist and grip exercises. See a physio if it isn't better in about 2 weeks."],
+      back: ["Back of the wrist: extensor tendons or a ganglion", "Pain on the back of the wrist, worse when you bend it back on volleys or press-ups, often comes from the tendons that lift the hand. A smooth lump there can be a ganglion cyst.", "Keep the wrist firm on volleys, avoid bent-wrist gym lifts for now and start extension curls with a very light weight. Have any new lump checked."],
+      palm: ["Palm side with tingling: possible nerve irritation", "Tingling or numbness in the thumb and first fingers, often worse at night, can mean the median nerve is squeezed at the wrist (carpal tunnel).", "Don't play through numbness. Rest from long gripping and see a GP or physio."],
+      shot: ["Possible sprain or tendon strain", "Sudden pain on one shot is often a sprain or a strained tendon, especially after a mishit or a sudden twist.", "Stop playing, ice it and protect it for a few days. If it is swollen, weak or not easing after a few days, get it checked."],
+      fall: ["Possible sprain or fracture", "A fall onto an outstretched hand can sprain the wrist or break a small bone. Some wrist fractures don't show clearly at first.", "Stop playing and get it checked today, especially if the pain is on the thumb side or it is swollen. Don't strap it up and carry on."]
+    };
+    function calc() {
+      var red = flags.some(function (c) { return c.checked; });
+      var r = cfg.how === "fall" ? R.fall : cfg.how === "shot" ? R.shot : (R[cfg.where] || R.little);
+      var when = { hit: "It hurts when you hit, so start by changing the shots and grip that load it.", grip: "It hurts when you grip or twist, which points to the tendons: a looser grip and a thicker handle help.", after: "It hurts after playing, which usually means the load was more than the wrist was ready for: cut back, then build up.", push: "It hurts pushing up, so take a break from press-ups and bent-wrist gym lifts too." }[cfg.when] || "";
+      var tips = habits.map(function (c, i) { return c.checked ? "<li>" + HT[i] + "</li>" : ""; }).join("");
+      var h;
+      if (red) h = '<span class="pill a">Get advice now</span><h2 style="margin-top:10px">Get it checked soon</h2><p>What you ticked can mean a more serious injury. If it looks out of shape, is badly swollen after a fall or you can\'t move it, go to an emergency department today. Otherwise see a doctor, physio or hand therapist soon. In the UK, <strong>NHS 111</strong> can tell you where to go.</p><p class="muted" style="color:#9fb0e0">Pattern you picked: ' + r[0] + '.</p>';
+      else h = '<span class="pill b">Often linked with</span><h2 style="margin-top:10px">' + r[0] + '</h2><p>' + r[1] + '</p>' + (cfg.how === "slow" && when ? '<p>' + when + '</p>' : '') + '<p><strong>What helps:</strong> ' + r[2] + '</p>' + (tips ? '<p><strong>From your habits:</strong></p><ul>' + tips + '</ul>' : '') + '<p class="muted" style="color:#9fb0e0">See a doctor or physio if it lasts more than about 2 weeks or comes back every time you play. This is not a diagnosis.</p><p class="wr-src">Next: the <a href="#exercises" style="color:#e8f84a">wrist exercises</a>, the <a href="#return" style="color:#e8f84a">return-to-play steps</a> or <a href="' + (location.protocol === "file:" ? "padel-grip.html" : "/padel-grip") + '" style="color:#e8f84a">check your grip</a>.</p>';
+      out.innerHTML = h;
+    }
+    calc();
+  })();
+
 })();

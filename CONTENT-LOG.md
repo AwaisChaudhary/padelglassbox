@@ -539,3 +539,10 @@
 - Remaining / acceptable: none. Regenerated tools/__pycache__ not committed.
 - Checked 390px render: /padel-black-friday, /padel-shoulder-pain: no JS errors, no horizontal overflow. Re-audit: 0 issues.
 - IndexNow pending https://padelglassbox.com/padel-black-friday
+
+## 2026-12-04 run 42 (demand-first)
+- NEW https://padelglassbox.com/padel-wrist-pain : padel wrist pain checker (side, when, how, red flags, habits) + problems table, home care, 6 wrist/forearm exercises, shot-by-shot fixes, 5-step return to play, 8 FAQs. Targets: 'padel wrist pain', 'wrist pain after padel', 'padel wrist exercises', 'little finger side wrist pain padel', 'padel grip size wrist pain'. Evidence: Tienda Padel Point x5, Esprit Padel x3 locales, Rehaboteket, London Bridge Orthopaedics, Hinge Health x5 locales. Sources: London Bridge Orthopaedics (Jun 2026), Hinge Health physical therapists (28 May 2026), Rehaboteket physiotherapist (1 Jun 2026), Esprit Padel (Oct 2026). JS: #wp checker in app.js (prefix wp: wr is used by two other tools).
+- CHANGED https://padelglassbox.com/premier-padel-2027#changes-2027 : H2 'What changes in pro padel in 2027?' (points table 2026 vs 2027, best 21 results, FIP Tour entry limits, same-week rule, qualifying) + FAQ. Sources: Premier Padel 10 Jun 2026, Padel Addict 10 Jun 2026, Padel Magazine 12 + 16 Jun 2026.
+- CHANGED https://padelglassbox.com/which-side-padel#against-a-lefty : H2 'How do you play against a left-handed padel player?' + FAQ. Sources: Padel Addict 5 Feb 2026, Padel USA 5 Aug 2025.
+- Links: Related-guides cards into /padel-wrist-pain from /padel-injuries, /padel-elbow, /padel-workout, /padel-grip, /padel-overgrip, /padel-volley; footer/all-guides entry.
+- IndexNow pending https://padelglassbox.com/padel-wrist-pain https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/which-side-padel
