@@ -568,3 +568,10 @@
 - CHANGED /padel-court-cost (new 'Will it pay back?' card + related link), /padel-statistics + /padel-booking-apps (related links), footer (new link). JS in assets/app.js (#rv), CSS .rv-grid.
 - Checked: node --check OK; 1280px and 390px render of new/changed pages: no JS errors, no horizontal overflow.
 - IndexNow pending: https://padelglassbox.com/padel-court-revenue-calculator https://padelglassbox.com/padel-injuries https://padelglassbox.com/padel-court-cost
+
+## 2026-12-05 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 133 files / 130 indexable, sitemap 130 URLs): 0 new issues. No dup titles/descriptions, orphans, pages under 3 links in, titles over 60, descriptions outside 120-160, missing canonicals/H1/breadcrumbs, invalid JSON-LD, FAQ JSON-LD/visible FAQ mismatches, images missing alt/width/height, noindex pages in the sitemap, sitemap URLs without a file; robots.txt has a Sitemap line and no Disallow-all; sitemap.xml parses; canonicals and og:url clean.
+- Fixed: no page changes needed.
+- Tooling: seo_audit.py now accepts a bare `--json` (prints JSON to stdout; it used to crash with IndexError) and skips the google*.html verification file.
+- Remaining / acceptable: none.
+- IndexNow pending: none (no page changed).
