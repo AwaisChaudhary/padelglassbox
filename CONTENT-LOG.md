@@ -546,3 +546,10 @@
 - CHANGED https://padelglassbox.com/which-side-padel#against-a-lefty : H2 'How do you play against a left-handed padel player?' + FAQ. Sources: Padel Addict 5 Feb 2026, Padel USA 5 Aug 2025.
 - Links: Related-guides cards into /padel-wrist-pain from /padel-injuries, /padel-elbow, /padel-workout, /padel-grip, /padel-overgrip, /padel-volley; footer/all-guides entry.
 - IndexNow pending https://padelglassbox.com/padel-wrist-pain https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/which-side-padel
+
+## 4 Dec 2026, run 43 (demand-first)
+- NEW https://padelglassbox.com/padel-back-pain: padel lower back pain checker (where/when/how, red flags with UK 999 and 111 routes, habit tips), causes, problems table, home care, 7 exercises, shot fixes, return-to-play steps, when to see a doctor, 8 FAQs. Targets 'padel lower back pain', 'back pain after padel', 'padel back exercises', 'is padel bad for your back'. Sources: ITF lower back pain sheet (2019), NHS Back pain (reviewed 5 Mar 2026), Leeds Community Healthcare NHS Trust (Apr 2026), Padel Magazine physio Alan Bugarin, HSS (Jan 2024), Dahmen et al. BMJ OSEM 2023.
+- CHANGED https://padelglassbox.com/padel-injuries#calf-strain: new H2 'What is a calf strain (tennis leg) in padel?' with recovery-by-grade and return-to-play tables, 3 new FAQs. Targets 'padel calf strain', 'tennis leg', 'calf strain recovery time'. Sources: ITF calf strain sheet (2019), Harvard Health (Sep 2025), Sports Medicine Australia (2025).
+- Links: related cards on /padel-injuries, /padel-smash, /padel-workout; /all-guides list.
+- Fix: checker uses the 'bkp' id prefix ('bp' and 'lbp' were already taken by the beginner plan and another tool).
+- IndexNow pending https://padelglassbox.com/padel-back-pain https://padelglassbox.com/padel-injuries

@@ -106,3 +106,4 @@ page("padel-wrist-pain.html", "Padel Wrist Pain: Causes, Exercises + Wrist Pain 
      "Padel wrist pain explained: tendon overload, TFCC, grip size and racket factors. Free checker by where and when it hurts, physio exercises and a return plan.",
      wr, wr_faq, "Padel wrist pain")
 DEMAND_PAGES += ["padel-wrist-pain.html"]
+exec((ROOT / "demand37.py").read_text())

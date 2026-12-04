@@ -5360,4 +5360,44 @@
     calc();
   })();
 
+  /* ---------- padel lower back pain checker ---------- */
+  (function () {
+    var root = $("#bkp"), out = $("#bkp-out"); if (!root || !out) return;
+    var cfg = store.get("pgb-bkp", { where: "one", when: "twist", how: "slow" });
+    $$("[data-bkp]", root).forEach(function (g) {
+      var k = g.dataset.bkp;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-bkp", cfg); calc(); });
+    });
+    var flags = $$("#bkp-flags input", root), habits = $$("#bkp-habits input", root);
+    flags.concat(habits).forEach(function (c) { c.addEventListener("change", calc); });
+    var HT = [
+      "You play more than 2 months ago: hold your weekly padel steady for a week or two, then add one session at a time.",
+      "Long sitting: get up and move every half an hour, and warm up for at least 10 minutes before you play.",
+      "Bending from the back: bend your knees and widen your stance for low balls, and squat to pick balls up.",
+      "Arm-and-back swings: turn your hips and shoulders together so the legs make the power. A coach can check it.",
+      "Little core work: bridges, bird dogs, planks and crunches at least twice a week.",
+      "No warm-up or cool-down: use 10 minutes before and after. Try the warm-up and cool-down timers."
+    ];
+    var R = {
+      one: ["Muscle or ligament strain", "Pain on one side of the low back that is worse when you move is most often a strained muscle or ligament. The ITF says about 95% of low back pain has no serious cause.", "Keep moving gently, use heat for stiffness, and start knee rolls and cat-cow after 2 or 3 days. Skip smashes and deep glass shots until it settles."],
+      middle: ["Overloaded low back", "An ache across the middle of the low back after playing usually means the back muscles did more than they were ready for, often from many bends, twists and overheads.", "Keep active, use heat, and add bridges, bird dogs and planks twice a week. Cut back your padel for a week or two, then build up."],
+      leg: ["Possible nerve irritation (sciatica)", "Back pain that spreads into the buttock or down one leg, sometimes with tingling, can mean a nerve is irritated, often by a disc bulge. Many of these settle over time.", "Keep gently active and avoid long bed rest. See a GP or physio soon, and straight away if both legs are affected or you have numbness around your bottom."],
+      stiff: ["Stiff, overloaded back", "Stiffness that is worse in the morning or after sitting, and eases as you move, is common after a busy week of padel or long days at a desk.", "Move little and often, use heat, and do knee rolls and cat-cow daily. A longer warm-up before you play helps most."],
+      shot: ["Possible acute strain", "Sudden pain on one shot or movement, often with the back muscles going into spasm, is usually an acute muscle or ligament strain.", "Stop playing. Keep moving gently, ice or heat wrapped in a towel, and no more than 2 days of bed rest. Get it checked if it isn't easing after a few days or pain goes down the leg."],
+      fall: ["Get it checked", "Back pain after a fall or hard knock needs a check, especially if it is severe or you feel unwell.", "Stop playing. If the pain is severe, or after a serious accident, go to A&E. Otherwise see a GP or call NHS 111 for advice."]
+    };
+    function calc() {
+      var red = flags.some(function (c) { return c.checked; });
+      var r = cfg.how === "fall" ? R.fall : cfg.how === "shot" ? R.shot : (R[cfg.where] || R.one);
+      var when = { twist: "It hurts when you twist, so move your feet early and turn hips and shoulders together on glass shots and serves.", bend: "It hurts bending low, so bend your knees, not your back, on low volleys and chiquitas.", arch: "It hurts arching back, so play bandejas instead of smashes on deep lobs for a while.", after: "It hurts after playing, which usually means the load was more than your back was ready for: cut back, then build up." }[cfg.when] || "";
+      var tips = habits.map(function (c, i) { return c.checked ? "<li>" + HT[i] + "</li>" : ""; }).join("");
+      var h;
+      if (red) h = '<span class="pill a">Get advice now</span><h2 style="margin-top:10px">Get help today</h2><p>What you ticked can be a sign of something more serious. With numbness or weakness in both legs, numbness around your bottom or genitals, or bladder or bowel changes, call <strong>999</strong> or go to A&amp;E now. If you feel unwell or the pain is severe and getting worse, call <strong>NHS 111</strong> or get an urgent GP appointment. Outside the UK, use your local emergency service.</p><p class="muted" style="color:#9fb0e0">Pattern you picked: ' + r[0] + '.</p>';
+      else h = '<span class="pill b">Often linked with</span><h2 style="margin-top:10px">' + r[0] + '</h2><p>' + r[1] + '</p>' + (cfg.how !== "fall" && when ? '<p>' + when + '</p>' : '') + '<p><strong>What helps:</strong> ' + r[2] + '</p>' + (tips ? '<p><strong>From your habits:</strong></p><ul>' + tips + '</ul>' : '') + '<p class="muted" style="color:#9fb0e0">See a GP or physio if it isn\'t better after a few weeks or comes back every time you play. This is not a diagnosis.</p><p class="wr-src">Next: the <a href="#exercises" style="color:#e8f84a">back exercises</a>, the <a href="#return" style="color:#e8f84a">return-to-play steps</a> or the <a href="' + (location.protocol === "file:" ? "warm-up.html" : "/warm-up") + '" style="color:#e8f84a">warm-up timer</a>.</p>';
+      out.innerHTML = h;
+    }
+    calc();
+  })();
+
 })();
