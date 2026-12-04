@@ -5400,4 +5400,46 @@
     calc();
   })();
 
+  /* ---------- padel ankle sprain checker ---------- */
+  (function () {
+    var root = $("#ank"), out = $("#ank-out"); if (!root || !out) return;
+    var cfg = store.get("pgb-ank", { what: "out", walk: "limp", swell: "some", when: "new" });
+    $$("[data-ank]", root).forEach(function (g) {
+      var k = g.dataset.ank;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-ank", cfg); calc(); });
+    });
+    var flags = $$("#ank-flags input", root), habits = $$("#ank-habits input", root);
+    flags.concat(habits).forEach(function (c) { c.addEventListener("change", calc); });
+    var HT = [
+      "Sprained it before: wear tape or a lace-up brace for padel for about 3 months, and keep single-leg balance work going twice a week.",
+      "Shoes: padel or court shoes with a herringbone or omni sole for sand turf, and replace them when the sole is smooth.",
+      "Loose balls: pocket spare balls or push them to the back fence before every point.",
+      "No balance or calf work: single-leg stands (eyes closed when easy) and calf raises, 3 sets, twice a week.",
+      "No warm-up: 10 to 15 minutes with side steps, split steps and quick feet before you play.",
+      "Tired late on: shorter sessions or more breaks; most injuries happen late in matches."
+    ];
+    function lnk(f, t) { return '<a href="' + (location.protocol === "file:" ? f + ".html" : "/" + f) + '" style="color:#e8f84a">' + t + '</a>'; }
+    function calc() {
+      var red = flags.some(function (c) { return c.checked; }) || cfg.walk === "no";
+      var score = (cfg.walk === "limp" ? 1 : 0) + (cfg.swell === "some" ? 1 : cfg.swell === "big" ? 2 : 0);
+      var grade = score >= 3 ? ["Looks like a bad sprain", "Limping with big swelling and bruising usually means a partial or bigger ligament tear. Get it checked within a day or two to rule out a fracture, especially if pressing on the bones hurts."]
+        : score >= 1 ? ["Looks like a moderate sprain", "A limp or clear swelling usually means the ligaments are partly torn, not just stretched. Most heal well with self-care and rehab, but it takes longer than a mild one."]
+        : ["Looks like a mild sprain", "Walking almost normally with little swelling usually means the ligaments are stretched rather than torn. Most mild sprains feel better within about 2 weeks."];
+      var side = { out: "Rolling the foot inwards hurts the outside ligaments: the most common padel sprain.", "in": "Pain on the inside of the ankle is less common (5 to 10% of sprains, says the ITF) and is worth a physio or doctor check.", ball: "Landing on a ball usually rolls the foot inwards onto the outside ligaments. Clear balls off court before each point.", twist: "Twisting on a planted foot can strain the ankle and the knee. If the knee hurts too, check it with the " + lnk("padel-knee-pain", "knee pain checker") + "." }[cfg.what] || "";
+      var now = {
+        "new": "<strong>Now (first 2 to 3 days):</strong> no padel. Compression bandage first, ice wrapped in a towel 10 to 20 minutes every 2 to 3 hours, and keep it raised. No heat, alcohol, running or massage yet. Walk a little as pain allows.",
+        week: "<strong>Now (rehab):</strong> start the stage 1 exercises: ankle circles, band push-outs and single-leg balance. Add calf raises and quick feet when they are easy. No padel until you walk without a limp.",
+        old: "<strong>Now (getting back):</strong> if you walk normally, work through jogging, side steps and short sprints, then easy hitting with tape or a brace. If it still hurts or swells after 2 weeks, see a GP or physio.",
+        again: "<strong>Now:</strong> an ankle that keeps going over is usually under-trained, not unlucky. See a physio, keep balance and calf work going well after the pain has gone, and wear a lace-up brace or tape for padel."
+      }[cfg.when];
+      var tips = habits.map(function (c, i) { return c.checked ? "<li>" + HT[i] + "</li>" : ""; }).join("");
+      var h;
+      if (red) h = '<span class="pill a">Get it checked</span><h2 style="margin-top:10px">Get it checked today</h2><p>' + (cfg.walk === "no" ? "Not being able to take 4 steps" : "What you ticked") + ' can be a sign of a fracture or a bad tear. Go to an urgent treatment centre or A&amp;E, or call <strong>NHS 111</strong> for advice. Go straight away if the ankle looks out of shape or the foot is numb, cold, pale or blue. Until then: no weight on it, compression, ice wrapped in a towel and keep it raised. Outside the UK, use your local emergency service.</p><p class="wr-src">After a check: the ' + '<a href="#exercises" style="color:#e8f84a">rehab exercises</a> and <a href="#return" style="color:#e8f84a">return-to-play steps</a>.</p>';
+      else h = '<span class="pill b">Most likely</span><h2 style="margin-top:10px">' + grade[0] + '</h2><p>' + grade[1] + '</p><p>' + side + '</p><p>' + now + '</p>' + (tips ? '<p><strong>From your habits:</strong></p><ul>' + tips + '</ul>' : '') + '<p class="muted" style="color:#9fb0e0">Back to matches only after about 2 weeks of practice games without problems, with tape or a brace for 3 months (ITF). This is not a diagnosis.</p><p class="wr-src">Next: the <a href="#exercises" style="color:#e8f84a">ankle exercises</a>, the <a href="#return" style="color:#e8f84a">return-to-play steps</a> or the ' + lnk("padel-footwork", "footwork trainer") + '.</p>';
+      out.innerHTML = h;
+    }
+    calc();
+  })();
+
 })();

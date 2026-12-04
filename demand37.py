@@ -113,3 +113,4 @@ page("padel-back-pain.html", "Padel Lower Back Pain: Causes, Exercises + Back Pa
      "Padel lower back pain explained: twisting, bending and smashes. Free checker by where and when it hurts, core exercises, a return plan and when to see a doctor.",
      bk, bk_faq, "Padel back pain")
 DEMAND_PAGES += ["padel-back-pain.html"]
+exec((ROOT / "demand38.py").read_text())

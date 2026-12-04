@@ -553,3 +553,11 @@
 - Links: related cards on /padel-injuries, /padel-smash, /padel-workout; /all-guides list.
 - Fix: checker uses the 'bkp' id prefix ('bp' and 'lbp' were already taken by the beginner plan and another tool).
 - IndexNow pending https://padelglassbox.com/padel-back-pain https://padelglassbox.com/padel-injuries
+
+## 4 Dec 2026, run 44 (demand-first)
+- NEW https://padelglassbox.com/padel-ankle-sprain: padel ankle sprain checker (how it happened, walking, swelling, when; red flags incl. Ottawa-rule signs; habit tips) -> mild/moderate/bad sprain, what to do at this stage, next steps; why sprains happen in padel, how-bad table, first 2-3 days, 7 ITF-stage exercises, 6-step return to play + PAASS 5 checks, brace or tape H2, UK when-to-get-help table, 8 FAQs, shoes AFF box (AFF_TOP shows). Targets 'padel ankle sprain', 'sprained ankle padel recovery time', 'can I play padel with a sprained ankle', 'ankle brace padel', 'how to avoid rolling ankle padel'. Sources: ITF Ankle sprain sheet (Nov 2019), NHS Sprains and strains, Aspetar Sports Medicine Journal vol 12 'Injuries in padel' (Mar 2023), Smith et al. PAASS (BJSM 2021, via Physiotutors), Ottawa ankle rules (Stiell et al.).
+- CHANGED https://padelglassbox.com/padel-injuries#heel-pain: H2 'Why does my heel hurt after padel? (plantar fasciitis)' with 4 cards, when-to-get-help table, 2 new FAQs (heel pain, ankle sprain first aid), meta description now names calf, ankle and heel. Targets 'heel pain after padel', 'padel plantar fasciitis'. Sources: Aspetar 2023, Padel Addict (May 2021), NHS Heel pain.
+- Links: related cards into /padel-ankle-sprain from /padel-injuries, /padel-shoes, /padel-footwork; footer + /all-guides.
+- CSS: checked habit/red-flag ticks on the wrist (#wp), back (#bkp) and ankle (#ank) checkers no longer strike through.
+- Checked 1280 + 390 px: /padel-ankle-sprain, /padel-injuries, /padel-shoes, /padel-footwork: no JS errors, no overflow; checker tested (limp + clear swelling -> moderate; can't take 4 steps -> get it checked; walk ok + little swelling + keeps going over + sprained before -> mild + physio/brace advice + habit tip). seo_audit.py: 0 issues.
+- IndexNow pending https://padelglassbox.com/padel-ankle-sprain https://padelglassbox.com/padel-injuries https://padelglassbox.com/padel-shoes https://padelglassbox.com/padel-footwork
