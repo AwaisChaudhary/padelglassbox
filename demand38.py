@@ -114,3 +114,4 @@ page("padel-ankle-sprain.html", "Padel Ankle Sprain: Recovery Time, Exercises + 
      "Rolled your ankle playing padel? Free checker by how it happened, walking and swelling, plus first aid, rehab exercises, brace advice and a return plan.",
      an, an_faq, "Padel ankle sprain")
 DEMAND_PAGES += ["padel-ankle-sprain.html"]
+exec((ROOT / "demand39.py").read_text())

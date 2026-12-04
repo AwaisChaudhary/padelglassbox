@@ -5442,4 +5442,64 @@
     calc();
   })();
 
+  // ---- Padel court revenue calculator (5 Dec run 45) ----
+  (function () {
+    var root = document.getElementById("rv"), out = document.getElementById("rv-out");
+    if (!root || !out) return;
+    var IDS = ["n", "h", "d", "pp", "op", "ps", "ex", "b", "cv", "lt", "ls", "sf", "fe", "st", "rn", "ot", "occ"];
+    var el = {}; IDS.forEach(function (k) { el[k] = document.getElementById("rv-" + k); });
+    var cur = document.getElementById("rv-cur"), occv = document.getElementById("rv-occ-v"), err = document.getElementById("rv-err");
+    var tb = document.querySelector("#rv-tbl tbody"), pres = $$("[data-rvocc]");
+    var DEF = {}; IDS.forEach(function (k) { DEF[k] = el[k].value; }); DEF.cur = cur.value;
+    var saved = store.get("pp-rv", null);
+    if (saved) { IDS.forEach(function (k) { if (saved[k] != null && saved[k] !== "") el[k].value = saved[k]; }); if (saved.cur) cur.value = saved.cur; }
+    function num(k, lo, hi) { var v = parseFloat(el[k].value); if (!isFinite(v)) v = 0; if (lo != null) v = Math.max(lo, v); if (hi != null) v = Math.min(hi, v); return v; }
+    function money(v) { var c = cur.value; return (v < 0 ? "-" : "") + c + Math.round(Math.abs(v)).toLocaleString("en-GB"); }
+    function model(occ) {
+      var n = Math.max(1, Math.round(num("n", 1, 30))), hrs = num("h", 0, 24), days = num("d", 0, 366);
+      var sold = n * hrs * days * occ / 100, ps = num("ps", 0, 100) / 100;
+      var avg = num("pp", 0) * ps + num("op", 0) * (1 - ps);
+      var court = sold * avg, extra = num("ex", 0) * 12 * n, inc = court + extra;
+      var run = sold * num("ls", 0, 100) / 100 * num("lt", 0) + num("sf", 0) * n + inc * num("fe", 0, 50) / 100 + (num("st", 0) + num("rn", 0) + num("ot", 0)) * 12;
+      var build = (num("b", 0) + num("cv", 0)) * n, prof = inc - run;
+      return { n: n, sold: sold, avg: avg, court: court, extra: extra, inc: inc, run: run, build: build, prof: prof, pay: prof > 0 ? build / prof : Infinity };
+    }
+    function payTxt(p) { return isFinite(p) ? (p < 1 ? "under 1 year" : p.toFixed(1) + " years") : "never at this level"; }
+    function breakeven() {
+      var lo = 0, hi = 100;
+      if (model(100).prof <= 0) return null;
+      for (var i = 0; i < 30; i++) { var m = (lo + hi) / 2; if (model(m).prof > 0) hi = m; else lo = m; }
+      return hi;
+    }
+    function calc() {
+      var occ = num("occ", 10, 100); occv.textContent = Math.round(occ) + "%";
+      pres.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.rvocc === Math.round(occ))); });
+      var bad = num("h", 0) <= 0 || num("d", 0) <= 0;
+      err.textContent = bad ? "Enter hours a day and days a year above zero." : "";
+      var r = model(occ), be = breakeven();
+      var cls = r.prof > 0 ? "b" : "a";
+      out.innerHTML = '<h2>Your court numbers</h2>' +
+        '<p><span class="pill ' + cls + '">' + (r.prof > 0 ? "Profit " : "Loss ") + money(r.prof) + ' a year</span></p>' +
+        '<p><strong>' + Math.round(r.sold).toLocaleString("en-GB") + '</strong> court hours sold a year across ' + r.n + ' court' + (r.n > 1 ? "s" : "") + ', at an average of <strong>' + money(r.avg) + '</strong> an hour.</p>' +
+        '<ul><li>Court hire: <strong>' + money(r.court) + '</strong></li><li>Other income: <strong>' + money(r.extra) + '</strong></li><li>Running costs: <strong>' + money(r.run) + '</strong></li><li>Build cost: <strong>' + money(r.build) + '</strong></li></ul>' +
+        '<p>Payback: <strong>' + payTxt(r.pay) + '</strong>.</p>' +
+        '<p>' + (be == null ? "Even full courts would not cover your costs: lower costs or raise prices." : "Break-even: the courts must be at least <strong>" + Math.ceil(be) + "%</strong> busy to cover running costs.") + '</p>' +
+        '<p class="muted" style="color:#9fb0e0">Before tax, loan repayments and depreciation. A planning aid, not financial advice.</p>';
+      var rows = "";
+      [30, 40, 50, 60, 70, 85].forEach(function (o) { var m = model(o); rows += "<tr" + (Math.round(occ) === o ? ' style="font-weight:700"' : "") + "><td>" + o + "%</td><td>" + money(m.inc) + "</td><td>" + money(m.prof) + "</td><td>" + payTxt(m.pay) + "</td></tr>"; });
+      tb.innerHTML = rows;
+      var sv = { cur: cur.value }; IDS.forEach(function (k) { sv[k] = el[k].value; }); store.set("pp-rv", sv);
+    }
+    IDS.forEach(function (k) { el[k].addEventListener("input", calc); });
+    cur.addEventListener("change", calc);
+    pres.forEach(function (b) { b.addEventListener("click", function () { el.occ.value = b.dataset.rvocc; calc(); }); });
+    document.getElementById("rv-reset").addEventListener("click", function () { IDS.forEach(function (k) { el[k].value = DEF[k]; }); cur.value = DEF.cur; calc(); });
+    document.getElementById("rv-copy").addEventListener("click", function () {
+      var r = model(num("occ", 10, 100));
+      var txt = "Padel court plan: " + r.n + " courts, " + Math.round(num("occ", 10, 100)) + "% busy. Income " + money(r.inc) + "/yr, running costs " + money(r.run) + "/yr, profit " + money(r.prof) + "/yr, build " + money(r.build) + ", payback " + payTxt(r.pay) + ". " + location.href;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Copied"); }, function () { toast("Copy failed"); }); else toast("Copy not supported");
+    });
+    calc();
+  })();
+
 })();

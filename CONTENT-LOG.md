@@ -561,3 +561,10 @@
 - CSS: checked habit/red-flag ticks on the wrist (#wp), back (#bkp) and ankle (#ank) checkers no longer strike through.
 - Checked 1280 + 390 px: /padel-ankle-sprain, /padel-injuries, /padel-shoes, /padel-footwork: no JS errors, no overflow; checker tested (limp + clear swelling -> moderate; can't take 4 steps -> get it checked; walk ok + little swelling + keeps going over + sprained before -> mild + physio/brace advice + habit tip). seo_audit.py: 0 issues.
 - IndexNow pending https://padelglassbox.com/padel-ankle-sprain https://padelglassbox.com/padel-injuries https://padelglassbox.com/padel-shoes https://padelglassbox.com/padel-footwork
+
+## 2026-12-05 run 45 (demand-first)
+- NEW https://padelglassbox.com/padel-court-revenue-calculator : padel court revenue, running cost, profit, payback and break-even calculator for people opening a padel club or adding courts (targets 'padel court revenue calculator', 'how much does a padel court make', 'is a padel club profitable', 'padel court payback', 'how to open a padel club'). Evidence: bookandgo, financialmodelslab, dojobusiness x12, visu.network calculator, Reform Sports, Savills. Sources: LTA education venue guide (June 2022 data), LTA 2025 construction guidance, Savills 'The UK padel market' 12 Mar 2026, Reform Sports 26 Jun 2026 (payback claim labelled as a builder's claim).
+- CHANGED /padel-injuries: new #hamstring H2 (cards, grade table, 5-step return, 2 FAQs; meta description mentions hamstring). Sources: ITF hamstring sheet (Nov 2019), Sports Medicine Australia (2025), HCA Healthcare UK.
+- CHANGED /padel-court-cost (new 'Will it pay back?' card + related link), /padel-statistics + /padel-booking-apps (related links), footer (new link). JS in assets/app.js (#rv), CSS .rv-grid.
+- Checked: node --check OK; 1280px and 390px render of new/changed pages: no JS errors, no horizontal overflow.
+- IndexNow pending: https://padelglassbox.com/padel-court-revenue-calculator https://padelglassbox.com/padel-injuries https://padelglassbox.com/padel-court-cost

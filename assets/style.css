@@ -901,3 +901,9 @@ main > section + section { border-top: 1px solid rgba(14,36,104,.06); }
 .nl-card { background: linear-gradient(135deg, #fff 0%, #f7fbe0 100%); border-color: var(--edge); box-shadow: var(--shadow); }
 table { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .nav-t svg { transition: none; } }
+/* padel court revenue calculator (5 Dec run 45) */
+.rv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 16px; }
+.rv-grid .q { min-width: 0; }
+.rv-grid input, .rv-grid select { width: 100%; max-width: 100%; box-sizing: border-box; }
+#rv-occ { width: 100%; }
+.rv-grid .search { margin-bottom: 0; }
