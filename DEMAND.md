@@ -1,3 +1,14 @@
+## STRIKING DISTANCE (5 Dec 2026, GSC 28 days) - improve these BEFORE any new page
+Pages Google already ranks at positions ~20-60; pushing them to page 1 is the fastest traffic gain.
+1. /tie-break - "padel tie break rules" pos 31 (only query with a click), "padel tie break" pos 68
+2. /padel-rankings - 254 impressions, pos 37; "fip ranking" pos 27, "padel ranking" 67, "padel world ranking" 60 -> make it the clearest current FIP/Premier Padel men's + women's top-20 with movement and how points work
+3. /padel-world-cup - pos 23.6
+4. /padel-for-seniors - pos 25.9
+5. /shots, /padel-serve ("padel serve" 56), /padel-volley ("padel volley" 55) - pos 36-56
+6. /court-sizes-compared - pos 37.5
+7. Dutch demand: "hoe padel racket vasthouden" (75), "padel regler bat over nettet" (52, Danish), "padel termen" (87): add a short Dutch-language FAQ section on /padel-grip and /rules? Only if it reads naturally; otherwise skip.
+Each improvement: quick answer first, complete verified facts (FIP / Premier Padel official or 2+ trusted outlets), a better table or tool, 3+ FAQs, title/meta that match the query wording, internal links from 3+ related pages.
+
 ## PERMANENT QUALITY RULES (Awais 30 Nov 2026 18:40: "Make sure anything like this doesn't happen again") - apply to EVERY run, on top of anything below
 Why: NeonCoast, DayOneDrop and Pitchside lost ~99% of Google impressions from 25 Nov 2026 after publishing dozens of fast, thin pages a day; the slower, tool-based sites kept growing.
 1. PAGE CAP: at most 3 NEW pages per site per day across ALL scheduled runs combined (check `git log --since=midnight --diff-filter=A -- '*.html'` before building; if 3 already, improve instead). Never bulk-generate templated pages (location/type/game/team/city stubs).
