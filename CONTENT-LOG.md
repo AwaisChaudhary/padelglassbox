@@ -575,3 +575,9 @@
 - Tooling: seo_audit.py now accepts a bare `--json` (prints JSON to stdout; it used to crash with IndexError) and skips the google*.html verification file.
 - Remaining / acceptable: none.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-05 Run 46 (demand-first)
+- NEW https://padelglassbox.com/padel-tactics-board : free online padel tactics board (targets 'padel tactics board', 'padel tactic board online', 'padel whiteboard', 'draw padel plays', 'padel coaching board'; evidence: tactical-board.com padel board, Racket TactiX, Padel Tactics, Padel Chess and Coach Tactic Board apps in App Store results 5 Dec 2026). Drag players and ball, ball/run arrows, 12 steps with notes, animated playback, undo, share link, PNG download, 6 ready-made plays, how-to, plays table, coach tips, 6 FAQs. Facts: court 20 x 10 m, service lines 6.95 m from net (FIP Rules of Padel, LTA Padel); tactical patterns match /positioning, /padel-communication, /padel-lob.
+- CHANGED related links on /positioning, /padel-tactics, /padel-coach, /drills; Learn mega menu + footer link. JS in assets/app.js (#tk-court, IDs prefixed tk- to avoid the tie-break tool's tb- IDs), CSS .tk-*.
+- Checked: node --check OK; 1280px and 390px render of new/changed pages (+ /tie-break): no JS errors, no horizontal overflow; drag, arrow drawing, steps, play, undo, PNG download and share-link round trip tested.
+- IndexNow pending: https://padelglassbox.com/padel-tactics-board https://padelglassbox.com/positioning https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-coach https://padelglassbox.com/drills

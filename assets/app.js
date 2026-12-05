@@ -5502,4 +5502,219 @@
     calc();
   })();
 
+  /* ---------- tactics board (5 Dec 2026 run 46) ---------- */
+  (function () {
+    var svg = document.getElementById("tk-court");
+    if (!svg) return;
+    var NS = "http://www.w3.org/2000/svg";
+    var el = function (tag, a) { var n = document.createElementNS(NS, tag); for (var k in a) n.setAttribute(k, a[k]); return n; };
+    var M = function (x, y) { return [Math.round(20 + x * 30), Math.round(20 + y * 30)]; };
+    var COL = ["#e8f84a", "#ffffff", "#ff8a5c", "#ff8a5c"];
+    var DEFN = ["You", "Partner", "Opp 1", "Opp 2"];
+    var MAXS = 12;
+    function startPos() { return [M(2.8, 12.4), M(7.2, 18.6), M(2.6, 1.2), M(7.2, 4.2), M(7, 17.4)]; }
+    function blank() { return { names: DEFN.slice(), steps: [{ pos: startPos(), arrows: [], note: "" }], cur: 0 }; }
+    function step(pos, arrows, note) { return { pos: pos, arrows: arrows || [], note: note || "" }; }
+    function A(x1, y1, x2, y2, k) { var a = M(x1, y1), b = M(x2, y2); return { x1: a[0], y1: a[1], x2: b[0], y2: b[1], k: k }; }
+    var PLAYS = {
+      serve: { d: "Your partner serves diagonally from the right, then moves forward to join you at the net, about 2 to 2.5 m from it. The receiver returns; you both wait with rackets up.",
+        s: [step([M(2.8, 12.4), M(7, 18.1), M(2.6, 1.2), M(7.2, 4.2), M(7, 17.6)], [A(7, 17.6, 3, 2.4, "ball"), A(7, 18.1, 7, 13.2, "run")], "Serve to the opponent's box diagonally opposite, then follow it in."),
+          step([M(2.8, 12.4), M(7, 12.9), M(2.8, 2.2), M(7.2, 4.2), M(3, 2.4)], [A(3, 2.4, 6.5, 13.6, "ball")], "Both now at the net. The return comes back; the server volleys it."),
+          step([M(2.8, 12.3), M(7, 12.6), M(3.2, 3.6), M(7, 5.5), M(6.6, 13.2)], [A(6.6, 13.2, 6.8, 2.2, "ball")], "Volley deep, away from the player coming in.")] },
+      lobnet: { d: "The opponents hold the net. A deep lob over them makes them turn and run back, while your pair moves forward together to take the net.",
+        s: [step([M(2.8, 18.9), M(7.2, 18.6), M(2.8, 7.8), M(7.2, 7.6), M(3, 18.2)], [A(3, 18.2, 3.6, 1.3, "ball")], "Lob high and deep over the player on the left."),
+          step([M(2.8, 15.4), M(7.2, 15.2), M(3.2, 2.5), M(6.6, 3.4), M(3.6, 1.3)], [A(2.8, 15.4, 2.8, 12.4, "run"), A(7.2, 15.2, 7.2, 12.6, "run")], "They turn and chase it. You both walk forward as a pair."),
+          step([M(2.8, 12.4), M(7.2, 12.6), M(3.2, 1.4), M(7, 1.8), M(3.2, 1.8)], [], "You now own the net and they defend from the back.")] },
+      lobbed: { d: "A lob has gone over your heads. Both turn and go back together so you defend side by side, then look to win the net back.",
+        s: [step([M(2.8, 12.3), M(7.2, 12.5), M(2.8, 1.2), M(7.2, 1.3), M(2.8, 1.6)], [A(2.8, 1.6, 3.4, 17.6, "ball")], "The opponent lobs over you."),
+          step([M(3.1, 17.4), M(6.8, 17.6), M(2.8, 7.6), M(7.2, 7.7), M(3.4, 17.6)], [A(2.8, 12.3, 3.1, 17.4, "run"), A(7.2, 12.5, 6.8, 17.6, "run")], "Turn side-on and run back together. They move up."),
+          step([M(2.8, 18.9), M(7.2, 18.6), M(2.8, 7.8), M(7.2, 7.8), M(3.2, 18.4)], [A(3.2, 18.4, 3.8, 1.5, "ball")], "Defend together, then lob back and move up as a pair.")] },
+      middle: { d: "A ball between two net players. Agree a rule first; many pairs give it to the player whose forehand is in the middle, which for two right-handers is the player on the left.",
+        s: [step([M(2.8, 12.3), M(7.2, 12.4), M(2.8, 1.4), M(7.2, 1.4), M(7.2, 1.8)], [A(7.2, 1.8, 5, 12.6, "ball")], "The ball comes down the middle."),
+          step([M(4.3, 12.4), M(6.4, 12.9), M(2.8, 1.4), M(7.2, 1.4), M(5, 12.6)], [A(2.8, 12.3, 4.3, 12.4, "run"), A(5, 12.6, 1.2, 2.6, "ball")], "The left player (forehand in the middle) calls and takes it; the partner covers behind."),
+          step([M(2.8, 12.3), M(7.2, 12.5), M(1.6, 2.6), M(6.4, 1.8), M(1.2, 2.6)], [], "Both recover to the normal net positions.")] },
+      bandeja: { d: "A short lob does not have to push you back. Step back, play a controlled bandeja deep to the corner, and return to the net with your partner.", s: [] },
+      chiquita: { d: "From the back, a soft low ball at the feet of a net player forces a weak volley up. Both of you move forward while they deal with it.",
+        s: [step([M(2.8, 18.9), M(7.2, 18.6), M(2.8, 7.8), M(7.2, 7.6), M(3, 18.2)], [A(3, 18.2, 3.2, 8.6, "ball")], "Play a soft, low ball that dips at the net player's feet."),
+          step([M(2.8, 15.2), M(7.2, 15), M(3.1, 8.2), M(7.2, 7.6), M(3.2, 8.6)], [A(2.8, 18.9, 2.8, 15.2, "run"), A(7.2, 18.6, 7.2, 15, "run"), A(3.2, 8.6, 4.5, 14.2, "ball")], "They have to volley up. You both move forward together."),
+          step([M(2.8, 12.6), M(7.2, 12.8), M(2.8, 7.8), M(7.2, 7.6), M(4.4, 13.4)], [A(4.4, 13.4, 6.8, 6.2, "ball")], "Volley the weak ball at their feet or into the gap.")] }
+    };
+    PLAYS.bandeja.s = [
+      step([M(2.8, 12.4), M(7.2, 12.6), M(2.8, 1.2), M(7.2, 1.4), M(2.8, 1.6)], [A(2.8, 1.6, 3.2, 15.2, "ball")], "The opponent plays a short lob towards you."),
+      step([M(3, 14.9), M(6.6, 13.4), M(2.8, 1.2), M(7.2, 1.4), M(3.2, 15.2)], [A(2.8, 12.4, 3, 14.9, "run"), A(3.2, 15.2, 1.2, 2, "ball")], "Step back side-on and play a bandeja deep to the corner, not hard."),
+      step([M(2.8, 12.4), M(7.2, 12.6), M(1.6, 1.4), M(6.8, 2), M(1.2, 2)], [A(3, 14.9, 2.8, 12.4, "run")], "Move straight back to the net. You keep the attack.")];
+
+    var S = null;
+    try { var h = location.hash.match(/^#b=(.+)$/); if (h) S = JSON.parse(decodeURIComponent(escape(atob(h[1])))); } catch (e) { S = null; }
+    if (!S || !S.steps || !S.steps.length) S = store.get("pp-tb", null);
+    if (!S || !S.steps || !S.steps.length) S = blank();
+    S.cur = Math.min(S.cur || 0, S.steps.length - 1);
+    S.names = (S.names || DEFN).slice(0, 4);
+
+    var gA = document.getElementById("tk-arrows"), gP = document.getElementById("tk-pieces");
+    var tool = "move", hist = [], nodes = [], labels = [], playing = false;
+    function cs() { return S.steps[S.cur]; }
+    function save() { store.set("pp-tb", S); }
+    function snap() { hist.push(JSON.stringify(S)); if (hist.length > 60) hist.shift(); }
+    for (var i = 0; i < 5; i++) {
+      var g = el("g", { "class": "tk-pc", tabindex: "0", "data-i": i, role: "button" });
+      if (i < 4) {
+        g.appendChild(el("circle", { r: 14, fill: COL[i], stroke: "#0b1530", "stroke-width": 2.5 }));
+        var tx = el("text", { y: 31, "text-anchor": "middle", fill: "#fff", "font-family": "sans-serif", "font-size": 12, "font-weight": 700, stroke: "#0b1530", "stroke-width": 3, "paint-order": "stroke" });
+        g.appendChild(tx); labels.push(tx);
+        g.setAttribute("aria-label", "Player " + (i + 1));
+      } else {
+        g.appendChild(el("circle", { r: 14, fill: "transparent" }));
+        g.appendChild(el("circle", { r: 7, fill: "#e8f84a", stroke: "#fff", "stroke-width": 2 }));
+        g.setAttribute("aria-label", "Ball");
+      }
+      gP.appendChild(g); nodes.push(g);
+    }
+    function place(pos) { pos.forEach(function (q, i) { nodes[i].setAttribute("transform", "translate(" + q[0] + " " + q[1] + ")"); }); }
+    function drawArrows(arr) {
+      gA.textContent = "";
+      arr.forEach(function (a) {
+        var ball = a.k === "ball";
+        gA.appendChild(el("line", { x1: a.x1, y1: a.y1, x2: a.x2, y2: a.y2, stroke: ball ? "#e8f84a" : "#ffffff", "stroke-width": 3, "stroke-dasharray": ball ? "7 6" : "", "stroke-linecap": "round", "marker-end": "url(#tk-ar-" + (ball ? "ball" : "run") + ")" }));
+      });
+    }
+    var stepsBox = document.getElementById("tk-steps"), note = document.getElementById("tk-note");
+    function render() {
+      var s = cs();
+      place(s.pos); drawArrows(s.arrows);
+      S.names.forEach(function (n, i) { labels[i].textContent = n; nodes[i].setAttribute("aria-label", (n || "Player") + ", position " + Math.round((s.pos[i][0] - 20) / 3) / 10 + " m across, " + Math.round((s.pos[i][1] - 20) / 3) / 10 + " m down"); var inp = document.getElementById("tk-n" + i); if (inp && document.activeElement !== inp) inp.value = n; });
+      document.getElementById("tk-k0").textContent = S.names[0] || DEFN[0];
+      document.getElementById("tk-k1").textContent = S.names[1] || DEFN[1];
+      stepsBox.textContent = "";
+      S.steps.forEach(function (st, i) {
+        var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = "Step " + (i + 1);
+        b.setAttribute("aria-pressed", i === S.cur ? "true" : "false");
+        b.addEventListener("click", function () { if (playing) return; S.cur = i; save(); render(); });
+        stepsBox.appendChild(b);
+      });
+      if (document.activeElement !== note) note.value = s.note || "";
+      document.getElementById("tk-add").disabled = S.steps.length >= MAXS;
+      document.getElementById("tk-del").disabled = S.steps.length <= 1;
+    }
+    function pt(ev) {
+      var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+      var r = p.matrixTransform(svg.getScreenCTM().inverse());
+      return [Math.max(6, Math.min(334, Math.round(r.x))), Math.max(6, Math.min(634, Math.round(r.y)))];
+    }
+    var drag = null, line = null, lineStart = null;
+    svg.addEventListener("pointerdown", function (ev) {
+      if (playing) return;
+      var pc = ev.target.closest ? ev.target.closest(".tk-pc") : null;
+      if (tool === "move") {
+        if (!pc) return;
+        ev.preventDefault(); snap();
+        drag = +pc.getAttribute("data-i"); svg.setPointerCapture(ev.pointerId); pc.classList.add("on");
+      } else {
+        ev.preventDefault();
+        var p = pt(ev);
+        if (pc) { var q = cs().pos[+pc.getAttribute("data-i")]; p = [q[0], q[1]]; }
+        lineStart = p; svg.setPointerCapture(ev.pointerId);
+        line = el("line", { x1: p[0], y1: p[1], x2: p[0], y2: p[1], stroke: tool === "ball" ? "#e8f84a" : "#fff", "stroke-width": 3, "stroke-dasharray": tool === "ball" ? "7 6" : "", opacity: 0.8 });
+        gA.appendChild(line);
+      }
+    });
+    svg.addEventListener("pointermove", function (ev) {
+      if (drag !== null) { var p = pt(ev); cs().pos[drag] = p; nodes[drag].setAttribute("transform", "translate(" + p[0] + " " + p[1] + ")"); }
+      else if (line) { var q = pt(ev); line.setAttribute("x2", q[0]); line.setAttribute("y2", q[1]); }
+    });
+    function end(ev) {
+      if (drag !== null) { nodes[drag].classList.remove("on"); drag = null; save(); render(); }
+      else if (line) {
+        var q = pt(ev), dx = q[0] - lineStart[0], dy = q[1] - lineStart[1];
+        if (Math.sqrt(dx * dx + dy * dy) > 14) { snap(); cs().arrows.push({ x1: lineStart[0], y1: lineStart[1], x2: q[0], y2: q[1], k: tool }); save(); }
+        line = null; render();
+      }
+    }
+    svg.addEventListener("pointerup", end);
+    svg.addEventListener("pointercancel", end);
+    nodes.forEach(function (n, i) {
+      n.addEventListener("keydown", function (ev) {
+        var d = ev.shiftKey ? 30 : 6, p = cs().pos[i], m = { ArrowLeft: [-d, 0], ArrowRight: [d, 0], ArrowUp: [0, -d], ArrowDown: [0, d] }[ev.key];
+        if (!m || playing) return; ev.preventDefault(); snap();
+        cs().pos[i] = [Math.max(6, Math.min(334, p[0] + m[0])), Math.max(6, Math.min(634, p[1] + m[1]))]; save(); render(); n.focus();
+      });
+    });
+    $$("#tk-tools button").forEach(function (b) {
+      b.addEventListener("click", function () { tool = b.dataset.tool; $$("#tk-tools button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); }); svg.classList.toggle("draw", tool !== "move"); });
+    });
+    document.getElementById("tk-undo").addEventListener("click", function () { if (!hist.length) { toast("Nothing to undo"); return; } S = JSON.parse(hist.pop()); save(); render(); });
+    document.getElementById("tk-clear").addEventListener("click", function () { if (!cs().arrows.length) return; snap(); cs().arrows = []; save(); render(); });
+    document.getElementById("tk-add").addEventListener("click", function () {
+      if (S.steps.length >= MAXS) return; snap();
+      var s = cs(); S.steps.splice(S.cur + 1, 0, { pos: s.pos.map(function (q) { return q.slice(); }), arrows: [], note: "" }); S.cur++; save(); render(); toast("Step " + (S.cur + 1) + " added");
+    });
+    document.getElementById("tk-del").addEventListener("click", function () { if (S.steps.length <= 1) return; snap(); S.steps.splice(S.cur, 1); S.cur = Math.max(0, S.cur - 1); save(); render(); });
+    note.addEventListener("input", function () { cs().note = note.value.slice(0, 240); save(); });
+    for (var k = 0; k < 4; k++) (function (k) {
+      var inp = document.getElementById("tk-n" + k);
+      inp.addEventListener("input", function () { S.names[k] = inp.value.slice(0, 10); save(); render(); });
+    })(k);
+    document.getElementById("tk-new").addEventListener("click", function () { snap(); S = blank(); save(); render(); document.getElementById("tk-play-note").innerHTML = "<p style=\"margin:0\">New board. Undo brings the old one back.</p>"; });
+    var playBtn = document.getElementById("tk-play");
+    playBtn.addEventListener("click", function () {
+      if (playing) { playing = false; return; }
+      if (S.steps.length < 2) { toast("Add a second step first"); return; }
+      playing = true; playBtn.textContent = "Stop";
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var i = 0, from = S.steps[0];
+      S.cur = 0; render();
+      function hold(cb) { setTimeout(function () { if (playing) cb(); else finish(); }, reduce ? 1400 : 1100); }
+      function finish() { playing = false; playBtn.textContent = "Play"; render(); }
+      function next() {
+        if (i >= S.steps.length - 1) { finish(); return; }
+        var to = S.steps[i + 1], t0 = null, dur = reduce ? 1 : 900;
+        drawArrows(from.arrows);
+        function frame(ts) {
+          if (!playing) { finish(); return; }
+          if (t0 === null) t0 = ts;
+          var f = Math.min(1, (ts - t0) / dur), e = f < 0.5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2;
+          place(from.pos.map(function (q, j) { return [q[0] + (to.pos[j][0] - q[0]) * e, q[1] + (to.pos[j][1] - q[1]) * e]; }));
+          if (f < 1) requestAnimationFrame(frame);
+          else { i++; from = to; S.cur = i; render(); hold(next); }
+        }
+        requestAnimationFrame(frame);
+      }
+      hold(next);
+    });
+    $$("#tk-plays .opt").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var pl = PLAYS[b.dataset.play]; if (!pl || playing) return; snap();
+        S.steps = JSON.parse(JSON.stringify(pl.s)); S.cur = 0; save(); render();
+        $$("#tk-plays .opt").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        document.getElementById("tk-play-note").innerHTML = "<h3 style=\"margin-top:0\">" + b.textContent + "</h3><p style=\"margin:0\">" + pl.d + " Press <strong>Play</strong> to watch it.</p>";
+      });
+    });
+    document.getElementById("tk-link").addEventListener("click", function () {
+      var url;
+      try { url = location.href.split("#")[0] + "#b=" + btoa(unescape(encodeURIComponent(JSON.stringify(S)))); } catch (e) { toast("Could not make a link"); return; }
+      if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast("Link copied"); }, function () { window.prompt("Copy this link", url); });
+      else window.prompt("Copy this link", url);
+    });
+    document.getElementById("tk-png").addEventListener("click", function () {
+      var c = svg.cloneNode(true); c.setAttribute("width", 680); c.setAttribute("height", 1280); c.setAttribute("xmlns", NS);
+      var nt = (cs().note || "").trim();
+      var xml = new XMLSerializer().serializeToString(c), img = new Image();
+      img.onload = function () {
+        var cv = document.createElement("canvas"); cv.width = 680; cv.height = 1370;
+        var x = cv.getContext("2d"); x.fillStyle = "#0e2468"; x.fillRect(0, 0, cv.width, cv.height); x.drawImage(img, 0, 0, 680, 1280);
+        x.fillStyle = "#d6e0fb"; x.font = "600 20px sans-serif";
+        x.fillText("Step " + (S.cur + 1) + " of " + S.steps.length + (nt ? ": " + nt.slice(0, 44) + (nt.length > 44 ? "…" : "") : ""), 24, 1316);
+        x.font = "16px sans-serif"; x.fillStyle = "#9cb0e6"; x.fillText("padelglassbox.com/padel-tactics-board", 24, 1352);
+        cv.toBlob(function (bl) {
+          if (!bl) { toast("Could not save the picture"); return; }
+          var a = document.createElement("a"); a.href = URL.createObjectURL(bl); a.download = "padel-play-step-" + (S.cur + 1) + ".png"; document.body.appendChild(a); a.click(); a.remove();
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); toast("Picture saved");
+        });
+      };
+      img.onerror = function () { toast("Could not save the picture"); };
+      img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+    });
+    render();
+  })();
+
 })();

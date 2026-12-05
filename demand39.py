@@ -115,3 +115,4 @@ page("padel-court-revenue-calculator.html", "Padel Court Revenue Calculator: Inc
      "Free padel court revenue calculator: courts, hours, occupancy and prices give yearly income, running costs, profit, payback time and break-even occupancy.",
      rv, rv_faq, "Padel court revenue calculator")
 DEMAND_PAGES += ["padel-court-revenue-calculator.html"]
+exec((ROOT / "demand40.py").read_text())
