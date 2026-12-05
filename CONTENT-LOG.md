@@ -600,3 +600,10 @@
 - Links in with query wording: /best-padel-players (No.1 cards also updated to 20,320 / 15,460), /premier-padel-finals, /premier-padel-mexico-major, footer label.
 - Sources (read 6 Dec 2026): Padel Addict "Así está el ranking FIP y la RACE tras el Mexico Major" (updated 1 Dec 2026: FIP top 20 men + women, moves, Race); Actu Padel FIP ranking (dated 30 Nov 2026: men's top 20 with countries, same names and points). Women's 11-20 single-sourced (Actu women's tab and Padel Speak unreadable; padelfip.com refused the fetch), labelled on page; women's countries outside the top 10 left blank. Actu's move arrows use a different base, so moves follow Padel Addict (they match our 23 Nov two-source table).
 - IndexNow pending https://padelglassbox.com/padel-rankings https://padelglassbox.com/best-padel-players https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/premier-padel-mexico-major
+
+## 2026-12-06 AUDIT (daily technical SEO pass, 04:20 PKT)
+- Found (seo_audit.py + extended checks, 135 files / 132 indexable, sitemap 132 URLs): 2 issues. Title over 60: /tie-break (71). Description over 160: /padel-rankings (162, from the 5-6 Dec striking-distance run). Pages under 3 internal links in: none. No dup titles/descriptions, orphans, titles over 60, missing canonicals/H1/breadcrumbs, invalid JSON-LD, FAQ JSON-LD/visible FAQ mismatches, images missing alt/width/height, noindex pages in the sitemap, sitemap URLs without a file, og:url/canonical mismatches; robots.txt has a Sitemap line and no Disallow-all; sitemap.xml parses; canonicals clean and match sitemap URLs.
+- Fixed (build.py): /tie-break title -> 'Padel Tie Break Rules: Serving Order and Super Tie-Break' (56; OG image regenerated); /padel-rankings description 162 -> 155 ('places moved' -> 'moves', still computed from RK_DATE).
+- Remaining / acceptable: none.
+- Checked 390px render: /tie-break, /padel-rankings: no JS errors, no horizontal overflow. Re-audit: 0 issues.
+- IndexNow pending https://padelglassbox.com/tie-break https://padelglassbox.com/padel-rankings

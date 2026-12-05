@@ -2583,7 +2583,7 @@ tb_faq = [
     ("Does Premier Padel use a super tie-break?", "Not in normal matches. The Premier Padel rulebook says matches are best of three sets and all sets are decided by a tie-break, with Star Point at 40-40."),
     ("How do I know who serves at 4-3 in a tie-break?", "Count the points played (4 + 3 = 7), so the next point is point 8. Point 1 is player 1, points 2-3 player 2, 4-5 player 3, 6-7 player 4, so point 8 goes back to player 1, from the left. Or enter the score in the checker on this page."),
 ]
-page("tie-break.html", "Padel Tie Break Rules (2026): Serve Order, Change Ends, Super Tie-Break",
+page("tie-break.html", "Padel Tie Break Rules: Serving Order and Super Tie-Break",
      "Padel tie break rules in plain English: first to 7, 2 clear, who serves each point, changing ends every 6 points, super tie-break to 10 and a free tracker.", tb, tb_faq, "Tie-break rules")
 
 # ---------------- OUT-OF-COURT PLAY ----------------
@@ -3948,7 +3948,7 @@ rk_faq = [
     ("When is the first pro padel event of 2027?", "The Hexagon Cup Madrid, 21 to 24 January 2027 at the Caja Mágica, opens the 2027 Hexagon World Series. The Premier Padel 2027 calendar had not been published as of 28 November 2026."),
 ]
 page("padel-rankings.html", "Padel Ranking 2026: FIP World Ranking Top 20 Men and Women",
-     f"FIP padel world ranking ({RK_DATE}): men's and women's top 20 with points, places moved and gap to No.1, FIP ranking vs Race, points per event and a calculator.",
+     f"FIP padel world ranking ({RK_DATE}): men's and women's top 20 with points, moves and gap to No.1, FIP ranking vs Race, points per event and a calculator.",
      rk, rk_faq, "Padel rankings")
 
 # ---------------- PADEL RACKET MATERIALS + LABEL DECODER (25 Nov 2026, competitor watch item 5) ----------------
