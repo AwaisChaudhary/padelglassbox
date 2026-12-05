@@ -2075,6 +2075,37 @@
     });
     tbRender();
   }
+  /* ---------- tie-break: who serves at this score? ---------- */
+  var tbc = $("#tbc"), tbcOut = $("#tbc-out");
+  if (tbc && tbcOut) {
+    var tbcT = 7;
+    var tbcRun = function () {
+      var a = Math.max(0, Math.floor(+$("#tbc-a").value || 0)), b = Math.max(0, Math.floor(+$("#tbc-b").value || 0));
+      var hi = Math.max(a, b), lo = Math.min(a, b), n = a + b, h, p;
+      $$("#tbc-t button").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.dataset.v === tbcT)); });
+      if (hi > tbcT && hi - lo > 2) {
+        h = "Check the score"; p = "A " + (tbcT === 7 ? "set" : "match") + " tie-break can't reach " + a + "-" + b + ": it ends as soon as one pair has " + tbcT + " or more points and leads by 2.";
+      } else if (hi >= tbcT && hi - lo >= 2) {
+        h = "Tie-break over"; p = (a > b ? "The pair that served first" : "The other pair") + " won " + hi + "-" + lo + (tbcT === 7 ? ", so the set ends 7-6. The pair that did NOT serve first in the tie-break starts the next set." : " and wins the match.");
+      } else {
+        var srv = n === 0 ? 0 : ((n + 1) >> 1) % 4, right = n % 2 === 0;
+        var names = ["Player 1 (pair that served first)", "Player 2 (other pair)", "Player 3 (partner of player 1)", "Player 4 (partner of player 2)"];
+        h = "Player " + (srv + 1) + " serves";
+        p = names[srv] + " serves point " + (n + 1) + " from the " + (right ? "right" : "left") + " side.";
+        if (n > 0 && n % 6 === 0) p += " Change ends before this point: " + n + " points have been played.";
+        else p += " Next change of ends after point " + (Math.floor(n / 6) + 1) * 6 + ".";
+        var sa = a + 1 >= tbcT && a + 1 - b >= 2, sb = b + 1 >= tbcT && b + 1 - a >= 2;
+        var what = tbcT === 7 ? "Set point" : "Match point";
+        if (sa) p += " " + what + " for the pair that served first.";
+        else if (sb) p += " " + what + " for the other pair.";
+        if (a === b && a >= tbcT - 1) p += " Level: the next pair to lead by 2 wins.";
+      }
+      tbcOut.innerHTML = "<h2></h2><p></p>"; $("h2", tbcOut).textContent = h; $("p", tbcOut).textContent = p;
+    };
+    $$("#tbc-t button").forEach(function (x) { x.addEventListener("click", function () { tbcT = +x.dataset.v; tbcRun(); }); });
+    $("#tbc-a").addEventListener("input", tbcRun); $("#tbc-b").addEventListener("input", tbcRun);
+    tbcRun();
+  }
   /* ---------- padel injuries: body area picker ---------- */
   var inj = $("#inj");
   if (inj && window.INJ) {

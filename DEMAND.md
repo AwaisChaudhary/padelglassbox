@@ -1,6 +1,6 @@
 ## STRIKING DISTANCE (5 Dec 2026, GSC 28 days) - improve these BEFORE any new page
 Pages Google already ranks at positions ~20-60; pushing them to page 1 is the fastest traffic gain.
-1. /tie-break - "padel tie break rules" pos 31 (only query with a click), "padel tie break" pos 68
+1. /tie-break - "padel tie break rules" pos 31 (only query with a click), "padel tie break" pos 68 -> IMPROVED 5 Dec 2026 (score checker, events/third-set table, how-to-win tips, 3 FAQs, title/meta, 4 new links in)
 2. /padel-rankings - 254 impressions, pos 37; "fip ranking" pos 27, "padel ranking" 67, "padel world ranking" 60 -> make it the clearest current FIP/Premier Padel men's + women's top-20 with movement and how points work
 3. /padel-world-cup - pos 23.6
 4. /padel-for-seniors - pos 25.9

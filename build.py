@@ -177,6 +177,10 @@ def write_redirects(root):
 
 # Contextual "Related guides" links (29 Nov 2026 indexing-first pass: 2+ contextual links into weakly linked pages)
 RELATED = {
+    "padel-match-length.html": [("tie-break.html", "Tie-break or super tie-break?", "Which events play a tie-break in every set, and who serves each point: {a}.", "padel tie break rules")],  # 5 Dec striking distance
+    "first-padel-tournament.html": [("tie-break.html", "6-6 in your first event?", "Serve order, changing ends and the 10-point super tie-break: {a}.", "padel tie break rules and tracker")],  # 5 Dec striking distance
+    "padel-league.html": [("tie-break.html", "Using a super tie-break?", "How the 10-point match tie-break works and who serves: {a}.", "padel tie break rules")],  # 5 Dec striking distance
+    "padel-rules-quiz.html": [("tie-break.html", "Missed the tie-break question?", "Point-by-point serve order and a score checker: {a}.", "padel tie break rules")],  # 5 Dec striking distance
     "beginners.html": [("first-padel-tournament.html", "Ready for your first event?", "Which tournament to enter first, how LTA Padel grades work and a day planner: {a}.", "first padel tournament guide")],  # 5 Dec run 47
     "level-calculator.html": [("first-padel-tournament.html", "Picking a tournament category?", "Match your level to the right first event with the {a}.", "first tournament picker")],  # 5 Dec run 47
     "padel-tournament-bracket.html": [("first-padel-tournament.html", "Playing, not organising?", "Pick the right first event, plan your day and pack your bag: {a}.", "first padel tournament guide")],  # 5 Dec run 47
@@ -2450,6 +2454,9 @@ page("king-of-the-court.html", "King of the Court Padel Generator: Rounds, Court
 # 2.4 (20 s between points), 2.5 (90 s change of ends, no rest after game 1 or during a tie-break), 2.6 (120 s end of set),
 # 2.10 (20 s change of ends in a tie-break), 5.1 (change ends after odd games), 5.2 (tie-break: change ends every 6 points).
 # Cross-check: Bounce "Padel scoring" (Jul 2026), LTA Padel rules page (7 points, 2 clear).
+# 5 Dec 2026 striking-distance refresh: Premier Padel Rulebook 2026/2 s.11.9(A) (best of three, all sets decided by a tie-break, Star Point),
+# USPA Rules and Regulations (1 Jun 2026) 3.6.1-3.6.3 (Star Point; Div 1 main draws tie-break every set; others two sets + 10-point super tie-break, win by 2),
+# FFT formats A-F via Padel Magazine (15 Aug 2025).
 def _tb_row(n):
     srv = 0 if n == 0 else ((n + 1) // 2) % 4
     lab = ["Player 1 (team A)", "Player 2 (team B)", "Player 3 (team A)", "Player 4 (team B)"][srv]
@@ -2468,9 +2475,9 @@ TB_COURT = '''<svg viewBox="0 0 440 240" id="tb-court" role="img" aria-label="To
 <path id="tb-arrow" d="M60 170 L290 70" fill="none" stroke="#e8f84a" stroke-width="2.5" stroke-dasharray="6 6"/>
 <circle id="tb-srv" cx="60" cy="170" r="10" fill="#e8f84a" stroke="#0b1530" stroke-width="2"/>
 </svg>'''
-tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie-break rules, point by point.</h1>
+tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules, point by point.</h1>
 <p class="lead">Not sure who serves next in a tie-break, or when to change ends? Enter the four players, tap who wins each point, and the tracker shows the next server, the side to serve from and when to swap ends.</p>
-{quick("At 6-6 padel plays a tie-break: first to 7 points with a 2-point lead wins, and the set ends 7-6. The next server in the set's order serves point 1 from the right. After that each player serves two points in turn (first from the left, then the right), keeping the same order. Change ends after every 6 points. A match tie-break (super tie-break) at one set all is the same, but first to 10.")}</div></header>
+{quick("At 6-6 padel plays a tie-break: first to 7 points with a 2-point lead wins, and the set ends 7-6. The next server in the set's order serves point 1 from the right. After that each player serves two points in turn (first from the left, then the right), keeping the same order. Change ends after every 6 points. A match tie-break (super tie-break) at one set all is the same, but first to 10.", "5 December 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="score" id="tb">
 <div class="score-top"><div class="seg" id="tb-type" role="group" aria-label="Tie-break type"><button type="button" data-v="7" aria-pressed="true">Set tie-break (to 7)</button><button type="button" data-v="10" aria-pressed="false">Match tie-break (to 10)</button></div>
 <div class="btns" style="margin:0"><button class="btn sm" type="button" id="tb-undo">Undo</button><button class="btn sm" type="button" id="tb-reset">Start again</button></div></div>
@@ -2492,6 +2499,16 @@ tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie-break rules, point
 <p class="muted" style="margin-top:14px">Saved on this device, so you can close the page between points. Playing a full match? The <a href="{href("score.html")}">score keeper</a> counts points, games, sets and tie-breaks.</p>
 </div></section>
 {AD.format("tb-mid")}
+<section><div class="wrap"><div class="sh"><h2>Who serves at this tie-break score?</h2><p>Lost track in the middle of a tie-break? Enter the score and see who serves the next point, from which side, and whether you should change ends.</p></div>
+<div class="gen">
+<div class="gen-main"><div class="card" id="tbc">
+<div class="q"><h3>Type of tie-break</h3><div class="opts" id="tbc-t" role="group" aria-label="Type of tie-break"><button class="opt" type="button" data-v="7" aria-pressed="true">Set tie-break (to 7)</button><button class="opt" type="button" data-v="10" aria-pressed="false">Match tie-break (to 10)</button></div></div>
+<div class="gen-nums"><div class="q"><h3><label for="tbc-a">Points: pair that served first</label></h3><input class="search" id="tbc-a" type="number" min="0" max="40" value="0" inputmode="numeric"></div>
+<div class="q"><h3><label for="tbc-b">Points: the other pair</label></h3><input class="search" id="tbc-b" type="number" min="0" max="40" value="0" inputmode="numeric"></div></div>
+<p class="muted" style="margin:6px 0 0">"Served first" means the pair whose player served point 1 of the tie-break. Player 1 is that server, player 2 served point 2, player 3 is player 1's partner and player 4 is player 2's partner.</p>
+</div></div>
+<div class="gen-side"><div class="result" id="tbc-out" aria-live="polite"><h2>Player 1 serves</h2><p>Point 1, from the right side.</p></div></div>
+</div></div></section>
 <section><div class="wrap"><div class="sh"><h2>How does a padel tie-break work?</h2></div><div class="grid">
 <div class="card"><h3>When it starts</h3><p>When a set reaches 6-6. The tie-break is the last game of the set, and the pair that wins it wins the set 7-6.</p></div>
 <div class="card"><h3>How you count</h3><p>Forget 15, 30, 40. In a tie-break you count 0, 1, 2, 3 and so on. The first pair to 7 points wins, but you must be 2 points ahead, so 7-6 is not enough: play on to 8-6, 9-7 and so on.</p></div>
@@ -2521,6 +2538,25 @@ tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie-break rules, point
 <tr><td>In a tie-break, every 6 points</td><td>Change ends</td><td>20 seconds, play is continuous</td></tr>
 <tr><td>End of a set</td><td>Rest</td><td>Up to 120 seconds</td></tr>
 </tbody></table></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Is there a tie-break in the third set? It depends on the event</h2><p>The tie-break itself works the same everywhere. What changes is where it is used: in every set, or as a 10-point super tie-break instead of a third set.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Event</th><th scope="col">Sets</th><th scope="col">Third set</th><th scope="col">At 40-40</th></tr></thead><tbody>
+<tr><td>Premier Padel (pro tour)</td><td>Best of three, tie-break at 6-6 in every set</td><td>A full set with a tie-break</td><td>Star Point</td></tr>
+<tr><td>USPA (US), Division 1 main draws of 2000, 1000, 750 and 500 events</td><td>Best of three, tie-break to 7 at 6-6 in every set</td><td>A full set with a tie-break</td><td>Star Point</td></tr>
+<tr><td>USPA, other divisions, consolation draws, 250 and 100 events</td><td>Two sets with a tie-break at 6-6</td><td>Super tie-break to 10, win by 2</td><td>Star Point</td></tr>
+<tr><td>France (FFT), format A</td><td>Three sets, tie-break at 6-6</td><td>A full set with a tie-break</td><td>Advantage (A1) or deciding point (A2)</td></tr>
+<tr><td>France (FFT), format B</td><td>Two sets, tie-break at 6-6</td><td>Super tie-break to 10</td><td>Advantage (B1) or deciding point (B2)</td></tr>
+<tr><td>France (FFT), format C</td><td>Two short sets to 4 games, tie-break at 4-4</td><td>Super tie-break to 10</td><td>Advantage (C1) or deciding point (C2)</td></tr>
+<tr><td>Club matches and leagues</td><td colspan="3">The organiser decides. A super tie-break instead of a third set is common when court time is short. Agree it before the first serve.</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Sources: Premier Padel Rulebook 2026, section 11.9 ("all sets shall be decided by a Tie-Break"); USPA Rules and Regulations, 1 June 2026, rules 3.6.1 to 3.6.3; FFT formats as listed by Padel Magazine (August 2025). All USPA tie-breaks must be won by 2 points. Not sure how long each format takes? Try the <a href="{href("padel-match-length.html")}">match length calculator</a>.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How to win a padel tie-break</h2><p>Simple habits that help when every point counts. These are general tips, not rules.</p></div><div class="grid">
+<div class="card"><h3>Make first serves</h3><p>A missed first serve gives the receivers a softer second ball. In a tie-break, a safe first serve with good depth is worth more than a fast one that misses.</p></div>
+<div class="card"><h3>Win the net</h3><p>Most padel points are won by the pair at the net. After a good lob, move up together. Don't stay back hoping for a mistake.</p></div>
+<div class="card"><h3>Play the middle</h3><p>A ball down the middle makes both opponents hesitate and gives them no angle. When you are unsure, aim between them. <a href="{href("padel-communication.html")}">Who takes the middle ball?</a></p></div>
+<div class="card"><h3>Count out loud</h3><p>Say the score before every point. It stops arguments, reminds everyone when to change ends and keeps your mind on the next point, not the last one.</p></div>
+<div class="card"><h3>Use the change of ends</h3><p>At 6 and 12 points you swap ends. Use the few seconds to agree one simple plan with your partner, such as "lob their backhand" or "serve to the glass".</p></div>
+<div class="card"><h3>Reset after every point</h3><p>Turn away, breathe out, look at your strings. A short routine stops one bad point from becoming three. Build yours in the <a href="{href("padel-mental-game.html")}">pressure plan</a>.</p></div>
+</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Common tie-break mix-ups</h2></div><div class="grid">
 <div class="card"><h3>"First to 7 wins"</h3><p>Only with a 2-point lead. At 6-6 in the tie-break, keep going until one pair is 2 points clear.</p></div>
 <div class="card"><h3>"Golden point at 6-6 in the tie-break"</h3><p>Golden point and Star Point are for 40-40 in a normal game. A tie-break is counted in single points and needs 2 clear. <a href="{href("golden-point-star-point.html")}">How deuce formats work</a>.</p></div>
@@ -2531,6 +2567,9 @@ tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie-break rules, point
 <div class="card"><h3>Keep the whole score</h3><p>Points, games, sets and tie-breaks on one phone with the <a href="{href("score.html")}">score keeper</a>.</p></div>
 <div class="card"><h3>Serve it right</h3><p>Check feet, height and bounce with the <a href="{href("serve-rules.html")}">serve rules checker</a>.</p></div>
 <div class="card"><h3>All the rules</h3><p>Walls, net and scoring on a court you can tap: <a href="{href("rules.html")}">padel rules</a>.</p></div>
+<div class="card"><h3>Test yourself</h3><p>Tie-breaks, walls and serves in 15 questions: the <a href="{href("padel-rules-quiz.html")}">padel rules quiz</a>.</p></div>
+<div class="card"><h3>Playing an event?</h3><p>Formats, kit and a day planner in the <a href="{href("first-padel-tournament.html")}">first tournament guide</a>.</p></div>
+<div class="card"><h3>Deuce at 40-40</h3><p>Advantage, golden point or Star Point: <a href="{href("golden-point-star-point.html")}">how each works</a>.</p></div>
 </div></div></section>'''
 tb_faq = [
     ("How many points is a padel tie-break?", "A set tie-break is first to 7 points with a 2-point lead, so it can go past 7, for example 8-6 or 10-8. A match tie-break (super tie-break) is first to 10, also with a 2-point lead."),
@@ -2540,9 +2579,12 @@ tb_faq = [
     ("Who serves first in the set after a tie-break?", "The pair that did not serve first in the tie-break starts the next set."),
     ("Is there a golden point in a padel tie-break?", "No. Golden point and Star Point are ways to settle 40-40 in a normal game. In a tie-break you need to win by 2 points."),
     ("What is the score of a set won on a tie-break?", "7-6. The tie-break counts as the deciding game of the set."),
+    ("Is there a tie-break in the third set in padel?", "In most official events, yes. Premier Padel plays best of three and decides every set, including the third, with a tie-break at 6-6. Many club, league and lower-level events replace the third set with a 10-point super tie-break instead."),
+    ("Does Premier Padel use a super tie-break?", "Not in normal matches. The Premier Padel rulebook says matches are best of three sets and all sets are decided by a tie-break, with Star Point at 40-40."),
+    ("How do I know who serves at 4-3 in a tie-break?", "Count the points played (4 + 3 = 7), so the next point is point 8. Point 1 is player 1, points 2-3 player 2, 4-5 player 3, 6-7 player 4, so point 8 goes back to player 1, from the left. Or enter the score in the checker on this page."),
 ]
-page("tie-break.html", "Padel Tie-Break Rules: Who Serves and When to Change Ends",
-     "Padel tie-break rules made simple: first to 7, 2 clear, serve order and changing ends every 6 points. Free tracker for set and match tie-breaks.", tb, tb_faq, "Tie-break rules")
+page("tie-break.html", "Padel Tie Break Rules (2026): Serve Order, Change Ends, Super Tie-Break",
+     "Padel tie break rules in plain English: first to 7, 2 clear, who serves each point, changing ends every 6 points, super tie-break to 10 and a free tracker.", tb, tb_faq, "Tie-break rules")
 
 # ---------------- OUT-OF-COURT PLAY ----------------
 # Calls follow the FIP Rules of Padel PDF (in force 01.01.2026): rule 16, 12.3, 13.1(b)(d)(e)(g)(p), 14.1(a)(j), 7.1(f), 10.1, 11, plus the Court section
