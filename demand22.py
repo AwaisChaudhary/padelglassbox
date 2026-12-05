@@ -126,7 +126,7 @@ pf = f'''<header class="hero"><div class="wrap"><h1>Premier Padel Finals 2026 in
     ("Top eight pairs", "The top 16 men and top 16 women of the season qualify, which makes eight pairs in each draw. The last Major in Acapulco (23 to 29 November) is the final chance to earn a place. See the <a href='" + href("premier-padel-mexico-major.html") + "'>Mexico Major</a>."),
     ("The Race", "Only results from the 2026 calendar year count, and the Race closed after the Mexico Major. Coello and Tapia (18,820 points) and Triay and Brea (14,740) top it. Full list: <a href='#qualified'>who qualified</a>."),
     ("Defending champions", "FIP named Agustín Tapia as world number one and defending Finals champion. The 2024 titles went to Jon Sanz and Coki Nieto, and to Paula Josemaría and Ari Sánchez."),
-    ("Ranking points", "1,500 points to the winners, the most outside the four Majors. How the ranking works: <a href='" + href("padel-rankings.html") + "'>padel rankings explained</a>."),
+    ("Ranking points", "1,500 points to the winners, the most outside the four Majors. How the ranking works: <a href='" + href("padel-rankings.html") + "'>FIP world ranking top 20 and how points work</a>."),
 ])}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Tips for going to the Palau Sant Jordi</h2></div><div class="grid">{_cards([
     ("Book early for the weekend", "At the launch on 17 November the organisers said very few tickets were left for Saturday and Sunday."),

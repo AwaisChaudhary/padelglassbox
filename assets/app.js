@@ -2541,6 +2541,18 @@
 
   /* ---------- padel rankings points calculator ---------- */
   var rkb = $("#rk");
+  var rkq = document.getElementById("rk-q");
+  if (rkq) {
+    var rkn = function (t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+    rkq.addEventListener("input", function () {
+      var v = rkn(rkq.value.trim()), n = 0;
+      $$(".rk-t tbody tr").forEach(function (tr) {
+        var hit = !!v && rkn(tr.dataset.n).indexOf(v) > -1;
+        tr.classList.toggle("rk-hit", hit); if (hit) n++;
+      });
+      document.getElementById("rk-qn").textContent = v ? (n ? n + " found, highlighted below" : "Not in the top 20. Try another spelling.") : "";
+    });
+  }
   if (rkb && window.RK) {
     var rgr = $$("[data-rk]", rkb);
     var rst = store.get("pp-rk", { yr: "2026", cat: "p1", rd: "qf", list: [] });
@@ -2576,11 +2588,11 @@
       var n = rst.list.length;
       $("#rk-p").textContent = n ? "From " + Math.min(n, max) + " counted result" + (Math.min(n, max) === 1 ? "" : "s") + " using the " + rst.yr + " table (best " + max + " count)." : "Add a result to start, or try the example season.";
       var m = window.RK.men, w = window.RK.women, pm = place(tot, m), pw = place(tot, w);
-      $("#rk-spec").innerHTML = "<dt>Men's no. 1</dt><dd>" + fmt(m[0][2]) + "</dd><dt>Men's no. 10</dt><dd>" + fmt(m[9][2]) + "</dd><dt>Women's no. 1</dt><dd>" + fmt(w[0][2]) + "</dd><dt>Women's no. 10</dt><dd>" + fmt(w[9][2]) + "</dd>";
+      $("#rk-spec").innerHTML = "<dt>Men's no. 1</dt><dd>" + fmt(m[0][2]) + "</dd><dt>Men's no. 10</dt><dd>" + fmt(m[9][2]) + "</dd><dt>Men's no. 20</dt><dd>" + fmt(m[m.length - 1][2]) + "</dd><dt>Women's no. 1</dt><dd>" + fmt(w[0][2]) + "</dd><dt>Women's no. 10</dt><dd>" + fmt(w[9][2]) + "</dd><dt>Women's no. 20</dt><dd>" + fmt(w[w.length - 1][2]) + "</dd>";
       var say = function (p, rows, lab) {
         if (p === 0) return "level with or above the " + lab + " number 1s";
-        if (p > 0) return "around number " + rows[p][0] + " in the " + lab + " top 10 (ahead of " + rows[p][1] + ")";
-        return fmt(rows[9][2] - tot) + " short of the " + lab + " top 10";
+        if (p > 0) return "around number " + rows[p][0] + " in the " + lab + " top " + rows.length + " (ahead of " + rows[p][1] + ")";
+        return fmt(rows[rows.length - 1][2] - tot) + " short of the " + lab + " top " + rows.length;
       };
       $("#rk-v").textContent = n ? "Against the FIP ranking of " + window.RK.date + ", that total would be " + say(pm, m, "men's") + ", and " + say(pw, w, "women's") + ". Real totals also include Finals and FIP Tour points." : "";
       $("#rk-next").innerHTML = "Next: " + rl("level-calculator", "your own club level") + " · " + rl("ladder", "run a club ladder") + " · " + rl("bandeja-vs-vibora", "pro overheads");

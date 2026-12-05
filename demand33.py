@@ -160,8 +160,8 @@ bp = f'''<header class="hero"><div class="wrap"><h1>Best padel players of all ti
 <p class="muted" style="margin-top:12px">2013 to 2023: Padel Addict (31 May 2023, 10 players had been No.1). 2024 to 2026: FIP ranking and Red Bull. Bars show the years a player was No.1 at any time, not a full year at the top.</p></div></section>
 <section style="padding-top:0" id="right-now"><div class="wrap"><div class="sh"><h2>Who is the best padel player in the world right now?</h2></div>
 <div class="grid">{_cards([
-    ("Men", f'Arturo Coello (Spain) and Agustín Tapia (Argentina) share No.1 with 20,211 points in the FIP ranking of 23 Nov 2026. Full top 10: <a href="{href("padel-rankings.html")}">padel rankings</a>.'),
-    ("Women", "Gemma Triay (Spain) and Delfina Brea (Argentina) share No.1 with 15,831 points in the same ranking."),
+    ("Men", f'Arturo Coello (Spain) and Agustín Tapia (Argentina) share No.1 with 20,320 points in the FIP ranking of 30 Nov 2026. Full men&#39;s and women&#39;s top 20 with moves: <a href="{href("padel-rankings.html")}">FIP padel world ranking</a>.'),
+    ("Women", "Gemma Triay (Spain) and Delfina Brea (Argentina) share No.1 with 15,460 points in the same ranking."),
     ("Next big test", f'The Premier Padel Finals in Barcelona, 10-13 December 2026: <a href="{href("premier-padel-finals.html")}">who qualified and how it works</a>.'),
 ], pill="Now")}</div></div></section>
 <section style="padding-top:0" id="greatest"><div class="wrap"><div class="sh"><h2>Belasteguín, Lebrón or Coello: who is the GOAT?</h2></div>
