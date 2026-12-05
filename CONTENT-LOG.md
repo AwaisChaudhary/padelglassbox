@@ -581,3 +581,9 @@
 - CHANGED related links on /positioning, /padel-tactics, /padel-coach, /drills; Learn mega menu + footer link. JS in assets/app.js (#tk-court, IDs prefixed tk- to avoid the tie-break tool's tb- IDs), CSS .tk-*.
 - Checked: node --check OK; 1280px and 390px render of new/changed pages (+ /tie-break): no JS errors, no horizontal overflow; drag, arrow drawing, steps, play, undo, PNG download and share-link round trip tested.
 - IndexNow pending: https://padelglassbox.com/padel-tactics-board https://padelglassbox.com/positioning https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-coach https://padelglassbox.com/drills
+
+## 5 Dec 2026, run 47 (demand-first)
+- NEW https://padelglassbox.com/first-padel-tournament: first-event picker, tournament day planner, saved kit checklist, event types and LTA Padel grades table, how to enter an LTA event, day-of cards, first-timer rules, prep tips, 6 FAQs. Targets: 'first padel tournament', 'how to enter a padel tournament', 'LTA padel grade 5', 'padel tournament for beginners', 'what to bring to a padel tournament', 'how long does a padel tournament take'. Evidence: search 5 Dec 'padel open tournament how to enter first tournament beginner LTA padel' (LTA Padel x4 official pages + LTA portal PDF + GOS beginner playbook Jan 2026). Sources: LTA Padel 'How to start competing', 'Local, county, regional and national padel competitions', news 'What padel tournaments are coming up in 2026' (23 Feb 2026); FIP rules via /serve-rules, /golden-point-star-point, /score.
+- LINKS: related boxes on /beginners, /level-calculator, /padel-tournament-bracket, /padel-group-stage-generator, /padel-mental-game, /padel-nutrition; footer/all-guides entry.
+- Page cap: 3 of 3 new pages today.
+- IndexNow pending https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/beginners https://padelglassbox.com/level-calculator https://padelglassbox.com/padel-tournament-bracket

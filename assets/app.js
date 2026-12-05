@@ -5717,4 +5717,79 @@
     render();
   })();
 
+  /* ---------- first padel tournament: event picker + day planner ---------- */
+  var fpt = $("#fpt");
+  if (fpt) (function () {
+    var out = $("#fpt-out"), ans = store.get("pgb-fpt", {});
+    var groups = $$("[data-fpt]", fpt);
+    groups.forEach(function (g) {
+      var k = g.dataset.fpt;
+      if (ans[k]) $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === ans[k] ? "true" : "false"); });
+      choose(g, function (v) { ans[k] = v; store.set("pgb-fpt", ans); render(); });
+    });
+    function val(k) { var b = $("[data-fpt='" + k + "'] [aria-pressed='true']", fpt); return b ? b.dataset.v : ""; }
+    function render() {
+      var where = val("where"), time = val("time"), games = val("games"), partner = val("partner"), goal = val("goal");
+      var sc = (time === "mid" ? 1 : time === "long" ? 2 : 0) + (games === "1" ? 1 : games === "4" ? 2 : 0);
+      var uk = where === "uk", name, why, steps = [], ready;
+      if (sc <= 1) {
+        ready = 35; name = "A club Americano or social event";
+        why = "You are early in padel and have played few scored matches. An Americano gives you lots of short games against different people, with no knockout pressure, and you can usually enter on your own.";
+        steps.push("Ask your club when the next Americano or beginners' social is on, or run one with friends using the <a href=\"" + lk("americano") + "\">Americano generator</a>.");
+        steps.push("Play four or five full scored matches this month so the scoring feels normal.");
+      } else if (sc <= 3) {
+        ready = sc === 2 ? 60 : 75;
+        name = uk ? "A club tournament beginner category, or an LTA Padel Grade 5 Local Tour event" : "A club tournament in the beginner or lowest category";
+        why = "You know the game and have played some scored matches. A tournament with groups gives you at least two or three matches even if you lose the first." + (uk ? " Grade 5 is first come, first served and needs no ranking." : "");
+        steps.push(uk ? "Create a free LTA Advantage account, then search the LTA competitions site for padel Grade 5 events near you." : "Check your club's notice board, its booking app and your national federation's website for beginner events.");
+        steps.push("Check your level with the <a href=\"" + lk("level-calculator") + "\">level calculator</a> and choose the lower category if you are unsure.");
+      } else {
+        ready = 90;
+        name = uk ? "LTA Padel Grade 5 now, then Grade 4 County Tour" : "A club tournament intermediate category, or your federation's entry grade";
+        why = "You play often and have scored-match experience. Start one step lower than you think so your first day is about learning the routine, then move up." + (uk ? " Grade 4 entry is based on LTA Padel Rankings, so a few Grade 5 events first earns you a ranking." : "");
+        steps.push(uk ? "Enter a Grade 5 event early (places go first come, first served), then look at Grade 4 once you have points." : "Look for events listed on your federation's site, since these are the ones that usually count for rankings.");
+        steps.push("Plan sides and the middle ball with your partner on the <a href=\"" + lk("padel-tactics-board") + "\">tactics board</a>.");
+      }
+      if (partner === "no") { steps.push("No partner yet? Americanos let you enter alone, and many organisers pair up single players if you ask. Club group chats are the usual place to find one."); ready = Math.max(20, ready - 10); }
+      else if (partner === "maybe") steps.push("Ask your partner soon and play at least two matches together before the event.");
+      else steps.push("Play the event's format with your partner beforehand: same deuce rule, same number of sets.");
+      if (goal === "rank") steps.push(uk ? "Only LTA Padel events count toward the LTA Padel Rankings, so choose a graded event rather than a club social." : "Ask the organiser whether the event counts for a ranking before you enter.");
+      else if (goal === "fun") steps.push("Pick an event with a social part (food, prizes, mixed rounds) and enjoy it. Results come later.");
+      else steps.push("Use the <a href=\"" + lk("padel-match-tracker") + "\">match tracker</a> on the day to see which points you lose most.");
+      out.innerHTML = "<h2>Your first event</h2><p class=\"big\" style=\"font-size:1.25rem;font-weight:700;margin:.2em 0\">" + name + "</p>" +
+        "<div class=\"prog\" style=\"margin:10px 0 4px\"><i style=\"width:" + ready + "%\"></i></div><p class=\"muted\" style=\"margin:0 0 10px\">Readiness for a full pairs tournament: " + (ready >= 80 ? "ready" : ready >= 55 ? "nearly there" : "build up first") + "</p>" +
+        "<p>" + why + "</p><h3>Your next steps</h3><ol>" + steps.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>";
+    }
+    function lk(slug) { return location.protocol === "file:" ? slug + ".html" : "/" + slug; }
+    render();
+  })();
+
+  var fpd = $("#fpd");
+  if (fpd) (function () {
+    var out = $("#fpd-out"), ids = ["start", "n", "f", "gap", "travel"], saved = store.get("pgb-fpd", {});
+    ids.forEach(function (k) { var el = $("#fpd-" + k); if (saved[k]) el.value = saved[k]; el.addEventListener("change", run); el.addEventListener("input", run); });
+    function hm(m) { m = ((m % 1440) + 1440) % 1440; var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? "0" : "") + h + ":" + (mm < 10 ? "0" : "") + mm; }
+    function run() {
+      var v = {}; ids.forEach(function (k) { v[k] = $("#fpd-" + k).value; }); store.set("pgb-fpd", v);
+      var p = (v.start || "10:00").split(":"), s = (+p[0] || 0) * 60 + (+p[1] || 0), n = +v.n, f = +v.f, gap = +v.gap, tr = +v.travel;
+      var arrive = s - 40, leave = arrive - tr, meal = Math.min(leave - 15, s - 150), rows = [];
+      rows.push([hm(meal), "Eat a carb-based meal (porridge, toast, rice, pasta). About 2 to 3 hours before your first match."]);
+      rows.push([hm(leave), "Leave for the venue with your bag and water."]);
+      rows.push([hm(arrive), "Arrive and check in. Find your court and the order of play."]);
+      rows.push([hm(s - 25), "Body warm-up off court: 10 to 15 minutes of jogging, side steps and moving stretches."]);
+      var t = s, end = s;
+      for (var i = 1; i <= n; i++) {
+        var e2 = t + f; end = e2;
+        rows.push([hm(t) + " to " + hm(e2), "<strong>Match " + i + "</strong>" + (i === 1 ? ": agree the deuce rule and format first." : ".")]);
+        if (i < n) { rows.push([hm(e2 + 2), gap >= 60 ? "Report the score, drink, have a small snack and keep warm. Stretch lightly 10 minutes before the next match." : "Report the score, drink and have a small snack (banana or cereal bar)."]); t = e2 + gap; }
+      }
+      rows.push([hm(end + 5), "Report the final score, cool down for 5 to 10 minutes and eat carbs plus some protein."]);
+      var hrs = Math.round((end + 10 - arrive) / 30) / 2;
+      out.innerHTML = "<h2>Your day</h2><p>About <strong>" + hrs + " hours</strong> at the venue, " + n + " matches, finishing around <strong>" + hm(end) + "</strong> if you play every round.</p>" +
+        "<div style=\"overflow-x:auto\"><table class=\"mt mt-plain\"><tbody>" + rows.map(function (r) { return "<tr><td style=\"white-space:nowrap;font-weight:700\">" + r[0] + "</td><td>" + r[1] + "</td></tr>"; }).join("") + "</tbody></table></div>" +
+        "<p class=\"muted\" style=\"font-size:.88rem;margin-bottom:0\">Matches often start late when an earlier one runs long, so keep a snack and a warm layer ready.</p>";
+    }
+    run();
+  })();
+
 })();

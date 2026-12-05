@@ -101,3 +101,5 @@ page("padel-tactics-board.html", "Padel Tactics Board: Free Online Board to Draw
      "Free padel tactics board: drag players and the ball, draw runs and shots, add steps, animate the play and share it as a link or picture. No app needed.",
      tb, tb_faq, "Padel tactics board")
 DEMAND_PAGES += ["padel-tactics-board.html"]
+
+exec((ROOT / "demand41.py").read_text())
