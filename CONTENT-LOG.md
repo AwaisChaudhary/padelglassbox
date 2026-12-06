@@ -639,3 +639,9 @@
 - Sources: FIP "Rules of Padel" PDF (padelfip.com, in force 1 Jan 2026; rules 2.4, 4.1, 6.1-6.11, 7.1, 8.5, 9.1-9.2, 13.1); Padel Magazine "FIP 2026 regulations: the main changes" (26 Dec 2025); Bounce "Padel serve rules explained" (15 Jul 2026). Box sizes from our court and tennis court pages. Coaching advice in our own words.
 - Monday GSC refresh skipped: no Claude in Chrome in this cloud run.
 - IndexNow pending https://padelglassbox.com/how-to-serve-padel
+
+## 2026-12-07 AUDIT (daily technical SEO pass, 04:25 PKT; Monday weekly CWV check)
+- Found (seo_audit.py + extended checks, 135 files / 132 indexable, sitemap 132 URLs): 0 issues. No dup titles/descriptions, titles over 60, descriptions outside 120-160, pages under 3 internal links in, orphans, missing canonicals/H1/breadcrumbs, invalid JSON-LD, FAQ JSON-LD/visible FAQ mismatches, images missing alt/width/height, noindex pages in the sitemap, sitemap URLs without a file, og:url/canonical mismatches; robots.txt has a Sitemap line and no Disallow-all; sitemap.xml parses; canonicals clean and match sitemap URLs.
+- Fixed: no page changes needed.
+- Weekly 10 heaviest HTML incl. inline (KB): /padel-injuries 61, /padel-racket-database 57, /padel-rankings 53, /fix-my-padel 51, /padel-shoes 51, /padel-tactics 47, /racket-balance 45, /how-to-serve-padel 44, /padel-volley 43, /drills 41. None over 300 KB: no trim needed.
+- IndexNow pending: none (no page changed).
