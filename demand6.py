@@ -25,9 +25,10 @@ vo_types = [
     ("First volley", "The first ball after you serve and run in. Get the racket up early, play it deep, and only finish if the ball is really easy."),
     ("Low volley", "A ball below the net. Bend your knees, open the face a little and play it slow and deep. You cannot attack from below the net."),
 ]
-vo = f'''<header class="hero"><div class="wrap"><h1>How to volley in padel: technique, the right volley for each ball, and a fault finder.</h1>
-<p class="lead">Most points in padel are won at the net, and the volley is how you stay there. Learn the six basics, pick the right volley for the ball coming at you, then use the fault finder to fix the volley that keeps going wrong.</p>
-{quick("To volley in padel, keep the racket up and in front of you with a continental grip, turn your shoulders, and play a short, firm punch out in front of your body while stepping in with the opposite foot. Do not swing. Most volleys should go deep, past the service line, to keep your opponents back. Play a block on fast balls, a deep push on easy balls and a sliced volley on slow balls you can attack.", "2026-11-27")}</div></header>
+vo = f'''<header class="hero"><div class="wrap"><h1>Padel volley: how to volley, which volley to play, and how to fix it.</h1>
+<p class="lead">Most points in padel are won at the net, and the volley is how you stay there. Learn the six basics, pick the right volley for the ball coming at you, fix the volley that keeps going wrong, then count your deep volleys in practice.</p>
+<p class="muted" style="margin:10px 0 0"><a href="#vop">Volley picker</a> · <a href="#vo-fb">Forehand vs backhand</a> · <a href="#vo-map">Where to stand and aim</a> · <a href="#vo-tn">Padel vs tennis volley</a> · <a href="#vo-rules">Volley rules</a> · <a href="#vot">Practice counter</a></p>
+{quick("A padel volley is a shot you hit before the ball bounces, usually at the net. Keep the racket up and in front with a continental grip, turn your shoulders and play a short, firm punch in front of your body while stepping in with the opposite foot; do not swing. Send most volleys deep, past the service line and through the middle: a block on fast balls, a deep push on easy balls, a slice on slow balls you can attack.", "2026-12-06")}</div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="vop">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Which volley should I play?</h2><p class="muted" style="margin-top:0">Three questions about the ball coming at you.</p>
 {_bq2("vop", "spd", "How fast is the ball?", [("fast", "Fast"), ("med", "Medium"), ("slow", "Slow, floating")], "med")}
@@ -53,6 +54,89 @@ vo = f'''<header class="hero"><div class="wrap"><h1>How to volley in padel: tech
 </select></div></div></div>
 <aside class="gen-side"><div class="lb" aria-live="polite"><h2>Likely cause</h2><p id="vof-c" style="font-weight:700;color:var(--ball);margin:0 0 8px"></p><h2 style="margin-top:12px">Fix</h2><p id="vof-f" style="margin:0 0 10px"></p><p id="vof-d" class="wr-src" style="margin:0"></p></div></aside>
 </div></section>
+<section style="padding-top:0" id="vo-fb"><div class="wrap"><div class="sh"><h2>Forehand vs backhand volley in padel</h2><p class="muted">Same grip, same short punch. What changes is the turn and the step (for a right-hander; left-handers swap the feet).</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col"></th><th scope="col">Forehand volley</th><th scope="col">Backhand volley</th></tr></thead><tbody>
+<tr><td>Grip</td><td>Continental</td><td>Continental: do not change grip at the net</td></tr>
+<tr><td>Ready</td><td>Split step, racket head up, in front at about chest height</td><td>The same</td></tr>
+<tr><td>Turn</td><td>Turn the shoulders to the right; the racket hardly goes back</td><td>Turn the shoulders to the left and bring the racket back towards your left shoulder</td></tr>
+<tr><td>Step</td><td>Left foot forward, towards the ball</td><td>Right foot forward, a little across (diagonal)</td></tr>
+<tr><td>Contact</td><td>In front of the body, face a little open, short move from high to low</td><td>In front, in the middle of the racket, face a little open for a small slice</td></tr>
+<tr><td>Hands</td><td>One hand</td><td>Most players use one hand for reach and speed; ex-tennis players can use two</td></tr>
+<tr><td>Usual fault</td><td>Swinging or flicking the wrist</td><td>Racket head drops below the wrist, or the grip turns to a forehand grip</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">More on each side: <a href="{href("padel-forehand.html")}">padel forehand</a> and <a href="{href("padel-backhand.html")}">padel backhand</a>. A sore wrist after volleys usually means too much flick: see the <a href="{href("padel-wrist-pain.html")}">wrist pain checker</a>.</p></div></section>
+<section style="padding-top:0" id="vo-map"><div class="wrap"><div class="sh"><h2>Where to stand and where to aim: the volley map</h2><p class="muted">Top view of a 20 x 10 m court. You are at the bottom; your opponents are at the top.</p></div>
+<div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:22px;align-items:center" id="vo-map-card">
+<svg viewBox="0 0 220 420" role="img" aria-label="Padel court from above: the volley position is two to three metres from the net, and the main target is deep, past the opponents' service line, through the middle" style="width:100%;max-width:300px;height:auto;display:block;margin:0 auto">
+<rect x="20" y="20" width="180" height="380" rx="6" fill="#1f4fd1"/>
+<rect x="20" y="20" width="180" height="52" fill="#d4f53c" fill-opacity=".35"/>
+<rect x="95" y="20" width="30" height="190" fill="#ffffff" fill-opacity=".14"/>
+<g stroke="#fff" stroke-width="2" fill="none"><rect x="20" y="20" width="180" height="380" rx="6"/><line x1="20" y1="85" x2="200" y2="85"/><line x1="20" y1="335" x2="200" y2="335"/><line x1="110" y1="85" x2="110" y2="335"/></g>
+<line x1="12" y1="210" x2="208" y2="210" stroke="#d4f53c" stroke-width="4"/>
+<rect x="20" y="246" width="180" height="18" fill="#d4f53c" fill-opacity=".55"/>
+<circle cx="70" cy="255" r="8" fill="#0b1530" stroke="#fff" stroke-width="2"/><circle cx="150" cy="255" r="8" fill="#0b1530" stroke="#fff" stroke-width="2"/>
+<circle cx="32" cy="32" r="7" fill="none" stroke="#d4f53c" stroke-width="2" stroke-dasharray="3 2"/><circle cx="188" cy="32" r="7" fill="none" stroke="#d4f53c" stroke-width="2" stroke-dasharray="3 2"/>
+<g font-family="Onest, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle"><text x="110" y="50">1. Deep: past the service line</text><text x="110" y="150">2. Middle</text><text x="110" y="205">Net</text><text x="110" y="284">Your volley spot: 2 to 3 m</text><text x="110" y="378">Service line 6.95 m from net</text></g>
+</svg>
+<div><ol style="margin:0;padding-left:20px;line-height:1.6">
+<li><strong>Stand 2 to 3 metres from the net</strong>, racket up. Close enough to volley, far enough to go back for a lob.</li>
+<li><strong>Default target: deep.</strong> Past their service line (6.95 m from the net), so the ball reaches the back glass slowly and they cannot attack.</li>
+<li><strong>Down the middle</strong> when in doubt: the net is lowest there (88 cm, against 92 cm at the sides) and both players may go for it.</li>
+<li><strong>At the feet</strong> of a player who runs in, so they must hit up to you.</li>
+<li><strong>Corners (dashed)</strong> only to finish a slow, high ball.</li>
+</ol>
+<p class="muted" style="margin:12px 0 0">Avoid aiming at the lines: you gain little and miss more. Where your partner stands: <a href="{href("positioning.html")}">positioning court</a>.</p></div>
+</div></div></section>
+<section style="padding-top:0" id="vo-tn"><div class="wrap"><div class="sh"><h2>Is a padel volley different from a tennis volley?</h2><p class="muted">The basic shape is the same. The walls, the smaller court and the slower ball change what a good volley is.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col"></th><th scope="col">Padel volley</th><th scope="col">Tennis volley</th></tr></thead><tbody>
+<tr><td>Main goal</td><td>Control and placement: keep the other pair back and wait for an easy ball</td><td>Often to win the point outright with pace or angle</td></tr>
+<tr><td>Power</td><td>Low. A hard volley comes back to them off the back glass</td><td>Higher. A ball that passes the opponent is usually a winner</td></tr>
+<tr><td>Swing</td><td>Very short punch or block, little follow-through</td><td>Short punch, a little longer on high balls</td></tr>
+<tr><td>Best target</td><td>Deep and through the middle, or at the feet</td><td>Open court and angles</td></tr>
+<tr><td>Court</td><td>20 x 10 m, closed by glass and fence</td><td>23.77 x 10.97 m for doubles, open</td></tr>
+<tr><td>Net height</td><td>88 cm in the centre, 92 cm at the sides</td><td>0.914 m in the centre, 1.07 m at the posts</td></tr>
+<tr><td>Ball</td><td>Less pressure: lower, slower bounce</td><td>More pressure: higher, faster bounce</td></tr>
+<tr><td>Let it go?</td><td>A fast, dropping ball can be left to come off the back glass</td><td>No walls: volley it or it is gone</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">Coming from tennis? Your volley is a big strength, but take the power out. See <a href="{href("padel-racket-for-tennis-players.html")}">a padel racket for tennis players</a> and <a href="{href("padel-vs-tennis-vs-pickleball.html")}">padel vs tennis vs pickleball</a>.</p></div></section>
+<section style="padding-top:0" id="vo-rules"><div class="wrap"><div class="sh"><h2>Volley rules in padel</h2><p class="muted">The calls that come up most at the net, under the FIP rules in force from January 2026.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Situation</th><th scope="col">The call</th></tr></thead><tbody>
+<tr><td>Can you volley the serve?</td><td>No. The serve must bounce in your box first, or you lose the point</td></tr>
+<tr><td>Can you volley the ball before it crosses the net?</td><td>No. You lose the point</td></tr>
+<tr><td>Your racket goes over the net after you hit</td><td>Allowed, if you hit the ball on your side and touch nothing</td></tr>
+<tr><td>You or your racket touch the net during the rally</td><td>You lose the point</td></tr>
+<tr><td>Your volley hits their glass or fence before bouncing</td><td>You lose the point. It must bounce on their ground first</td></tr>
+<tr><td>Their volley hits you before it bounces</td><td>You lose the point, even if it was going out</td></tr>
+<tr><td>Their volley clips the net and drops over</td><td>In play (only a serve that clips the net is a let)</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">Every net call with a checker: <a href="{href("net-rules.html")}">padel net rules</a>. Walls and fences: <a href="{href("wall-rules.html")}">wall rules checker</a>.</p></div></section>
+<section style="padding-top:0"><div class="wrap gen" id="vot">
+<div class="gen-main"><div class="card"><h2 style="font-size:1.4rem">Volley practice counter</h2><p class="muted" style="margin-top:0">Have a partner feed you, or play volley-to-volley. Tap where each volley went. Aim for most of them to be deep.</p>
+<div class="seg" id="vot-side" role="group" aria-label="Which volley" style="background:var(--deep)"><button type="button" data-v="fh" aria-pressed="true">Forehand</button><button type="button" data-v="bh" aria-pressed="false">Backhand</button></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px">
+<button class="btn lime" type="button" data-vot="deep">Deep (past service line)</button>
+<button class="btn" type="button" data-vot="short">In, but short</button>
+<button class="btn ghost" type="button" data-vot="net">Into the net</button>
+<button class="btn ghost" type="button" data-vot="out">Out or onto the glass</button>
+</div>
+<p style="margin:14px 0 0"><button class="btn sm ghost" type="button" id="vot-undo">Undo last</button> <button class="btn sm ghost" type="button" id="vot-reset">Start a new session</button></p></div></div>
+<aside class="gen-side"><div class="lb" aria-live="polite"><h2>Your session</h2>
+<table><thead><tr><th scope="col" style="text-align:left"></th><th scope="col">Forehand</th><th scope="col">Backhand</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap;padding-right:10px">Volleys</td><td id="vot-fh-n">0</td><td id="vot-bh-n">0</td></tr>
+<tr><td style="white-space:nowrap;padding-right:10px">Deep</td><td id="vot-fh-d">-</td><td id="vot-bh-d">-</td></tr>
+<tr><td style="white-space:nowrap;padding-right:10px">In court</td><td id="vot-fh-i">-</td><td id="vot-bh-i">-</td></tr>
+</tbody></table>
+<p style="margin:12px 0 0">In-court streak: <strong id="vot-st">0</strong> (best <strong id="vot-best">0</strong>)</p>
+<p id="vot-v" style="margin:10px 0 0;font-weight:700;color:var(--ball)"></p><p id="vot-tip" class="wr-src" style="margin:6px 0 0"></p></div></aside>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Four volley drills to use with the counter</h2><p class="muted">The target scores are our own suggestion for club players.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Drill</th><th scope="col">How</th><th scope="col">Good score</th></tr></thead><tbody>
+<tr><td>Wall volleys (alone)</td><td>Stand 2 to 3 m from a wall and volley without a bounce, forehand then backhand. Count your best streak.</td><td>20 in a row</td></tr>
+<tr><td>Deep feed</td><td>Partner feeds from the back. Every volley must land past the service line. 20 forehands, then 20 backhands.</td><td>12 of 20 deep</td></tr>
+<tr><td>Volley to volley</td><td>Both players at the net, soft and low, down the middle. Keep the ball off the ground.</td><td>15-ball rally</td></tr>
+<tr><td>Run in</td><td>Start at the service line, split step as your partner hits, then move in for the first volley and play it deep.</td><td>7 of 10 in court</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">Build a full session with the <a href="{href("drills.html")}">drills planner</a>, or train alone with the <a href="{href("padel-solo-practice.html")}">solo practice timer</a>.</p></div></section>
 <section><div class="wrap"><div class="sh"><h2>Where should you aim your volleys?</h2></div><div class="grid">
 <div class="card"><h3>Deep, past the service line</h3><p>A deep volley keeps the other pair back, where they cannot attack you. This is the default for most volleys.</p></div>
 <div class="card"><h3>Down the middle</h3><p>The middle makes both opponents think about who takes it, and the net is lowest there. A slower ball down the middle dies near the back glass.</p></div>
@@ -60,7 +144,7 @@ vo = f'''<header class="hero"><div class="wrap"><h1>How to volley in padel: tech
 <div class="card"><h3>Into the corner, only to finish</h3><p>A firm volley into the back corner and the side glass (the double glass) can win the point, but only on an easy, high ball.</p></div>
 </div>
 <p class="muted" style="margin-top:14px">Volley drill, "push them back": one pair at the net, one at the back. The back pair starts each point. The net pair must land their volleys past the service line; after three good volleys, play the point out. Only the net pair can win the point; if the back pair wins it, they swap to the net. More drills in the <a href="{href("drills.html")}">drills planner</a>. Where to stand at the net: <a href="{href("positioning.html")}">positioning</a>. Hard balls at you at the net: <a href="{href("padel-defence.html")}">block volley and defence picker</a>. Answering lobs over your head: <a href="{href("padel-lob.html")}">padel lob guide</a> and <a href="{href("bandeja-vs-vibora.html")}">bandeja vs víbora</a>.</p>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: LTA Padel "Volley tips and techniques" (racket at contact height, short push, contact in front, step with the opposite foot, block / push / fizz volleys, slice, aim past the service line, the push-them-back drill); The Padel School "The Padel Volley" (continental grip, shoulder turn, block not swing, step-in foot, bend knees, not too close to the net), "Padel volleys: biggest mistakes" (open face, late preparation, low racket, over-aggression), "How to hit a great first volley" and "How to win at net using the setup volley". Advice in our own words; the pickers are our own summary of these sources.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov and 6 Dec 2026: Padel Browser "How to Hit a Volley in Padel" (2 Jun 2026: ready position, forehand and backhand volley, one or two hands, targets, mistakes, wall, deep-feed, volley-to-volley and run-in drills); The Padel School "Backhand Volley" (split step, racket to the back shoulder, diagonal step, slight slice); LTA "Padel vs tennis" and LTA Padel "Padel vs tennis" (control over power, short movements, court sizes, lower-pressure ball); FIP Rules of Padel 2026 and ITF Rules of Tennis (net heights, net and wall calls, as on our <a href="{href("net-rules.html")}">net rules</a> and <a href="{href("court-sizes-compared.html")}">court sizes</a> pages); LTA Padel "Volley tips and techniques" (racket at contact height, short push, contact in front, step with the opposite foot, block / push / fizz volleys, slice, aim past the service line, the push-them-back drill); The Padel School "The Padel Volley" (continental grip, shoulder turn, block not swing, step-in foot, bend knees, not too close to the net), "Padel volleys: biggest mistakes" (open face, late preparation, low racket, over-aggression), "How to hit a great first volley" and "How to win at net using the setup volley". Advice in our own words; the pickers are our own summary of these sources.</p></div></section>'''
 vo_faq = [
     ("How do you volley in padel?", "Racket up and in front, continental grip, turn your shoulders and play a short, firm punch out in front of your body while stepping in with the opposite foot. Do not swing."),
     ("What grip is best for padel volleys?", "The continental grip, the same one you serve with. It works for forehand and backhand volleys without changing grip at the net."),
@@ -68,9 +152,14 @@ vo_faq = [
     ("Why does my volley go up in padel?", "Usually the racket face is too open or you were late, so you met the ball behind you. Get the racket ready earlier, meet it in front and keep the face a little more closed."),
     ("How far from the net should I stand to volley?", "About two to three metres, not touching distance. Too close and any lob goes over you; a small step back gives you time, and you step forward into each volley."),
     ("Should I swing on a padel volley?", "No. A volley is a block or a short push. The power comes from your step and the ball's speed. A bigger swing only for a slow, high ball you can attack."),
+    ("What is a volley in padel?", "A volley is any shot you hit before the ball bounces on your side. Most volleys are played at the net, two to three metres from it, with a short punch rather than a swing."),
+    ("Can you volley the serve in padel?", "No. The serve must bounce in your service box before you hit it. If you volley the serve, you lose the point."),
+    ("Is a padel volley different from a tennis volley?", "The technique is similar, but a padel volley uses less power. A hard volley comes back to your opponents off the back glass, so padel players volley deep, through the middle or at the feet, and wait for an easy ball to finish."),
+    ("Should I volley one-handed or two-handed in padel?", "Most players volley one-handed on both sides because it gives more reach and is quicker. Players coming from tennis can use two hands on the backhand if it feels safer, but keep the continental grip."),
+    ("How can I practise volleys alone?", "Stand two to three metres from a wall and volley without letting the ball bounce, switching between forehand and backhand. Count your best streak and try to beat it each session."),
 ]
-page("padel-volley.html", "How to Volley in Padel: Technique, Picker and Fault Finder",
-     "How to volley in padel: six basics, the types of volley, where to aim, a picker for the right volley for each ball, and a fault finder for common errors.",
+page("padel-volley.html", "Padel Volley: How to Volley, Types, Rules + Drills",
+     "Padel volley guide: forehand and backhand volley technique, which volley to play, where to aim, volley rules, padel vs tennis volley and a practice counter.",
      vo, vo_faq, "Padel volley")
 
 # ---------- 2. RETURN OF SERVE ----------

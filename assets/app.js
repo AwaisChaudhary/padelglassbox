@@ -3681,6 +3681,52 @@
     vfr();
   }
 
+  /* ---------- volley practice counter (6 Dec 2026) ---------- */
+  var vot = $("#vot");
+  if (vot) {
+    var VK = "pgb-volley-counter";
+    var vs = store.get(VK, null);
+    if (!vs || !vs.log) vs = { log: [], best: 0 };
+    var vside = "fh";
+    var vsave = function () { store.set(VK, vs); };
+    var pct = function (a, b) { return b ? Math.round(a / b * 100) + "%" : "-"; };
+    var vdraw = function () {
+      var c = { fh: { n: 0, d: 0, i: 0 }, bh: { n: 0, d: 0, i: 0 } }, st = 0;
+      vs.log.forEach(function (r) {
+        var o = c[r.s]; o.n++;
+        if (r.r === "deep") o.d++;
+        if (r.r === "deep" || r.r === "short") { o.i++; st++; } else st = 0;
+        if (st > vs.best) vs.best = st;
+      });
+      ["fh", "bh"].forEach(function (k) {
+        $("#vot-" + k + "-n").textContent = c[k].n;
+        $("#vot-" + k + "-d").textContent = pct(c[k].d, c[k].n);
+        $("#vot-" + k + "-i").textContent = pct(c[k].i, c[k].n);
+      });
+      $("#vot-st").textContent = st; $("#vot-best").textContent = vs.best;
+      var n = c.fh.n + c.bh.n, d = c.fh.d + c.bh.d, ins = c.fh.i + c.bh.i;
+      var errs = vs.log.filter(function (r) { return r.r === "net"; }).length, outs = vs.log.filter(function (r) { return r.r === "out"; }).length;
+      var v, tip = "";
+      if (n < 10) { v = n ? "Keep going: " + (10 - n) + " more for a first verdict." : "Tap a button after each volley."; tip = "Start with 20 forehands, then 20 backhands."; }
+      else if (ins / n < 0.6) { v = "Control first: too many volleys are missed."; tip = errs >= outs ? "Most misses go into the net: aim higher over the net and only attack balls above it." : "Most misses go long: shorten the swing to a punch and stop the racket after contact."; }
+      else if (d / n < 0.4) { v = "Safe, but short: push them deeper."; tip = "Meet the ball further in front and step in, so the volley lands past the service line."; }
+      else if (d / n < 0.6) { v = "Good: most volleys are in, many deep."; tip = "Next goal: 6 of every 10 past the service line."; }
+      else { v = "Match-ready volleys: deep and in court."; tip = "Now add targets: the middle, and the feet of a player coming in."; }
+      if (n >= 10 && c.fh.n >= 5 && c.bh.n >= 5) {
+        var fd = c.fh.d / c.fh.n, bd = c.bh.d / c.bh.n;
+        if (Math.abs(fd - bd) >= 0.2) tip += " Your " + (fd < bd ? "forehand" : "backhand") + " is the weaker side: spend more time on it.";
+      }
+      $("#vot-v").textContent = v; $("#vot-tip").textContent = tip;
+    };
+    choose($("#vot-side"), function (v) { vside = v; });
+    $$("[data-vot]", vot).forEach(function (b) {
+      b.addEventListener("click", function () { vs.log.push({ s: vside, r: b.dataset.vot }); if (vs.log.length > 500) vs.log.shift(); vdraw(); vsave(); });
+    });
+    $("#vot-undo").addEventListener("click", function () { vs.log.pop(); vdraw(); vsave(); });
+    $("#vot-reset").addEventListener("click", function () { vs.log = []; vdraw(); vsave(); });
+    vdraw();
+  }
+
   /* ---------- return of serve picker ---------- */
   var rpb = $("#rtp");
   if (rpb) {
