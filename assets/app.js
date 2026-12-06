@@ -3470,7 +3470,7 @@
 
   /* ---------- padel vs squash habit fixer ---------- */
   var svb = $("#sv");
-  if (svb) {
+  if (svb && $("#sv-h") && $("[data-sv]", svb)) {
     var sl = function (f, t) { return '<a href="' + (location.protocol === "file:" ? f + ".html" : "/" + f) + '" style="color:#e8f84a">' + t + "</a>"; };
     var SV = {
       back: ["Let the glass do the work", "In padel the ball must land on their side before it touches their walls, and hitting hard into the back glass only sends it back to them. Aim deep and low at their feet, or lob over them.", sl("wall-rules", "wall rules") + " · " + sl("padel-tactics", "tactics trainer")],
@@ -3725,6 +3725,38 @@
     $("#vot-undo").addEventListener("click", function () { vs.log.pop(); vdraw(); vsave(); });
     $("#vot-reset").addEventListener("click", function () { vs.log = []; vdraw(); vsave(); });
     vdraw();
+  }
+
+  /* ---------- serve picker (7 Dec 2026) ---------- */
+  var spb = $("#svp");
+  if (spb) {
+    var spv = { n: "1", box: "r", hand: "rh", weak: "x", lvl: "i", pt: "n" };
+    var sprender = function () {
+      // backhand side of the receiver: right-hander receiving in the right box (from our view the box we serve into from the right) has the backhand towards the centre
+      var bhT = (spv.box === "r") === (spv.hand === "rh");
+      var safe = spv.n === "2" || spv.pt === "big";
+      var tgt, why;
+      if (spv.weak === "bh") { tgt = bhT ? "Down the T (centre line)" : "Wide, into the side glass"; why = "That is where this receiver's backhand is."; }
+      else if (spv.weak === "glass") { tgt = "Wide, into the side glass"; why = "Make them play the ball coming off the glass."; }
+      else if (spv.weak === "att") { tgt = "At the body (hip)"; why = "A serve into the body gives them no room to swing, so it is hard to attack."; }
+      else { tgt = safe ? "Wide, into the side glass" : "Wide into the glass, then mix in the T"; why = "The side glass works at every level, and changing targets stops the receiver settling."; }
+      if (safe && spv.weak === "bh" && bhT && spv.lvl === "b") { tgt = "Deep, towards the T"; why = "Aim at the backhand, but leave a margin from the centre line."; }
+      var type, pace;
+      if (spv.lvl === "b") { type = "Flat serve"; pace = safe ? "About half pace, deep in the box." : "About half to two thirds pace, deep."; }
+      else if (spv.lvl === "i") { type = safe ? "Your steadiest slice" : "Slice (backspin), so it stays low off the glass"; pace = safe ? "About half to two thirds pace. Depth first." : "About two thirds pace."; }
+      else { type = safe ? "Your most reliable slice" : (spv.weak === "glass" ? "Side-spin into the glass" : "Slice or side-spin"); pace = safe ? "About two thirds pace, no risk on the lines." : "Two thirds pace, change speed now and then."; }
+      var nxt = "Then follow the serve to your volley spot, about 2 to 2.5 m from the net.";
+      if (/T/.test(tgt)) nxt += " A serve down the middle often comes back as a lob: be ready to turn and play a bandeja.";
+      else if (/body/.test(tgt)) nxt += " Expect a weak, high block: step in and volley deep.";
+      else nxt += " Watch for a return down the line along the glass; your partner covers the middle.";
+      var p = safe ? "On " + (spv.n === "2" ? "a second serve" : "a big point") + ", a double fault gives the point away. Aim well inside the lines." : "First serve: you can take a little more risk, but aim to land 8 in 10.";
+      $("#svp-t").textContent = "Target: " + tgt + ". " + why;
+      $("#svp-k").textContent = "Serve: " + type + ". " + pace;
+      $("#svp-p").textContent = p;
+      $("#svp-f").textContent = nxt;
+    };
+    $$("[data-svp]", spb).forEach(function (g) { choose(g, function (v) { spv[g.dataset.svp] = v; sprender(); }); });
+    sprender();
   }
 
   /* ---------- return of serve picker ---------- */

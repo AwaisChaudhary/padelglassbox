@@ -54,10 +54,15 @@ def box_svg():
             '<rect x="164" y="24" width="52" height="46" rx="6" fill="#fff" opacity=".9"/><text x="190" y="51" text-anchor="middle" font-size="11" font-weight="700" fill="#0b1530">T</text>'
             '<text x="120" y="110" text-anchor="middle" font-size="10" fill="#cfe0ff">Aim for the back third of the box</text></svg>')
 
-sv = f'''<header class="hero"><div class="wrap"><h1>How to serve in padel: 6 steps and a serve practice tracker.</h1>
-<p class="lead">Learn a reliable padel serve step by step, choose where to aim, then log a practice basket to see your serve percentage and what to fix.</p>
-{quick("To serve in padel: stand sideways behind the service line with a continental grip, drop the ball just in front of your front foot, let it bounce once, and hit it at or below waist height with a short low-to-high swing. Aim deep into the diagonal service box: wide to the side glass, at the receiver's body, or down the T. Then move up to the net. You get two attempts, and placement matters more than power.", "2026-11-26")}
-<p class="muted" style="margin-top:8px;font-size:.9rem">Last updated 26 Nov 2026. Technique is general coaching advice in our own words. Rule details: <a href="{href("serve-rules.html")}">padel serve rules</a>.</p></div></header>
+def _svq(name, title, opts, on):
+    b = "".join(f'<button type="button" class="opt" data-v="{val}" aria-pressed="{"true" if val == on else "false"}">{e(lab)}</button>' for val, lab in opts)
+    return f'<div class="q"><h3>{e(title)}</h3><div class="opts" data-svp="{name}" role="group" aria-label="{e(title)}">{b}</div></div>'
+
+sv = f'''<header class="hero"><div class="wrap"><h1>Padel serve: how to serve, where to aim and the rules.</h1>
+<p class="lead">Everything about the padel serve in one place: a 6-step technique, a serve picker that tells you where to aim, the FIP rules for 2026 in plain English, and a tracker to measure your serve percentage.</p>
+{quick("The padel serve is an underarm shot: you bounce the ball behind the service line and hit it at or below waist height, diagonally into the opponent's service box. You get two attempts, and placement matters more than power. To serve well, stand sideways with a continental grip, drop the ball just in front of your front foot, swing short and low to high, aim deep (wide into the side glass, at the body or down the T), then move up to the net.", "2026-12-07")}
+<p class="muted" style="margin-top:8px;font-size:.9rem">Last updated 7 Dec 2026. Rules checked against the FIP Rules of Padel in force from 1 Jan 2026. Technique is general coaching advice in our own words.</p>
+</div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="sv">
 <div class="card">
 <h2 style="font-size:1.3rem;margin-bottom:4px">Serve practice tracker</h2>
@@ -89,6 +94,44 @@ sv = f'''<header class="hero"><div class="wrap"><h1>How to serve in padel: 6 ste
 <tr><td>Down the T</td><td>Lands near the centre line, often on the receiver's backhand. Narrows their angles.</td></tr>
 <tr><td>Mix them</td><td>Change target and speed so the receiver cannot settle.</td></tr>
 </tbody></table></div></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which padel serve should I hit? Serve picker</h2><p class="muted">Tell it the situation. It picks a target, a serve type, a pace and what to do next.</p></div></div>
+<div class="wrap quiz" id="svp">
+<div class="card">
+{_svq("n", "Which serve?", [("1", "First serve"), ("2", "Second serve")], "1")}
+{_svq("box", "Which box are you serving into?", [("r", "From the right (first point of the game)"), ("l", "From the left")], "r")}
+{_svq("hand", "The receiver is", [("rh", "Right-handed"), ("lh", "Left-handed")], "rh")}
+{_svq("weak", "What do you know about the receiver?", [("bh", "Weaker backhand"), ("glass", "Struggles off the side glass"), ("att", "Attacks easy balls"), ("x", "Not sure yet")], "x")}
+{_svq("lvl", "Your level", [("b", "Beginner"), ("i", "Improver"), ("a", "Advanced")], "i")}
+{_svq("pt", "The point", [("n", "Normal point"), ("big", "Big point (40-40, game or set point)")], "n")}
+</div>
+<aside class="result" id="svp-out" aria-live="polite"><h2 id="svp-h">Your serve</h2><p id="svp-t"></p><p id="svp-k"></p><p id="svp-p"></p><p id="svp-f" class="wr-src"></p></aside>
+</div></section>
+<section style="padding-top:0" id="sv-rules"><div class="wrap"><div class="sh"><h2>Padel serve rules (FIP 2026)</h2><p class="muted">The official rules in plain English. Want a ruling on one serve? Use the <a href="{href("serve-rules.html")}">serve rules checker</a>.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Rule</th><th scope="col">What it means</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Where to stand</td><td>Behind the service line, between the centre line and the side wall. Your feet must not touch the service line or the centre line.</td><td>6.1, 6.3</td></tr>
+<tr><td>Bounce first</td><td>Bounce the ball in your own half of the box. Since the 2026 wording, the ball must not cross the service line before you hit it.</td><td>6.2</td></tr>
+<tr><td>Height</td><td>Hit the ball at or below waist level, with at least one foot on the ground. No overhead or jump serves.</td><td>6.4</td></tr>
+<tr><td>Direction</td><td>Diagonally into the receiver's service box. The lines count as in.</td><td>6.5, 7.1</td></tr>
+<tr><td>Two serves</td><td>If the first serve is a fault you get a second. Two faults in a row lose the point. A missed swing is a fault.</td><td>7.1, 13.1</td></tr>
+<tr><td>Glass or fence</td><td>After bouncing in the box the serve may hit the glass and stays in play. If it touches the metal fence before the second bounce, it is a fault.</td><td>7.1</td></tr>
+<tr><td>Net serve</td><td>A serve that touches the net or posts and lands in the box (without then touching the fence) is replayed. On a first serve you replay the whole point with two serves; on a second serve you get one more second serve.</td><td>9.1, 9.2</td></tr>
+<tr><td>Receiver not ready</td><td>Wait until the receiver is ready. A serve to a receiver who was not ready is replayed, but a receiver who tries to return cannot claim this.</td><td>6.10, 6.11</td></tr>
+<tr><td>Serve hits the receiver</td><td>If the serve hits the receiver (or their racket) before it bounces, the server wins the point.</td><td>8.5</td></tr>
+<tr><td>Who serves first</td><td>A coin toss decides who serves first. At the start of each set, a pair chooses which partner serves first, and that order stays for the set.</td><td>4.1, 6.8</td></tr>
+<tr><td>Time</td><td>No more than 20 seconds between points.</td><td>2.4</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.92rem">Golden point and Star Point change who receives at 40-40, not how you serve: see <a href="{href("golden-point-star-point.html")}">golden point vs Star Point</a>. Local leagues and social games may play simpler rules.</p></div></section>
+<section style="padding-top:0" id="sv-tennis"><div class="wrap"><div class="sh"><h2>Padel serve vs tennis serve</h2><p class="muted">Coming from tennis? The serve is the biggest change.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col"></th><th scope="col">Padel serve</th><th scope="col">Tennis serve</th></tr></thead><tbody>
+<tr><td>Motion</td><td>Underarm or side-arm, ball at or below the waist</td><td>Overhead, from a high toss</td></tr>
+<tr><td>Bounce before hitting</td><td>Yes, always</td><td>No</td></tr>
+<tr><td>Attempts</td><td>Two</td><td>Two</td></tr>
+<tr><td>Service box</td><td>5 m wide, 6.95 m deep</td><td>4.115 m wide, 6.40 m deep</td></tr>
+<tr><td>After it lands</td><td>Can bounce off the glass and stay in play; fence is a fault</td><td>No walls</td></tr>
+<tr><td>Aces</td><td>Rare: the glass gives the receiver a second chance</td><td>Common at good level</td></tr>
+<tr><td>Main job</td><td>Start the point safely and take the net</td><td>Win the point or set up the next shot</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.92rem">Box sizes: our <a href="{href("court-dimensions.html")}">padel court dimensions</a> and <a href="{href("tennis-court-dimensions.html")}">tennis court dimensions</a>. Picking a first racket as a tennis player: <a href="{href("padel-racket-for-tennis-players.html")}">padel racket for tennis players</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What types of serve are there in padel?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Serve</th><th scope="col">What it does</th><th scope="col">Who should use it</th></tr></thead><tbody>
 <tr><td>Flat</td><td>Straight, medium pace, easy to repeat</td><td>Learn this first</td></tr>
@@ -116,18 +159,24 @@ sv = f'''<header class="hero"><div class="wrap"><h1>How to serve in padel: 6 ste
 <div class="card"><h3>Count your faults in matches</h3><p>Log serve errors with the rest of your game in the <a href="{href("padel-match-tracker.html")}">match tracker</a>.</p></div>
 </div></div></section>
 <section><div class="wrap"><div class="aff-box"><h3>Serve practice gear</h3><p>A basket of fresh balls makes serve practice quicker, and a control racket helps you place the ball.</p><ul class="aff-links"><li><a href="{go("padel-balls")}" {AFF_ATTR}>Padel balls</a></li><li><a href="{go("padel-round-rackets")}" {AFF_ATTR}>Round (control) rackets</a></li><li><a href="{go("padel-overgrips")}" {AFF_ATTR}>Overgrips</a></li></ul>{AFF_NOTE}</div>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 26 Nov 2026: LTA Padel "How to serve in padel: expert tips" (underarm, diagonal, bounce first; placement over power; serve deep; side glass works at all levels; serve-and-net-marker drill); Padel Browser "How to serve in padel" (continental grip, sideways stance, drop in front of the front foot, weight transfer, flat/slice/side-spin/body serves, T/wide/body targets, about two-thirds pace, 80% first-serve goal). Rule points match our <a href="{href("serve-rules.html")}">serve rules page</a> (FIP rules). The tracker, tips and wording are our own.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Rules checked 7 Dec 2026 against the FIP "Rules of Padel" (padelfip.com, in force from 1 Jan 2026: rules 2.4, 4.1, 6.1 to 6.11, 7.1, 8.5, 9.1, 9.2, 13.1); 2026 changes as reported by Padel Magazine ("FIP 2026 regulations: the main changes") and Bounce ("Padel serve rules explained"). Sources, checked 26 Nov 2026: LTA Padel "How to serve in padel: expert tips" (underarm, diagonal, bounce first; placement over power; serve deep; side glass works at all levels; serve-and-net-marker drill); Padel Browser "How to serve in padel" (continental grip, sideways stance, drop in front of the front foot, weight transfer, flat/slice/side-spin/body serves, T/wide/body targets, about two-thirds pace, 80% first-serve goal). Rule points match our <a href="{href("serve-rules.html")}">serve rules page</a> (FIP rules). The tracker, tips and wording are our own.</p></div></section>'''
 sv_faq = [
     ("How do you serve in padel?", "Stand behind the service line, drop the ball and let it bounce once, then hit it at or below waist height into the service box diagonally opposite. Use a short, low-to-high swing and move to the net after the serve."),
     ("Is the padel serve underarm?", "Yes. You must hit the ball at or below waist height, so the serve is underarm or side-arm. Overhead and jump serves are not allowed."),
     ("Where should I aim my padel serve?", "Deep in the box, at one of three targets: wide into the side glass, at the receiver's body, or down the T near the centre line. Mix targets and speed."),
-    ("How many serves do you get in padel?", "Two. If the first is a fault, you serve again. Two faults in a row lose the point. A serve that clips the net and lands in the box is a let and is replayed."),
+    ("How many serves do you get in padel?", "Two. If the first is a fault, you serve again. Two faults in a row lose the point. A serve that clips the net and lands in the box is replayed."),
+    ("Does a net serve count in padel?", "No, it is replayed. Under FIP rule 9, a serve that touches the net or posts and lands in the right box is a 'net' serve. On a first serve the whole point is replayed with two serves; on a second serve you get one more second serve. If it lands out, or lands in and then touches the metal fence, it is a fault."),
+    ("Who serves first in padel?", "A coin toss decides which pair serves first. At the start of each set, the serving pair chooses which partner serves first, and the order stays the same for the whole set. Each game starts with a serve from the right side."),
+    ("Can a padel serve hit the side glass?", "Yes. After the serve bounces in the box it may hit the side or back glass and stays in play, and serving wide into the side glass is one of the best targets. If it touches the metal fence before the second bounce, it is a fault."),
+    ("What counts as waist height on a padel serve?", "The FIP rule says the ball must be hit at or below waist level at the moment of contact, with at least one foot on the ground. The rulebook does not name an exact body point; the top of the hip bone is the usual guide. If in doubt, hit lower, around knee to thigh height."),
+    ("What is the difference between a padel serve and a tennis serve?", "The padel serve is underarm: you bounce the ball and hit it at or below the waist. The tennis serve is overhead from a toss. Both give you two attempts, but in padel the serve can come off the glass, so aces are rare and the serve is mainly a way to take the net."),
+    ("How long do you have to serve in padel?", "Under FIP rules there are at most 20 seconds between points, so the serve must be hit within that time. You must also wait until the receiver is ready."),
     ("Should I serve hard in padel?", "Usually not. Very few padel serves are unreturnable, so placement and getting to the net matter more than speed. Many players serve at about two thirds pace with slice."),
     ("What is a good first-serve percentage in padel?", "Aim to get at least 8 in 10 first serves in. Missing first serves gives away free pressure on your second serve."),
 ]
-page("how-to-serve-padel.html", "How to Serve in Padel: 6 Steps + Serve Practice Tracker | Padel Glass Box",
-     "How to serve in padel: stand sideways, bounce, hit below the waist with a low-to-high swing, aim deep and move to the net. Plus a free serve tracker.",
-     sv, sv_faq, "How to serve")
+page("how-to-serve-padel.html", "Padel Serve: How to Serve, Rules (2026) + Serve Picker",
+     "Padel serve guide: how to serve in 6 steps, where to aim, the FIP 2026 serve rules (height, net, glass, fence) and a free serve picker and tracker.",
+     sv, sv_faq, "Padel serve")
 
 # ---------- 2. PADEL TACTICS TRAINER ----------
 # Scenario: (title, situation, us positions, them positions, ball, arrow, options[(text, correct)], why)

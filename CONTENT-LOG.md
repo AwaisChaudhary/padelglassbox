@@ -628,3 +628,14 @@
 - Sources (read 6 Dec 2026): Padel Browser 'How to Hit a Volley in Padel' (2 Jun 2026); The Padel School 'Backhand Volley'; LTA 'Padel vs tennis' and LTA Padel 'Padel vs tennis'; FIP Rules of Padel 2026 and ITF Rules of Tennis (via our /net-rules, /wall-rules, /court-sizes-compared pages); earlier LTA Padel 'Volley tips and techniques' and The Padel School volley articles. Drill target scores flagged as our own suggestion.
 - No new page this run (striking distance first).
 - IndexNow pending https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-forehand https://padelglassbox.com/padel-backhand https://padelglassbox.com/positioning https://padelglassbox.com/net-rules https://padelglassbox.com/padel-defence https://padelglassbox.com/shots
+
+## 7 Dec 2026 - Striking distance: /how-to-serve-padel ("padel serve" pos ~56)
+- IMPROVED https://padelglassbox.com/how-to-serve-padel - targets "padel serve", "padel serve rules", "how to serve in padel", "padel serve vs tennis serve", "does a net serve count in padel", "who serves first in padel".
+- Title/meta/H1 now lead with "Padel serve"; quick answer defines it in the first 2 sentences.
+- New serve picker tool (target, serve type, pace, next move by serve number, box, receiver hand/weakness, level, big point).
+- New "Padel serve rules (FIP 2026)" table with rule numbers; new "Padel serve vs tennis serve" table; 6 new FAQs (12 in FAQPage JSON-LD).
+- Bug fix: the padel-vs-squash fixer also used #sv and threw on the serve page, which stopped the serve tracker and every script after it; now guarded.
+- Links in (RELATED): /serve-rules, /padel-return-of-serve, /beginners, /shots, /padel-racket-for-tennis-players.
+- Sources: FIP "Rules of Padel" PDF (padelfip.com, in force 1 Jan 2026; rules 2.4, 4.1, 6.1-6.11, 7.1, 8.5, 9.1-9.2, 13.1); Padel Magazine "FIP 2026 regulations: the main changes" (26 Dec 2025); Bounce "Padel serve rules explained" (15 Jul 2026). Box sizes from our court and tennis court pages. Coaching advice in our own words.
+- Monday GSC refresh skipped: no Claude in Chrome in this cloud run.
+- IndexNow pending https://padelglassbox.com/how-to-serve-padel
