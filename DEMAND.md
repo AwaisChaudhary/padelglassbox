@@ -2,7 +2,7 @@
 Pages Google already ranks at positions ~20-60; pushing them to page 1 is the fastest traffic gain.
 1. /tie-break - "padel tie break rules" pos 31 (only query with a click), "padel tie break" pos 68 -> IMPROVED 5 Dec 2026 (score checker, events/third-set table, how-to-win tips, 3 FAQs, title/meta, 4 new links in)
 2. /padel-rankings - 254 impressions, pos 37; "fip ranking" pos 27, "padel ranking" 67, "padel world ranking" 60 -> make it the clearest current FIP/Premier Padel men's + women's top-20 with movement and how points work -> IMPROVED 6 Dec 2026 (FIP 30 Nov top 20 men + women with moves since 23 Nov and gap to No.1, find-a-player search, "what changed" cards, FIP ranking vs Race table, 13 FAQs, title/meta "Padel Ranking 2026: FIP World Ranking Top 20", links in from /best-padel-players, /premier-padel-finals, /premier-padel-mexico-major + footer). Re-check women's 11-20 vs padelfip.com and refresh after Finals (13 Dec).
-3. /padel-world-cup - pos 23.6
+3. /padel-world-cup - pos 23.6 -> IMPROVED 6 Dec 2026 (quick answer now includes 2028 host + prize fund, 2026 format stage table (16+16 teams, groups, QF, classification), titles-by-country chart, 2021 row in past winners, "When is the next Padel World Cup?" H2 with 2026/2028 table, 4 new FAQs (10 total), title/meta "Padel World Cup 2026: Results, Winners and Next Edition", links in from /premier-padel-2027, /premier-padel-finals, /padel-trivia, /how-to-watch-premier-padel). Add 2028 dates when FIP publishes them.
 4. /padel-for-seniors - pos 25.9
 5. /shots, /padel-serve ("padel serve" 56), /padel-volley ("padel volley" 55) - pos 36-56
 6. /court-sizes-compared - pos 37.5

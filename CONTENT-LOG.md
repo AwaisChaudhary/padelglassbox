@@ -607,3 +607,10 @@
 - Remaining / acceptable: none.
 - Checked 390px render: /tie-break, /padel-rankings: no JS errors, no horizontal overflow. Re-audit: 0 issues.
 - IndexNow pending https://padelglassbox.com/tie-break https://padelglassbox.com/padel-rankings
+
+## 6 Dec 2026 (striking distance run): /padel-world-cup
+- IMPROVED https://padelglassbox.com/padel-world-cup (GSC avg pos 23.6; target 'padel world cup', 'padel world cup 2026', 'padel world cup winners', 'next padel world cup', 'padel world cup 2028'). New title 'Padel World Cup 2026: Results, Winners and Next Edition' + meta; quick answer adds Doha 2028 and EUR 1.35m prize fund; jump links; new H2 'How did the 2026 Padel World Cup work?' (stage table: 16 men's + 16 women's teams, 4 groups of 4, top two to QF, rest play for 9-16, dates, three-match ties, EUR 1.2m split equally); titles-by-country SVG chart (Argentina men 12, Spain women 10, Argentina women 8 flagged single-source, Spain men 5); 2021 Doha row in past winners; new H2 'When is the next Padel World Cup?' (2026/2028 table + 3 cards); 4 new FAQs (next edition, how often, how many teams, prize money).
+- Links in (Related guides): /premier-padel-2027, /premier-padel-finals, /padel-trivia, /how-to-watch-premier-padel (already linked from /padel-rankings, /is-padel-an-olympic-sport, /history-of-padel, /best-padel-players, footer).
+- Sources (read 6 Dec 2026): FIP 'The world's Padel elite in Doha from 2 to 7 November: 32 national teams' (23 Oct 2026); Qatar Tribune 'Doha to host 2026 and 2028 editions of FIP World Cup' (9 Jul 2026); padel.fyi 'Qatar locks down padel's World Cup through 2028' (8 Jul 2026); Wikipedia 'Padel World Championship' medal table (copy of 9 Nov 2026). padelfip.com roll of honour and the FIP July host release refused the fetch; full pre-2021 year-by-year list still left out (sources disagree).
+- No new page this run (striking distance first).
+- IndexNow pending https://padelglassbox.com/padel-world-cup https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/padel-trivia https://padelglassbox.com/how-to-watch-premier-padel

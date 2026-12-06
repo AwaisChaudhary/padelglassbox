@@ -26,9 +26,20 @@ def _tie_match(n):
 <label class="muted" style="font-size:.85rem">Set 3<input class="search" id="wt-{n}-3" inputmode="numeric" placeholder="" style="width:100%;margin:4px 0 0"></label>
 </div></div>'''
 
-wc = f'''<header class="hero"><div class="wrap"><h1>FIP Padel World Cup 2026: results, past winners and how a team tie works.</h1>
-<p class="lead">Spain won both titles at the 2026 World Cup in Doha. Here are the final scores pair by pair, the medal places, the title records, the last three editions and a tie scorer you can use for your own club team matches.</p>
-{quick("Spain won the men's and women's FIP Padel World Cup 2026 in Doha (2-7 November 2026). The men beat Argentina 2-1 and the women beat Argentina 2-0. It was Spain's 5th men's world title and the women's 7th in a row (10th in all). Argentina still has the most men's titles, with 12. Each tie is three pairs matches: the first team to win two takes the tie.", "2026-11-30")}</div></header>
+def _wc_bars():
+    rows = [("Argentina men", 12, False), ("Spain women", 10, True), ("Argentina women", 8, False), ("Spain men", 5, True)]
+    out = ""
+    for i, (n, v, y) in enumerate(rows):
+        yy = i * 30
+        out += f'<text x="0" y="{yy + 16}" font-size="12" fill="currentColor">{e(n)}</text>'
+        out += f'<rect x="130" y="{yy + 4}" width="{v * 30}" height="16" rx="8" fill="{"#d4f53c" if y else "#5b8cff"}"><title>{e(n)}: {v} titles</title></rect>'
+        out += f'<text x="{136 + v * 30}" y="{yy + 16}" font-size="12" fill="currentColor">{v}</text>'
+    return f'<svg viewBox="0 0 530 120" role="img" aria-label="World titles: Argentina men 12, Spain women 10, Argentina women 8, Spain men 5" style="width:100%;height:auto;max-width:640px;color:inherit">{out}</svg>'
+
+wc = f'''<header class="hero"><div class="wrap"><h1>Padel World Cup 2026: results, winners and the next edition.</h1>
+<p class="lead">Spain won both titles at the 2026 FIP Padel World Cup in Doha. Here are the final scores pair by pair, the medal places, how the 16-team event works, the title records, past winners, the 2028 edition and a tie scorer for your own club team matches.</p>
+{quick("Spain won the men's and women's FIP Padel World Cup 2026 in Doha (2-7 November 2026): the men beat Argentina 2-1 and the women beat Argentina 2-0. The next Padel World Cup is in Doha again in 2028, with a €1.35 million prize fund. Argentina has the most men's titles (12); Spain's women have won 10, the last 7 in a row.", "2026-12-06")}
+<p class="muted" style="margin-top:10px">Jump to: <a href="#results">2026 results</a> · <a href="#how-it-works">format</a> · <a href="#records">titles by country</a> · <a href="#past-winners">past winners</a> · <a href="#next">2028</a> · <a href="#tie-scorer">tie scorer</a></p></div></header>
 <section style="padding-top:10px" id="results"><div class="wrap"><div class="sh"><h2>Who won the Padel World Cup 2026?</h2><p class="muted">Finals on Saturday 7 November 2026 at the Khalifa International Tennis and Squash Complex, Doha, Qatar. The men's final went past midnight.</p></div>
 <h3>Men's final: Spain 2-1 Argentina</h3>
 <div class="tbl"><table><thead><tr><th>Match</th><th>Spain</th><th>Argentina</th><th>Score (Spain first)</th><th>Point to</th></tr></thead><tbody>{_wc_rows(_wc_m)}</tbody></table></div>
@@ -46,6 +57,17 @@ wc = f'''<header class="hero"><div class="wrap"><h1>FIP Padel World Cup 2026: re
 <tr><td>9th</td><td>France (beat Paraguay 2-0)</td><td>-</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Places 3 to 9 come from one source, The Peninsula (9 Nov 2026); we did not find a second report of them, and no source we read listed the women's places below 4th.</p></div></section>
+<section style="padding-top:0" id="how-it-works"><div class="wrap"><div class="sh"><h2>How did the 2026 Padel World Cup work?</h2><p class="muted">The FIP's own preview (23 Oct 2026) set out the format; Qatar Tribune and padel.fyi give the same team count and prize fund.</p></div>
+<div class="tbl"><table><thead><tr><th>Stage</th><th>What happened</th><th>Days (Nov 2026)</th></tr></thead><tbody>
+<tr><td>Teams</td><td>16 men's and 16 women's national teams: 32 in all, in two separate events</td><td>Opening and draw 1 Nov</td></tr>
+<tr><td>Groups</td><td>4 groups of 4 in each event. Each team plays the other three in its group</td><td>2-4 Nov</td></tr>
+<tr><td>Quarter-finals</td><td>Top two in each group go through. The rest play for places 9 to 16</td><td>From 5 Nov</td></tr>
+<tr><td>Semi-finals</td><td>Last four in each event</td><td>6 Nov</td></tr>
+<tr><td>Finals</td><td>Third-place ties and the two finals on the Central Court</td><td>7 Nov</td></tr>
+<tr><td>Each tie</td><td>Three pairs matches, best of three sets each; win two matches to win the tie</td><td>Every round</td></tr>
+<tr><td>Prize fund</td><td>€1.2 million, split equally between the men's and women's events</td><td>-</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Squad sizes and how each country qualified were not in the sources we read, so we leave them out.</p></div></section>
 {AD.format("wc-mid")}
 <section style="padding-top:0" id="tie-scorer"><div class="wrap"><div class="sh"><h2>Team tie scorer: who wins a three-match padel tie?</h2><p class="muted">The World Cup uses the same format as many club and inter-club team matches: three pairs play one match each, and the team that wins two matches wins the tie. Type set scores like 6-4 (your team first). Leave match 3 empty if it was not played.</p></div>
 <div class="quiz" id="wt"><div>
@@ -63,14 +85,28 @@ wc = f'''<header class="hero"><div class="wrap"><h1>FIP Padel World Cup 2026: re
     ("Men: Argentina, 12 titles", "Argentina has the most men's world titles: its 2024 win was its 12th (The Peninsula 2024, Qatar Tribune 2026, Wikipedia medal table)."),
     ("Men: Spain, 5 titles", "Spain's 2026 win was its 5th men's title (Kuwait Times, Qatar Tribune), after 1998, 2008, 2010 and 2021 (Qatar Tribune). It ended Argentina's run of two in a row."),
     ("Women: Spain, 10 titles", "Spain's women won their 10th world title and their 7th in a row in 2026 (News of Bahrain, Qatar Tribune, Kuwait Times)."),
-], pill="Record")}</div></div></section>
+], pill="Record")}</div>
+<div class="card" style="padding:18px;margin-top:14px"><h3 style="margin-bottom:10px">World titles by country</h3>{_wc_bars()}
+<p class="muted" style="margin:10px 0 0;font-size:.9rem">Yellow = includes the 2026 title. Argentina's 8 women's titles come from the Wikipedia medal table only (checked 6 Dec 2026); the other three counts are in 2+ reports named above.</p></div></div></section>
 <section style="padding-top:0" id="past-winners"><div class="wrap"><div class="sh"><h2>Padel World Cup winners: the last editions</h2></div>
 <div class="tbl"><table><thead><tr><th>Year</th><th>Host</th><th>Men's final</th><th>Women's final</th></tr></thead><tbody>
 <tr><td>2026</td><td>Doha, Qatar</td><td>Spain 2-1 Argentina</td><td>Spain 2-0 Argentina</td></tr>
 <tr><td>2024</td><td>Doha, Qatar</td><td>Argentina 2-1 Spain (deciding match: Augsburger / Libaak beat Yanguas / Navarro 3-6 7-5 7-6)</td><td>Spain 2-0 Argentina</td></tr>
 <tr><td>2022</td><td>Dubai, UAE</td><td>Argentina beat Spain</td><td>Spain (part of the 7-title run)</td></tr>
+<tr><td>2021</td><td>Doha, Qatar</td><td>Spain (its 4th men's title)</td><td>Spain (part of the 7-title run)</td></tr>
 </tbody></table></div>
-<p class="muted" style="margin-top:12px">2024: The Peninsula (3 Nov 2024), Gulf Times and FIP. 2022: Dubai Media Office and Gulf News. The first World Championships were played in 1992, a year after the FIP was founded (see our <a href="{href("history-of-padel.html")}">history of padel</a>). Argentina's men, led by Alejandro Lasaigues and Roby Gattiker, won the early 1990s editions (Wikipedia, Red Bull). Older full-year lists we found disagree with each other, so we do not print them.</p></div></section>
+<p class="muted" style="margin-top:12px">2021: Qatar Tribune (Nov 2026) lists Spain's men's titles as 1998, 2008, 2010, 2021 and 2026. 2024: The Peninsula (3 Nov 2024), Gulf Times and FIP. 2022: Dubai Media Office and Gulf News. The first World Championships were played in 1992, a year after the FIP was founded (see our <a href="{href("history-of-padel.html")}">history of padel</a>). Argentina's men, led by Alejandro Lasaigues and Roby Gattiker, won the early 1990s editions (Wikipedia, Red Bull). Older full-year lists we found disagree with each other, so we do not print them.</p></div></section>
+<section style="padding-top:0" id="next"><div class="wrap"><div class="sh"><h2>When is the next Padel World Cup?</h2><p class="muted">The World Cup is played every two years. The FIP and the Qatar Padel Federation confirmed in July 2026 that Doha hosts both the 2026 and 2028 editions.</p></div>
+<div class="tbl"><table><thead><tr><th>Edition</th><th>Host and venue</th><th>Prize fund</th><th>Status</th></tr></thead><tbody>
+<tr><td>2026</td><td>Doha, Khalifa International Tennis and Squash Complex</td><td>€1.2 million</td><td>Played 2-7 Nov: Spain won both</td></tr>
+<tr><td>2028</td><td>Doha, same venue</td><td>€1.35 million</td><td>Confirmed; dates not yet announced</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:14px">{_cards([
+    ("Every two years", "Qatar Tribune calls it the FIP's flagship biennial event; padel.fyi says the same."),
+    ("Equal pay", "Both the 2026 and 2028 prize funds are split equally between men and women (FIP, Qatar Tribune, padel.fyi)."),
+    ("Doha's fourth World Cup", "Doha also hosted in 2021, 2024 and 2026, so 2028 will be its fourth edition."),
+], pill="2028")}</div>
+<p class="muted" style="margin-top:12px">Sources read 6 Dec 2026: FIP "The world's Padel elite in Doha from 2 to 7 November" (23 Oct 2026), Qatar Tribune "Doha to host 2026 and 2028 editions of FIP World Cup" (9 Jul 2026), padel.fyi (8 Jul 2026). We will add the 2028 dates when the FIP publishes them.</p></div></section>
 <section style="padding-top:0" id="pairs"><div class="wrap"><div class="sh"><h2>What is the FIP World Cup Pairs?</h2></div>
 <p>A separate event for pairs, not national teams, first played in Kuwait City in 2025. Pairs can mix countries.</p>
 <div class="tbl"><table><thead><tr><th>2025</th><th>Winners</th><th>Final</th></tr></thead><tbody>
@@ -84,10 +120,10 @@ wc = f'''<header class="hero"><div class="wrap"><h1>FIP Padel World Cup 2026: re
     ("Three matches per tie", "Each tie is three pairs matches, best of three sets each. Win two and the tie is yours; the third match is then usually not played."),
     ("Places for everyone", "Teams that lose play classification matches, so every country finishes with a final place (Spain 1st down to the play-offs for 11th and 14th in 2026)."),
 ], pill="Format")}</div>
-<p class="muted" style="margin-top:12px">From the 2026 match reports. Squad sizes and the number of teams were not given in the reports we read, so we leave them out.</p></div></section>
+<p class="muted" style="margin-top:12px">From the FIP preview and the 2026 match reports. See the <a href="#how-it-works">stage-by-stage table</a> above.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">{_cards([
     ("The greatest players", f'Belasteguín, Lebrón, Navarro, Triay and the world No.1 timeline: <a href="{href("best-padel-players.html")}">best padel players of all time</a>.'),
-    ("World rankings now", f'Men\'s and women\'s top 10 and how ranking points work: <a href="{href("padel-rankings.html")}">padel rankings</a>.'),
+    ("World rankings now", f'Men\'s and women\'s top 20 and how ranking points work: <a href="{href("padel-rankings.html")}">padel rankings</a>.'),
     ("Padel at the big games", f'Asian Games 2026 results and the Olympic bid: <a href="{href("is-padel-an-olympic-sport.html")}">is padel an Olympic sport?</a>'),
 ], pill="Next")}</div></div></section>'''
 wc_faq = [
@@ -96,10 +132,14 @@ wc_faq = [
     ("Who won the men's padel world title in 2024?", "Argentina, beating Spain 2-1 in Doha. Augsburger and Libaak won the deciding match 7-6 in the third set."),
     ("Which country has won the most padel World Cups?", "Argentina, with 12 men's titles. Spain's women have won 10 titles, including the last 7 in a row, and Spain's men have won 5."),
     ("How many matches are in a padel World Cup tie?", "Three pairs matches. The first team to win two matches wins the tie, so the third match is often not played."),
+    ("When is the next Padel World Cup?", "In 2028, in Doha, Qatar, at the Khalifa International Tennis and Squash Complex. The FIP confirmed it in July 2026; dates are not announced yet. The prize fund rises to €1.35 million."),
+    ("How often is the Padel World Cup held?", "Every two years. Recent editions were 2021 (Doha), 2022 (Dubai), 2024 (Doha) and 2026 (Doha)."),
+    ("How many teams play in the Padel World Cup?", "In 2026, 16 men's and 16 women's national teams: four groups of four in each event, then quarter-finals for the top two of each group."),
+    ("How much prize money is there at the Padel World Cup?", "€1.2 million in 2026 and €1.35 million in 2028, split equally between the men's and women's events."),
     ("What is the difference between the World Cup and the World Cup Pairs?", "The World Cup is for national teams. The World Cup Pairs, first played in Kuwait in 2025, is for pairs, who can come from different countries."),
 ]
-page("padel-world-cup.html", "Padel World Cup 2026 Results, Past Winners + Tie Scorer",
-     "FIP Padel World Cup 2026 results: Spain won both finals in Doha. Scores match by match, placings, title records, past winners and a free team tie scorer.",
+page("padel-world-cup.html", "Padel World Cup 2026: Results, Winners and Next Edition",
+     "Padel World Cup 2026 results: Spain won both finals in Doha. Scores, placings, format, titles by country, past winners, the 2028 World Cup and a tie scorer.",
      wc, wc_faq, "Padel World Cup 2026")
 DEMAND_PAGES += ["padel-world-cup.html"]
 
