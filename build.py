@@ -263,6 +263,15 @@ RELATED = {
     "pickleball-score.html": [("pickleball-serve-rules.html", "Who serves next?", "Serve order and the serve itself: {a}.", "pickleball serve rules"),
                               ("best-pickleball-paddles.html", "Need a paddle?", "Find your specs in a minute: {a}.", "pickleball paddle finder")],
 }
+# 6 Dec 2026 striking distance: /padel-for-seniors (pos ~26) links in with query wording
+for _f, _row in [
+    ("beginners.html", ("padel-for-seniors.html", "Starting at 50, 60 or 70?", "A gentle first month, kit for older players and senior events: {a}.", "padel for seniors and over 50s")),
+    ("padel-lessons.html", ("padel-for-seniors.html", "Lessons for older beginners", "What to ask the club and how to build up safely: {a}.", "padel for over 50s")),
+    ("padel-vs-tennis-vs-pickleball.html", ("padel-for-seniors.html", "Choosing as an older player?", "Padel, tennis and pickleball compared for over 50s: {a}.", "padel for seniors")),
+    ("padel-racket-weight.html", ("padel-for-seniors.html", "Racket for an older player", "Light, round and soft is the usual start: {a}.", "padel for seniors guide")),
+    ("padel-knee-pain.html", ("padel-for-seniors.html", "Playing in your 50s and beyond", "A first-month plan with rest days and strength work: {a}.", "padel for over 50s")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""

@@ -10,9 +10,10 @@ sn_age = [("50", "50 to 59"), ("60", "60 to 69"), ("70", "70 or older")]
 sn_act = [("low", "Mostly inactive"), ("some", "Some activity (walks, gardening)"), ("fit", "Active (sport or gym weekly)")]
 sn_goal = [("social", "Fun and friends"), ("fit", "Get fitter"), ("comp", "Play competitions")]
 sn_joints = ["Knees", "Back", "Elbow or shoulder", "Balance or past falls", "A heart or lung condition"]
-sn = f'''<header class="hero"><div class="wrap"><h1>Padel for over 50s: how to start safely and keep playing</h1>
+sn = f'''<header class="hero"><div class="wrap"><h1>Padel for seniors and over 50s: how to start safely and keep playing</h1>
+<p class="muted" style="margin:-4px 0 10px"><a href="#first-month">First-month plan</a> · <a href="#compare">Padel vs tennis vs pickleball</a> · <a href="#kit">Racket and shoes</a> · <a href="#events">Senior events</a></p>
 <p class="lead">Padel is one of the easiest racket sports to start later in life. Answer four questions and get a starting plan: how often and how long to play, which format to try first, what racket and shoes to look for, and how padel fits the weekly activity advice for your age.</p>
-{quick("Yes, padel suits most people over 50, 60 and 70. It is played in doubles on a small court, the walls keep the ball in play, and placement matters more than power, so you don't need to be very fit to enjoy it. Start with a beginner lesson or a club intro session, play 1 to 2 times a week for 60 minutes, warm up every time, wear padel shoes and use a light, round racket with a soft feel. In the UK, age-group competitions run from 35+ up to 80+.", "2026-11-29")}</div></header>
+{quick("Yes, padel is one of the best racket sports for seniors and most people over 50, 60 and 70. It is played in doubles on a small court, the walls keep the ball in play, and placement matters more than power, so you don't need to be very fit to enjoy it. Start with a beginner lesson or a club intro session, play 1 to 2 times a week for 60 minutes, warm up every time, wear padel shoes and use a light, round racket with a soft feel. In the UK, age-group competitions run from 35+ up to 80+, and the FIP Senior World Cup has 40+ to 60+ categories.", "2026-12-06")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="sr">
 <div>
 {_bq2("sr", "age", "How old are you?", sn_age, "60")}
@@ -32,7 +33,17 @@ sn = f'''<header class="hero"><div class="wrap"><h1>Padel for over 50s: how to s
     ("Very sociable", "Four players, short breaks and club social sessions. LTA Padel points to it as a good way to meet people and feel less alone."),
     ("All year round", "Most UK courts are covered, so rain doesn't stop you. Cold or hot days: see <a href='" + href("padel-weather.html") + "'>padel weather</a>."),
     ("Good for health", "Regular padel counts as moderate to vigorous activity. Read the research on <a href='" + href("padel-benefits.html") + "'>padel benefits</a>."),
-])}</div></div></section>
+])}</div>
+<div class="card" style="margin-top:14px"><h3>What older beginners say</h3><p>A 2026 study in the journal <em>Sociología del Deporte</em> interviewed new padel players aged 52 to 65 (average age 60) in Montgat, near Barcelona. They chose padel because it is easy to learn, playful and needs no advanced technique. They reported better physical and emotional health, more friends and a feeling of belonging to a club community. It is a small, qualitative study, so read it as players' experience, not proof of health effects.</p></div>
+</div></section>
+<section style="padding-top:0" id="first-month"><div class="wrap"><div class="sh"><h2>A gentle first month of padel for over 50s</h2><p class="muted">A simple build-up for a healthy beginner. Move to the next row only if you feel fine the day after playing.</p></div>
+<div class="tbl"><table><thead><tr><th>Week</th><th>On court</th><th>Off court</th><th>Goal</th></tr></thead><tbody>
+<tr><td>1</td><td>1 beginner lesson or club intro, about 60 minutes</td><td>2 brisk walks</td><td>Learn the grip, the underarm serve and the score</td></tr>
+<tr><td>2</td><td>1 session of 60 minutes with players of your level</td><td>1 short leg and balance session (10 to 15 min)</td><td>Long rallies, let the ball come off the back glass</td></tr>
+<tr><td>3</td><td>1 to 2 sessions of 60 minutes, a rest day between</td><td>1 to 2 strength and balance sessions</td><td>Play your first social games</td></tr>
+<tr><td>4</td><td>2 sessions of 60 to 90 minutes, a rest day between</td><td>2 strength and balance sessions</td><td>Try a social Americano or a mix-in</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Why this shape: the WHO advises adults to get 150 to 300 minutes of moderate activity a week plus muscle strengthening on 2 or more days, and adults 65 and over to add balance and strength activity on 3 or more days. Two 60-minute games plus short strength sessions fits that well. Warm up with the <a href="{href("warm-up.html")}">warm-up timer</a> and build a short routine with the <a href="{href("padel-workout.html")}">workout builder</a>. Stop and get help for chest pain, unusual breathlessness or dizziness.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do I start playing padel at 50, 60 or 70?</h2></div><div class="grid">{_cards([
     ("Book a beginner lesson", "Many clubs run intro sessions and sessions for older age groups. Clubs usually lend you a racket and balls. Find options in <a href='" + href("padel-lessons.html") + "'>padel lessons</a>."),
     ("Ask to be matched", "Ask club staff to pair you with players of a similar age and level. Booking apps also let you filter by level: see <a href='" + href("padel-booking-apps.html") + "'>padel booking apps</a>."),
@@ -41,7 +52,18 @@ sn = f'''<header class="hero"><div class="wrap"><h1>Padel for over 50s: how to s
     ("Build up slowly", "Add one session at a time. If something aches the next day, keep the load the same for a week. Sore knees? Try the <a href='" + href("padel-knee-pain.html") + "'>knee pain checker</a>."),
     ("Know your level", "After a few weeks, find your level with the <a href='" + href("level-calculator.html") + "'>level calculator</a> so matches stay close and fun."),
 ])}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What padel racket and shoes are best for older players?</h2></div>
+<section style="padding-top:0" id="compare"><div class="wrap"><div class="sh"><h2>Padel, tennis or pickleball: which is best for seniors?</h2><p class="muted">All three suit older players. The right one depends on how much you want to run and whether you like the walls.</p></div>
+<div class="tbl"><table><thead><tr><th></th><th>Padel</th><th>Tennis (doubles)</th><th>Pickleball (doubles)</th></tr></thead><tbody>
+<tr><td>Court size</td><td>20 x 10 m</td><td>23.77 x 10.97 m</td><td>13.41 x 6.10 m</td></tr>
+<tr><td>Space per player</td><td>About 50 m²</td><td>About 65 m²</td><td>About 20 m²</td></tr>
+<tr><td>Serve</td><td>Underarm, ball hit at or below the waist</td><td>Usually overarm</td><td>Underarm</td></tr>
+<tr><td>Walls</td><td>Yes: the ball can be played off the glass</td><td>No</td><td>No</td></tr>
+<tr><td>Ball</td><td>Pressurised, a little slower than tennis</td><td>Pressurised, fastest of the three</td><td>Light plastic with holes, slowest</td></tr>
+<tr><td>Learning curve</td><td>Rallies in the first session</td><td>Slowest: serve and long rallies take time</td><td>Rallies in the first session</td></tr>
+<tr><td>Usually best for</td><td>Social doubles with more rally time thanks to the walls</td><td>Former tennis players who still enjoy running</td><td>The least running, very small court</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Space per player is the court area divided by four players. Full detail: <a href="{href("padel-vs-tennis-vs-pickleball.html")}">padel vs tennis vs pickleball</a> and <a href="{href("court-sizes-compared.html")}">court sizes compared</a>.</p></div></section>
+<section style="padding-top:0" id="kit"><div class="wrap"><div class="sh"><h2>What padel racket and shoes are best for older players?</h2></div>
 <div class="tbl"><table><thead><tr><th>Choice</th><th>Usually best for older beginners</th><th>Why</th></tr></thead><tbody>
 <tr><td>Shape</td><td>Round</td><td>Biggest sweet spot, most control, easiest on the arm</td></tr>
 <tr><td>Weight</td><td>Light: about 340 to 360 g</td><td>Less strain on the elbow and shoulder; easier to react at the net</td></tr>
@@ -50,9 +72,9 @@ sn = f'''<header class="hero"><div class="wrap"><h1>Padel for over 50s: how to s
 <tr><td>Shoes</td><td>Padel shoes with a herringbone or mixed sole</td><td>Grip on sandy turf; running shoes slip and twist</td></tr>
 <tr><td>Balls</td><td>A fresh tube for matches</td><td>Old balls bounce low, so you bend more</td></tr>
 </tbody></table></div>
-<p class="muted" style="margin-top:12px">Work out your exact weight with the <a href="{href("padel-racket-weight.html")}">racket weight calculator</a>, or compare shapes on <a href="{href("padel-racket-shapes.html")}">racket shapes</a>. Arm already sore? Read <a href="{href("padel-elbow.html")}">padel elbow</a>.</p></div></section>
+<p class="muted" style="margin-top:12px">Work out your exact weight with the <a href="{href("padel-racket-weight.html")}">racket weight calculator</a>, or compare shapes on <a href="{href("padel-racket-shapes.html")}">racket shapes</a>. Arm already sore? Read <a href="{href("padel-elbow.html")}">padel elbow</a>. Ready for your first event? See <a href="{href("first-padel-tournament.html")}">your first padel tournament</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="aff-box"><h3>Gentle kit for a good start</h3><p>Look for a round racket around 340 to 360 g with a soft core, and padel shoes with a grippy sole. Check each racket's weight, balance and core on the product page.</p><ul class="aff-links"><li><a href="{go("padel-round-rackets")}" {AFF_ATTR}>Round rackets</a></li><li><a href="{go("padel-shoes")}" {AFF_ATTR}>Padel shoes</a></li><li><a href="{go("padel-balls")}" {AFF_ATTR}>Padel balls</a></li><li><a href="{go("padel-overgrips")}" {AFF_ATTR}>Overgrips</a></li></ul>{AFF_NOTE}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Are there padel competitions for over 50s?</h2><p class="muted">Yes. In the UK there is a full senior pathway, from first events to international championships.</p></div>
+<section style="padding-top:0" id="events"><div class="wrap"><div class="sh"><h2>Are there padel competitions for over 50s?</h2><p class="muted">Yes. In the UK there is a full senior pathway, from first events to international championships.</p></div>
 <div class="tbl"><table><thead><tr><th>Competition</th><th>Age groups</th><th>Notes</th></tr></thead><tbody>
 <tr><td>LTA age-group events</td><td>35+ up to 80+</td><td>Men and women, all year. Graded 5 (new to competition) to 1 (advanced)</td></tr>
 <tr><td>LTA senior rankings</td><td>40+, 50+, 60+</td><td>Men's and women's rankings</td></tr>
@@ -62,13 +84,21 @@ sn = f'''<header class="hero"><div class="wrap"><h1>Padel for over 50s: how to s
 <tr><td>UK Padel Four Nations</td><td>40+, 50+, 60+</td><td>England, Scotland, Wales and Ireland teams</td></tr>
 <tr><td>FIP European and World senior championships</td><td>Age groups by FIP</td><td>Every two years</td></tr>
 </tbody></table></div>
-<p class="muted" style="margin-top:12px">New to competing? Start with a social <a href="{href("americano.html")}">Americano</a> or a club <a href="{href("padel-league.html")}">league</a> first.</p></div></section>
+<h3 style="margin-top:22px">Is there a padel world championship for seniors?</h3>
+<p>Yes: the FIP Senior World Cup, a national-team event for older players. Each country sends men's and women's teams with one pair per age group.</p>
+<div class="tbl"><table><thead><tr><th>Edition</th><th>Host</th><th>Age groups</th><th>Size</th></tr></thead><tbody>
+<tr><td>1st, 2018</td><td>Estepona, Spain</td><td>-</td><td>-</td></tr>
+<tr><td>2nd, 2022</td><td>Las Vegas, USA</td><td>-</td><td>16 teams</td></tr>
+<tr><td>3rd, 2024</td><td>La Nucía, Spain</td><td>+35, +40, +45, +50, +55</td><td>24 teams, 600+ players, 31 countries</td></tr>
+<tr><td>4th, 14 to 19 Sep 2026</td><td>Buenos Aires, Argentina</td><td>40+, 45+, 50+, 55+, 60+</td><td>32 teams</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">The older FIP rules listed 60+ only as a possible unofficial draw; in 2026 it became one of the five age groups and +35 was dropped. Argentina came in as men's champion and Spain as women's champion. Follow the pro game on the <a href="{href("padel-rankings.html")}">padel ranking</a> and the national-team <a href="{href("padel-world-cup.html")}">Padel World Cup</a>. New to competing? Start with a social <a href="{href("americano.html")}">Americano</a> or a club <a href="{href("padel-league.html")}">league</a> first.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Get stronger off court</h3><p>Two short strength sessions a week protect knees and back: <a href="{href("padel-workout.html")}">padel workout builder</a>.</p></div>
 <div class="card"><h3>Avoid common injuries</h3><p>Calves, knees, elbows and backs: <a href="{href("padel-injuries.html")}">padel injuries and prevention</a>.</p></div>
 <div class="card"><h3>Fuel and drink well</h3><p>What to eat and drink on match day: <a href="{href("padel-nutrition.html")}">padel nutrition planner</a>.</p></div>
 </div>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 29 Nov 2026: LTA Padel "Padel for older people: from beginner to competition" (29 Apr 2026: low impact, short learning curve, doubles, sociable; intro and older age-group sessions; ask staff to match you; age-group events 35+ to 80+, grades 5 to 1, senior rankings 40+/50+/60+, National Championships 50+ and 60+ first held Dec 2025 in Bristol, County Championships 40+/50+/60+ incl. mixed, Legends Padel 60+, Four Nations 40+/50+/60+, FIP senior championships every two years); Age UK "What is padel and why are so many over 60s hooked on it?" (reviewed Jan 2026: placement over power, covered courts, equipment lent by clubs, take lessons, stretch before and after); WHO guidelines on physical activity (2020: 150 to 300 minutes moderate or 75 to 150 minutes vigorous a week, muscle strengthening on 2+ days, and for 65+ balance and strength activities on 3+ days); NHS "Physical activity guidelines for older adults" (strength, balance and flexibility on at least 2 days a week). Racket advice matches our <a href="{href("padel-elbow.html")}">arm-friendly racket guide</a>. The planner and wording are our own.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 29 Nov and 6 Dec 2026: FIP "Argentina to host the first FIP Senior World Cup" (16 Apr 2026: 4th edition, Buenos Aires 14 to 19 Sep 2026, 32 teams, age groups 40+ to 60+, earlier editions Estepona 2018, Las Vegas 2022 with 16 teams, La Nucía 2024 with 24); FIP "Six hundred players at the FIP Seniors World Padel Championships in La Nucía" (14 Apr 2024: 600+ players, 31 countries, +35 to +55); FIP Seniors World Championships regulation (Rev.4: +35 to +55, 60+ only unofficial); Tahull Fort, "Padel as a social phenomenon among players aged over 50" (Sociología del Deporte, 2026); court sizes from the FIP, ITF and USA Pickleball rules (see our court pages); LTA Padel "Padel for older people: from beginner to competition" (29 Apr 2026: low impact, short learning curve, doubles, sociable; intro and older age-group sessions; ask staff to match you; age-group events 35+ to 80+, grades 5 to 1, senior rankings 40+/50+/60+, National Championships 50+ and 60+ first held Dec 2025 in Bristol, County Championships 40+/50+/60+ incl. mixed, Legends Padel 60+, Four Nations 40+/50+/60+, FIP senior championships every two years); Age UK "What is padel and why are so many over 60s hooked on it?" (reviewed Jan 2026: placement over power, covered courts, equipment lent by clubs, take lessons, stretch before and after); WHO guidelines on physical activity (2020: 150 to 300 minutes moderate or 75 to 150 minutes vigorous a week, muscle strengthening on 2+ days, and for 65+ balance and strength activities on 3+ days); NHS "Physical activity guidelines for older adults" (strength, balance and flexibility on at least 2 days a week). Racket advice matches our <a href="{href("padel-elbow.html")}">arm-friendly racket guide</a>. The planner and wording are our own.</p></div></section>'''
 sn_faq = [
     ("Is padel good for over 50s?", "Yes, for most people. It is doubles on a small court, the walls keep the ball in play and placement matters more than power. It is sociable and counts as moderate to vigorous activity. Start slowly and warm up every time."),
     ("Can you start padel at 60 or 70?", "Yes. Many clubs run beginner intro sessions and sessions for older age groups. If you have a heart, lung or joint condition, or haven't exercised for a long time, ask your GP first."),
@@ -76,10 +106,14 @@ sn_faq = [
     ("What racket should an older beginner use?", "A light round racket of about 340 to 360 g with a low balance, a soft EVA or foam core and a fibreglass face. It is forgiving and easier on the elbow and shoulder."),
     ("How often should over 50s play padel?", "Start with 1 to 2 sessions of about 60 minutes a week, with a day of rest between. Add more slowly if you feel fine the next day, and add strength and balance work on other days."),
     ("Are there padel competitions for over 50s?", "Yes. In the UK, LTA age-group events run from 35+ to 80+, with senior rankings for 40+, 50+ and 60+, a National Championships with 50+ and 60+ draws, and County Championships with mixed draws."),
+    ("What age is senior padel?", "It depends on the event. FIP senior world events in 2026 use 40+, 45+, 50+, 55+ and 60+ age groups. In the UK, LTA age-group events start at 35+ and go up to 80+, with senior rankings for 40+, 50+ and 60+. For social play there is no age limit."),
+    ("Is padel or pickleball better for seniors?", "Both suit older players. Pickleball has the smallest court and least running. Padel has a slightly bigger court, but the walls keep the ball in play, so rallies last longer and it is very sociable. Try both and pick the one you enjoy."),
+    ("Is there a padel world championship for seniors?", "Yes. The FIP Senior World Cup is a national-team event. The 2026 edition was in Buenos Aires from 14 to 19 September with 32 teams and age groups from 40+ to 60+."),
+    ("How should a senior start padel in the first month?", "Week 1: one lesson or intro session. Week 2: one 60-minute game plus a short leg and balance session. Weeks 3 to 4: build to two 60 to 90 minute sessions with a rest day between, plus two short strength sessions."),
     ("Is padel bad for your knees when you're older?", "Not by itself, but quick stops and lunges load the knees. Build up slowly, strengthen your legs, wear padel shoes and use the knee pain checker if you get pain."),
 ]
-page("padel-for-seniors.html", "Padel for Over 50s and Seniors: How to Start + Planner",
-     "Padel for over 50s, 60s and 70s: is it safe, how to start, best racket and shoes, senior events (35+ to 80+) and a free starter planner for your age.",
+page("padel-for-seniors.html", "Padel for Seniors and Over 50s: Start Safely + Planner",
+     "Padel for seniors and over 50s, 60s and 70s: is it safe, a first-month plan, padel vs pickleball, best racket, senior events and a free starter planner.",
      sn, sn_faq, "Padel for over 50s")
 DEMAND_PAGES += ["padel-for-seniors.html"]
 
