@@ -5913,4 +5913,44 @@
     run();
   })();
 
+  /* ---------- shot picker (shots page, 7 Dec 2026) ---------- */
+  var spk = $("#spk");
+  if (spk) (function () {
+    var out = $("#spk-out"), cfg = store.get("pgb-spk", { pos: "net", ball: "lobshort", opp: "back" });
+    $$("[data-spk]", spk).forEach(function (g) {
+      var k = g.dataset.spk;
+      $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === cfg[k] ? "true" : "false"); });
+      choose(g, function (v) { cfg[k] = v; store.set("pgb-spk", cfg); run(); });
+    });
+    function lk(slug) { return location.protocol === "file:" ? slug + ".html" : "/" + slug; }
+    // [shot, how, aim, backup, guide slug, guide name]
+    function pick(pos, ball, opp) {
+      if (ball === "lobshort") {
+        if (opp === "back") return ["Smash (or x3 / x4 if you can)", "A short, slow lob with both opponents back is the ball to attack. Only go for the x3 or x4 if the lob is really short and you are on balance.", "Flat and deep through the middle, or hard at an angle so it bounces out over the side fence.", "A firm bandeja to a back corner if the lob is not quite short enough.", "padel-smash", "how to smash, x3 and x4"];
+        return ["Bandeja", "The lob is in your zone but not easy to kill. Turn side-on, hit with slice and keep your team at the net.", "Deep to the back glass, often to the corner or the middle.", "A víbora if you are strong and the ball is at shoulder height.", "bandeja-vs-vibora", "bandeja vs víbora"];
+      }
+      if (ball === "lobdeep") {
+        if (pos === "net") return ["Let it go and run back", "A deep lob over your head is hard to hit well. Turn, run back beside the side glass and let the ball come off the back glass.", "Then lob it back high and deep to take the net again.", "If it is only just behind you, a gancho or safe bandeja to the middle.", "padel-back-glass", "playing off the back glass"];
+        return ["Let it off the glass, then lob", "Wait for the rebound off the back glass, stay low and play it when it comes out.", "High and deep, close to the back glass.", "A contrapared into your own glass if it has got behind you.", "padel-back-glass", "playing off the back glass"];
+      }
+      if (ball === "low") {
+        if (pos === "net") return ["Soft volley, deep", "Bend your knees, open the racket face a little and lift the ball softly. Don't try to win from below the net.", "Deep and down the middle, so they can't attack.", "A short block back to their feet if they rush in.", "padel-volley", "how to volley"];
+        if (opp === "net") return ["Chiquita", "Play a soft ball that dips at the net players' feet so they must volley up, then move forward.", "Their feet, often down the middle.", "A lob if they stand very close to the net.", "padel-chiquita", "the chiquita"];
+        return ["Deep groundstroke", "With both opponents back, keep it simple: a steady ball deep, then think about taking the net.", "Deep to the corners or the middle.", "A drop shot (dejada) if they stand far back near their glass.", "padel-forehand", "how to hit a forehand"];
+      }
+      if (ball === "mid") {
+        if (pos === "net") return [opp === "back" ? "Drop shot or angled volley" : "Block volley", opp === "back" ? "Both opponents are back, so a soft dejada or an angled volley can win the point." : "Short punch, racket in front, no backswing.", opp === "back" ? "Just over the net, or a sharp angle to the side glass." : "The middle or the feet of the closest player.", "A deep volley to the middle if you are not sure.", "padel-volley", "how to volley"];
+        return ["Volley and move in", "A ball you can take before the bounce at the back is a chance to step forward.", "Low and deep, then follow it to the net.", "Let it bounce and come off the glass if it is too fast.", "padel-volley", "how to volley"];
+      }
+      if (ball === "glasshigh") return ["Bajada", "The ball bounced high off your back glass. Meet it on the way down with a controlled overhead swing instead of just lobbing.", opp === "net" ? "Low at the net players' feet or into the corners." : "Deep and low, then move forward.", "A deep lob if you are late or off balance.", "padel-back-glass", "the bajada and back glass"];
+      if (ball === "glasslow") return [opp === "net" ? "Lob" : "Groundstroke", "Let the ball come out of the glass, stay low and step with it.", opp === "net" ? "High and deep over the net players." : "Deep, or a chiquita if they come in.", "A chiquita to their feet if they are very close to the net.", "padel-lob", "how to hit a lob"];
+      return ["Contrapared", "The ball has passed you and is close to your glass. Hit it up into your own back or side glass so it travels back over the net.", "High enough to clear the net; aim for depth, not pace.", "If there is room, step aside and let it come off the glass first, then lob.", "padel-back-glass", "playing off the back glass"];
+    }
+    function run() {
+      var r = pick(cfg.pos, cfg.ball, cfg.opp);
+      out.innerHTML = '<span class="pill b">Best shot</span><h2 style="margin-top:10px">' + r[0] + '</h2><p>' + r[1] + '</p><p><strong>Aim:</strong> ' + r[2] + '</p><p><strong>Safer backup:</strong> ' + r[3] + '</p><p class="muted" style="color:#9fb0e0">Learn it step by step: <a href="' + lk(r[4]) + '">' + r[5] + '</a>.</p>';
+    }
+    run();
+  })();
+
 })();

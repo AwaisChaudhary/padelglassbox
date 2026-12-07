@@ -282,6 +282,15 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 7 Dec 2026 striking distance: /shots ("padel shots" pos ~36-56) links in with query wording
+for _f, _row in [
+    ("glossary.html", ("shots.html", "See the shots in action", "Every padel shot type with its Spanish name and ball path: {a}.", "padel shots explained")),
+    ("bandeja-vs-vibora.html", ("shots.html", "The other padel shots", "Lob, chiquita, contrapared, bajada and a shot picker: {a}.", "all padel shots")),
+    ("padel-lob.html", ("shots.html", "Which shot after the lob?", "Pick the right padel shot for each situation: {a}.", "padel shot picker")),
+    ("padel-chiquita.html", ("shots.html", "Every padel shot type", "15 shots with names, levels and ball paths: {a}.", "types of padel shots")),
+    ("padel-back-glass.html", ("shots.html", "Shots off the glass and beyond", "Contrapared, bajada and every other padel shot: {a}.", "padel shots")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 7 Dec 2026 striking distance: /how-to-serve-padel (pos ~56 for "padel serve") links in with query wording
 for _f, _row in [
     ("serve-rules.html", ("how-to-serve-padel.html", "Legal, now make it good", "Technique, where to aim and a serve picker: {a}.", "padel serve guide")),
@@ -652,13 +661,51 @@ for s in D["shots"]:
     pth = PATHS[s["path"]]
     shot_cards += f'''<article class="card shot" data-level="{s["level"]}"><svg viewBox="0 0 240 110" aria-hidden="true"><rect width="240" height="110" fill="#1d55e6"/><path d="M120 60v50" stroke="#f4f6f1" stroke-width="5"/><path d="M0 100h240" stroke="#fff" stroke-width="2"/><rect x="232" y="20" width="8" height="90" fill="#8fd3ff"/><rect x="0" y="20" width="8" height="90" fill="#8fd3ff"/><path class="path" d="{pth}"/><circle class="sball" r="6"><animateMotion dur="2.4s" repeatCount="indefinite" path="{pth}"/></circle></svg>
 <span class="pill {LV[s["level"]]}" style="margin-top:12px">{s["level"]} · {s["where"]}</span><h3>{e(s["name"])}</h3><p>{e(s["text"])}</p><div class="tip"><strong>Tip:</strong> {e(s["tip"])}</div></article>'''
-shots = f'''<header class="hero"><div class="wrap"><h1>Every padel shot, explained.</h1>
-<p class="lead">What each shot is for, when to play it, and one tip to get it right. Each card shows the ball's path, with the net in the middle and the glass at the ends.</p>
-{quick("There are 10 key padel shots. Learn them in this order: volley and lob first, then the bandeja, chiquita, contrapared and drop shot, and finally the víbora, bajada, rulo and smash. Most points are won with safe volleys, lobs and bandejas, not big smashes.")}</div></header>
+# 7 Dec 2026 striking distance (/shots, 'padel shots' pos ~36-56): shot picker, shot names table, 5 new FAQs.
+# Sources (read 7 Dec 2026): Padel Browser 'The Complete Guide to Padel Shots' (23 Jun 2026); Tennis Warehouse 'Padel Terminology';
+# Racquet 'Padel Shots: a Lexicon' (27 Apr 2026, chiquita); FIP Rules of Padel 2026 via our rules pages (x3/x4, walls).
+def _spq(name, title, opts, on):
+    b = "".join(f'<button type="button" class="opt" data-v="{val}" aria-pressed="{"true" if val == on else "false"}">{e(lab)}</button>' for val, lab in opts)
+    return f'<div class="q"><h3>{e(title)}</h3><div class="opts" data-spk="{name}" role="group" aria-label="{e(title)}">{b}</div></div>'
+_SPK_ROWS = [
+    ("Serve", "Saque", "Underhand, after a bounce, below the waist, into the diagonal box", "Back", "Beginner", "how-to-serve-padel.html"),
+    ("Return of serve", "Resto", "The first shot after the serve: usually low to the feet or a lob", "Back", "Beginner", "padel-return-of-serve.html"),
+    ("Forehand and backhand", "Derecha / revés", "Ground shots after the bounce, often after the ball comes off the glass", "Back", "Beginner", "padel-forehand.html"),
+    ("Volley", "Volea", "Hit before the bounce near the net: a short punch, no big swing", "Net", "Beginner", "padel-volley.html"),
+    ("Lob", "Globo", "High, deep ball over the net players to take the net back", "Back", "Beginner", "padel-lob.html"),
+    ("Chiquita", "Chiquita", "Soft, low ball that dips at the net players' feet so they must volley up", "Back", "Intermediate", "padel-chiquita.html"),
+    ("Bandeja", "Bandeja ('tray')", "Sliced overhead against a lob that keeps your team at the net", "Net", "Intermediate", "bandeja-vs-vibora.html"),
+    ("Drop shot", "Dejada", "Soft backspin ball that dies just over the net", "Net", "Intermediate", "padel-volley.html"),
+    ("Contrapared", "Contrapared", "You hit into your own back or side glass so the ball goes over the net", "Back", "Intermediate", "padel-back-glass.html"),
+    ("Víbora", "Víbora ('viper')", "Faster overhead with sidespin that skids low off the side glass", "Net", "Advanced", "bandeja-vs-vibora.html"),
+    ("Gancho", "Gancho ('hook')", "Overhead on a lob that has gone a little behind you, hooked across to keep it deep (name used by some coaches)", "Net", "Advanced", "bandeja-vs-vibora.html"),
+    ("Bajada", "Bajada ('coming down')", "Attacking overhead after a high ball comes off the back glass", "Back", "Advanced", "padel-back-glass.html"),
+    ("Smash", "Remate", "Full-power overhead to end the point", "Net", "Advanced", "padel-smash.html"),
+    ("x3 and x4 smash", "Por tres / por cuatro", "A smash that bounces out over the side fence (x3) or back over the back wall (x4)", "Net", "Advanced", "padel-smash.html"),
+    ("Rulo", "Rulo", "Topspin smash aimed across at the side fence for an awkward bounce", "Net", "Advanced", "padel-smash.html"),
+]
+_spk_tbl = "".join(f'<tr><th scope="row"><a href="{href(f)}">{e(n)}</a></th><td>{e(sp)}</td><td>{e(w)}</td><td>{wh}</td><td>{lv}</td></tr>' for n, sp, w, wh, lv, f in _SPK_ROWS)
+shots = f'''<header class="hero"><div class="wrap"><h1>Padel shots: every type and name, explained.</h1>
+<p class="lead">What each padel shot is for, when to play it, and one tip to get it right. Each card shows the ball's path, with the net in the middle and the glass at the ends. Not sure which shot to hit? Use the shot picker below.</p>
+{quick("Padel has about 15 shot types. The basics are the serve, return, forehand, backhand, volley and lob (globo); the overheads are the bandeja, víbora, smash (remate, x3, x4) and rulo; the touch and wall shots are the chiquita, drop shot (dejada), contrapared and bajada. Learn the volley and lob first: most points are won with safe volleys, lobs and bandejas, not big smashes.", "2026-12-07")}
+<div class="btns"><a class="btn lime" href="#shot-picker">Which shot should I play?</a><a class="btn ghost" href="#shot-names">All padel shot names</a></div></div></header>
 <section style="padding-top:10px"><div class="wrap">
 <div class="filters seg" id="shot-filter" role="group" aria-label="Filter shots by level" style="background:#fff;border:1px solid var(--line)"><button type="button" data-v="all" aria-pressed="true" style="color:var(--ink)">All</button><button type="button" data-v="Beginner" aria-pressed="false" style="color:var(--ink)">Beginner</button><button type="button" data-v="Intermediate" aria-pressed="false" style="color:var(--ink)">Intermediate</button><button type="button" data-v="Advanced" aria-pressed="false" style="color:var(--ink)">Advanced</button></div>
 <div class="grid">{shot_cards}</div></div></section>
+<section id="shot-picker" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which padel shot should I play? Shot picker</h2><p class="muted">Tell it where you are, what the ball is doing and where the other pair stands. It picks the shot, where to aim and a safer backup.</p></div>
+<div class="quiz" id="spk"><div>
+{_spq("pos", "1. Where are you?", [("net", "At the net"), ("back", "At the back")], "net")}
+{_spq("ball", "2. What is the ball doing?", [("lobshort", "Lob, short or mid-court"), ("lobdeep", "Lob, deep over my head"), ("low", "Low ball at my feet"), ("mid", "Waist-high ball before the bounce"), ("glasshigh", "Bounced high off the back glass"), ("glasslow", "Coming off the back glass low"), ("past", "Got past me, near the glass")], "lobshort")}
+{_spq("opp", "3. Where are the opponents?", [("net", "Both at the net"), ("back", "Both at the back"), ("split", "One up, one back")], "back")}
+</div>
+<aside class="result" id="spk-out" aria-live="polite"><h2>Your shot</h2><p>Pick the situation.</p></aside>
+</div>
+<p class="muted" style="margin-top:12px">General coaching advice in our own words for club players. Your answers stay on this device.</p>
+</div></section>
 {AD.format("shots-mid")}
+<section id="shot-names" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Padel shot names: the full list</h2><p class="muted">Padel comes from Spanish-speaking countries, so many shots keep their Spanish names. Tap a name for the step-by-step guide.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Shot</th><th scope="col">Spanish name (meaning)</th><th scope="col">What it is</th><th scope="col">Where</th><th scope="col">Level</th></tr></thead><tbody>{_spk_tbl}</tbody></table></div>
+<p class="muted" style="margin-top:12px">x3 and x4 winners depend on the court: they need room around the court, and the ball may be chased outside only where the rules and the court allow it (see <a href="{href("out-of-court-play.html")}">out-of-court play</a>). Coaches don't all use the same names: some call any ball played after the back glass a bajada, and gancho is not used everywhere. Meanings of more words: <a href="{href("glossary.html")}">padel glossary</a>.</p></div></section>
 <section><div class="wrap"><div class="sh"><h2>Which padel shots should I learn first?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Stage</th><th scope="col">Shots</th><th scope="col">Why</th></tr></thead><tbody>
 <tr><td>1. First weeks</td><td><a href="{href("padel-volley.html")}">Volley</a>, <a href="{href("padel-lob.html")}">lob (globo)</a>, <a href="{href("padel-return-of-serve.html")}">return of serve</a></td><td>The lob gets you to the net; the volley keeps you there.</td></tr>
@@ -685,9 +732,14 @@ shots_faq = [
     ("Which padel shot should a beginner learn first?", "The volley and the lob. The lob moves the other team back so you can take the net, and the volley is how you win points once you are there."),
     ("What is a contrapared in padel?", "A shot where you hit the ball into your own back or side glass so it travels over the net. It is an escape shot when the ball has got past you."),
     ("Is the smash or the bandeja better in padel?", "Most of the time the bandeja. A smash that is not a clear winner often comes back off the glass, while a bandeja keeps your team at the net."),
+    ("How many types of shots are there in padel?", "About 15 in common use: serve, return, forehand, backhand, volley, lob, chiquita, bandeja, drop shot (dejada), contrapared, víbora, bajada, smash, x3/x4 smash and rulo. Some coaches add names such as the gancho for small variations."),
+    ("What is the most important shot in padel?", "Coaches name different ones, but the lob, the volley and the return of serve come up most. The lob wins back the net, the volley keeps it, and every point you receive starts with the return. Among overheads, the bandeja matters most."),
+    ("What is a gancho in padel?", "A name some coaches use for the overhead you hit when a lob has gone slightly behind you: you reach back and hook across the ball to send it deep and stay near the net. It sits between a bandeja and a víbora."),
+    ("What do x3 and x4 mean in padel?", "They are smashes that leave the court. An x3 (por tres) bounces and goes out over the side fence; an x4 (por cuatro) bounces back over the back wall. Both win the point unless the other team can chase the ball outside and play it back."),
+    ("What is a bajada in padel?", "An attacking overhead you hit after a high ball has come off your back glass. Instead of just lobbing back, you meet the ball as it comes down and drive it low and deep."),
 ]
-page("shots.html", "Padel Shots Explained: Bandeja, Víbora, Chiquita and More | Padel Glass Box",
-     "Every key padel shot explained simply with animated ball paths: volley, lob, bandeja, chiquita, contrapared, víbora, rulo, bajada and smash.", shots, shots_faq, "Shots")
+page("shots.html", "Padel Shots: Every Type and Name Explained + Shot Picker",
+     "All padel shots and their names in plain English: volley, lob, bandeja, víbora, chiquita, bajada, x3/x4 smash and more, plus a picker for which shot to play.", shots, shots_faq, "Shots")
 
 # ---------------- BEGINNERS ----------------
 kit = ["A padel racket (a round one is easiest to start with)", "Padel balls, not tennis balls (they have less pressure)", "Court shoes with good grip for artificial grass", "A wrist strap on your racket, and wear it", "Comfortable sports clothes and water", "A booked court and three other players"]

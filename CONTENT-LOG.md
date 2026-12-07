@@ -645,3 +645,14 @@
 - Fixed: no page changes needed.
 - Weekly 10 heaviest HTML incl. inline (KB): /padel-injuries 61, /padel-racket-database 57, /padel-rankings 53, /fix-my-padel 51, /padel-shoes 51, /padel-tactics 47, /racket-balance 45, /how-to-serve-padel 44, /padel-volley 43, /drills 41. None over 300 KB: no trim needed.
 - IndexNow pending: none (no page changed).
+
+## 7 Dec 2026 - Striking distance: /shots ("padel shots" pos ~36-56)
+- IMPROVED https://padelglassbox.com/shots - targets "padel shots", "types of padel shots", "padel shot names", "which padel shot to play", "what is a gancho / bajada / x3 x4 in padel", "most important shot in padel".
+- Title/meta/H1 now use "padel shots ... every type and name"; quick answer lists the ~15 shot types in the first 2 sentences, with jump buttons.
+- New shot picker tool (where you are, what the ball is doing, where the opponents are -> best shot, aim, safer backup, guide link; saved on device).
+- New "Padel shot names: the full list" table (15 rows: English name, Spanish name and meaning, what it is, where, level, link to each guide); note that coaches use names differently (bajada, gancho).
+- 5 new FAQs (12 in FAQPage JSON-LD): how many shot types, most important shot, gancho, x3/x4, bajada.
+- Links in (Related guides): /glossary, /bandeja-vs-vibora, /padel-lob, /padel-chiquita, /padel-back-glass (already from nav, /beginners, /drills, /padel-grip and many more).
+- Sources (read 7 Dec 2026): Padel Browser "The Complete Guide to Padel Shots" (23 Jun 2026: gancho, bajada, return as most important shot, bandeja as key overhead); Tennis Warehouse "Padel Terminology" (por tres/por cuatro, contrapared, dejada, chiquita, víbora, bandeja); Racquet "Padel Shots: a Lexicon" (27 Apr 2026, chiquita). x3/x4 and out-of-court rules from FIP Rules of Padel 2026 via our /padel-smash and /out-of-court-play pages. Gancho flagged as a name only some coaches use (single source). Coaching advice in our own words.
+- No new page this run (striking distance first). Monday GSC refresh skipped: no Claude in Chrome in this cloud run.
+- IndexNow pending https://padelglassbox.com/shots https://padelglassbox.com/glossary https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-chiquita https://padelglassbox.com/padel-back-glass
