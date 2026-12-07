@@ -2345,7 +2345,7 @@ net_faq = [
     ("Må battet komme over nettet i padel?", "Ja, hvis du har ramt bolden på din egen side og ikke rører nettet, stolperne eller modstandernes bane. Du må ikke ramme bolden, før den er kommet over nettet til din side."),
 ]
 page("net-rules.html", "Padel Net Rules: Can Your Racket Go Over the Net? (FIP 2026)",
-     "Can your racket go over the net in padel? Yes, after you hit the ball on your side, if you touch nothing. All padel net rules in one table, net height and a call checker.",
+     "Can your racket go over the net in padel? Yes, after you hit the ball on your side, if you touch nothing. All padel net rules, net height and a call checker.",
      net + f'<script>window.NT={json.dumps(NET)};</script>', net_faq, "Net rules")
 
 # ---------------- RACKET CARE ----------------
@@ -3232,7 +3232,7 @@ grip_faq = [
     ("Hoe houd je een padel racket vast?", "Met de continentale grip (hamergreep): zet het racket op de rand en geef het handvat een hand, alsof je een hamer vasthoudt. De V tussen duim en wijsvinger ligt op de bovenste rand. Gebruik deze grip voor bijna elke slag, doe eerst het polskoord om en houd het racket los vast tussen de slagen."),
 ]
 page("padel-grip.html", "How to Hold a Padel Racket: Grip Types + Grip Check",
-     "How to hold a padel racket: the continental grip in 6 steps, padel grip types table, grip pressure meter, grip size test and common grip mistakes. Updated Dec 2026.",
+     "How to hold a padel racket: the continental grip in 6 steps, padel grip types, grip pressure meter, grip size test and common grip mistakes. Updated Dec 2026.",
      grip, grip_faq, "Padel grip")
 
 # ---------------- OVERHEADS: BANDEJA vs VIBORA vs SMASH ----------------

@@ -304,7 +304,7 @@ cs_faq = [("How many padel courts fit on a tennis court?", "One, on a standard t
           ("Can you play padel on a tennis court?", "Not on the tennis lines: padel needs its own 20 × 10 m court with glass and mesh walls, a lower net and its own lines. A standard tennis plot with run-off has room for one padel court with the LTA's spacing, or three if the plot is widened to about 20.8 m."),
           ("What is the smallest racket sport court?", "Of full courts, squash: a 9.75 × 6.4 m floor (about 62 m²). A table tennis table is smaller still at 2.74 × 1.525 m, but players need about 14 × 7 m around it in competition.")]
 page("court-sizes-compared.html", "Court Sizes Compared: Padel, Tennis, Pickleball (to Scale)",
-     "Court sizes compared in metres and feet: padel 20 x 10 m, tennis 23.77 x 10.97 m, pickleball 44 x 20 ft, badminton, squash. Overlay any two courts and plan how many fit.", cs, cs_faq, "Court sizes compared")
+     "Court sizes compared in metres and feet: padel 20 x 10 m, tennis 23.77 x 10.97 m, pickleball 44 x 20 ft, badminton, squash. Overlay any two courts to compare.", cs, cs_faq, "Court sizes compared")
 
 # ---- Pickleball score keeper (DEMAND K3) ----
 pbs = f"""<header class="hero"><div class="wrap"><h1>Pickleball score keeper</h1>

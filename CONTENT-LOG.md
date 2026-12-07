@@ -680,3 +680,10 @@
 - Sources: FIP Rules of Padel (padelfip.com PDF, in force 1 Jan 2026): Court > Net items 1-7; rules 9.1, 9.2, 12.4, 13.1(a), (f), (h), (n), 14.1(e), (g). Cross-checked with The Padel School 'When is it legal to hit over the net?' and PadelShop 'Can you cross the net with your racket'. The Padel School's extra 'may touch the net after a smash comes back' exception is not in the FIP text, so left out.
 - No new pages this run.
 - IndexNow pending https://padelglassbox.com/net-rules https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-chiquita https://padelglassbox.com/positioning https://padelglassbox.com/court-dimensions
+
+## 2026-12-08 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 135 files / 132 indexable, sitemap 132 URLs): 3 descriptions over 160: /net-rules 170, /court-sizes-compared 169, /padel-grip 164. No duplicate titles/descriptions, no titles over 60, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, every indexable page in the sitemap, canonicals clean and on the right host. (Two 'long titles' on /padel-world-cup and /best-padel-players are SVG chart <title> tooltips, not page titles.)
+- Fixed: /net-rules 170 -> 157 (build.py, 'in one table' dropped), /court-sizes-compared 169 -> 158 (courts.py), /padel-grip 164 -> 158 (build.py, 'table' dropped).
+- Remaining: none.
+- Checks: build OK (133 pages, sitemap 132, +0 -0), re-audit 0 issues, Playwright 390px /net-rules, /court-sizes-compared, /padel-grip: no page errors, no horizontal overflow.
+- IndexNow pending https://padelglassbox.com/net-rules https://padelglassbox.com/court-sizes-compared https://padelglassbox.com/padel-grip
