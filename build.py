@@ -3053,8 +3053,8 @@ HANDLE_SVG = '''<svg id="gp-svg" viewBox="0 0 220 220" role="img" aria-label="Ha
 <g id="gp-mark" transform="translate(110 110) translate(0 -97)"><path d="M0 10 L-11 -10 L11 -10 Z" fill="#e8f84a" stroke="#0b1530" stroke-width="2"/></g>
 </svg>'''
 grip = f'''<header class="hero"><div class="wrap"><h1>How to hold a padel racket.</h1>
-<p class="lead">One grip does almost everything in padel. Find it with the steps below, tap a shot to see which grip it uses, and run the grip check to fix what is making your hand tired or the ball fly.</p>
-{quick("Use the continental grip for almost every padel shot. Hold the racket with the frame edge pointing up and down and shake hands with the handle, as if holding a hammer: the V between your thumb and first finger sits on the top edge. Keep your hand relaxed between shots, wear the wrist strap, and use the same grip for forehands, backhands, volleys and overheads.")}</div></header>
+<p class="lead">One grip does almost everything in padel. Find it with the steps below, tap a shot to see which grip it uses, set your grip pressure, and run the grip check to fix what is making your hand tired or the ball fly.</p>
+{quick("Hold a padel racket with the continental grip: stand the racket on its edge and shake hands with the handle, like holding a hammer, so the V between your thumb and first finger sits on the top edge. Use that one grip for forehands, backhands, volleys, the serve and overheads. Put the wrist strap on first, hold at about half strength between shots and squeeze a little more only as you hit.", "2026-12-07")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="gp">
 <div class="card">
 <div class="q"><h3>Which hand do you play with?</h3><div class="seg" id="gp-hand" role="group" aria-label="Playing hand" style="background:#dfe8f7"><button type="button" data-v="r" aria-pressed="true">Right hand</button><button type="button" data-v="l" aria-pressed="false">Left hand</button></div></div>
@@ -3089,6 +3089,25 @@ grip = f'''<header class="hero"><div class="wrap"><h1>How to hold a padel racket
 <tr><td>Attacking high backhand from the back</td><td>Continental (some coaches: eastern backhand)</td><td>Only at the back, once the basics are solid</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Coaches agree the continental grip is the base. The eastern options are extras for improving players and are never used at the net. If you are in your first months of padel, keep one grip for everything.</p></div></section>
+<section style="padding-top:0" id="grip-types"><div class="wrap"><div class="sh"><h2>What are the grip types in padel?</h2><p class="muted">Three grips cover padel. Bevels are the flat sides of the handle, numbered round from the top edge (bevel 1), as in the drawing above.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Grip</th><th scope="col">Where the V sits</th><th scope="col">Use it for</th></tr></thead><tbody>
+<tr><td><b>Continental</b> (hammer grip)</td><td>Top edge, bevel 1</td><td>Almost every shot. Beginners use only this one</td></tr>
+<tr><td><b>Eastern forehand</b></td><td>One bevel round: bevel 2 (left-handers: 8)</td><td>Forehand drives from the back, for improving players</td></tr>
+<tr><td><b>Eastern backhand</b></td><td>One bevel the other way: bevel 8 (left-handers: 2)</td><td>Attacking backhands from the back, for improving players</td></tr>
+<tr><td>Semi-western (tennis forehand)</td><td>Two bevels or more: bevel 3 (left-handers: 7)</td><td>Not recommended: it closes the face for volleys and balls off the glass</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">The Padel School tells players to change between the continental and a second grip only at the back of the court, and to use the free hand on the throat to set the grip. Padel Browser's grip guide puts the continental at about 80% of shots and advises tennis players to resist the semi-western. Never change grip at the net: there is no time.</p></div></section>
+<section style="padding-top:0" id="pressure"><div class="wrap"><div class="sh"><h2>How hard should you squeeze? Grip pressure meter</h2><p class="muted">Slide to how hard you hold the racket right now, on a scale where 10 is as hard as you can squeeze.</p></div>
+<div class="card gpm"><label for="gpm-r"><b>My grip pressure: <span id="gpm-v">5</span> out of 10</b></label>
+<input type="range" id="gpm-r" class="cal-range" min="1" max="10" step="1" value="5">
+<div class="gpm-bar" aria-hidden="true"><span>Loose</span><span>Waiting</span><span>Contact</span><span>Too tight</span></div>
+<p id="gpm-out" aria-live="polite"></p>
+<p class="muted" style="margin:6px 0 0;font-size:.92rem">A coaching guide, not a rule. One grip guide suggests about 5 out of 10 during rallies and about 7 just at contact, then relax again. A worn overgrip and a handle that is too thin both make you squeeze harder without noticing.</p></div></div></section>
+<section style="padding-top:0" id="ready"><div class="wrap"><div class="sh"><h2>How do you hold the racket while you wait for the ball?</h2></div><div class="grid">
+<div class="card"><h3>Racket up, in front</h3><p>At the net, hold the racket in front of your chest with the head up, a little above your hands. A high racket is ready for a volley on either side without a big swing.</p></div>
+<div class="card"><h3>Free hand on the throat</h3><p>Rest your free hand lightly on the throat of the racket. It holds the racket steady, lets your playing hand stay loose, and resets the continental grip after every shot.</p></div>
+<div class="card"><h3>At the back</h3><p>Same grip, racket a little lower and to the side the ball is coming. Turn your shoulders early. If you play an eastern grip here, the free hand turns it back to continental as you move forward.</p></div>
+</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How tight should you hold a padel racket?</h2></div><div class="grid">
 <div class="card"><h3>Relaxed between shots</h3><p>Hold the racket loosely while you wait and move. A loose hand reacts faster at the net.</p></div>
 <div class="card"><h3>A little firmer at contact</h3><p>Squeeze a bit more just as you hit, then relax again straight after. Don't hold at full strength all the time.</p></div>
@@ -3120,6 +3139,9 @@ grip = f'''<header class="hero"><div class="wrap"><h1>How to hold a padel racket
 <tr><td>Worn or slippery overgrip</td><td>You squeeze harder without noticing</td><td>New overgrip</td></tr>
 <tr><td>No wrist strap</td><td>Racket can fly, and dropping it loses the point</td><td>Strap on before you grip</td></tr>
 </tbody></table></div></div></section>
+<section style="padding-top:0" id="nederlands" lang="nl"><div class="wrap"><div class="sh"><h2>Hoe houd je een padel racket vast? (Nederlands)</h2><p class="muted">A short summary in Dutch for our readers in the Netherlands and Belgium.</p></div>
+<div class="card"><p>Gebruik de <b>continentale grip</b>, ook wel de hamergreep genoemd. Zet het racket op de rand, zodat het blad recht omhoog staat, en geef het handvat een hand, alsof je een hamer vasthoudt. De V tussen duim en wijsvinger ligt dan op de bovenste rand van het handvat.</p>
+<ul class="gp-nl"><li>Doe eerst het polskoord om je pols, en pak dan pas het handvat.</li><li>Gebruik dezelfde grip voor forehand, backhand, volley, service en smash.</li><li>Houd het racket los vast tussen de slagen (ongeveer 5 op 10) en knijp alleen bij het raken iets harder.</li><li>Leg tussen de slagen je vrije hand op de hals van het racket om de grip terug te zetten.</li><li>Te dun handvat? Wikkel er een overgrip om. Te dik? Minder overlap of een laag eraf.</li></ul></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Use the grip on court</h3><p>See the bandeja, víbora and chiquita drawn out in the <a href="{href("shots.html")}">shot library</a>, and pick the right overhead with the <a href="{href("bandeja-vs-vibora.html")}">bandeja vs víbora chooser</a>.</p></div>
 <div class="card"><h3>Practise it</h3><p>Tap-ups and wall volleys build a relaxed grip. Plan a session with the <a href="{href("drills.html")}">drills planner</a>.</p></div>
@@ -3136,9 +3158,14 @@ grip_faq = [
     ("What grip size should I use for padel?", "Take the continental grip and look for a gap of about one finger (around 0.5 cm) between your fingertips and the base of your thumb. No gap: the handle is too thin, add an overgrip. A big gap: too thick, remove a layer or overlap less."),
     ("Is the padel grip the same as in tennis?", "The continental grip is the same one tennis players use to serve and volley. Many tennis players use a different grip for forehands, but in padel the continental is used for nearly everything."),
     ("Is the grip different for left-handed players?", "It is the same continental grip, just mirrored. If a coach tells you to turn one bevel for a forehand, a left-hander turns the other way."),
+    ("What are the grip types in padel?", "Three: the continental grip (the base grip for almost every shot), the eastern forehand (one bevel round, for forehand drives from the back) and the eastern backhand (one bevel the other way, for attacking backhands from the back). The tennis semi-western grip is not recommended in padel."),
+    ("How hard should I grip a padel racket?", "About half strength while you wait and move, around 5 out of 10, and a little firmer, around 7 out of 10, just as you hit. Then relax again. Squeezing at 8 or more all the time tires the forearm and is linked to elbow pain."),
+    ("How should I hold the racket at the net?", "In the continental grip, in front of your chest with the racket head up, and your free hand resting lightly on the throat. From there you can volley on both sides without changing grip."),
+    ("Can I use my tennis forehand grip in padel?", "It is better not to. A semi-western or western forehand grip closes the racket face, which makes volleys, low balls and balls off the glass hard. Tennis players do best switching to the continental grip for everything in their first months."),
+    ("Hoe houd je een padel racket vast?", "Met de continentale grip (hamergreep): zet het racket op de rand en geef het handvat een hand, alsof je een hamer vasthoudt. De V tussen duim en wijsvinger ligt op de bovenste rand. Gebruik deze grip voor bijna elke slag, doe eerst het polskoord om en houd het racket los vast tussen de slagen."),
 ]
-page("padel-grip.html", "How to Hold a Padel Racket: Continental Grip Guide",
-     "How to hold a padel racket: find the continental grip in 6 steps, see the grip for every shot, check your grip size and fix common new-player grip mistakes.",
+page("padel-grip.html", "How to Hold a Padel Racket: Grip Types + Grip Check",
+     "How to hold a padel racket: the continental grip in 6 steps, padel grip types table, grip pressure meter, grip size test and common grip mistakes. Updated Dec 2026.",
      grip, grip_faq, "Padel grip")
 
 # ---------------- OVERHEADS: BANDEJA vs VIBORA vs SMASH ----------------

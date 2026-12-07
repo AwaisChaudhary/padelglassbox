@@ -36,7 +36,7 @@ vo = f'''<header class="hero"><div class="wrap"><h1>Padel volley: how to volley,
 {_bq2("vop", "opp", "Where are your opponents?", [("back", "Both at the back"), ("mid", "One coming in"), ("net", "Both at the net")], "back")}</div>
 <aside class="result" id="vop-out" aria-live="polite"><h2 id="vop-h"></h2><p id="vop-p"></p><p id="vop-t" class="wr-src"></p></aside>
 </div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you hit a volley in padel?</h2><p class="muted">Six basics. They are the same for forehand and backhand. Grip details in our <a href="{href("padel-grip.html")}">grip guide</a>.</p></div>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you hit a volley in padel?</h2><p class="muted">Six basics. They are the same for forehand and backhand. Grip details in our <a href="{href("padel-grip.html")}">grip guide</a>, including <a href="{href("padel-grip.html")}#ready">how to hold the racket at the net</a>.</p></div>
 <div class="grid">{_cards(vo_steps, "Step")}</div></div></section>
 {AD.format("vo-mid")}
 <section><div class="wrap"><div class="sh"><h2>Types of padel volley</h2><p class="muted">Pick by the ball, not by what you would like to play.</p></div>

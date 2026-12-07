@@ -130,7 +130,7 @@ pe = f'''<header class="hero"><div class="wrap"><h1>Padel elbow: why it happens 
 <tr><td>Shape</td><td>Round: big sweet spot, fewer mishits</td><td>Diamond: small sweet spot, weight in the head</td></tr>
 <tr><td>Core</td><td>Soft foam (EVA soft) or soft rubber</td><td>Hard EVA</td></tr>
 <tr><td>Face</td><td>Fibreglass, or carbon with a soft core</td><td>Stiff high-K carbon with a hard core</td></tr>
-<tr><td>Grip</td><td>A fresh overgrip, so you don't need to squeeze</td><td>A worn, slippery grip</td></tr>
+<tr><td>Grip</td><td>A fresh overgrip, so you don't need to squeeze (check with the <a href="{href("padel-grip.html")}#pressure">grip pressure meter</a>)</td><td>A worn, slippery grip</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">One caution: a racket that is far too light can make you swing harder to get pace, so go light but not extreme. Full detail in <a href="{href("racket-balance.html")}">racket weight and balance</a> and <a href="{href("padel-racket-materials.html")}">carbon vs fibreglass</a>, or let the <a href="{href("racket-finder.html")}">racket finder</a> pick a shape for you (choose "sometimes" for sore arms). A worn grip? <a href="{href("padel-overgrip.html")}">When to change your overgrip</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you stop padel elbow coming back?</h2></div><div class="grid">

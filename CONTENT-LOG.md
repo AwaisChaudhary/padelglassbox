@@ -663,3 +663,12 @@
 - Sources: all figures from our rulebook-sourced court pages: FIP Rules of Padel (20 x 10 m, net 0.88 m), ITF Rules of Tennis + ITF run-off (23.77 x 10.97 m, 36.57 x 18.29 m, net 0.914 m), USA Pickleball rulebook (44 x 20 ft, 34 in net, 30 x 60 ft minimum area), BWF Laws (13.4 x 6.1 m, 1.524 m net), World Squash (9.75 x 6.4 m, 0.48 m tin, 5.64 m clear height), ITTF (2.74 x 1.525 m, 15.25 cm net, 14 x 7 m area), LTA Padel guidance note 2025 (20.8 x 10.8 m enclosure).
 - No new page this run (striking-distance rule).
 - IndexNow pending https://padelglassbox.com/court-sizes-compared https://padelglassbox.com/padel-court-cost https://padelglassbox.com/padel-vs-tennis-vs-pickleball https://padelglassbox.com/pickleball-court-dimensions https://padelglassbox.com/squash-court-dimensions
+
+## 2026-12-07 Striking distance run: /padel-grip (item 7, Dutch demand)
+- Monday GSC refresh skipped: no Claude in Chrome in this cloud run; list left as is. Items 1-6 all improved in the last 5 days, so item 7 taken.
+- IMPROVED https://padelglassbox.com/padel-grip. Targets: "how to hold a padel racket", "padel grip", "padel grip types", "how tight to hold padel racket", "hoe padel racket vasthouden" (NL, ~75 impressions).
+  - Title/meta: "How to Hold a Padel Racket: Grip Types + Grip Check"; quick answer rewritten to answer the query in 2 sentences (dated 7 Dec 2026).
+  - New: grip types table (continental, eastern forehand, eastern backhand, semi-western; bevel per hand); grip pressure meter (1-10 slider with advice, saved on device); "How do you hold the racket while you wait?" H2; short Dutch section (lang="nl"); 5 new FAQs (11 total, FAQPage JSON-LD).
+  - Links in: /padel-volley (#ready), /padel-wrist-pain (#pressure), /padel-elbow (#pressure), /best-padel-racket-for-beginners (#grip-types).
+  - Sources (read 7 Dec 2026): The Padel School "Find your padel grip" (continental base, change grip only at the back, free hand sets grip); Padel Browser "Padel grip guide" (14 Apr 2026: continental ~80% of shots, eastern = one bevel, resist semi-western, 5/10 rally and 7/10 contact pressure); PadelShop NL "Hoe moet je een padel racket vasthouden" (Dutch terms: continentale grip / hamergreep, handvat, overgrip); LTA Padel forehands and backhands (no grip detail). Own words.
+- IndexNow pending https://padelglassbox.com/padel-grip https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-wrist-pain https://padelglassbox.com/padel-elbow https://padelglassbox.com/best-padel-racket-for-beginners

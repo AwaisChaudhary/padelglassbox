@@ -2173,6 +2173,21 @@
     grender();
   }
 
+  /* ---------- padel grip: pressure meter ---------- */
+  var gpm = $("#gpm-r");
+  if (gpm) {
+    var gpmTxt = function (v) {
+      if (v <= 2) return "Too loose. The racket can twist on a hard ball or a smash. Firm up a little, to about 4 or 5.";
+      if (v <= 4) return "Light and relaxed. Good while you wait at the net or between points. Firm up a touch as you hit.";
+      if (v <= 6) return "About right for rallies. Your hand is loose enough to react fast and turn the racket, but the racket will not move in your hand.";
+      if (v === 7) return "Good at contact. Squeeze to about here just as you hit, then relax back to around 5.";
+      return "Too tight for most shots. Holding at " + v + " out of 10 locks the wrist, tires the forearm and is linked to elbow pain. Relax to about 5 between shots.";
+    };
+    var gpmR = function () { var v = +gpm.value; $("#gpm-v").textContent = v; $("#gpm-out").textContent = gpmTxt(v); store.set("pp-gpm", v); };
+    var gpv = store.get("pp-gpm", 5); if (gpv >= 1 && gpv <= 10) gpm.value = gpv;
+    gpm.addEventListener("input", gpmR); gpmR();
+  }
+
   /* ---------- padel grip: grip check ---------- */
   var gc = $("#gc");
   if (gc && window.GCFIX) {
