@@ -1,3 +1,10 @@
+## COMPETITOR WATCH 7 Dec 2026 (daily; premierpadel.com Finals page (10-13 Dec, Palau Sant Jordi, no qualified list or draw posted yet), Red Bull Finals preview, padelspeak Finals pages; racketguide (2,512 rackets) gap re-checked)
+We have 135 html pages; /padel-racket-database now lists 29 rackets.
+1. GAP (traffic now): Premier Padel Finals start in 3 days; padelspeak and Red Bull already have preview/draw pages. Plan: /premier-padel-finals gets the official draw, order of play in UK/Spain/US times and live results each day 10-13 Dec, then the year-end top 20 on /padel-rankings (WEEKLY FOCUS).
+2. GAP: racket database 29 models vs racketguide 2,512. Plan: +10 of the most-searched 2026 models per run (maker spec page + 1 retailer), feeding /racket-finder and /compare-padel-rackets.
+3. GAP: 'change racket / similar racket' (open since 25 Nov). Plan: on the database, pick your racket -> top 3 nearest specs.
+4. BETTER-THAN-THEM (open since 29 Nov): elbow-friendly filter (soft core, head-light, under 365 g) in the database and finder; no competitor finder asks about elbow pain first.
+
 ## WEEKLY FOCUS 2026-12-07 (Monday scorecard) - READ FIRST
 Goal (Awais 7 Dec): >= 5,000 visitors a month on every site (see /home/claude/GOALS.md).
 /padel-rankings (274 Google views a month at position 38): add the Premier Padel Finals (Barcelona, 10-13 Dec) results and the year-end top 20 men/women within a day of the final; improve /padel-calories (position 7) toward the top 3.
