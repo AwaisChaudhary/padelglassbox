@@ -672,3 +672,11 @@
   - Links in: /padel-volley (#ready), /padel-wrist-pain (#pressure), /padel-elbow (#pressure), /best-padel-racket-for-beginners (#grip-types).
   - Sources (read 7 Dec 2026): The Padel School "Find your padel grip" (continental base, change grip only at the back, free hand sets grip); Padel Browser "Padel grip guide" (14 Apr 2026: continental ~80% of shots, eastern = one bevel, resist semi-western, 5/10 rally and 7/10 contact pressure); PadelShop NL "Hoe moet je een padel racket vasthouden" (Dutch terms: continentale grip / hamergreep, handvat, overgrip); LTA Padel forehands and backhands (no grip detail). Own words.
 - IndexNow pending https://padelglassbox.com/padel-grip https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-wrist-pain https://padelglassbox.com/padel-elbow https://padelglassbox.com/best-padel-racket-for-beginners
+
+
+## 2026-12-08 striking distance: /net-rules
+- IMPROVED https://padelglassbox.com/net-rules for "padel regler bat over nettet" (Danish, 52 impressions), "can your racket go over the net in padel", "padel net rules", "can you touch the net in padel", "how high is a padel net".
+- Changes: new title/meta with the query wording; H1 + 2-sentence quick answer; jump links; 3-panel SVG on where you hit the ball; 'Padel net rules at a glance' table (11 situations, allowed?, call, FIP rule); net height/specs table; short Danish section (lang=da); checker +2 situations (jumping over the net, net cord into their glass); 4 new FAQs incl. Danish (11 in FAQPage JSON-LD). Links in from /padel-volley, /padel-smash, /padel-chiquita, /positioning, /court-dimensions.
+- Sources: FIP Rules of Padel (padelfip.com PDF, in force 1 Jan 2026): Court > Net items 1-7; rules 9.1, 9.2, 12.4, 13.1(a), (f), (h), (n), 14.1(e), (g). Cross-checked with The Padel School 'When is it legal to hit over the net?' and PadelShop 'Can you cross the net with your racket'. The Padel School's extra 'may touch the net after a smash comes back' exception is not in the FIP text, so left out.
+- No new pages this run.
+- IndexNow pending https://padelglassbox.com/net-rules https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-chiquita https://padelglassbox.com/positioning https://padelglassbox.com/court-dimensions
