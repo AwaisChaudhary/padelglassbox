@@ -2724,6 +2724,46 @@
     cRender();
   }
 
+  /* ---------- court vs court overlay (court sizes compared, 7 Dec 2026) ---------- */
+  var cvc = $("#cvc");
+  if (cvc) {
+    var CV = { tennis: ["tennis doubles court", 23.77, 10.97, "#3a6ea5"], "tennis-s": ["tennis singles court", 23.77, 8.23, "#3a6ea5"], padel: ["padel court", 20, 10, "#1f4fd1"],
+      pickleball: ["pickleball court", 13.4112, 6.096, "#3b82c4"], badminton: ["badminton doubles court", 13.4, 6.1, "#2f7d4f"], squash: ["squash court", 9.75, 6.4, "#b98a52"], tt: ["table tennis table", 2.74, 1.525, "#2b6cb0"] };
+    var FTc = 0.3048;
+    function fi(m) { var t = Math.abs(m) / FTc, f = Math.floor(t), i = Math.round((t - f) * 12); if (i === 12) { f++; i = 0; } return f + " ft" + (i ? " " + i + " in" : ""); }
+    function mm(m) { return (Math.round(Math.abs(m) * 100) / 100) + " m"; }
+    function cvRender() {
+      var ka = $("#cvc-a").value, kb = $("#cvc-b").value, A = CV[ka], B = CV[kb];
+      var big = A[1] * A[2] >= B[1] * B[2] ? A : B, sm = big === A ? B : A;
+      var aBig = big[1] * big[2], aSm = sm[1] * sm[2], h = "";
+      if (ka === kb) h = '<p style="font-size:1.5rem;font-weight:700;margin:0 0 6px">Same court</p><p>Pick two different courts to compare them.</p>';
+      else {
+        var dl = big[1] - sm[1], dw = big[2] - sm[2];
+        h = '<p style="font-size:1.5rem;font-weight:700;margin:0 0 6px">' + Math.round(aSm / aBig * 100) + "% of the size</p>";
+        h += "<p>A " + sm[0] + " (" + mm(sm[1]) + " × " + mm(sm[2]) + ", " + Math.round(aSm) + " m²) is " + Math.round(aSm / aBig * 100) + "% of a " + big[0] + " (" + mm(big[1]) + " × " + mm(big[2]) + ", " + Math.round(aBig) + " m²). The " + big[0] + " is " + (aBig / aSm).toFixed(2) + " times bigger.</p>";
+        h += '<ul><li>Length: the ' + big[0] + " is " + (dl >= 0 ? mm(dl) + " (" + fi(dl) + ") longer" : mm(dl) + " (" + fi(dl) + ") shorter") + ".</li>";
+        h += "<li>Width: the " + big[0] + " is " + (Math.abs(dw) < 0.005 ? "the same width" : (dw >= 0 ? mm(dw) + " (" + fi(dw) + ") wider" : mm(dw) + " (" + fi(dw) + ") narrower")) + ".</li>";
+        h += "<li>Area: " + Math.round(aBig - aSm) + " m² (" + Math.round((aBig - aSm) / FTc / FTc) + " sq ft) more.</li></ul>";
+        // to-scale overlay, both centred
+        var sc = 560 / big[1], pw = big[1] * sc, ph = big[2] * sc, ox = 20, oy = 20;
+        var sx = ox + (pw - sm[1] * sc) / 2, sy = oy + (ph - sm[2] * sc) / 2;
+        var svg = '<svg viewBox="0 0 600 ' + (ph + 90).toFixed(0) + '" role="img" aria-label="A ' + sm[0] + " drawn on top of a " + big[0] + ', to scale" style="width:100%;max-width:720px;height:auto;display:block;margin:0 auto">';
+        svg += '<rect x="' + ox + '" y="' + oy + '" width="' + pw.toFixed(1) + '" height="' + ph.toFixed(1) + '" fill="' + big[3] + '" fill-opacity=".55" stroke="#fff" stroke-width="2"/>';
+        svg += '<rect x="' + sx.toFixed(1) + '" y="' + sy.toFixed(1) + '" width="' + (sm[1] * sc).toFixed(1) + '" height="' + (sm[2] * sc).toFixed(1) + '" fill="#e8f84a" fill-opacity=".35" stroke="#e8f84a" stroke-width="3" stroke-dasharray="8 4"/>';
+        svg += '<line x1="' + (ox + pw / 2) + '" y1="' + (oy - 6) + '" x2="' + (ox + pw / 2) + '" y2="' + (oy + ph + 6) + '" stroke="#111" stroke-width="3" stroke-dasharray="5 3"/>';
+        svg += '<text x="' + (ox + pw / 2) + '" y="' + (oy + ph + 34).toFixed(0) + '" text-anchor="middle" font-size="20" fill="#e4eef6">Blue: ' + big[0] + " · Yellow dashed: " + sm[0] + "</text>";
+        svg += '<text x="' + (ox + pw / 2) + '" y="' + (oy + ph + 60).toFixed(0) + '" text-anchor="middle" font-size="17" fill="#c9d6fb">Both centred on the net line, drawn to the same scale</text></svg>';
+        h += '<div class="court-art" style="background:#0f2a5c;border-radius:14px;padding:8px;margin-top:10px">' + svg + "</div>";
+      }
+      var pre = location.protocol === "file:" ? "" : "/", ext = location.protocol === "file:" ? ".html" : "";
+      h += '<p style="margin-top:12px">Next: <a href="' + pre + "court-dimensions" + ext + '">padel court dimensions</a> · <a href="#csp">how many courts fit in my space</a> · <a href="' + pre + "padel-vs-tennis-vs-pickleball" + ext + '">padel vs tennis vs pickleball: the games</a></p>';
+      $("#cvc-out").innerHTML = h;
+    }
+    $("#cvc-a").addEventListener("change", cvRender); $("#cvc-b").addEventListener("change", cvRender);
+    $$("button", $("#cvc-p")).forEach(function (b) { b.addEventListener("click", function () { $("#cvc-a").value = b.dataset.a; $("#cvc-b").value = b.dataset.b; cvRender(); }); });
+    cvRender();
+  }
+
   /* ---------- pickleball score keeper ---------- */
   var pbs = $("#pbs");
   if (pbs) {
