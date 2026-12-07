@@ -1,3 +1,7 @@
+## WEEKLY FOCUS 2026-12-07 (Monday scorecard) - READ FIRST
+Goal (Awais 7 Dec): >= 5,000 visitors a month on every site (see /home/claude/GOALS.md).
+/padel-rankings (274 Google views a month at position 38): add the Premier Padel Finals (Barcelona, 10-13 Dec) results and the year-end top 20 men/women within a day of the final; improve /padel-calories (position 7) toward the top 3.
+
 ## STRIKING DISTANCE (5 Dec 2026, GSC 28 days) - improve these BEFORE any new page
 Pages Google already ranks at positions ~20-60; pushing them to page 1 is the fastest traffic gain.
 1. /tie-break - "padel tie break rules" pos 31 (only query with a click), "padel tie break" pos 68 -> IMPROVED 5 Dec 2026 (score checker, events/third-set table, how-to-win tips, 3 FAQs, title/meta, 4 new links in)
