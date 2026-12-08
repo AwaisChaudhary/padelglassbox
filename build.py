@@ -326,6 +326,14 @@ for _f, _row in [
     ("padel-racket-for-tennis-players.html", ("rules.html", "Rules that catch tennis players out", "Underhand serve, the glass and golden point: {a}.", "padel rules for tennis players")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 8 Dec 2026 striking distance: /score ("padel scoring", "how does padel scoring work") links in with query wording
+for _f, _row in [
+    ("golden-point-star-point.html", ("score.html", "How the whole score works", "Points, sets, ends and breaks, with a score caller: {a}.", "padel scoring explained")),
+    ("tie-break.html", ("score.html", "Before 6-6", "How to call every score in a normal game, and what a break point is: {a}.", "padel scoring explained")),
+    ("glossary.html", ("score.html", "Scoring words in action", "Love, deuce, break point and set point, with a game played point by point: {a}.", "how padel scoring works")),
+    ("padel-match-length.html", ("score.html", "New to the score?", "15, 30, 40, deuce and the official match formats: {a}.", "padel scoring guide")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
@@ -525,8 +533,8 @@ page("racket-finder.html", "Padel Racket Finder: Which Racket Suits You? | Padel
      "Answer 3 questions and find the padel racket shape, weight, balance, core and face that suit your level and style. Free and instant.", finder + f'''<section><div class="wrap"><div class="aff-box"><h3>Shop padel gear</h3><p>Browse rackets by shape, plus the shoes, balls and grips you need for your first match.</p><ul class="aff-links"><li><a href="/go/padel-round-rackets" rel="sponsored nofollow noopener" target="_blank">Round rackets</a></li><li><a href="/go/padel-teardrop-rackets" rel="sponsored nofollow noopener" target="_blank">Teardrop rackets</a></li><li><a href="/go/padel-diamond-rackets" rel="sponsored nofollow noopener" target="_blank">Diamond rackets</a></li><li><a href="/go/padel-shoes" rel="sponsored nofollow noopener" target="_blank">Padel shoes</a></li><li><a href="/go/padel-balls" rel="sponsored nofollow noopener" target="_blank">Balls</a></li><li><a href="/go/padel-bags" rel="sponsored nofollow noopener" target="_blank">Bags</a></li><li><a href="/go/padel-overgrips" rel="sponsored nofollow noopener" target="_blank">Overgrips</a></li></ul>{AFF_NOTE}</div></div></section>''', finder_faq, "Racket finder")
 
 # ---------------- SCORE KEEPER ----------------
-score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><h1>Padel score keeper.</h1>
-<p class="lead">Put your phone by the net and tap the side that wins each point. It handles deuce, golden point, tie-breaks and sets, and remembers the score if you close the page.</p>
+score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><h1>Padel scoring explained + free score keeper</h1>
+<p class="lead">How padel scoring works in plain English, a score caller that tells you what to say and what is at stake, and a free scoreboard for your phone. Tap the side that wins each point: it handles deuce, golden point, Star Point, tie-breaks and sets.</p>
 {quick("Padel is scored like tennis: points go 0, 15, 30, 40, game. A set is first to 6 games with a 2-game lead, and at 6-6 a tie-break to 7 points (2 clear) decides it. Matches are usually best of three sets. At 40-40 you play advantage, golden point or Star Point, whichever the organiser picks.")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="score" id="score">
 <div class="score-top"><div class="seg" id="mode" role="group" aria-label="Deuce format"><button type="button" data-v="adv" aria-pressed="true">Advantage</button><button type="button" data-v="golden" aria-pressed="false">Golden point</button><button type="button" data-v="star" aria-pressed="false">Star Point</button></div>
@@ -540,7 +548,20 @@ score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><
 <div class="btns"><button class="btn sm" type="button" id="undo">Undo last point</button><button class="btn sm" type="button" id="reset">New match</button></div>
 </div></div></section>
 {AD.format("score-mid")}
-<section><div class="wrap"><div class="sh"><h2>How does padel scoring work?</h2></div><div class="grid">
+<section id="say-the-score"><div class="wrap"><div class="sh"><h2>How do you say the score in padel?</h2><p>Call the serving pair's score first: 30-15 means the servers have 30. Pick the score below to see how to call it, what is at stake on the next point and when to change ends.</p></div>
+<div class="gen">
+<div class="gen-main"><div class="card" id="scall">
+<div class="q"><h3>Deuce rule</h3><div class="opts" id="scall-f" role="group" aria-label="Deuce rule"><button class="opt" type="button" data-v="adv" aria-pressed="true">Advantage</button><button class="opt" type="button" data-v="golden" aria-pressed="false">Golden point</button><button class="opt" type="button" data-v="star" aria-pressed="false">Star Point</button></div></div>
+<div class="q"><h3>Serving pair's points</h3><div class="opts" id="scall-s" role="group" aria-label="Serving pair's points"><button class="opt" type="button" data-v="0" aria-pressed="true">0</button><button class="opt" type="button" data-v="1" aria-pressed="false">15</button><button class="opt" type="button" data-v="2" aria-pressed="false">30</button><button class="opt" type="button" data-v="3" aria-pressed="false">40</button><button class="opt" type="button" data-v="4" aria-pressed="false">Ad</button></div></div>
+<div class="q"><h3>Receiving pair's points</h3><div class="opts" id="scall-r" role="group" aria-label="Receiving pair's points"><button class="opt" type="button" data-v="0" aria-pressed="true">0</button><button class="opt" type="button" data-v="1" aria-pressed="false">15</button><button class="opt" type="button" data-v="2" aria-pressed="false">30</button><button class="opt" type="button" data-v="3" aria-pressed="false">40</button><button class="opt" type="button" data-v="4" aria-pressed="false">Ad</button></div></div>
+<div class="q" id="scall-dq" hidden><h3>Which deuce is this?</h3><div class="opts" id="scall-d" role="group" aria-label="Which deuce"><button class="opt" type="button" data-v="1" aria-pressed="true">1st</button><button class="opt" type="button" data-v="2" aria-pressed="false">2nd</button><button class="opt" type="button" data-v="3" aria-pressed="false">3rd</button></div></div>
+<div class="gen-nums"><div class="q"><h3><label for="scall-sg">Games: serving pair</label></h3><input class="search" id="scall-sg" type="number" min="0" max="7" value="0" inputmode="numeric"></div>
+<div class="q"><h3><label for="scall-rg">Games: receiving pair</label></h3><input class="search" id="scall-rg" type="number" min="0" max="7" value="0" inputmode="numeric"></div></div>
+</div></div>
+<div class="gen-side"><div class="result" id="scall-out" aria-live="polite"><h2>Love all</h2><p>First point of the game.</p></div></div>
+</div>
+<p class="muted" style="margin-top:12px">Based on the FIP Rules of Padel (2026 edition), rules 1 and 5. In a tie-break the points are counted 1, 2, 3 instead: use the <a href="{href("tie-break.html")}">tie-break checker</a>.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How does padel scoring work?</h2></div><div class="grid">
 <div class="card"><h3>Points</h3><p>0, 15, 30, 40, then the game. Exactly like tennis.</p></div>
 <div class="card"><h3>Deuce</h3><p>At 40-40 there are three official options: classic advantage, golden point (one deciding point) or the newer Star Point. All three are built in here. Not sure which to pick? See <a href="{href("golden-point-star-point.html")}">golden point vs Star Point</a>.</p></div>
 <div class="card"><h3>Sets and tie-breaks</h3><p>A set goes to six games with a two-game lead. At 6-6 a tie-break is played to 7 points, two clear. Most matches are best of three sets. Who serves when: <a href="{href("tie-break.html")}">tie-break rules and tracker</a>.</p></div>
@@ -556,6 +577,51 @@ score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><
 <tr><td>A match</td><td>Usually best of 3 sets</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Social nights often use other formats, scored by points or by rounds instead of sets.</p></div></section>
+<section style="padding-top:0" id="example-game"><div class="wrap"><div class="sh"><h2>A padel game, point by point</h2><p class="muted">The same game scored two ways. The serving pair's score is always called first.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Point</th><th scope="col">Won by</th><th scope="col">Call with advantage</th><th scope="col">Call with golden point</th></tr></thead><tbody>
+<tr><td>1</td><td>Servers</td><td>15-love</td><td>15-love</td></tr>
+<tr><td>2</td><td>Receivers</td><td>15 all</td><td>15 all</td></tr>
+<tr><td>3</td><td>Servers</td><td>30-15</td><td>30-15</td></tr>
+<tr><td>4</td><td>Servers</td><td>40-15 (game point)</td><td>40-15 (game point)</td></tr>
+<tr><td>5</td><td>Receivers</td><td>40-30 (game point)</td><td>40-30 (game point)</td></tr>
+<tr><td>6</td><td>Receivers</td><td>Deuce</td><td>Deuce: golden point next</td></tr>
+<tr><td>7</td><td>Receivers</td><td>Advantage receivers (break point)</td><td>Game to the receivers</td></tr>
+<tr><td>8</td><td>Servers</td><td>Deuce</td><td>-</td></tr>
+<tr><td>9</td><td>Servers</td><td>Advantage servers (game point)</td><td>-</td></tr>
+<tr><td>10</td><td>Servers</td><td>Game to the servers</td><td>-</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">With Star Point, the game above would carry on with advantage until the third deuce, then one deciding point. Compare all three in <a href="{href("golden-point-star-point.html")}">golden point vs Star Point vs advantage</a>.</p></div></section>
+<section style="padding-top:0" id="terms"><div class="wrap"><div class="sh"><h2>Padel scoring terms</h2></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Term</th><th scope="col">What it means</th></tr></thead><tbody>
+<tr><td>Love</td><td>Zero. 15-0 is said "15-love".</td></tr>
+<tr><td>All</td><td>Both pairs have the same score: "15 all", "30 all".</td></tr>
+<tr><td>Deuce</td><td>40-40.</td></tr>
+<tr><td>Advantage</td><td>The pair that wins the point after deuce. Win the next point too and you win the game; lose it and it goes back to deuce.</td></tr>
+<tr><td>Golden point</td><td>At deuce, one deciding point wins the game. The receiving pair chooses who receives (right or left side).</td></tr>
+<tr><td>Star Point</td><td>Advantage is played twice; at the third deuce one deciding point wins the game. The receiving pair chooses the side.</td></tr>
+<tr><td>Game point</td><td>The serving pair wins the game if they win the next point.</td></tr>
+<tr><td>Break point</td><td>The receiving pair wins the game (breaks serve) if they win the next point.</td></tr>
+<tr><td>Set point / match point</td><td>Winning the next point wins the set or the match.</td></tr>
+<tr><td>Tie-break</td><td>Played at 6-6. Points count 1, 2, 3; first to 7 with a 2-point lead wins the set 7-6.</td></tr>
+<tr><td>Super tie-break</td><td>An optional tie-break to 10 points (2 clear) that replaces the third set.</td></tr>
+</tbody></table></div></div></section>
+<section style="padding-top:0" id="change-ends"><div class="wrap"><div class="sh"><h2>When do you change ends in padel, and how long are the breaks?</h2></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Moment</th><th scope="col">What happens</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>After game 1, 3, 5, 7 ... of each set</td><td>Change ends. After game 1 there is no rest; later changes allow up to 90 seconds.</td><td>5.1, 2.5</td></tr>
+<tr><td>Between points</td><td>Up to 20 seconds, from the end of the point to the next serve.</td><td>2.4, 2.7</td></tr>
+<tr><td>End of a set</td><td>Up to 120 seconds of rest.</td><td>2.6</td></tr>
+<tr><td>In a tie-break</td><td>Change ends after every 6 points, with only a short pause.</td><td>5.2</td></tr>
+<tr><td>Start of each set</td><td>Each pair may choose which player serves first; the order then stays for the whole set.</td><td>6.8</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">The score caller above tells you when the current game ends on an odd number, so you know to swap sides.</p></div></section>
+<section style="padding-top:0" id="other-formats"><div class="wrap"><div class="sh"><h2>Other official ways to score a padel match</h2><p class="muted">The FIP rules list these as options the organiser can choose. The normal match is still best of three sets with a tie-break at 6-6.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Format</th><th scope="col">How it works</th><th scope="col">Good for</th></tr></thead><tbody>
+<tr><td>Third set with no tie-break</td><td>If agreed before the match, the last set carries on until one pair leads by 2 games.</td><td>Finals with time to spare</td></tr>
+<tr><td>Mini set to 4</td><td>First to 4 games, 2 clear; tie-break at 4-4.</td><td>Short leagues and busy club nights</td></tr>
+<tr><td>Tie-break instead of a third set</td><td>At one set all, a 7-point tie-break decides the match.</td><td>Saving time with no extra rules to learn</td></tr>
+<tr><td>Super tie-break</td><td>At one set all, a 10-point tie-break (2 clear) decides the match.</td><td>Amateur tournaments and leagues</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">How long each format takes: <a href="{href("padel-match-length.html")}">how long is a padel match?</a></p></div></section>
 <section style="padding-top:0" id="score-app"><div class="wrap"><div class="sh"><h2>Do you need a padel score app?</h2><p class="muted">No. The score keeper above runs in your phone's browser, so there is nothing to download and no account to make.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Option</th><th scope="col">Good for</th><th scope="col">Watch out for</th></tr></thead><tbody>
 <tr><td>This web score keeper</td><td>Free, no sign-up, golden point and Star Point, saved on your phone</td><td>Needs the page open on a phone at the net post</td></tr>
@@ -589,9 +655,14 @@ score_faq = [
     ("Why is zero called love in padel?", "Padel took its scoring from tennis, where zero is called love. So 15-0 is said as fifteen-love."),
     ("Is there a free padel score app?", "Yes. This score keeper is free and runs in your phone's browser with no download or account. Add it to your home screen and it opens like an app."),
     ("Do I need to download an app to keep score in padel?", "No. Open this page on your phone, set the deuce rule and tap the team that wins each point. The score is saved on your phone between points."),
+    ("How do you say the score in padel?", "Say the serving pair's score first. If the servers have 30 and the receivers 15, the call is 30-15. Zero is love, equal scores are 15 all or 30 all, and 40-40 is deuce."),
+    ("What is a break point in padel?", "A break point is when the receiving pair will win the game if they win the next point, for example at 15-40, 30-40 or advantage to the receivers. A game point is the same chance for the serving pair."),
+    ("When do you change ends in padel?", "After the 1st, 3rd, 5th and every other odd game of each set. After the first game there is no rest; later changes allow up to 90 seconds. In a tie-break, change ends after every 6 points."),
+    ("What is a super tie-break in padel?", "An optional way to finish a match. At one set all, instead of a third set, the pairs play a tie-break to 10 points with a 2-point lead. The FIP rules list it as an option the organiser can choose."),
+    ("How long can you rest between points in padel?", "Up to 20 seconds between points, up to 90 seconds when you change ends, and up to 120 seconds between sets, under the FIP rules."),
 ]
-page("score.html", "Padel Score Keeper: Free Scoreboard for Your Phone | Padel Glass Box",
-     "Free padel score keeper for your phone. Tap to score with advantage, golden point or Star Point, plus tie-breaks, sets, undo and server tracking. No app needed.", score, score_faq, "Score keeper")
+page("score.html", "Padel Scoring Explained + Free Score Keeper | Padel Glass Box",
+     "How padel scoring works: 15, 30, 40, deuce, golden point, Star Point, sets and tie-breaks. Plus a score caller and a free score keeper for your phone.", score, score_faq, "Padel scoring")
 
 # ---------------- RULES ----------------
 court_svg = '''<svg viewBox="0 0 360 640" role="group" aria-label="Top-down padel court. Select a part to read the rule.">

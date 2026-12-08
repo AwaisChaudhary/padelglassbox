@@ -2107,6 +2107,73 @@
     $("#tbc-a").addEventListener("input", tbcRun); $("#tbc-b").addEventListener("input", tbcRun);
     tbcRun();
   }
+  /* ---------- score caller (score page, 8 Dec 2026) ---------- */
+  var scall = $("#scall"), scOut = $("#scall-out");
+  if (scall && scOut) {
+    var scS = { f: "adv", s: 0, r: 0, d: 1 };
+    var SAY = ["love", "15", "30", "40"];
+    var scGroup = function (id, key, num) {
+      $$("#" + id + " button").forEach(function (b) {
+        b.addEventListener("click", function () { scS[key] = num ? +b.dataset.v : b.dataset.v; scRun(); });
+      });
+    };
+    var scRun = function () {
+      ["f", "s", "r", "d"].forEach(function (k) {
+        $$("#scall-" + k + " button").forEach(function (b) { b.setAttribute("aria-pressed", String(String(scS[k]) === b.dataset.v)); });
+      });
+      var f = scS.f, s = scS.s, r = scS.r, d = f === "star" ? scS.d : 1;
+      var sg = Math.max(0, Math.min(7, Math.floor(+$("#scall-sg").value || 0))), rg = Math.max(0, Math.min(7, Math.floor(+$("#scall-rg").value || 0)));
+      var deuceLike = (s >= 3 && r >= 3);
+      $("#scall-dq").hidden = !(f === "star" && deuceLike);
+      var h, lines = [];
+      var bad = null;
+      if (s === 4 && r === 4) bad = "Only one pair can have the advantage.";
+      else if ((s === 4 && r !== 3) || (r === 4 && s !== 3)) bad = "Advantage only comes after deuce, so the other pair must be on 40.";
+      else if (f === "golden" && (s === 4 || r === 4)) bad = "With golden point there is no advantage: 40-40 is followed by one deciding point.";
+      else if (f === "star" && (s === 4 || r === 4) && d === 3) bad = "At the third deuce Star Point is played, so there is no advantage.";
+      else if (Math.max(sg, rg) >= 6 && Math.abs(sg - rg) >= 2 || Math.max(sg, rg) === 7) bad = "At " + sg + "-" + rg + " in games the set is already over. Start the next set at 0-0.";
+      else if (sg === 6 && rg === 6) bad = "At 6-6 you play a tie-break, counted 1, 2, 3. Use the tie-break checker below to see who serves.";
+      if (bad) { scOut.innerHTML = "<h2></h2><p></p>"; $("h2", scOut).textContent = "Check the score"; $("p", scOut).textContent = bad; return; }
+      var deciding = (s === 3 && r === 3) && (f === "golden" || (f === "star" && d === 3));
+      if (s === r && s < 3) h = (s === 0 ? "Love" : SAY[s]) + " all";
+      else if (s === 3 && r === 3) h = f === "adv" ? "Deuce" : (deciding ? (f === "golden" ? "Deuce: golden point" : "Deuce: Star Point") : "Deuce (" + (d === 1 ? "1st" : "2nd") + ")");
+      else if (s === 4) h = "Advantage servers";
+      else if (r === 4) h = "Advantage receivers";
+      else h = SAY[s] + "-" + SAY[r];
+      var srvWin = s === 4 || (s === 3 && r < 3) || deciding;
+      var rcvWin = r === 4 || (r === 3 && s < 3) || deciding;
+      var after = function (g1, g2) {
+        if (g1 >= 6 && g1 - g2 >= 2) return " and the set " + g1 + "-" + g2;
+        if (g1 === 6 && g2 === 6) return " for 6-6: a tie-break comes next";
+        return ": games now " + g1 + "-" + g2 + " to them";
+      };
+      var setS = srvWin && sg + 1 >= 6 && sg + 1 - rg >= 2, setR = rcvWin && rg + 1 >= 6 && rg + 1 - sg >= 2;
+      if (deciding) lines.push("Deciding point: whoever wins it takes the game. The receiving pair chooses who receives, from the right or the left side." + (setS || setR ? " It is also set point for " + (setS && setR ? "both pairs" : setS ? "the servers" : "the receivers") + "." : ""));
+      else if (srvWin) lines.push((setS ? "Game point and set point" : "Game point") + " for the serving pair.");
+      else if (rcvWin) lines.push((setR ? "Break point and set point" : "Break point") + " for the receiving pair.");
+      else lines.push("No game point yet.");
+      var nextS, nextR;
+      if (srvWin) nextS = "Game to the servers" + after(sg + 1, rg) + ".";
+      else if (r === 4) nextS = "Back to deuce" + (f === "star" && d === 2 ? " (3rd deuce: Star Point next)." : ".");
+      else if (s === 3 && r === 3) nextS = "Advantage servers.";
+      else nextS = (s + 1 === r && s + 1 < 3 ? SAY[s + 1] + " all" : s + 1 === 3 && r === 3 ? "Deuce" : SAY[s + 1] + "-" + SAY[r]) + ".";
+      if (rcvWin) nextR = "Game to the receivers" + after(rg + 1, sg) + ".";
+      else if (s === 4) nextR = "Back to deuce" + (f === "star" && d === 2 ? " (3rd deuce: Star Point next)." : ".");
+      else if (s === 3 && r === 3) nextR = "Advantage receivers.";
+      else nextR = (r + 1 === s && r + 1 < 3 ? SAY[s] + " all" : r + 1 === 3 && s === 3 ? "Deuce" : SAY[s] + "-" + SAY[r + 1]) + ".";
+      if (s === 3 && r === 3 && f === "golden") nextS = nextS.replace("Advantage servers.", "");
+      lines.push("If the servers win the next point: " + nextS);
+      lines.push("If the receivers win it: " + nextR);
+      var gameNo = sg + rg + 1;
+      lines.push("This is game " + gameNo + " of the set. " + (gameNo % 2 === 1 ? "Change ends when it finishes." : "No change of ends after it."));
+      scOut.innerHTML = "<h2></h2>" + lines.map(function () { return "<p></p>"; }).join("");
+      $("h2", scOut).textContent = h;
+      $$("p", scOut).forEach(function (p, i) { p.textContent = lines[i]; });
+    };
+    scGroup("scall-f", "f", false); scGroup("scall-s", "s", true); scGroup("scall-r", "r", true); scGroup("scall-d", "d", true);
+    $("#scall-sg").addEventListener("input", scRun); $("#scall-rg").addEventListener("input", scRun);
+    scRun();
+  }
   /* ---------- padel injuries: body area picker ---------- */
   var inj = $("#inj");
   if (inj && window.INJ) {
