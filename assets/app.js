@@ -6010,3 +6010,30 @@
   })();
 
 })();
+
+/* ---------- rules page: rule finder (8 Dec 2026) ---------- */
+(function () {
+  var q = document.getElementById("rf-q");
+  if (!q) return;
+  var box = document.getElementById("rf"), topic = "all";
+  var chips = Array.prototype.slice.call(box.querySelectorAll("[data-rf]"));
+  var rows = Array.prototype.slice.call(box.querySelectorAll(".rf-t tbody tr"));
+  var norm = function (t) { return (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); };
+  function run() {
+    var words = norm(q.value.trim()).split(/\s+/).filter(Boolean), n = 0;
+    rows.forEach(function (tr) {
+      var txt = norm(tr.textContent);
+      var ok = (topic === "all" || tr.getAttribute("data-t") === topic) && words.every(function (w) { return txt.indexOf(w) > -1; });
+      tr.hidden = !ok; if (ok) n++;
+    });
+    document.getElementById("rf-n").textContent = n ? n + (n === 1 ? " rule shown" : " rules shown") : "No match. Try a simpler word, like net, wall, serve or score.";
+  }
+  chips.forEach(function (b) {
+    b.addEventListener("click", function () {
+      topic = b.getAttribute("data-rf");
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+      run();
+    });
+  });
+  q.addEventListener("input", run);
+})();
