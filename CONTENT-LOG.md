@@ -719,3 +719,9 @@
 - Bug fix: assets/app.js women's racket picker was guarded by #wr-out, which also exists on /wall-rules, so it threw and stopped the wall call checker (and every later tool on that page). Now guarded by #wr-h.
 - Sources (read 9 Dec 2026): FIP Rules of Padel (padelfip.com PDF, in force 1 Jan 2026: 6.5, 7.1, 9.1, 12.3, 12.4, 13.1, 14.1, 15.1, 16, court dimensions); LTA Padel "Official padel rules explained"; Padel Australia "How to play padel".
 - IndexNow pending https://padelglassbox.com/wall-rules https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-defence https://padelglassbox.com/padel-vs-squash https://padelglassbox.com/court-dimensions
+
+## 2026-12-09 AUDIT (daily technical SEO pass, 04:30 PKT)
+- Found (seo_audit.py + extended checks, 135 files / 132 indexable, sitemap 132 URLs): 0 issues. No duplicate titles/descriptions, no titles over 60, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders).
+- Fixed: nothing needed.
+- Remaining / acceptable: none.
+- Checks: Playwright 390px / and /wall-rules (changed last night): no page errors, no horizontal overflow.
