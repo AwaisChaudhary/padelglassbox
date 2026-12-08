@@ -954,3 +954,12 @@ table { font-variant-numeric: tabular-nums; }
   .rf-t td:last-child { color: var(--muted); font-size: .85rem; }
   .rf-t td:last-child::before { content: "FIP rule "; }
 }
+/* tap-a-wall (wall rules) */
+#wz-out { position: static; padding: 20px; }
+#wz-out h3 { color: var(--ball); font-size: 1.3rem; margin: 0 0 6px; }
+#wz-out.fault h3 { color: #ff9b78; }
+#wz-out.let h3 { color: #9fd8ff; }
+.wz-z { cursor: pointer; transition: opacity .15s; }
+.wz-z:hover, .wz-z:focus { outline: none; stroke: #e8f84a; stroke-width: 2; }
+.wz-z.on { stroke: #e8f84a; stroke-width: 3; }
+#wz .seg { background: var(--deep); }

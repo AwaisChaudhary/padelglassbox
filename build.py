@@ -334,6 +334,15 @@ for _f, _row in [
     ("padel-match-length.html", ("score.html", "New to the score?", "15, 30, 40, deuce and the official match formats: {a}.", "padel scoring guide")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 9 Dec 2026 striking distance: /wall-rules ("padel wall rules", "can you hit the wall in padel") links in with query wording
+for _f, _row in [
+    ("padel-back-glass.html", ("wall-rules.html", "Glass or fence: is it still in?", "Every wall call with its FIP rule, and a tap-a-wall court: {a}.", "padel wall rules")),
+    ("padel-lob.html", ("wall-rules.html", "When the lob hits the fence or ceiling", "Glass, fence, ceiling and stuck balls, called by the FIP rules: {a}.", "padel wall and fence rules")),
+    ("padel-defence.html", ("wall-rules.html", "Which walls can you use?", "Your own glass yes, your own fence no, and every other wall call: {a}.", "padel wall rules explained")),
+    ("padel-vs-squash.html", ("wall-rules.html", "Walls work differently in padel", "In padel the ball must bounce before it hits their wall. All the calls: {a}.", "padel wall rules")),
+    ("court-dimensions.html", ("wall-rules.html", "What the walls are for", "Which glass and fence you may play off, and when: {a}.", "padel glass and fence rules")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
@@ -1671,9 +1680,63 @@ WR_SVG = '''<svg viewBox="0 0 400 160" class="wr-court" role="img" aria-label="S
 <g id="wr-marks"></g>
 <circle id="wr-ball" cx="70" cy="110" r="6" fill="#e8f84a" stroke="#0b1530" stroke-width="1.5"/>
 </svg>'''
-wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: was that ball in?</h1>
-<p class="lead">Glass, fence, net, ceiling: tap what your shot touched and see the call, with the ball path drawn on a side view of the court. Then read the wall and fence rules in plain English.</p>
-{quick("Your shot must bounce on the other team's ground first. After that bounce it may hit their glass or metal fence and stay in play. If it hits their glass or fence before bouncing, you lose the point. On your own side you may play the ball into your own glass, but never into your own metal fence.")}</div></header>
+# 9 Dec 2026 striking distance: tap-a-wall tool data (FIP Rules of Padel 2026: 6.5, 7.1, 12.3, 13.1, 14.1, 15.1, 16)
+_SVN = ("info", "No separate serve rule", "The FIP serve rules name two wall faults: the metal fence after the bounce in the box (7.1e), and a serve that goes straight out through the door on a court with no space outside (7.1f). This case is not covered on its own, so agree the call before you play.", "FIP 7.1")
+WZ = {
+    "glass": {"af": ("good", "In play", "Their ball bounced on their ground first, so it may hit their glass, back or side. They can play it off the glass before it bounces a second time.", "FIP 12.3 and 14.1c"),
+              "bf": ("lose", "You lose the point", "Your shot hit their glass before bouncing on their ground. The ball must touch their ground first.", "FIP 13.1g"),
+              "own": ("good", "Allowed", "You may hit the ball into your own glass so it rebounds over the net. It must then bounce on their ground before it touches their walls.", "FIP 14.1b and 13.1g"),
+              "sv": ("good", "Good serve", "A serve that bounces in the box and then hits the glass is good. The receiver can play it off the glass before a second bounce.", "FIP 7.1 (glass is not a fault)")},
+    "mesh": {"af": ("good", "In play", "After a bounce on their ground the ball may hit their metal fence. The rebound is often low or odd, but they must still play it before a second bounce.", "FIP 12.3 and 14.1c"),
+             "bf": ("lose", "You lose the point", "Your shot hit their metal fence before bouncing on their ground.", "FIP 13.1g"),
+             "own": ("lose", "You lose the point", "Your shot touched the metal fence on your own side. Only your glass may be used to play the ball back. (If their ball bounces and then hits your fence, that is fine: return it.)", "FIP 13.1l"),
+             "sv": ("lose", "Fault", "A serve that bounces in the box and then touches the metal fence before its second bounce is a fault. In a rally it would be fine.", "FIP 7.1e")},
+    "corner": {"af": ("good", "Good shot", "A ball that bounces in the corner where their wall meets the ground counts as a bounce on their side. It is good, though it often comes out low and hard to play.", "FIP 14.1i"),
+               "bf": ("good", "Good shot", "Landing in the corner means it touched their ground and wall together. The rules count a bounce in the corner as a correct return.", "FIP 14.1i"),
+               "own": ("info", "Their shot is good", "If their ball lands in the corner on your side, it is a good shot. You must still return it before a second bounce.", "FIP 14.1i"),
+               "sv": _SVN},
+    "stuck": {"af": ("win", "You win the point", "If your shot bounced on their side and then sticks in the fence, goes out through a hole in it, or stays on the flat top of a wall, you win the point.", "FIP 15.1"),
+              "bf": ("lose", "You lose the point", "It touched their fence or wall before their ground, so the shot was already out.", "FIP 13.1g"),
+              "own": ("lose", "You lose the point", "If your own shot sticks in your fence or on top of your wall, it never reached their side.", "FIP 13.1l"),
+              "sv": _SVN},
+    "out": {"af": ("win", "Good shot", "It bounced on their side first, so your shot was good. Where out-of-court play is allowed, they may run out and return it before a second bounce. If it is not allowed, you win the point.", "FIP 13.1d, 13.1e and 16"),
+            "bf": ("lose", "You lose the point", "The ball left the court without bouncing on their ground first: it was out.", "FIP 13.1g"),
+            "own": ("lose", "You lose the point", "Your shot left the court on your own side, so it never crossed the net to their ground.", "FIP 13.1"),
+            "sv": ("lose", "Fault (no space outside)", "On a court without a safety area, a serve that bounces in the box and goes straight out through the door is a fault. Where out-of-court play is allowed, the receiver may chase it.", "FIP 7.1f")},
+    "ceil": {"af": ("good", "Good shot", "It bounced on their side first, then hit the ceiling, a light or something outside the court. That counts as a correct return, and they will rarely get it back.", "FIP 14.1d"),
+             "bf": ("lose", "You lose the point", "Your shot hit the ceiling or a light before bouncing on their ground.", "FIP 13.1g"),
+             "own": ("lose", "You lose the point", "A lob that clips the ceiling or a light above your own side touched something that is not their ground.", "FIP 13.1g"),
+             "sv": ("lose", "Fault", "A serve must bounce in the receiver's box first. One that hits the ceiling or a light before that did not.", "FIP 6.5")},
+}
+WZ_SVG = """<svg viewBox="0 0 700 215" id="wz-svg" role="img" aria-label="Two flat views of one half of a padel court: the back wall, and the side wall from the back wall to the net. Glass, metal fence, corner, top of the wall and ceiling can be tapped." style="width:100%;height:auto;display:block">
+<rect width="700" height="215" rx="14" fill="#0e2468"/>
+<g font-family="Onest, sans-serif" font-size="11" fill="#9fb0e0">
+<path d="M20 22h660" stroke="#7a8ba8" stroke-width="2" stroke-dasharray="4 6"/>
+<rect class="wz-z" data-z="ceil" x="20" y="6" width="660" height="26" fill="#fff" fill-opacity="0"/>
+<text x="26" y="18" pointer-events="none">Ceiling or lights (indoor courts, at least 6 m up)</text>
+<text x="20" y="48" pointer-events="none">Back wall (10 m wide)</text><text x="370" y="48" pointer-events="none">Side wall, from the back wall to the net</text>
+<rect class="wz-z" data-z="mesh" x="20" y="54" width="300" height="30" fill="url(#wzmesh)"/>
+<rect class="wz-z" data-z="glass" x="20" y="84" width="300" height="90" fill="#9cc4ea" fill-opacity=".45"/>
+<rect class="wz-z" data-z="stuck" x="20" y="50" width="300" height="5" fill="#e4eef6" fill-opacity=".7"/>
+<rect class="wz-z" data-z="mesh" x="370" y="54" width="300" height="30" fill="url(#wzmesh)"/>
+<rect class="wz-z" data-z="mesh" x="430" y="84" width="60" height="30" fill="url(#wzmesh)"/>
+<rect class="wz-z" data-z="mesh" x="490" y="84" width="180" height="90" fill="url(#wzmesh)"/>
+<rect class="wz-z" data-z="glass" x="370" y="84" width="60" height="90" fill="#9cc4ea" fill-opacity=".45"/>
+<rect class="wz-z" data-z="glass" x="430" y="114" width="60" height="60" fill="#9cc4ea" fill-opacity=".45"/>
+<rect class="wz-z" data-z="out" x="590" y="124" width="40" height="50" fill="#0b1530" stroke="#e8f84a" stroke-dasharray="3 3"/>
+<text x="610" y="153" text-anchor="middle" font-size="10" fill="#e8f84a" pointer-events="none">door</text>
+<rect x="666" y="148" width="5" height="26" fill="#e4eef6"/><text x="668" y="198" text-anchor="middle" pointer-events="none">net</text>
+<rect x="14" y="174" width="662" height="6" fill="#1e46c8"/>
+<path class="wz-z" data-z="corner" d="M20 156v18h18z" fill="#e8f84a" fill-opacity=".85"/><path class="wz-z" data-z="corner" d="M370 156v18h18z" fill="#e8f84a" fill-opacity=".85"/>
+<g pointer-events="none" fill="#e4eef6"><text x="170" y="134" text-anchor="middle">glass, 3 m</text><text x="170" y="73" text-anchor="middle">metal fence, 1 m</text><text x="400" y="134" text-anchor="middle">3 m</text><text x="460" y="150" text-anchor="middle">2 m</text><text x="560" y="110" text-anchor="middle">metal fence</text></g>
+<text x="20" y="198" pointer-events="none">yellow corner = where wall meets floor</text><text x="400" y="198" text-anchor="middle" pointer-events="none">2 m</text><text x="460" y="198" text-anchor="middle" pointer-events="none">2 m</text>
+</g>
+<defs><pattern id="wzmesh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#13307e"/><path d="M0 0v8" stroke="#7a8ba8" stroke-width="1.2"/></pattern></defs>
+</svg>"""
+wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass and fence calls explained</h1>
+<p class="lead">Can you hit the wall in padel? Yes, but only in the right order. Tap what your shot touched and see the call with the ball path, or tap any wall on the court diagram to see its rule for the rally and the serve.</p>
+{quick("In padel your shot must bounce on the other team's ground before it touches their glass or metal fence; after that bounce it may hit any wall and stays in play. On your own side you may hit the ball into your own glass to send it back, but never into your own metal fence (FIP rules 13.1 and 14.1).", "9 Dec 2026")}
+<p class="muted" style="margin-top:10px">Jump to: <a href="#tap-a-wall">tap a wall</a> · <a href="#at-a-glance">all wall calls with FIP rule numbers</a> · <a href="#before-the-wall">hit it before the wall?</a> · <a href="#serve-walls">walls on the serve</a> · <a href="#wall-height">wall heights</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="wr">
 <div>
 {_wq("first", "1. After you hit it, what did the ball touch first?", [("a", "Their ground (it bounced on their side)"), ("b", "Their glass or fence"), ("c", "My own glass"), ("d", "My own metal fence"), ("e", "The net"), ("f", "The ceiling or a light"), ("h", "An opponent"), ("g", "Me or my partner")])}
@@ -1685,6 +1748,13 @@ wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: was that
 <aside class="result" id="wr-out" aria-live="polite"><div class="wr-svg">{WR_SVG}</div><div id="wr-txt"><h2>Make the call</h2><p>Tap what the ball touched and the verdict appears here. These are rally rules; for the serve, use the <a href="{href("serve-rules.html")}" style="color:#e8f84a">serve checker</a>.</p></div></aside>
 </div></div></section>
 {AD.format("wall-mid")}
+<section id="tap-a-wall" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which walls can you hit in padel? Tap a wall</h2><p class="muted">Pick the moment, then tap a part of the court (or use the buttons). Last checked 9 Dec 2026 against the FIP Rules of Padel in force from 1 January 2026.</p></div>
+<div class="card" id="wz">
+<div class="seg" role="group" aria-label="When did the ball touch it?" style="margin-bottom:14px"><button type="button" data-m="af" aria-pressed="true">Their side, after the bounce</button><button type="button" data-m="bf" aria-pressed="false">Their side, before the bounce</button><button type="button" data-m="own" aria-pressed="false">My own shot, on my side</button><button type="button" data-m="sv" aria-pressed="false">A serve, after it bounced in the box</button></div>
+{WZ_SVG}
+<div class="opts" style="margin-top:12px" role="group" aria-label="Part of the court"><button class="opt" type="button" data-z="glass" aria-pressed="false">Glass (back or side)</button><button class="opt" type="button" data-z="mesh" aria-pressed="false">Metal fence (mesh)</button><button class="opt" type="button" data-z="corner" aria-pressed="false">Corner where wall meets floor</button><button class="opt" type="button" data-z="stuck" aria-pressed="false">Stuck in the fence or on top</button><button class="opt" type="button" data-z="out" aria-pressed="false">Over the wall or out the door</button><button class="opt" type="button" data-z="ceil" aria-pressed="false">Ceiling or lights</button></div>
+<div id="wz-out" class="result" aria-live="polite" style="margin-top:14px"><h3>Tap a wall</h3><p>The call for that wall at that moment appears here, with the FIP rule number.</p></div>
+</div></div></section>
 <section><div class="wrap"><div class="sh"><h2>What are the wall rules in padel?</h2></div><div class="grid">
 <div class="card"><span class="pill b">The golden rule</span><h3 style="margin-top:10px">Ground first, then walls</h3><p>Your shot must cross the net and bounce on their ground before it touches anything else on their side. After that bounce, the glass and the fence are both part of the game.</p></div>
 <div class="card"><span class="pill b">Your side</span><h3 style="margin-top:10px">Your glass is a tool</h3><p>You can hit the ball into your own glass to send it back over the net. This is a normal shot in padel, often used when the ball gets past you into the corner.</p></div>
@@ -1693,32 +1763,55 @@ wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: was that
 <div class="card"><span class="pill b">Net</span><h3 style="margin-top:10px">Net cord is fine in a rally</h3><p>In a rally, a ball that clips the net and lands on their side is good. On the serve it is a let. Touching the net or the posts with your body or racket loses the point. More in the <a href="{href("net-rules.html")}">net rules checker</a>.</p></div>
 <div class="card"><span class="pill b">Outside</span><h3 style="margin-top:10px">Out of the court</h3><p>A ball that bounces on their side and then flies out of the court was a good shot. At clubs that allow it, they may run out and play it back. If not, you win the point.</p></div>
 </div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Is it in if the ball hits the glass or the fence?</h2></div>
-<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Your shot</th><th scope="col">The call</th></tr></thead><tbody>
-<tr><td>Bounces on their side, then hits their glass</td><td>In play</td></tr>
-<tr><td>Bounces on their side, then hits their fence</td><td>In play</td></tr>
-<tr><td>Hits their glass or fence before bouncing</td><td>You lose the point</td></tr>
-<tr><td>Hits your own glass, then bounces on their side</td><td>In play</td></tr>
-<tr><td>Hits your own glass, then goes straight into their glass</td><td>You lose the point</td></tr>
-<tr><td>Hits your own metal fence</td><td>You lose the point</td></tr>
-<tr><td>Clips the net, then bounces on their side (rally)</td><td>In play</td></tr>
-<tr><td>Hits the ceiling or a light before bouncing on their side</td><td>You lose the point</td></tr>
-<tr><td>Bounces on their side, then sticks in the fence or on top of a wall</td><td>You win the point</td></tr>
-<tr><td>Bounces on their side, then leaves the court</td><td>Good shot: they must play it outside (if allowed) or lose the point</td></tr>
-<tr><td>Hits an opponent before bouncing</td><td>You win the point</td></tr>
-<tr><td>You touch the net or a post during the rally</td><td>You lose the point</td></tr>
-<tr><td>You hit the ball before it crosses to your side</td><td>You lose the point</td></tr>
+<section id="at-a-glance" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Is it in if the ball hits the glass or the fence?</h2><p class="muted">Every common wall call in a rally, with the FIP rule it comes from.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Your shot</th><th scope="col">The call</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Bounces on their side, then hits their glass</td><td>In play</td><td style="white-space:nowrap">12.3, 14.1c</td></tr>
+<tr><td>Bounces on their side, then hits their metal fence</td><td>In play</td><td style="white-space:nowrap">12.3, 14.1c</td></tr>
+<tr><td>Bounces on their side, then hits glass and fence several times</td><td>In play until it bounces on the ground again</td><td style="white-space:nowrap">12.3, 13.1c</td></tr>
+<tr><td>Hits their glass or fence before bouncing</td><td>You lose the point</td><td style="white-space:nowrap">13.1g</td></tr>
+<tr><td>Lands in the corner where their wall meets the ground</td><td>Good shot</td><td style="white-space:nowrap">14.1i</td></tr>
+<tr><td>Hits your own glass, then bounces on their side</td><td>In play</td><td style="white-space:nowrap">14.1b</td></tr>
+<tr><td>Hits your own glass, then goes straight into their glass</td><td>You lose the point</td><td style="white-space:nowrap">13.1g</td></tr>
+<tr><td>Hits your own metal fence</td><td>You lose the point</td><td style="white-space:nowrap">13.1l</td></tr>
+<tr><td>Their shot bounces on your side, then hits your fence or glass</td><td>In play: return it before a second bounce</td><td style="white-space:nowrap">12.3</td></tr>
+<tr><td>Clips the net, then bounces on their side (rally)</td><td>In play</td><td style="white-space:nowrap">14.1e</td></tr>
+<tr><td>Clips the net, then goes straight into their glass or fence</td><td>You lose the point</td><td style="white-space:nowrap">13.1h</td></tr>
+<tr><td>Hits the ceiling or a light before bouncing on their side</td><td>You lose the point</td><td style="white-space:nowrap">13.1g</td></tr>
+<tr><td>Bounces on their side, then hits the ceiling, lights or something outside</td><td>Good shot</td><td style="white-space:nowrap">14.1d</td></tr>
+<tr><td>Bounces on their side, then sticks in the fence, goes through a hole or stays on top of a wall</td><td>You win the point</td><td style="white-space:nowrap">15.1</td></tr>
+<tr><td>Bounces on their side, then leaves the court</td><td>Good shot: they play it outside (if allowed) or lose the point</td><td style="white-space:nowrap">13.1d, 13.1e, 16</td></tr>
+<tr><td>Hits an opponent before bouncing</td><td>You win the point</td><td style="white-space:nowrap">14.1a</td></tr>
+<tr><td>You touch the net or a post during the rally</td><td>You lose the point</td><td style="white-space:nowrap">13.1a</td></tr>
+<tr><td>You hit the ball before it crosses to your side</td><td>You lose the point</td><td style="white-space:nowrap">13.1f</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">These calls follow the International Padel Federation (FIP) rules in force from January 2026. Club and league formats can add local rules, for example about out-of-court play. See the rest of the game on our <a href="{href("rules.html")}">interactive rules court</a>.</p>
+</div></section>
+<section id="before-the-wall" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Can you hit the ball before it hits the wall?</h2></div><div class="grid">
+<div class="card"><h3>Yes, you choose</h3><p>No rule makes you wait for the glass. You can volley the ball before it bounces, hit it after the bounce before it reaches the wall, or let it come off the glass first. The only limit: play it before it bounces on the ground a second time (FIP 13.1c).</p></div>
+<div class="card"><h3>As many walls as it likes</h3><p>After one bounce on your side, the ball may hit the back glass, the side glass and the fence, one after another. The rules set no limit on wall touches. Only the second bounce on the ground ends the rally.</p></div>
+<div class="card"><h3>When to wait for the glass</h3><p>Deep, fast balls are often easier after the glass, because they slow down and come back towards you. Learn the timing in our guide to <a href="{href("padel-back-glass.html")}">playing off the back glass</a>, and practise it with the <a href="{href("drills.html")}">drills planner</a>.</p></div>
+<div class="card"><h3>Fence balls are harder</h3><p>Glass gives a fairly true bounce. The metal fence often kills the ball or sends it out at an odd angle, so after a fence ball move in early and keep the swing short. It is still in play.</p></div>
+</div></div></section>
+<section id="wall-height" style="padding-top:0"><div class="wrap"><div class="sh"><h2>How high are the walls on a padel court?</h2><p class="muted">From the FIP court rules. All sizes are measured from inside the court.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Part of the court</th><th scope="col">Size</th></tr></thead><tbody>
+<tr><td>Back wall</td><td>4 m high in total: 3 m of glass (or solid wall) with 1 m of metal fence on top</td></tr>
+<tr><td>Side glass, stepped court</td><td>3 m high for the first 2 m from each back wall, then 2 m high for the next 2 m</td></tr>
+<tr><td>Side glass, "crystal" court</td><td>3 m high for 4 m from each back wall, no step</td></tr>
+<tr><td>Rest of the side</td><td>Metal fence closes the court, with a door gap on each side</td></tr>
+<tr><td>Fence mesh holes</td><td>5 to 7.08 cm across (diagonal)</td></tr>
+<tr><td>Free height above the court</td><td>At least 6 m with nothing in the way; 8 m suggested for new courts</td></tr>
+<tr><td>Space outside for out-of-court play</td><td>At least 3 m wide (4 m suggested) and 4 m long on each side</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">Every measurement of the court, net and lines is on our <a href="{href("court-dimensions.html")}">padel court dimensions</a> diagram.</p>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Can you play the ball outside the court in padel?</h2></div><div class="grid">
 <div class="card"><h3>What it is</h3><p>Sometimes a strong smash bounces on your side and flies out over the wall or through the door. At some courts you are allowed to run out of the court and hit the ball back before it bounces a second time. In Spanish this is called a salida de pista.</p></div>
 <div class="card"><h3>When it is allowed</h3><p>Only where the court is built for it: open door gaps and enough clear space outside. If the space isn't there, the club does not allow it, and a ball that bounces and leaves the court simply wins the point for the hitter.</p></div>
 <div class="card"><h3>How to play it</h3><p>Run out through the door, let the ball drop, and hit it back over the wall into the opponents' court. Your feet can be outside the court only when out-of-court play is allowed. Agree on the local rule before you start. Every out-of-court call is on our <a href="{href("out-of-court-play.html")}">out-of-court play checker</a>.</p></div>
 </div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Are the wall rules different on the serve?</h2></div><div class="grid">
+<section id="serve-walls" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Are the wall rules different on the serve?</h2></div><div class="grid">
 <div class="card"><h3>Glass after the bounce: fine</h3><p>A serve that bounces in the correct service box and then hits the glass is a good serve, just like in a rally.</p></div>
-<div class="card"><h3>Fence after the bounce: fault</h3><p>A serve that bounces in the box and then hits the metal fence before a second bounce is a fault. In a rally the fence would be fine, so this catches many new players out.</p></div>
+<div class="card"><h3>Fence after the bounce: fault</h3><p>A serve that bounces in the box and then hits the metal fence before a second bounce is a fault (FIP 7.1e). In a rally the fence would be fine, so this catches many new players out. On a court with no space outside, a serve that bounces in and goes straight out through the door is also a fault (7.1f).</p></div>
 <div class="card"><h3>Net, then in: let</h3><p>A serve that clips the net and lands in the right box is a let and is played again, unless it then hits the fence. All serve calls are on the <a href="{href("serve-rules.html")}">serve rules checker</a>.</p></div>
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
@@ -1735,10 +1828,15 @@ wall_faq = [
     ("Can you touch the net in padel?", "No. Touching the net, the posts or the opponents' court with your body, clothes or racket while the ball is in play loses the point."),
     ("What if the ball hits the ceiling in padel?", "If your shot hits the ceiling or a light before bouncing on the opponents' side, you lose the point."),
     ("Can the serve hit the fence in padel?", "No. If the serve bounces in the service box and then hits the metal fence before bouncing again, it is a fault. Hitting the glass after the bounce is fine."),
+    ("Can you hit the ball before it hits the back wall in padel?", "Yes. No rule makes you wait for the glass. You can volley it, hit it after the bounce before it reaches the wall, or let it rebound off the glass first. You only have to play it before it bounces on the ground a second time."),
+    ("Is it in if the ball lands in the corner in padel?", "Yes. FIP rule 14.1(i) says a ball that bounces in the corner where the opponents' wall meets their ground is a correct return, even though it often comes out low and is hard to play."),
+    ("What if the ball hits the ceiling after it bounces in padel?", "If your shot bounced on the opponents' side first and then hits the ceiling, the lights or anything outside the court, it was a good shot (FIP rule 14.1(d)). If it hit the ceiling before bouncing on their side, you lose the point."),
+    ("How high are the walls on a padel court?", "The back walls are 4 m high: 3 m of glass with 1 m of metal fence on top. The side glass is 3 m high for 2 m from each back wall, then 2 m high for the next 2 m; the rest of the side is metal fence."),
+    ("Can the ball hit your own fence after the opponents' shot bounces?", "Yes. If their shot bounces on your side and then hits your fence or glass, it is still in play and you can return it before a second bounce. You only lose the point if your own shot hits your own fence."),
     ("Can the ball hit more than one wall in padel?", "Yes. After it bounces once on the opponents' side, it may hit the glass, the fence or both, as many times as it likes. They must play it before it touches the ground a second time."),
 ]
-page("wall-rules.html", "Padel Wall and Fence Rules: Was That Ball In? Free Checker | Padel Glass Box",
-     "Padel wall rules: the ball must bounce before hitting the glass or fence; use your own glass but not your own fence. Plus a free tap-through call checker.", wall + f'<script>window.WR={json.dumps(WR)};</script>', wall_faq, "Wall and fence rules")
+page("wall-rules.html", "Padel Wall Rules: Glass and Fence Rules Explained (FIP 2026)",
+     "Padel wall rules in plain English: the ball must bounce before it hits their glass or fence; use your own glass, never your own fence. Free call checker.", wall + f'<script>window.WR={json.dumps(WR)};window.WZ={json.dumps(WZ)};</script>', wall_faq, "Wall and fence rules")
 
 # ---------------- PADEL VS TENNIS VS PICKLEBALL ----------------
 # Courts drawn to scale, 10 px per metre, centred on the net.

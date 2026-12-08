@@ -1104,7 +1104,7 @@
   });
 
   /* ---------- women's racket spec picker ---------- */
-  if ($("#wr-out")) pgbPicker("wr", "pgb-wr", { lvl: "new", str: "avg", arm: "no", sty: "all", hand: "m" }, function (v) {
+  if ($("#wr-h")) pgbPicker("wr", "pgb-wr", { lvl: "new", str: "avg", arm: "no", sty: "all", hand: "m" }, function (v) {
     var lo = { "new": 340, mid: 345, adv: 355 }[v.lvl], hi = lo + 15;
     if (v.str === "light") { lo -= 5; hi -= 5; } else if (v.str === "strong") { lo += 5; hi += 5; }
     if (v.sty === "pow" && v.lvl !== "new") { lo += 5; hi += 5; } else if (v.sty === "ctrl") { hi -= 5; }
@@ -6103,4 +6103,28 @@
     });
   });
   q.addEventListener("input", run);
+})();
+
+/* Tap-a-wall: wall calls by moment (wall-rules page, 9 Dec 2026) */
+(function () {
+  var box = document.getElementById("wz");
+  if (!box || !window.WZ) return;
+  var out = document.getElementById("wz-out"), st = { m: "af", z: null };
+  function render() {
+    box.querySelectorAll(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.m === st.m ? "true" : "false"); });
+    box.querySelectorAll(".opt[data-z]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.z === st.z ? "true" : "false"); });
+    box.querySelectorAll(".wz-z").forEach(function (z) { z.classList.toggle("on", z.dataset.z === st.z); });
+    if (!st.z) return;
+    var r = window.WZ[st.z][st.m];
+    var cls = r[0] === "lose" ? "fault" : (r[0] === "good" || r[0] === "win") ? "good" : "let";
+    out.className = "result " + cls;
+    out.innerHTML = "<h3>" + r[1] + "</h3><p>" + r[2] + "</p><p class=\"wr-src\">Based on " + r[3] + ".</p>";
+  }
+  box.querySelectorAll(".seg button").forEach(function (b) { b.addEventListener("click", function () { st.m = b.dataset.m; render(); }); });
+  box.querySelectorAll(".opt[data-z]").forEach(function (b) { b.addEventListener("click", function () { st.z = b.dataset.z; render(); }); });
+  box.querySelectorAll(".wz-z").forEach(function (z) {
+    z.setAttribute("tabindex", "0");
+    z.addEventListener("click", function () { st.z = z.dataset.z; render(); });
+    z.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); st.z = z.dataset.z; render(); } });
+  });
 })();
