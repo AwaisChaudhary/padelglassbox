@@ -308,6 +308,15 @@ for _f, _row in [
     ("positioning.html", ("net-rules.html", "Standing close to the net", "Touching the net, reaching over and jumping over: {a}.", "padel net rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 8 Dec 2026 striking distance: /padel-calories (pos ~7 for padel calories) links in with query wording
+for _f, _row in [
+    ("padel-benefits.html", ("padel-calories.html", "How many calories does padel burn?", "Per hour by your weight, plus padel vs tennis, squash and badminton: {a}.", "padel calories calculator")),
+    ("padel-vs-squash.html", ("padel-calories.html", "Which burns more calories?", "Squash, padel, tennis and badminton per hour, side by side: {a}.", "padel calories vs other sports")),
+    ("padel-fitness-test.html", ("padel-calories.html", "Calories and heart rate in a match", "What studies measured and your own kcal per hour: {a}.", "padel calories calculator")),
+    ("padel-workout.html", ("padel-calories.html", "How much does a match burn?", "Enter weight, time and effort: {a}.", "padel calories calculator")),
+    ("padel-nutrition.html", ("padel-calories.html", "How much energy will you use?", "Calories per hour for your weight and match: {a}.", "padel calories burned")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
@@ -1994,10 +2003,18 @@ CAL_LV = [("easy", "Relaxed social game", 5.0, "Between the Compendium's two ten
           ("club", "Normal club match", 6.8, "Compendium: tennis, general, moderate effort"),
           ("hard", "Hard, competitive match", 8.0, "Compendium: tennis, general, competitive")]
 def _kcal(met, kg, mins): return round(met * 3.5 * kg / 200 * mins)
+# 8 Dec 2026 striking distance: padel vs other sports, from the 2024 Adult Compendium of Physical Activities (pacompendium.com/sports)
+CAL_VS = [("Padel, relaxed social game", "None (our estimate)", 5.0, True), ("Padel, normal club match", "None (our estimate)", 6.8, True),
+          ("Padel, hard competitive match", "None (our estimate)", 8.0, True), ("Tennis doubles", "15680", 6.0, False),
+          ("Tennis singles", "15690", 8.0, False), ("Badminton, social", "15030", 5.5, False), ("Badminton, competitive", "15020", 7.0, False),
+          ("Squash, general", "15652", 7.3, False), ("Racquetball, general", "15530", 7.0, False), ("Table tennis", "15660", 4.0, False)]
+def _vs_row(name, code, met, ours):
+    nm = f"<strong>{name}</strong>" if ours else name
+    return f"<tr><td>{nm}</td><td>{met:g}</td><td>{code}</td>" + "".join(f"<td>{_kcal(met, kg, 60)}</td>" for kg in (60, 75, 90)) + "</tr>"
 def _cal_row(kg):
-    return f"<tr><td>{kg} kg ({round(kg * 2.20462)} lb)</td>" + "".join(f"<td>{_kcal(m, kg, 60)}</td>" for _, _, m, _ in CAL_LV) + f"<td>{_kcal(6.8, kg, 90)}</td></tr>"
-cal = f'''<header class="hero"><div class="wrap"><h1>Padel calories calculator.</h1>
-<p class="lead">How many calories does your padel game burn? Enter your weight, how long you play and how hard, and get an estimate per session, per hour and per week, plus how much of the weekly activity target it covers.</p>
+    return f"<tr><td>{kg} kg ({round(kg * 2.20462)} lb)</td>" + "".join(f"<td>{_kcal(m, kg, 60)}</td>" for _, _, m, _ in CAL_LV) + f"<td>{_kcal(6.8, kg, 90)}</td><td>{_kcal(6.8, kg, 120)}</td></tr>"
+cal = f'''<header class="hero"><div class="wrap"><h1>How many calories does padel burn?</h1>
+<p class="lead">Use the padel calories calculator: enter your weight, how long you play and how hard, and get an estimate per session, per hour and per week, how it compares with tennis, squash and badminton, and how much of the weekly activity target it covers.</p>
 {quick("An hour of padel burns roughly 390 to 630 kcal for a 75 kg (165 lb) adult: about 390 kcal for a relaxed social game, 535 kcal for a normal club match and 630 kcal for a hard, competitive match. Heavier players burn more, lighter players less. These are estimates, not measurements.")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="cal">
 <div class="card">
@@ -2009,10 +2026,10 @@ cal = f'''<header class="hero"><div class="wrap"><h1>Padel calories calculator.<
 </div>
 <div class="result" id="cal-out" aria-live="polite"><h2>Your estimate</h2><p>Enter your weight to see your numbers.</p></div>
 </div></div></section>
-<script>window.CAL={json.dumps({k: [t, m, s] for k, t, m, s in CAL_LV})};</script>
+<script>window.CAL={json.dumps({k: [t, m, s] for k, t, m, s in CAL_LV})};window.CAL_VS=[["Tennis doubles",6.0],["Social badminton",5.5],["Squash",7.3]];</script>
 {AD.format("cal-mid")}
 <section><div class="wrap"><div class="sh"><h2>How many calories does padel burn per hour?</h2></div>
-<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Body weight</th><th scope="col">Relaxed, 60 min</th><th scope="col">Club match, 60 min</th><th scope="col">Competitive, 60 min</th><th scope="col">Club match, 90 min</th></tr></thead><tbody>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Body weight</th><th scope="col">Relaxed, 60 min</th><th scope="col">Club match, 60 min</th><th scope="col">Competitive, 60 min</th><th scope="col">Club match, 90 min</th><th scope="col">Club match, 2 hours</th></tr></thead><tbody>
 {"".join(_cal_row(kg) for kg in (55, 65, 75, 85, 95, 105))}
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">All figures in kcal (the "calories" on food labels), rounded. Worked out as METs × 3.5 × body weight in kg ÷ 200 × minutes, the formula given by the Compendium of Physical Activities.</p>
@@ -2022,6 +2039,27 @@ cal = f'''<header class="hero"><div class="wrap"><h1>Padel calories calculator.<
 <div class="card"><h3>Padel has no official value yet</h3><p>The 2024 Adult Compendium of Physical Activities, the standard research list of METs, has no padel entry. We use its tennis values as the closest match: doubles for relaxed games, general tennis for club and hard matches.</p></div>
 <div class="card"><h3>Why it is only an estimate</h3><p>Fitness, age, sex, level and how long the rallies last all change the real number. Treat the result as a fair guide, accurate to maybe ± 20 to 30%, not a lab test.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="vs-sports"><div class="wrap"><div class="sh"><h2>Does padel burn more calories than tennis, squash or badminton?</h2><p class="muted">Last checked 8 Dec 2026.</p></div>
+<div class="card"><p style="margin:0"><strong>Short answer:</strong> about the same as tennis doubles for a relaxed game and close to general tennis or competitive badminton for a hard match. Squash burns more per hour, table tennis less. Padel and pickleball have no official calorie value yet, so any exact "padel vs pickleball" number is a guess.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><table class="mt"><thead><tr><th scope="col">Sport (60 min)</th><th scope="col">METs</th><th scope="col">Compendium code</th><th scope="col">60 kg (132 lb)</th><th scope="col">75 kg (165 lb)</th><th scope="col">90 kg (198 lb)</th></tr></thead><tbody>
+{"".join(_vs_row(*r) for r in CAL_VS)}
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">kcal per hour, rounded. Sports values: 2024 Adult Compendium of Physical Activities, sports list (pacompendium.com). Padel rows (bold) are our estimates built from the tennis values, because the Compendium has no padel or pickleball entry. Your own numbers for any sport: use the calculator above, which also shows the same time of tennis doubles, badminton and squash.</p>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Padel vs tennis</h3><p>A 2025 study (Frontiers in Sports and Active Living) had 8 national-level men play both padel and tennis doubles. In padel they covered less ground (about 35 m a minute vs 44 m) and had a slightly lower average heart rate (124 vs 129 bpm). Rallies were longer in padel but rests were shorter. So padel at that level is a little easier on the body than tennis doubles, not harder.</p></div>
+<div class="card"><h3>Padel vs squash</h3><p>Squash has the highest value in the list (7.3 METs for general play). You cover every ball alone and rallies rarely stop. Padel is doubles, so you share the court and get more short breaks. More on the two games: <a href="{href("padel-vs-squash.html")}">padel vs squash</a>.</p></div>
+<div class="card"><h3>Padel vs pickleball</h3><p>Neither game has an official MET value. Both are mostly played as doubles on a small court. Padel rallies often last longer because the ball stays in play off the walls, but no study we trust has measured both side by side. See all the differences in <a href="{href("padel-vs-tennis-vs-pickleball.html")}">padel vs tennis vs pickleball</a>.</p></div>
+</div></div></section>
+<section style="padding-top:0" id="heart-rate"><div class="wrap"><div class="sh"><h2>How hard is padel on your heart? What studies measured</h2></div>
+<div class="card"><p style="margin:0"><strong>Short answer:</strong> in published studies, average heart rate during padel matches was roughly <strong>125 to 160 bpm</strong>, about <strong>70 to 77% of maximum</strong>, with short peaks near maximum. That is moderate to vigorous exercise, done in bursts: the ball is in play for well under half the match.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><table class="mt mt-plain"><thead><tr><th scope="col">Study</th><th scope="col">Who played</th><th scope="col">Average heart rate</th><th scope="col">Other findings</th></tr></thead><tbody>
+<tr><td>IJERPH, 2021</td><td>Men and women, simulated competition</td><td>144 bpm, about 75% of max (from a lab test)</td><td>Peak 171 bpm. Matches lasted about 68 min, but the ball was in play only about 28 min.</td></tr>
+<tr><td>Frontiers in Sports and Active Living, 2025</td><td>8 national-level men, padel vs tennis doubles</td><td>124 bpm (tennis doubles 129)</td><td>Peak 155 bpm. About 1.4 km covered in a 40-minute match. Rallies 6.5 s, rests 17 s.</td></tr>
+<tr><td>Journal of Functional Morphology and Kinesiology, 2025</td><td>11 top-24 Finnish men, best of 3 sets</td><td>134 bpm for winners, 145 bpm for losers (about 70% and 76% of estimated max)</td><td>The losing pair's hearts worked harder all match.</td></tr>
+<tr><td>Frontiers in Psychology, 2023 (review of racket sport studies)</td><td>Players of different levels</td><td>About 127 to 159 bpm across padel studies</td><td>Blood lactate stayed low (about 2 to 3 mmol/L): mostly aerobic work with short bursts.</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">These are small studies, mostly with good players. Beginners usually move less between points, so expect the lower end. A heart-rate watch gives you your own number; test your fitness for padel with the <a href="{href("padel-fitness-test.html")}">padel fitness test</a>.</p>
+</div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What changes how many calories you burn?</h2></div><div class="grid">
 <div class="card"><h3>Your body weight</h3><p>Moving a heavier body costs more energy. At the same effort, a 90 kg player burns about 20% more than a 75 kg player.</p></div>
 <div class="card"><h3>Rallies and rests</h3><p>Padel is stop-start. A 2025 study of national-level players (Frontiers in Sports and Active Living) measured rallies of about 6.5 seconds on average, with about 17 seconds between them. More waiting means fewer calories.</p></div>
@@ -2046,10 +2084,15 @@ cal_faq = [
     ("Does padel burn more calories than tennis?", "There is no official calorie value for padel yet, so nobody can say for sure. Padel is almost always doubles with short rallies, so it is likely close to tennis doubles for relaxed games and close to general tennis for hard matches."),
     ("Is padel good for weight loss?", "Padel can help as part of regular activity, because it burns a fair amount of energy and is fun enough to keep doing. Weight loss also depends on diet and sleep; for personal advice, talk to your doctor."),
     ("Is padel moderate or vigorous exercise?", "A relaxed game is about 5 METs, which is moderate. A normal or hard match is about 7 to 8 METs, which counts as vigorous under the CDC definition (6 METs or more)."),
+    ("How many calories does 2 hours of padel burn?", "About 1,070 kcal for a 75 kg (165 lb) player in a normal club match, about 860 kcal at 60 kg and about 1,290 kcal at 90 kg. Over two hours most people rest more between games, so the real figure is often a little lower."),
+    ("Does padel burn more calories than pickleball?", "Nobody can say for sure: neither sport has an official MET value in the Compendium of Physical Activities, and no trusted study has measured both side by side. Both are mostly doubles on a small court. Padel rallies often last longer because the ball stays in play off the walls."),
+    ("Does padel burn more calories than squash or badminton?", "Usually less than squash (7.3 METs for general play) and about the same as competitive badminton (7.0 METs) for a normal club match. Social badminton (5.5 METs) is close to a relaxed padel game."),
+    ("What is a normal heart rate during padel?", "Studies of padel matches found average heart rates of roughly 125 to 160 bpm, about 70 to 77% of maximum, with short peaks close to maximum. Beginners and relaxed games are usually at the lower end."),
+    ("How far do you run in a padel match?", "In a 2025 study, national-level men covered about 1.4 km in a 40-minute padel match (about 35 m a minute), less than the 1.7 km they covered in tennis doubles. A longer club match of 90 minutes would be around 2 to 3 km, but this depends a lot on level."),
     ("How accurate is this padel calorie calculator?", "It gives a fair estimate, not a measurement. It uses published METs for tennis because padel has no entry in the Compendium of Physical Activities. Your real number can be 20 to 30% higher or lower."),
 ]
 page("padel-calories.html", "Padel Calories Calculator: How Many Calories Does It Burn?",
-     "Free padel calories calculator: enter your weight, time and effort to see how many calories padel burns per session, per hour and per week.",
+     "How many calories does padel burn? Free calculator by weight, time and effort, kcal per hour chart, padel vs tennis, squash and badminton, and heart-rate data.",
      cal, cal_faq, "Padel calories calculator")
 
 # ---------------- PADEL COURT COST (senior SEO pass 25 Nov 2026; KP: "padel court cost"/"price" 100-1k medium, "padel court" 10k-100k) ----------------

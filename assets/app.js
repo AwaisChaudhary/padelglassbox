@@ -1600,6 +1600,7 @@
       out.innerHTML = '<span class="pill b">' + C[S.lv][0] + " · " + S.t + " min</span>" +
         '<p class="cal-big"><b>' + r10(one) + "</b> kcal</p><p>About " + r10(hr * 0.85) + " to " + r10(hr * 1.15) + " kcal per hour for you at this effort, give or take.</p>" +
         '<dl class="spec">' + bars + "</dl>" +
+        (window.CAL_VS ? "<p><b>Same time in other sports:</b> " + window.CAL_VS.map(function (x) { return x[0].toLowerCase() + " about " + r10(kcal(x[1], kg, S.t)) + " kcal"; }).join(", ") + '. <a href="#vs-sports">See the table</a>.</p>' : "") +
         "<p><b>Each week:</b> about " + (Math.round(wk / 50) * 50).toLocaleString("en-GB") + " kcal from " + S.s + " session" + (S.s > 1 ? "s" : "") + " (" + mins + " min, " + (vig ? "vigorous" : "moderate") + ").</p>" +
         "<p><b>Weekly activity target:</b> " + pct + "% of the NHS and WHO minimum" + (vig ? " (vigorous minutes count double)" : "") + ".</p>" +
         '<div class="meter"><i style="width:' + Math.min(100, pct) + '%"></i></div>' +
