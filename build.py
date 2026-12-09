@@ -282,6 +282,15 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 9 Dec 2026 striking distance: /out-of-court-play links in with query wording
+for _f, _row in [
+    ("padel-smash.html", ("out-of-court-play.html", "Can they chase your x3?", "Por 3 vs por 4 and the padel out of court rules: {a}.", "padel out of court rules")),
+    ("padel-defence.html", ("out-of-court-play.html", "Smash went out the door?", "When you may run outside to play it back: {a}.", "playing outside the court in padel")),
+    ("wall-rules.html", ("out-of-court-play.html", "Over the wall, then what?", "Side wall, door or back wall: the out-of-court calls: {a}.", "padel out of court rules")),
+    ("padel-back-glass.html", ("out-of-court-play.html", "When the ball leaves the court", "Which balls you may chase outside: {a}.", "out-of-court play checker")),
+    ("court-dimensions.html", ("out-of-court-play.html", "Space around the court", "Door sizes and the clear area for out-of-court play: {a}.", "out-of-court play court specs")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 7 Dec 2026 striking distance: /shots ("padel shots" pos ~36-56) links in with query wording
 for _f, _row in [
     ("glossary.html", ("shots.html", "See the shots in action", "Every padel shot type with its Spanish name and ball path: {a}.", "padel shots explained")),
@@ -881,7 +890,7 @@ shots_faq = [
     ("How many types of shots are there in padel?", "About 15 in common use: serve, return, forehand, backhand, volley, lob, chiquita, bandeja, drop shot (dejada), contrapared, víbora, bajada, smash, x3/x4 smash and rulo. Some coaches add names such as the gancho for small variations."),
     ("What is the most important shot in padel?", "Coaches name different ones, but the lob, the volley and the return of serve come up most. The lob wins back the net, the volley keeps it, and every point you receive starts with the return. Among overheads, the bandeja matters most."),
     ("What is a gancho in padel?", "A name some coaches use for the overhead you hit when a lob has gone slightly behind you: you reach back and hook across the ball to send it deep and stay near the net. It sits between a bandeja and a víbora."),
-    ("What do x3 and x4 mean in padel?", "They are smashes that leave the court. An x3 (por tres) bounces and goes out over the side fence; an x4 (por cuatro) bounces back over the back wall. Both win the point unless the other team can chase the ball outside and play it back."),
+    ("What do x3 and x4 mean in padel?", "They are smashes that leave the court. An x3 (por tres) bounces and goes out over the side fence; an x4 (por cuatro) usually means it bounces out over the back wall. An x3 can be chased outside where out-of-court play is allowed; an x4 over the back wall wins the point on every court (FIP rule 13.1(e))."),
     ("What is a bajada in padel?", "An attacking overhead you hit after a high ball has come off your back glass. Instead of just lobbing back, you meet the ball as it comes down and drive it low and deep."),
 ]
 page("shots.html", "Padel Shots: Every Type and Name Explained + Shot Picker",
@@ -1822,7 +1831,7 @@ wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass an
 wall_faq = [
     ("Can you hit the ball off your own wall in padel?", "Yes, off your own glass. You can hit the ball into your glass so it rebounds over the net, as long as it then bounces on the other side before touching their walls. Hitting your own metal fence loses the point."),
     ("Is it in if the ball hits the fence in padel?", "If the ball bounced on the ground first, yes: it stays in play. If it hit the fence before bouncing on the other side, the player who hit it loses the point."),
-    ("What happens if the ball goes out of the court in padel?", "If it bounced on the opponents' side first, the shot was good. Where out-of-court play is allowed, the opponents may run out and return it before a second bounce. Otherwise the hitter wins the point."),
+    ("What happens if the ball goes out of the court in padel?", "If it bounced on the opponents' side first, the shot was good. Where out-of-court play is allowed, the opponents may run out and return it before a second bounce, unless it left over the back wall. Otherwise the hitter wins the point."),
     ("Is a net cord a let in padel?", "Only on the serve. During a rally, a ball that touches the net and lands on the other side is in play, and players carry on."),
     ("What if the ball gets stuck in the fence in padel?", "If it bounced on the opponents' side and then gets stuck in the mesh, goes out through a hole, or stays on top of the wall, the player who hit it wins the point."),
     ("Can you touch the net in padel?", "No. Touching the net, the posts or the opponents' court with your body, clothes or racket while the ball is in play loses the point."),
@@ -3000,11 +3009,13 @@ page("tie-break.html", "Padel Tie Break Rules: Serving Order and Super Tie-Break
 
 # ---------------- OUT-OF-COURT PLAY ----------------
 # Calls follow the FIP Rules of Padel PDF (in force 01.01.2026): rule 16, 12.3, 13.1(b)(d)(e)(g)(p), 14.1(a)(j), 7.1(f), 10.1, 11, plus the Court section
+# 9 Dec 2026: 13.1(e) re-read: ball over the END wall after a correct bounce = point lost even where out-of-court play is allowed; side wall/door = lost only on 2nd bounce outside.
+# Openings: 2 per side, 0.72x2.00 min / 1.10x2.20 max (1 per side: 1.05x2.0 / 2.20x2.20).
 # (safety area 3 m wide (4 m recommended) x 4 m long x 3 m high, 2 accesses per side, 2 cm padding, no light poles in the area). Ball x,y on the 400x260 top view.
 OC = {
     "side": {"p": [150, 34], "y": ["good", "Play on: go and get it", "Their shot bounced in your court first, then left over the side wall. On this court you may run out through the door and hit it back before it bounces a second time outside.", "FIP rules 12.3, 13.1(e) and 16"], "n": ["lose", "You lose the point", "Their shot bounced in your court and then left over the side wall. Where out-of-court play is not allowed, that ends the point in their favour. It was a good shot.", "FIP rule 13.1(d)"]},
     "door": {"p": [186, 30], "y": ["good", "Play on: go and get it", "A ball that bounces in your court and then goes out through the door is still in play here. Follow it out and return it before its second bounce.", "FIP rules 13.1(e) and 16"], "n": ["lose", "You lose the point", "Without out-of-court play, a ball that bounces in your court and then goes out through the door wins the point for the team that hit it.", "FIP rule 13.1(d)"]},
-    "end": {"p": [24, 130], "y": ["let", "Check your local rule", "The ball bounced in your court, then flew out over your back wall. FIP lists this case, but the 2026 text does not clearly say what happens next. On most courts there is no way to reach it anyway. Agree with your opponents or ask the umpire.", "FIP rule 13.1(e), which is unclear here"], "n": ["lose", "You lose the point", "Without out-of-court play, a ball that bounces in your court and then goes out over the back wall wins the point for the other team.", "FIP rule 13.1(d)"]},
+    "end": {"p": [24, 130], "y": ["lose", "You lose the point", "The ball bounced in your court, then flew out over your back wall. Even on a court with out-of-court play, a ball that leaves over the end wall ends the point: you can't chase it. Players often call this smash an x4 (por cuatro).", "FIP rule 13.1(e)"], "n": ["lose", "You lose the point", "Without out-of-court play, a ball that bounces in your court and then goes out over the back wall wins the point for the other team.", "FIP rule 13.1(d)"]},
     "two": {"p": [140, 22], "y": ["lose", "You lose the point", "You may play the ball outside, but only before it bounces a second time. Once it bounces outside, the point is over.", "FIP rule 13.1(e)"], "n": ["lose", "You lose the point", "Here the point ended when the ball left the court. A second bounce outside doesn't change anything.", "FIP rule 13.1(d)"]},
     "obj": {"p": [120, 26], "y": ["lose", "You lose the point", "Outside the court, the ball must not touch anything that isn't part of the court: a bench, a light pole, another court's fence or a person. If it does before you hit it, you lose the point.", "FIP rule 13.1(e)"], "n": ["lose", "You lose the point", "The point already ended when the ball left the court, so what it hit outside doesn't matter.", "FIP rule 13.1(d)"]},
     "back": {"p": [300, 120], "y": ["good", "Good shot, play on", "A return hit from outside the court counts if it meets the normal rules: it crosses the net and bounces in their court before touching their walls or fence. It can come back over the wall or in through the door.", "FIP rule 14.1(j)"], "n": ["lose", "Not possible here", "On a court without out-of-court play you can't hit the ball from outside, so this situation can't happen. The point ended when the ball left.", "FIP rules 13.1(d) and 13.1(p)"]},
@@ -3038,9 +3049,10 @@ OC_COURT = [
     ("pole", "No light poles, benches or fences stand inside that area"),
     ("club", "The club or organiser says out-of-court play is allowed"),
 ]
-ocp = f'''<header class="hero"><div class="wrap"><h1>Padel out-of-court play: when can you leave the court?</h1>
+ocp = f'''<header class="hero"><div class="wrap"><h1>Padel out-of-court rules: can you play outside the court?</h1>
 <p class="lead">The ball bounced and flew out through the door. Can you chase it? Choose the type of court, tap what happened, and get the call with the FIP rule number.</p>
-{quick("Only on courts built for it. If the ball bounces in your court and then goes out over the side wall or through the door, you may run out and hit it back before it bounces a second time, if the court has door openings and a clear area outside (at least 3 m wide and 4 m long). On courts without that space, a ball that bounces and leaves the court wins the point for the team that hit it.")}</div></header>
+{quick("Yes, but only on courts built and allowed for it: if the ball bounces in your court and goes out over the side wall or through the door, you may run out and hit it back before its second bounce. A ball that leaves over the back wall, or any ball that leaves a court without out-of-court play, wins the point for the team that hit it (FIP rules 13.1 and 16).", "2026-12-09")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#exit">where the ball leaves</a> · <a href="#por3">por 3 and por 4</a> · <a href="#specs">court specs</a> · <a href="#court-check">court check</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="oc">
 <div>
 <div class="q"><h3>What kind of court are you on?</h3><div class="seg" id="oc-mode" role="group" aria-label="Is out-of-court play allowed?"><button type="button" data-v="y" aria-pressed="true">Out-of-court play allowed</button><button type="button" data-v="n" aria-pressed="false">Not allowed</button></div>
@@ -3062,13 +3074,40 @@ ocp = f'''<header class="hero"><div class="wrap"><h1>Padel out-of-court play: wh
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">What happened</th><th scope="col">Out-of-court play allowed</th><th scope="col">Not allowed</th></tr></thead><tbody>
 <tr><td>Bounced in your court, out over the side wall</td><td>Play on: chase it</td><td>You lose the point</td></tr>
 <tr><td>Bounced in your court, out through the door</td><td>Play on: chase it</td><td>You lose the point</td></tr>
-<tr><td>Bounced in your court, out over the back wall</td><td>Unclear in FIP text: agree locally</td><td>You lose the point</td></tr>
+<tr><td>Bounced in your court, out over the back wall</td><td>You lose the point (no chasing)</td><td>You lose the point</td></tr>
 <tr><td>Bounced twice, or touched something outside</td><td>You lose the point</td><td>You lose the point</td></tr>
 <tr><td>Your feet outside when you hit the ball</td><td>Allowed</td><td>You lose the point</td></tr>
 <tr><td>Serve bounces in the box, then out the door</td><td>In play</td><td>Fault</td></tr>
 <tr><td>Holding the door post above 0.92 m</td><td>Allowed (neutral zone)</td><td>Not covered: agree first</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">"You" is the team that has to return the ball. The rule numbers are in the checker above.</p></div></section>
+<section style="padding-top:0" id="exit"><div class="wrap"><div class="sh"><h2>Where the ball leaves the court decides the call</h2><p class="muted">On a court with out-of-court play, the exit point matters more than the shot.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">The ball bounced in your court, then left...</th><th scope="col">Out-of-court play allowed</th><th scope="col">Not allowed</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>over the side wall (3 m high part in the middle)</td><td>Chase it: hit it before the 2nd bounce outside</td><td>Point to the hitter</td><td>13.1(d), 13.1(e)</td></tr>
+<tr><td>over the side wall near the back (4 m high part)</td><td>Chase it: it is still the side wall</td><td>Point to the hitter</td><td>13.1(d), 13.1(e)</td></tr>
+<tr><td>through a door opening</td><td>Chase it</td><td>Point to the hitter</td><td>13.1(d), 13.1(e)</td></tr>
+<tr><td>over the back (end) wall</td><td>Point to the hitter</td><td>Point to the hitter</td><td>13.1(d), 13.1(e)</td></tr>
+<tr><td>and then bounced twice outside, or hit a bench, post or person</td><td>Point to the hitter</td><td>Point to the hitter</td><td>13.1(e)</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">"Point to the hitter" means the team that hit the shot wins the point. Wall heights from the FIP court rules: side walls up to 3 m in the middle 6 m and up to 4 m at the ends; back walls 4 m (3 m of wall plus 1 m of mesh).</p></div></section>
+<section style="padding-top:0" id="por3"><div class="wrap"><div class="sh"><h2>Por 3 and por 4: the smashes that leave the court</h2></div><div class="grid">
+<div class="card"><span class="pill b">Can be chased</span><h3 style="margin-top:10px">Por 3 (x3)</h3><p>A smash that bounces hard and flies out over the side wall or through the door. Where out-of-court play is on, the defenders may run out and play it back. Where it is off, it is a winner.</p></div>
+<div class="card"><span class="pill a">Can't be chased</span><h3 style="margin-top:10px">Por 4 (x4)</h3><p>Most often used for a smash that bounces and flies out over the back wall, about 4 m high. Under FIP rule 13.1(e) that ends the point on every court, so nobody runs after it.</p></div>
+<div class="card"><span class="pill i">Slang</span><h3 style="margin-top:10px">Not rulebook words</h3><p>FIP never uses "por 3" or "por 4": the rules talk about side walls, doors and end walls. Some coaches use x4 for any ball over a 4 m part of the fence, so ask what your group means. The rules above always follow the exit point.</p></div>
+</div>
+<p class="muted" style="margin-top:14px">How to hit them, and when not to try: <a href="{href("padel-smash.html")}">how to smash in padel (x3, x4)</a>. How to stand against them: <a href="{href("padel-defence.html")}">padel defence</a>.</p></div></section>
+<section style="padding-top:0" id="specs"><div class="wrap"><div class="sh"><h2>Court specs for out-of-court play (FIP)</h2></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">What</th><th scope="col">FIP requirement</th></tr></thead><tbody>
+<tr><td>Openings (doors)</td><td>2 per side of the court</td></tr>
+<tr><td>Size of each opening (2 per side)</td><td>0.72 x 2.00 m minimum, 1.10 x 2.20 m maximum</td></tr>
+<tr><td>Size if only 1 opening per side (normal court)</td><td>1.05 x 2.00 m minimum, 2.20 x 2.20 m maximum</td></tr>
+<tr><td>Clear area outside, width</td><td>At least 3 m (4 m recommended)</td></tr>
+<tr><td>Clear area outside, length</td><td>4 m</td></tr>
+<tr><td>Clear area, height</td><td>At least 3 m</td></tr>
+<tr><td>In the clear area</td><td>Nothing: no light poles, benches or fences</td></tr>
+<tr><td>Door post</td><td>Neutral zone above 0.92 m: any player may touch or hold it</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">From the court section and rules 13.1(b) and 16 of the FIP Rules of Padel (in force from 1 January 2026). A single wide opening per side is not enough for out-of-court play: FIP asks for two. Club owners: see <a href="{href("court-dimensions.html")}">padel court dimensions</a> and <a href="{href("padel-court-cost.html")}">padel court cost</a>.</p></div></section>
 <section style="padding-top:0" id="court-check"><div class="wrap"><div class="sh"><h2>Is your court built for out-of-court play?</h2></div>
 <div class="quiz" id="occ"><div><div class="q"><h3>Tick what is true at your court</h3><ul class="check" id="occ-list">{"".join(f'<li><label><input type="checkbox" data-k="{k}"><span>{t}</span></label></li>' for k, t in OC_COURT)}</ul></div>
 <button class="btn sm" type="button" id="occ-reset">Clear</button></div>
@@ -3094,16 +3133,20 @@ ocp = f'''<header class="hero"><div class="wrap"><h1>Padel out-of-court play: wh
 <div class="card"><h3>The court itself</h3><p>Every size and line, in metres and feet, on the <a href="{href("court-dimensions.html")}">court dimensions diagram</a>.</p></div>
 </div></div></section>'''
 ocp_faq = [
-    ("Can you play outside the court in padel?", "Yes, but only on courts built for it, with door openings and a clear area outside, and when the club allows it. If the ball bounces in your court and goes out, you may run out and hit it back before its second bounce."),
-    ("What happens if the ball goes out of the court in padel?", "If it bounced in your court first, it was a good shot by the other team. Where out-of-court play is allowed you may chase it. Where it isn't, the other team wins the point."),
+    ("Can you play outside the court in padel?", "Yes, but only on courts built for it, with door openings and a clear area outside, and when the club allows it. If the ball bounces in your court and goes out over the side wall or through the door, you may run out and hit it back before its second bounce. A ball over the back wall can't be chased."),
+    ("What happens if the ball goes out of the court in padel?", "If it bounced in your court first, it was a good shot by the other team. Where out-of-court play is allowed you may chase it if it left over the side wall or through the door, but not over the back wall. Where it isn't allowed, the other team wins the point."),
     ("How much space do you need for out-of-court play?", "The FIP rules ask for two openings per side and a clear area outside of at least 3 m wide (4 m recommended), 4 m long and 3 m high, with nothing standing in it."),
     ("Does the return have to come back over the wall?", "The FIP rules don't say so. A return from outside counts if it crosses the net and bounces in the other team's court before touching their walls or fence. It can come back over the wall or in through the door."),
     ("Can the other team volley a ball hit from outside the court?", "Yes. There is no special rule for these returns, so the other team may volley it like any other ball."),
     ("What is salida de pista in padel?", "Salida de pista is Spanish for leaving the court. It means running out of the court through the door to play a ball that has bounced and gone out, on courts where this is allowed."),
+    ("Is it a point if the ball goes over the back wall in padel?", "Yes. If the ball bounces correctly in your court and then flies out over your back (end) wall, the team that hit it wins the point. This is true even on courts with out-of-court play (FIP rule 13.1(e))."),
+    ("What is a por 3 in padel?", "A por 3 (x3) is a smash that bounces and leaves the court over the side wall or through the door. On courts with out-of-court play the other team may run out and hit it back before its second bounce."),
+    ("What is a por 4 in padel?", "A por 4 (x4) is usually a smash that bounces and leaves over the back wall, which is about 4 m high. It wins the point on every court, because FIP does not allow chasing a ball over the end wall."),
+    ("How big must the doors be for out-of-court play?", "FIP asks for 2 openings on each side, each at least 0.72 x 2.00 m and at most 1.10 x 2.20 m, plus a clear area outside at least 3 m wide (4 m recommended), 4 m long and 3 m high."),
     ("Is it a let if a ball from another court rolls onto ours?", "Yes. If an object such as another ball comes onto your court during the point, it's a let and you replay the point. Call it straight away, or you lose the right to the let."),
 ]
-page("out-of-court-play.html", "Padel Out-of-Court Play Rules: When Can You Leave the Court?",
-     "Padel out-of-court play (salida de pista) explained: when you can run out to play the ball, door and serve calls, lets, plus a free FIP call checker.",
+page("out-of-court-play.html", "Padel Out of Court Rules: Can You Play Outside the Court? (FIP 2026)",
+     "Padel out of court rules: when you can run out to play the ball, why a ball over the back wall can't be chased, por 3 vs por 4, door sizes and a free FIP call checker.",
      ocp + f'<script>window.OC={json.dumps(OC)};</script>', ocp_faq, "Out-of-court play")
 
 # ---------------- PADEL INJURIES ----------------

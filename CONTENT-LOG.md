@@ -725,3 +725,12 @@
 - Fixed: nothing needed.
 - Remaining / acceptable: none.
 - Checks: Playwright 390px / and /wall-rules (changed last night): no page errors, no horizontal overflow.
+
+## 2026-12-09 striking distance: /out-of-court-play
+- IMPROVED https://padelglassbox.com/out-of-court-play - targets "padel out of court rules", "can you play outside the court in padel", "padel ball over the back wall", "por 3 padel", "por 4 padel", "salida de pista". No GSC position on file (refresh Monday 14 Dec).
+- Correction: the checker and table called a ball over the back wall "unclear"; FIP 13.1(e) says it loses the point for the receiving team even where out-of-court play is allowed. Fixed in the checker, table, 2 FAQs here, the /wall-rules FAQ and the /shots x3/x4 FAQ.
+- New: title/meta/H1 with query wording, 2-sentence quick answer, jump links, exit-point table, por 3 vs por 4 cards (names flagged as slang; sources disagree on x4), FIP court specs table (openings, clear area, door post), 4 new FAQs (11 in FAQPage JSON-LD).
+- Links in (RELATED): /padel-smash, /padel-defence, /wall-rules, /padel-back-glass, /court-dimensions.
+- Sources: FIP "Rules of Padel" PDF (padelfip.com, in force 1 Jan 2026: rules 13.1(b)(d)(e)(p), 14.1(g)(j), 16, court section openings + safety area); padel-rules.com "Out of court play" (por 3 / por 4); Padel Browser "How to defend the smash in padel" (28 Sep 2026, por tres / por cuatro).
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/out-of-court-play https://padelglassbox.com/shots https://padelglassbox.com/wall-rules https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-defence https://padelglassbox.com/padel-back-glass https://padelglassbox.com/court-dimensions
