@@ -582,6 +582,47 @@
     choose($("#unit"), function (u) { unit = u; paint(); });
     showInfo(); paint();
   }
+  /* ---------- court size + square checker (/court-dimensions) ---------- */
+  var sqc = $("#sqc-tool");
+  if (sqc) {
+    var sqU = "m", sqF = 0.3048;
+    var sqIn = function (id) { var v = parseFloat($("#sqc-" + id).value); return isFinite(v) && v > 0 ? (sqU === "ft" ? v * sqF : v) : null; };
+    var sqFmt = function (m) {
+      if (sqU === "m") return (Math.abs(m) < 1 ? Math.round(m * 100) + " cm" : m.toFixed(2) + " m");
+      var inch = m / 0.0254; return Math.abs(inch) < 24 ? (Math.round(inch * 10) / 10) + " in" : (m / sqF).toFixed(2) + " ft";
+    };
+    var sqRun = function () {
+      var L = sqIn("l"), W = sqIn("w"), d1 = sqIn("d1"), d2 = sqIn("d2"), out = $("#sqc-out"), h = "", ok = true;
+      if (!L || !W) { out.innerHTML = '<p class="muted">Enter the length and width.</p>'; return; }
+      if (W > L) { var t = L; L = W; W = t; }
+      var chk = function (name, v, target) {
+        var lo = target * 0.995, hi = target * 1.005, good = v >= lo && v <= hi; if (!good) ok = false;
+        var diff = v - target;
+        return "<li><strong>" + name + ": " + sqFmt(v) + "</strong> " + (good ? "is inside the FIP tolerance" : "is outside the FIP tolerance") + " (" + sqFmt(lo) + " to " + sqFmt(hi) + "; " + (Math.abs(diff) < 0.005 ? "spot on" : (diff > 0 ? "+" : "-") + sqFmt(Math.abs(diff)) + " from " + sqFmt(target)) + ").</li>";
+      };
+      h += "<ul>" + chk("Length", L, 20) + chk("Width", W, 10);
+      var ideal = Math.sqrt(L * L + W * W);
+      if (d1 && d2) {
+        var gap = Math.abs(d1 - d2);
+        var sq = gap <= 0.02;
+        if (!sq) ok = false;
+        h += "<li><strong>Diagonals differ by " + sqFmt(gap) + ".</strong> " + (sq ? "That is square enough (our rule of thumb: within 2 cm)." : "The corners are not square. Adjust the corner marks until both diagonals match.") + " For your length and width, each should be " + sqFmt(ideal) + ".</li>";
+      } else {
+        h += "<li>For your length and width, each diagonal should be <strong>" + sqFmt(ideal) + "</strong>. Measure both: if they match, the corners are square.</li>";
+      }
+      h += "</ul>";
+      var area = L * W;
+      h = '<h3 style="margin-top:0">' + (ok ? "Looks like a correct padel court" : "Not quite official size") + "</h3>" + h + '<p class="muted">Area ' + (sqU === "m" ? area.toFixed(1) + " m²" : Math.round(area / (sqF * sqF)) + " sq ft") + " (official: 200 m², about 2,153 sq ft). Not a full survey: wall heights, the net and the floor matter too.</p>";
+      out.innerHTML = h;
+    };
+    $$("input", sqc).forEach(function (i) { i.addEventListener("input", sqRun); });
+    choose($("#sqc-unit"), function (u) {
+      if (u === sqU) return;
+      $$("input", sqc).forEach(function (i) { var v = parseFloat(i.value); if (isFinite(v)) i.value = (u === "ft" ? v / sqF : v * sqF).toFixed(2); i.placeholder = u === "ft" ? "e.g. 73.36" : "e.g. 22.36"; });
+      sqU = u; sqRun();
+    });
+    sqRun();
+  }
   /* ---------- level calculator ---------- */
   var lq = $("#lvquiz");
   if (lq) {
