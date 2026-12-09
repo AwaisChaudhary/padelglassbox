@@ -766,3 +766,10 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /padel-lob.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-back-glass
 Next: refresh list from GSC Monday 14 Dec; otherwise /bandeja-vs-vibora or /padel-return-of-serve.
+
+## 2026-12-10 AUDIT (daily technical SEO pass, 04:30 PKT)
+- Found (seo_audit.py + extended checks, 135 files / 132 indexable, sitemap 132 URLs): 2 issues, both on /out-of-court-play (improved yesterday): title 68 chars, meta description 167 chars. Otherwise: No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders).
+- Fixed: title -> "Padel Out of Court Rules: Can You Play Outside? (FIP 2026)" (58), description 167 -> 155 chars (dropped "door sizes"; still covered on the page) in the build.py page() call; rebuilt (OG image regenerated with the new title; sitemap lastmod 2026-12-10).
+- Remaining / acceptable: none.
+- Checks: seo_audit + extended checks clean, Playwright 390px /out-of-court-play and /: no page errors, no horizontal overflow.
+- IndexNow pending https://padelglassbox.com/out-of-court-play

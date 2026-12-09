@@ -3211,8 +3211,8 @@ ocp_faq = [
     ("How big must the doors be for out-of-court play?", "FIP asks for 2 openings on each side, each at least 0.72 x 2.00 m and at most 1.10 x 2.20 m, plus a clear area outside at least 3 m wide (4 m recommended), 4 m long and 3 m high."),
     ("Is it a let if a ball from another court rolls onto ours?", "Yes. If an object such as another ball comes onto your court during the point, it's a let and you replay the point. Call it straight away, or you lose the right to the let."),
 ]
-page("out-of-court-play.html", "Padel Out of Court Rules: Can You Play Outside the Court? (FIP 2026)",
-     "Padel out of court rules: when you can run out to play the ball, why a ball over the back wall can't be chased, por 3 vs por 4, door sizes and a free FIP call checker.",
+page("out-of-court-play.html", "Padel Out of Court Rules: Can You Play Outside? (FIP 2026)",
+     "Padel out of court rules: when you can run out to play the ball, why a ball over the back wall can't be chased, por 3 vs por 4 and a free FIP call checker.",
      ocp + f'<script>window.OC={json.dumps(OC)};</script>', ocp_faq, "Out-of-court play")
 
 # ---------------- PADEL INJURIES ----------------
