@@ -3767,6 +3767,60 @@
     drender();
   }
 
+  /* ---------- lob landing tracker (padel-lob, 10 Dec 2026) ---------- */
+  (function () {
+    var svg = $("#lbt-svg"), dots = $("#lbt-dots"), seg = $("#lbt-side"), hh = $("#lbt-h"), rows = $("#lbt-rows"), tip = $("#lbt-tip");
+    if (!svg || !dots || !seg || !hh || !rows || !tip) return;
+    var KEY = "pgb-lob-tracker", st = { side: "L", lobs: [] };
+    try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && sv.lobs && sv.lobs.length !== undefined) st = sv; } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    function pct(a, n) { return n ? Math.round(a * 100 / n) + "%" : "-"; }
+    function render() {
+      $$("button", seg).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.side ? "true" : "false"); });
+      var g = "", n = st.lobs.length, deep = 0, short = 0, out = 0, cut = 0, cross = 0, inn = 0;
+      st.lobs.forEach(function (l, i) {
+        if (l.k === "out") { out++; return; }
+        if (l.k === "cut") { cut++; return; }
+        inn++;
+        var good = l.d >= 6.95; if (good) deep++; else short++;
+        var isCross = l.s === "L" ? l.x > 5 : l.x < 5; if (isCross) cross++;
+        var last = i === n - 1;
+        g += '<circle cx="' + (20 + l.x * 20).toFixed(1) + '" cy="' + (220 - l.d * 20).toFixed(1) + '" r="' + (last ? 6 : 4.5) + '" fill="' + (good ? "#e8f84a" : "#ff8a7a") + '" stroke="#0e2468" stroke-width="' + (last ? 2 : 1.2) + '"/>';
+      });
+      dots.innerHTML = g;
+      if (!n) {
+        hh.textContent = "Log your first lob";
+        rows.innerHTML = "";
+        tip.textContent = "Tap the court where your lob bounced. Yellow dots are deep enough, red dots are short.";
+        return;
+      }
+      hh.textContent = pct(deep, n) + " of your lobs were deep enough";
+      rows.innerHTML = [["Lobs logged", n], ["Past the service line", deep + " (" + pct(deep, n) + ")"], ["Short (smash ball)", short + " (" + pct(short, n) + ")"], ["Out: glass or fence first", out + " (" + pct(out, n) + ")"], ["Cut off before the bounce", cut + " (" + pct(cut, n) + ")"], ["Cross-court (of lobs that landed)", inn ? cross + " of " + inn + " (" + pct(cross, inn) + ")" : "-"]]
+        .map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+      var t;
+      if (n < 5) t = "Log at least 10 lobs for a fair picture.";
+      else if (cut / n >= 0.2) t = "Too many lobs are cut off: they are too low. Open the racket face more and finish higher, above your head.";
+      else if (short / n >= 0.3) t = "Too many land short. Bend your knees, push up with your legs and finish high, so the ball travels further, not harder.";
+      else if (out / n >= 0.2) t = "Too many fly long. Slow the swing, stay low and aim higher rather than longer, especially outdoors in wind.";
+      else if (deep / n < 0.6) t = "Getting there. Our practice target is at least 6 in 10 past the service line: lift the finish higher and use your legs, not your arm.";
+      else if (inn && cross / inn < 0.5) t = "Good depth. Now play more of them cross-court: the diagonal is the longest line and gives you more room.";
+      else t = "Great lobbing. Next step: disguise it, so the net pair cannot step back early, and follow your lob to the net.";
+      tip.textContent = t;
+    }
+    svg.addEventListener("click", function (ev) {
+      var r = svg.getBoundingClientRect(); if (!r.width) return;
+      var x = (ev.clientX - r.left) * 240 / r.width, y = (ev.clientY - r.top) * 262 / r.height;
+      if (x < 20 || x > 220 || y < 20 || y > 220) return;
+      st.lobs.push({ k: "in", x: Math.round((x - 20) / 2) / 10, d: Math.round((220 - y) / 2) / 10, s: st.side });
+      save(); render();
+    });
+    $$("button", seg).forEach(function (b) { b.addEventListener("click", function () { st.side = b.dataset.v; save(); render(); }); });
+    var add = function (id, k) { var b = $(id); if (b) b.addEventListener("click", function () { if (k) st.lobs.push({ k: k, s: st.side }); else st.lobs.pop(); save(); render(); }); };
+    add("#lbt-long", "out"); add("#lbt-cut", "cut"); add("#lbt-undo", null);
+    var rs = $("#lbt-reset"); if (rs) rs.addEventListener("click", function () { st.lobs = []; save(); render(); });
+    render();
+  })();
+
   /* ---------- overgrip change calculator + worn signs ---------- */
   var ogb = $("#ogc");
   if (ogb) {

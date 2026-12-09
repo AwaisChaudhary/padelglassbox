@@ -17,9 +17,10 @@ lb_err = [
     ("Always down the line", "Cross-court is longer, so you have more room for error. Use down the line as a surprise."),
 ]
 lb_err_html = "".join(f'<div class="card"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in lb_err)
-lb = f'''<header class="hero"><div class="wrap"><h1>How to hit a lob in padel, and what to do when you face one.</h1>
-<p class="lead">The lob is the shot that wins the net back. Here is how to hit it, where to aim, a lob picker that tells you which lob to play in your situation, and a second picker for the shot to hit when the lob comes at you.</p>
-{quick("To hit a padel lob, get low, open the racket face and swing from low to high with your legs, finishing with the racket above your head. Aim for the ball to bounce past the service line but before the back glass, and play it cross-court for more margin. A good lob pushes the net pair back and gives your team time to take the net.", "2026-11-27")}</div></header>
+lb = f'''<header class="hero"><div class="wrap"><h1>Padel lob: how to hit a lob in padel, where to aim it and how to answer one.</h1>
+<p class="lead">The lob is the shot that wins the net back, and the most common way to answer a pair at the net. Below: which lob to play, a lob tracker to log where your lobs land in practice, the two lob types, the technique, the lob rules with FIP rule numbers, and what to do when the lob comes at you.</p>
+{quick("A padel lob is a high, soft shot over the opponents at the net, hit from low to high with an open racket face so it bounces past their service line and dies before their back glass. Play a high lob to defend and buy time, or a lower, faster lob over a player who is too close to the net to attack, and aim it cross-court for the most room.", "2026-12-10")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#lbp">lob picker</a> · <a href="#lbt">lob tracker</a> · <a href="#types">types of lob</a> · <a href="#how">how to hit it</a> · <a href="#rules">lob rules</a> · <a href="#lbd">facing a lob</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="lbp">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Which lob should I play?</h2><p class="muted" style="margin-top:0">Three quick questions about the ball you are hitting.</p>
 {_bq2("lbp", "opp", "Where are your opponents?", [("net", "Both at the net"), ("mid", "One at the net, one back"), ("back", "Both at the back")], "net")}
@@ -27,6 +28,28 @@ lb = f'''<header class="hero"><div class="wrap"><h1>How to hit a lob in padel, a
 {_bq2("lbp", "opp2", "How tall and fast are they at the net?", [("tall", "Tall or quick smashers"), ("avg", "Average"), ("short", "Shorter or slow to move back")], "avg")}</div>
 <aside class="result" id="lbp-out" aria-live="polite"><h2 id="lbp-h"></h2><p id="lbp-p"></p><p id="lbp-t" class="wr-src"></p></aside>
 </div></section>
+<section style="padding-top:0" id="lbt"><div class="wrap"><div class="sh"><h2>Lob tracker: where do your lobs land?</h2><p class="muted">In practice, tap where each lob bounced on their half, or use the buttons when it never bounced in. The tracker shows how many of your lobs were deep enough, how many were short and how many went cross-court. It is saved on this device only.</p></div>
+<div class="grid" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card"><div class="seg" id="lbt-side" role="group" aria-label="Which side do you hit from?" style="background:var(--deep);flex-wrap:wrap"><button type="button" data-v="L" aria-pressed="true">I play on the left</button><button type="button" data-v="R" aria-pressed="false">I play on the right</button></div>
+<svg id="lbt-svg" viewBox="0 0 240 262" role="img" aria-labelledby="lbt-cap" style="width:100%;max-width:340px;display:block;margin:14px auto 0;cursor:crosshair;touch-action:manipulation">
+<rect x="20" y="20" width="200" height="200" fill="#1e46c8" rx="2"/>
+<rect x="20" y="20" width="200" height="61" fill="rgba(232,248,74,.18)"/>
+<rect x="20" y="20" width="200" height="200" fill="none" stroke="#7a8ba8" stroke-width="4"/>
+<g stroke="#fff" stroke-width="1.5" fill="none"><line x1="20" y1="81" x2="220" y2="81"/><line x1="120" y1="81" x2="120" y2="220"/></g>
+<line x1="12" y1="220" x2="228" y2="220" stroke="#e4eef6" stroke-width="3"/>
+<text x="20" y="12" font-size="9" fill="#4d5d80">Their back glass</text>
+<text x="120" y="54" text-anchor="middle" font-size="9" fill="#e8f84a">good depth: past the service line</text>
+<text x="120" y="96" text-anchor="middle" font-size="8" fill="#e4eef6">their service line (6.95 m from the net)</text>
+<text x="120" y="160" text-anchor="middle" font-size="9" fill="#e4eef6" opacity=".8">short: they can smash</text>
+<text x="120" y="234" text-anchor="middle" font-size="9" fill="#4d5d80">net</text>
+<text x="120" y="252" text-anchor="middle" font-size="9" fill="#4d5d80">You lob from this side</text>
+<g id="lbt-dots"></g></svg>
+<p id="lbt-cap" class="muted" style="font-size:.85rem;text-align:center;margin:6px 0 0">Top view of their 10 x 10 m half, to scale. Tap where the lob bounced.</p>
+<div class="seg" role="group" aria-label="Lobs that did not bounce in" style="background:var(--deep);flex-wrap:wrap;margin-top:12px"><button type="button" id="lbt-long">Out: hit glass or fence first</button><button type="button" id="lbt-cut">Cut off: smashed or volleyed</button></div>
+<div class="seg" role="group" aria-label="Tracker controls" style="background:var(--deep);flex-wrap:wrap;margin-top:8px"><button type="button" id="lbt-undo">Undo last</button><button type="button" id="lbt-reset">Start again</button></div></div>
+<aside class="result" id="lbt-out" aria-live="polite" style="margin:0"><h2 id="lbt-h">Log your first lob</h2><div class="tbl"><table><tbody id="lbt-rows"></tbody></table></div><p id="lbt-tip" class="wr-src" style="margin-top:10px"></p></aside>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">How to use it: play "two up, two back" or have a partner feed you 20 balls, and log every lob. A good club target is most lobs past the service line and very few cut off. The service line is 6.95 m from the net (FIP court rules). The zones are a coaching guide, not a rule: a ball is only out if it hits their glass or fence before it bounces.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Where should a padel lob land?</h2><p class="muted">The target zone, as LTA Padel coaches it.</p></div>
 <div class="grid">
 <div class="card"><h3>Past the service line</h3><p>The ball should bounce between the service line and the back glass. That pushes the net pair all the way back and makes a strong smash hard.</p></div>
@@ -34,11 +57,33 @@ lb = f'''<header class="hero"><div class="wrap"><h1>How to hit a lob in padel, a
 <div class="card"><h3>High enough</h3><p>A high lob clears the players' reach and loses speed off the glass, so it stays close to the wall and is hard to play.</p></div>
 <div class="card"><h3>Cross-court first</h3><p>The diagonal is the longest line on the court, so a cross-court lob has more room to land in. See the court sizes in <a href="{href("court-dimensions.html")}">court dimensions</a>.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="types"><div class="wrap"><div class="sh"><h2>Types of lob in padel: high lob vs fast lob</h2><p class="muted">Coaches split the lob into two main types. Pick by your balance and by how close the net player stands.</p></div>
+<div class="tbl"><table><caption class="muted" style="text-align:left;padding-bottom:6px">Padel lob types compared</caption><thead><tr><th scope="col">Lob</th><th scope="col">Also called</th><th scope="col">When to play it</th><th scope="col">Height and target</th><th scope="col">Risk</th></tr></thead><tbody>
+<tr><td>High lob</td><td>Defensive lob</td><td>You are rushed, stretched or under pressure, or the net pair are tall and quick</td><td>Very high, deep, cross-court; bounce past the service line</td><td>Too high outdoors in wind and it can float out; too short and it is smashed</td></tr>
+<tr><td>Fast lob</td><td>Attacking lob</td><td>You are set and an opponent stands close to the net with space behind them</td><td>Lower and quicker, just over their reach; follow it to the net</td><td>Too low and they volley or smash it</td></tr>
+<tr><td>Lob return of serve</td><td>Lob return</td><td>High after a serve down the middle (the T); fast and attacking off an easy serve that does not reach the side glass</td><td>Over the server's partner at the net, cross-court</td><td>A short return gives the server's pair an easy overhead</td></tr>
+<tr><td>Lob off the back glass</td><td>Lob after the glass</td><td>The ball has come off your back glass and the other pair are at the net</td><td>Let it drop, stay low and lift it high and deep</td><td>Rushing it before it drops makes it hard to control</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Not sure which one? The <a href="#lbp">lob picker</a> above decides from your balance and their position. How to return serve with a lob, step by step: <a href="{href("padel-return-of-serve.html")}">padel return of serve</a>. Lobs that come off the glass: <a href="{href("padel-back-glass.html")}">playing off the back glass</a>.</p></div></section>
 {AD.format("lb-mid")}
-<section><div class="wrap"><div class="sh"><h2>How do you hit a lob in padel?</h2><p class="muted">Four steps. Use a continental grip, as in our <a href="{href("padel-grip.html")}">grip guide</a>.</p></div>
+<section id="how"><div class="wrap"><div class="sh"><h2>How do you hit a lob in padel?</h2><p class="muted">Four steps. Use a continental grip, as in our <a href="{href("padel-grip.html")}">grip guide</a>.</p></div>
 <div class="grid">{lb_step_html}</div>
 <p class="muted" style="margin-top:12px">Practise it: balance the ball on your racket, drop it and tap it up, then tap it up in rallies with a partner before you try full lobs. Then play "two up, two back": one pair at the net, one at the back, first to 10 points, swap every two points. More ideas in the <a href="{href("drills.html")}">drills planner</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Common lob mistakes</h2></div><div class="grid">{lb_err_html}</div></div></section>
+<section style="padding-top:0" id="rules"><div class="wrap"><div class="sh"><h2>Padel lob rules: what is allowed?</h2><p class="muted">The calls that come up most on a lob, from the FIP Rules of Padel (in force 1 Jan 2026).</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">What happens on your lob</th><th scope="col">Call</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>It bounces on their side, then hits their back glass or fence</td><td>In play: they may return it off the wall before it bounces again</td><td>12.3, 14.1(c)</td></tr>
+<tr><td>It hits their back glass or fence before bouncing on their ground</td><td>Out: you lose the point</td><td>13.1(g)</td></tr>
+<tr><td>It bounces on their side and goes out over the back wall</td><td>Your point on every court, even with out-of-court play</td><td>13.1(e)</td></tr>
+<tr><td>It bounces and leaves over the side wall or through a door</td><td>Your point, unless out-of-court play is on and they reach it before its 2nd bounce outside</td><td>13.1(d), 13.1(e), 16</td></tr>
+<tr><td>Indoors, it touches the ceiling or a light before bouncing on their side</td><td>You lose the point</td><td>13.1(g)</td></tr>
+<tr><td>It bounces on their side first, then touches the ceiling or a light</td><td>Good shot: your point unless they return it</td><td>14.1(d)</td></tr>
+<tr><td>It clips the net in the rally and drops over</td><td>In play</td><td>14.1(e)</td></tr>
+<tr><td>You play it off your own back glass, and it goes over the net</td><td>Good shot</td><td>14.1(b)</td></tr>
+<tr><td>It touches your own metal fence on the way</td><td>You lose the point</td><td>13.1(l)</td></tr>
+<tr><td>It bounces, then sticks in their fence or lands on top of the wall</td><td>Your point</td><td>15.1</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Every wall call in one place: <a href="{href("wall-rules.html")}">padel wall rules</a>. Ball leaving the court: <a href="{href("out-of-court-play.html")}">out-of-court play</a>. All the rules: <a href="{href("rules.html")}">padel rules</a>.</p></div></section>
 <section><div class="wrap quiz" id="lbd">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Facing a lob: which shot do I play?</h2><p class="muted" style="margin-top:0">Turn sideways as soon as you see your opponent get under the ball, then pick your shot.</p>
 {_bq2("lbd", "dep", "How deep is the lob?", [("short", "Short, near the service line"), ("mid", "Middle"), ("deep", "Deep, over my head")], "mid")}
@@ -58,7 +103,7 @@ lb = f'''<header class="hero"><div class="wrap"><h1>How to hit a lob in padel, a
 <div class="card"><h3>Against tired or slow players</h3><p>Lobs make the net pair turn and run back again and again. Over a match, that tires them out.</p></div>
 <div class="card"><h3>Not when they are both back</h3><p>If both opponents are already at the back, a lob just gives them the net. Play a low ball or a <a href="{href("padel-chiquita.html")}">chiquita</a> at their feet instead. See <a href="{href("shots.html")}">padel shots</a>.</p></div>
 </div>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: LTA Padel "Tips to play and improve padel lobs" (technique, target past the service line and before the back glass, height, cross-court margin, the two up two back drill); The Padel School "The Padel Lob" (low preparation, high finish, errors: off balance and lifting the body) and "How to deal with lobs" (recognise early, turn sideways, shot by depth and side). Advice in our own words.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: LTA Padel "Tips to play and improve padel lobs" (technique, target past the service line and before the back glass, height, cross-court margin, the two up two back drill); The Padel School "The Padel Lob" (low preparation, high finish, errors: off balance and lifting the body) and "How to deal with lobs" (recognise early, turn sideways, shot by depth and side). Checked 10 Dec 2026 for the types table, tracker and rules: The Padel School "Two types of padel lobs" (high defensive lob vs fast attacking lob), "When to use the lob return" (high lob after a serve to the T, attacking lob off an easy serve that misses the side glass) and "Mastering the padel lob" (too low is smashed, too high can go out in wind; target cones past the service line); HEAD "Beginner's guide to padel shots" (lob return on an easy ball; a short lob gives a smash); FIP Rules of Padel 2026 (service line 6.95 m from the net; rules table). Advice in our own words; the picker and tracker are our own tools.</p></div></section>'''
 lb_faq = [
     ("How do you hit a good lob in padel?", "Get low, open the racket face and swing from low to high, pushing up with your legs and finishing with the racket above your head. Aim past the service line and before the back glass."),
     ("Where should a padel lob land?", "Between the service line and the back glass on your opponents' side. Cross-court gives you the most room."),
@@ -68,8 +113,15 @@ lb_faq = [
     ("How do you play against a team that lobs a lot?", "Turn and step back early, do not stand too close to the net, keep the net with controlled bandejas, swap sides with your partner when a lob goes over them, and let very deep lobs come off the back glass."),
     ("Why do my lobs go out?", "Usually you lift your whole body, swing too hard, or hit while off balance. Stay low, use your legs, slow the swing and aim higher rather than longer."),
 ]
-page("padel-lob.html", "How to Hit a Lob in Padel + Lob Picker and Lob Answer Tool | Padel Glass Box",
-     "How to hit a padel lob step by step: where it should land, common mistakes, a picker for which lob to play, and how to answer a lob from your opponents.",
+lb_faq += [
+    ("What are the two types of lob in padel?", "The high (defensive) lob and the fast (attacking) lob. The high lob goes very high and deep to buy time when you are under pressure. The fast lob is lower and quicker, played over a net player who stands too close, so your pair can take the net."),
+    ("Is it a point if a lob bounces and goes over the back wall?", "Yes. If your lob bounces on their side and then leaves the court over the back wall, you win the point on every court, even where out-of-court play is allowed (FIP rule 13.1(e))."),
+    ("Can a lob hit the ceiling in padel?", "Not before it bounces. A lob that touches the ceiling, a light or anything above the court before bouncing on the other side loses the point. If it bounces on their side first and then touches the ceiling, it is a good shot."),
+    ("When should you lob the return of serve?", "Lob high when the serve comes down the middle, because a fast return gives the server's pair an easy angle. Play a faster, attacking lob off an easy serve that does not reach the side glass, and follow it to the net with your partner."),
+    ("How high should a padel lob be?", "High enough that the net player cannot reach it, even with a jump, and slow enough to die near the back glass. The landing spot matters more than the exact height: past their service line and before the back glass."),
+]
+page("padel-lob.html", "Padel Lob: How to Hit a Lob in Padel (Types, Rules, Tracker)",
+     "Padel lob explained: how to hit a lob in padel, where it should land, high vs fast lob, the lob rules (FIP 2026) and a free tracker for your practice.",
      lb, lb_faq, "Padel lob")
 
 # ---------- 2. PADEL OVERGRIP: WHEN TO CHANGE IT (CALCULATOR) ----------

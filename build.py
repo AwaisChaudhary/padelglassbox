@@ -282,6 +282,15 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 10 Dec 2026 striking distance: /padel-lob ("padel lob", "how to lob in padel", "padel lob rules", "types of lob") links in with query wording
+for _f, _row in [
+    ("padel-smash.html", ("padel-lob.html", "On the other side of the smash", "How to hit a padel lob they cannot smash, plus a lob tracker: {a}.", "padel lob guide")),
+    ("padel-return-of-serve.html", ("padel-lob.html", "Returning with a lob?", "High lob or fast lob, where it should land and the lob rules: {a}.", "how to lob in padel")),
+    ("bandeja-vs-vibora.html", ("padel-lob.html", "Where the overhead starts", "Lob types, landing zones and how to answer a lob: {a}.", "padel lob")),
+    ("padel-tactics.html", ("padel-lob.html", "The shot that wins the net back", "When to lob, which lob and a tracker for your practice: {a}.", "padel lob tactics")),
+    ("padel-back-glass.html", ("padel-lob.html", "Lob back after the glass", "Let it drop, lift it high and deep: {a}.", "padel lob technique")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 9 Dec 2026 striking distance: /padel-smash ("padel smash", "how to smash in padel", "x3 / x4 padel") links in with query wording
 for _f, _row in [
     ("padel-lob.html", ("padel-smash.html", "Your lob fell short?", "Where the other pair will aim their smash, flat, kick, x3 or x4: {a}.", "padel smash aim map")),

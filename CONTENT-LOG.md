@@ -756,3 +756,13 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /padel-smash.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-defence https://padelglassbox.com/positioning https://padelglassbox.com/padel-volley
 Next: refresh list from GSC Monday 14 Dec; otherwise /padel-lob.
+
+## 2026-12-10 (run: striking distance) /padel-lob
+- Improved https://padelglassbox.com/padel-lob for "padel lob", "how to lob in padel", "how to hit a lob in padel", "types of lob in padel", "padel lob rules", "lob return padel", "where should a padel lob land". Named next candidate after /padel-smash (all 14 list items improved within 5 days). No GSC position on file; refresh Monday 14 Dec.
+- New: title/meta/H1 with query wording; 2-sentence quick answer defining the lob; jump links; lob tracker tool (app.js #lbt-: tap where each lob bounced on a to-scale 10 x 10 m half with the service line at 6.95 m, plus buttons for out (glass/fence first) and cut off; shows % past the service line, short, out, cut off, cross-court for left/right side players, a coaching tip; saved in localStorage with try/catch); "Types of lob in padel" table (high/defensive, fast/attacking, lob return of serve, lob after the glass); "Padel lob rules" table (10 calls: 12.3/14.1(c), 13.1(g) glass first and ceiling, 13.1(e) over the back wall, 13.1(d)(e)/16 side/door, 14.1(d) ceiling after bounce, 14.1(e) net cord, 14.1(b) own glass, 13.1(l) own fence, 15.1 stuck). 5 new FAQs (12 in FAQPage JSON-LD).
+- Links in (RELATED): /padel-smash, /padel-return-of-serve, /bandeja-vs-vibora, /padel-tactics, /padel-back-glass.
+- Sources (read 10 Dec 2026): The Padel School "Two types of padel lobs", "When to use the lob return", "Mastering the padel lob"; HEAD "Beginner's guide to padel shots" (lob section); LTA Padel "Tips to play and improve padel lobs" (re-read); FIP Rules of Padel 2026 rule numbers as verified on /rules, /wall-rules, /out-of-court-play. Tiendapadelpoint lob pages and Red Bull lob page could not be read (not used).
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; tracker tested (7 logged lobs incl. out + cut off).
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-back-glass
+Next: refresh list from GSC Monday 14 Dec; otherwise /bandeja-vs-vibora or /padel-return-of-serve.
