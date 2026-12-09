@@ -5341,6 +5341,42 @@
     sel.value = "m5"; hit("m5");
   })();
 
+  /* ---------- smash aim map (padel-smash) ---------- */
+  (function () {
+    var seg = $("#sam-t"), dyn = $("#sam-dyn"), h = $("#sam-h"), rows = $("#sam-rows"); if (!seg || !dyn || !h || !rows) return;
+    // court coords: x 20..220 = 10 m wide; y 20 = their back wall, y 220 = net, 20 px per metre
+    var X = function (m) { return 20 + m * 20; }, Y = function (dNet) { return 220 - dNet * 20; };
+    var T = {
+      flat: { name: "Flat smash", hit: [3, -3], b: [5, 3.5, 1.2], after: [[5, 0.4]], out: false,
+        rows: [["Hit it from", "Inside your service box, ball well above your head"], ["Bounce it", "Middle of their service box, or at the feet of the nearer player"], ["Spin", "Little: a hard, flat hit"], ["Next", "Stays in the court and comes back off the back glass if they wait. Angle beats speed."], ["Rule", "Must bounce before touching their glass or fence (FIP 13.1)"]] },
+      kick: { name: "Kick smash", hit: [3, -6], b: [4.5, 6.3, 1.1], after: [[4.2, 9.8], [4, 7.6]], out: false,
+        rows: [["Hit it from", "Around your service line"], ["Bounce it", "Deep, near their service line"], ["Spin", "Heavy topspin"], ["Next", "Kicks up high off the back glass. Keeps them back; rarely an outright winner."], ["Rule", "If it spins back over the net they may reach over to play it (FIP 14.1(g))"]] },
+      x3: { name: "x3 smash (por tres)", hit: [3, -2], b: [8.5, 5.8, 0.9], after: [[9.4, 9.4], [10, 8.6], [10.8, 7.8]], out: true,
+        rows: [["Hit it from", "Close to the net, off a short, comfortable lob"], ["Bounce it", "About 1 m before their service line, towards the side, 1 to 2 m from the side fence (cross-court is easier)"], ["Spin", "Topspin, face a little open, brush up and over"], ["Next", "Hits the back glass near the corner and flies out over the 3 m side wall"], ["Rule", "Your point, unless out-of-court play is allowed and they reach it before its 2nd bounce outside (FIP 13.1(e))"]] },
+      x4: { name: "x4 smash (por cuatro)", hit: [3.5, -1.2], b: [5, 2, 1.1], after: [[5.2, 10.3]], out: true,
+        rows: [["Hit it from", "Very close to the net"], ["Bounce it", "Close to the net on their side, driven steeply down"], ["Spin", "Flat and hard: the steep angle makes it bounce high"], ["Next", "Bounces high and leaves over the 4 m back wall (3 m glass + 1 m mesh)"], ["Rule", "Your point on every court, even with out-of-court play (FIP 13.1(e))"]] }
+    };
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function render(k) {
+      var t = T[k], hx = X(t.hit[0]), hy = Y(t.hit[1]), bx = X(t.b[0]), by = Y(t.b[1]), r = t.b[2] * 20;
+      var path = "M" + bx + " " + by; t.after.forEach(function (pt) { path += " L" + X(pt[0]) + " " + Y(pt[1]); });
+      var last = t.after[t.after.length - 1];
+      var g = '<line x1="' + hx + '" y1="' + hy + '" x2="' + bx + '" y2="' + by + '" stroke="#e8f84a" stroke-width="2.5"/>' +
+        '<circle cx="' + bx + '" cy="' + by + '" r="' + r + '" fill="rgba(232,248,74,.25)" stroke="#e8f84a" stroke-width="2.5"/>' +
+        '<circle cx="' + bx + '" cy="' + by + '" r="3" fill="#e8f84a"/>' +
+        '<path d="' + path + '" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/>' +
+        '<circle cx="' + X(last[0]) + '" cy="' + Y(last[1]) + '" r="4" fill="' + (t.out ? "#e8f84a" : "#fff") + '" stroke="#0e2468" stroke-width="1.5"/>' +
+        '<circle cx="' + hx + '" cy="' + hy + '" r="7" fill="#e8f84a" stroke="#0e2468" stroke-width="2"/>';
+      if (t.out) g += '<text x="' + (X(last[0]) > 200 ? X(last[0]) - 2 : X(last[0]) + 8) + '" y="' + (X(last[0]) > 200 ? Y(last[1]) + 18 : Y(last[1]) + 4) + '" text-anchor="' + (X(last[0]) > 200 ? "end" : "start") + '" font-size="10" font-weight="700" fill="' + "#0e2468" + '">out</text>';
+      dyn.innerHTML = g;
+      h.textContent = t.name;
+      rows.innerHTML = t.rows.map(function (rw) { return "<tr><th scope=\"row\">" + esc(rw[0]) + "</th><td>" + esc(rw[1]) + "</td></tr>"; }).join("");
+      $$("button", seg).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === k ? "true" : "false"); });
+    }
+    $$("button", seg).forEach(function (b) { b.addEventListener("click", function () { render(b.dataset.v); }); });
+    render("flat");
+  })();
+
   /* ---------- smash speed converter ---------- */
   (function () {
     var inp = $("#smspd-in"), seg = $("#smspd-u"), out = $("#smspd-out"); if (!inp || !seg || !out) return;

@@ -746,3 +746,13 @@
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/court-dimensions https://padelglassbox.com/padel-court-cost https://padelglassbox.com/court-sizes-compared https://padelglassbox.com/padel-court-surfaces https://padelglassbox.com/out-of-court-play https://padelglassbox.com/padel-court-revenue-calculator
 Next: refresh list from GSC Monday 14 Dec; otherwise /padel-smash.
+
+## 2026-12-09 (run: striking distance) /padel-smash
+- Improved https://padelglassbox.com/padel-smash for "padel smash", "how to smash in padel", "padel x3", "padel x4 / por cuatro", "padel smash rules", "where to aim a smash in padel". Named next candidate after /court-dimensions (all 13 list items improved within 5 days). No GSC position on file; refresh Monday 14 Dec.
+- New: title/meta/H1 with query wording; 2-sentence quick answer; jump links; smash aim map tool (app.js #sam-: flat / kick / x3 / x4 -> hit-from spot, bounce zone, dashed path after the bounce, spin, what happens next, FIP rule) on a to-scale SVG of their half; "Padel smash types compared" table; "Padel smash rules" table (7 calls: x4 over back wall 13.1(e), x3 side wall/door 13.1(d)(e), glass/fence before bounce 13.1, hits opponent 13.1, spin back over net 14.1(g), net touch 13.1(a), before crossing 13.1(f)); x4 card corrected to flat, steep, from close to the net. 5 new FAQs (13 in FAQPage JSON-LD).
+- Links in (RELATED): /padel-lob, /padel-back-glass, /padel-defence, /positioning, /padel-volley.
+- Sources (read 9 Dec 2026): Bounce "Padel smash" (11 Jul 2026: flat from the service box, kick near the service line, por tres side wall 2-3 m up, 1-2 m from the side fence); All For Padel "Variations of the smash" (10 Oct 2023: x3 with spin, x4 close to the net into the ground); Padel.fyi "Por cuatro" (flat from very close to the net, out over 3 m glass + 1 m mesh); Nox x3 guide and Padel Browser (already cited); FIP Rules of Padel 2026 rule numbers as verified on /rules, /wall-rules, /net-rules, /out-of-court-play. Rulo/gancho left to /shots (no source in this sweep).
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; aim map clicked through all 4 types.
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-defence https://padelglassbox.com/positioning https://padelglassbox.com/padel-volley
+Next: refresh list from GSC Monday 14 Dec; otherwise /padel-lob.

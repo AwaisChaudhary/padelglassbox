@@ -282,6 +282,15 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 9 Dec 2026 striking distance: /padel-smash ("padel smash", "how to smash in padel", "x3 / x4 padel") links in with query wording
+for _f, _row in [
+    ("padel-lob.html", ("padel-smash.html", "Your lob fell short?", "Where the other pair will aim their smash, flat, kick, x3 or x4: {a}.", "padel smash aim map")),
+    ("padel-back-glass.html", ("padel-smash.html", "Why some smashes don't come back", "Flat and kick smashes stay in; x3 and x4 fly out. See where each one bounces: {a}.", "padel smash types")),
+    ("padel-defence.html", ("padel-smash.html", "Know the smash you are facing", "Flat, kick, x3 or x4, and the rules on each: {a}.", "padel smash guide")),
+    ("positioning.html", ("padel-smash.html", "Short lob at the net?", "When to smash it, where to aim and how to finish: {a}.", "how to smash in padel")),
+    ("padel-volley.html", ("padel-smash.html", "From volley to smash", "Six steps, an aim map and the x3 and x4 explained: {a}.", "padel smash")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 9 Dec 2026 striking distance: /out-of-court-play links in with query wording
 for _f, _row in [
     ("padel-smash.html", ("out-of-court-play.html", "Can they chase your x3?", "Por 3 vs por 4 and the padel out of court rules: {a}.", "padel out of court rules")),
