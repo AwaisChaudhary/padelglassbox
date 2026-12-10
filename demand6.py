@@ -275,42 +275,105 @@ bg_err = [
     ("Back to the court", "Turning your back on the court means you lose track of the other pair. Stay side-on."),
     ("Flat feet", "Backing up flat-footed leaves you stuck. Stay on the balls of your feet and keep moving."),
 ]
-bg = f'''<header class="hero"><div class="wrap"><h1>How to play off the back glass in padel.</h1>
-<p class="lead">Letting the ball come off the back glass is the skill tennis players find hardest when they start padel. Learn the five basics, then use the rebound picker: tell it what the ball does off the glass and it tells you where to stand and which shot to play.</p>
-{quick("To play off the back glass in padel, turn side-on as the ball passes you, move away from the glass with small steps, watch the ball hit the wall and let it finish its rebound, then bend your knees and step forward into the shot. Fast, flat balls come out fast and far, so give them more room; slow, high balls die near the glass, so move closer. From the back, a high lob or a low ball at the net player's feet is usually best; a high rebound can be attacked with a bajada.", "2026-11-27")}</div></header>
-<section style="padding-top:10px"><div class="wrap quiz" id="bgp">
-<div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Back glass rebound picker</h2><p class="muted" style="margin-top:0">What is the ball doing?</p>
+bg = f'''<header class="hero"><div class="wrap"><h1>How to play off the back glass (back wall) in padel</h1>
+{quick("To play off the back glass in padel, turn side-on as the ball passes you, move back and a little to the side so you have about 1 to 1.5 m of space, let the ball hit the glass and finish its rebound, then step forward and hit it in front of you before it bounces again. Read the speed first: a fast, flat ball comes out a long way, so stay further from the glass; a slow, high lob drops close to the wall, so move in.", "2026-12-11")}
+<p class="lead" style="margin-top:12px">Letting the ball come off the back glass is the skill tennis players find hardest when they start padel. Below: a rebound viewer that shows where the ball comes out, a shot picker, which shot to play at each height, the contrapared (hitting into your own glass), common mistakes, drills and the back glass rules with FIP rule numbers.</p>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#rbv">rebound viewer</a> · <a href="#bgp">shot picker</a> · <a href="#steps">5 basics</a> · <a href="#height">which shot at which height</a> · <a href="#contrapared">contrapared</a> · <a href="#mistakes">mistakes and drills</a> · <a href="#rules">back glass rules</a></p></div></header>
+<section style="padding-top:10px" id="rbv"><div class="wrap"><div class="sh"><h2>Back glass rebound viewer: where will the ball come out?</h2><p class="muted">Pick the ball you face. The drawing shows the court from the side: the ball bounces, hits your back glass and comes back out. Green is the best place to meet it.</p></div>
+<div class="quiz"><div class="card">
+<h3 style="margin-bottom:6px">How does the ball arrive?</h3>
+<div class="opts" data-rbv="spd" role="group" aria-label="Ball speed"><button type="button" class="opt" data-v="lob" aria-pressed="false">Slow, high lob</button><button type="button" class="opt" data-v="med" aria-pressed="true">Medium drive</button><button type="button" class="opt" data-v="fast" aria-pressed="false">Fast and flat</button></div>
+<h3 style="margin:14px 0 6px">Spin</h3>
+<div class="opts" data-rbv="spin" role="group" aria-label="Spin"><button type="button" class="opt" data-v="none" aria-pressed="true">Little spin</button><button type="button" class="opt" data-v="top" aria-pressed="false">Topspin</button><button type="button" class="opt" data-v="slice" aria-pressed="false">Slice (backspin)</button></div>
+<div style="margin-top:14px"><svg id="rbv-svg" viewBox="0 0 600 230" role="img" aria-label="Side view of the back of a padel court. The ball path is drawn in yellow: in to the bounce, into the back glass and back out. The green band marks the best contact zone." style="width:100%;display:block">
+<rect x="0" y="0" width="600" height="230" rx="12" fill="#0b1530"/>
+<rect x="28" y="35" width="12" height="165" fill="#9fd8ff" opacity=".35"/><rect x="28" y="0" width="12" height="35" fill="#9cc4ea" opacity=".15"/>
+<text x="46" y="48" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6" opacity=".8">back glass (3 m)</text>
+<path d="M40 200H600" stroke="#9cc4ea" stroke-width="2" opacity=".7"/>
+<path d="M269 200v-12" stroke="#e4eef6" stroke-width="2" opacity=".7"/><text x="269" y="216" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6" text-anchor="middle" opacity=".8">service line (3.05 m)</text>
+<g font-family="Onest, sans-serif" font-size="10" fill="#e4eef6" opacity=".55" text-anchor="middle"><text x="115" y="216">1 m</text><text x="190" y="216">2 m</text><text x="340" y="216">4 m</text><text x="415" y="216">5 m</text><text x="490" y="216">6 m</text></g>
+<path d="M40 172.5H600M40 117.5H600" stroke="#e4eef6" stroke-width="1" stroke-dasharray="3 6" opacity=".25"/>
+<text x="596" y="168" font-family="Onest, sans-serif" font-size="10" fill="#e4eef6" text-anchor="end" opacity=".6">knee</text><text x="596" y="113" font-family="Onest, sans-serif" font-size="10" fill="#e4eef6" text-anchor="end" opacity=".6">shoulder</text>
+<rect id="rbv-zone" x="0" y="35" width="0" height="165" fill="#4be08a" opacity=".18"/>
+<path id="rbv-in" d="" fill="none" stroke="#e8f84a" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path id="rbv-out" d="" fill="none" stroke="#e8f84a" stroke-width="3"/>
+<circle id="rbv-b1" r="5" fill="#e8f84a"/><circle id="rbv-g" r="6" fill="none" stroke="#e8f84a" stroke-width="2"/><circle id="rbv-b2" r="5" fill="none" stroke="#ff8a8a" stroke-width="2"/>
+</svg></div>
+<p class="muted" style="margin:10px 0 0;font-size:.9rem">Net to the right, back glass on the left. Dashed: the ball coming in. Solid: after the glass. Red ring: where it bounces a second time (too late). A simple drawing from basic physics, not a measurement: real rebounds also depend on the ball, the glass, the air and the angle.</p></div>
+<aside class="result" id="rbv-out-box" aria-live="polite"><span class="pill b">Where to stand</span><h2 id="rbv-h" style="margin-top:10px"></h2><p id="rbv-p"></p><p id="rbv-t" class="wr-src"></p></aside></div></div></section>
+<section style="padding-top:0"><div class="wrap quiz" id="bgp">
+<div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Back glass shot picker</h2><p class="muted" style="margin-top:0">What is the ball doing? It tells you where to stand and which shot to play.</p>
 {_bq2("bgp", "spd", "How does it hit the glass?", [("fast", "Fast and flat"), ("med", "Medium"), ("slow", "Slow, a high lob")], "med")}
 {_bq2("bgp", "ht", "How high does it come off?", [("low", "Below the knee"), ("mid", "Waist height"), ("high", "Shoulder height or higher")], "mid")}
 {_bq2("bgp", "wall", "Which walls?", [("back", "Back glass only"), ("sb", "Side glass, then back glass"), ("bs", "Back glass, then side glass")], "back")}
 {_bq2("bgp", "opp", "Where are your opponents?", [("net", "Both at the net"), ("back", "At the back")], "net")}</div>
 <aside class="result" id="bgp-out" aria-live="polite"><h2 id="bgp-h"></h2><p id="bgp-p"></p><p id="bgp-t" class="wr-src"></p></aside>
 </div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you play the ball off the back glass?</h2><p class="muted">Five basics for forehand and backhand.</p></div>
-<div class="grid">{_cards(bg_steps, "Step")}</div></div></section>
+<section style="padding-top:0" id="steps"><div class="wrap"><div class="sh"><h2>How do you play the ball off the back glass?</h2><p class="muted">Five basics for forehand and backhand.</p></div>
+<div class="grid">{_cards(bg_steps, "Step")}</div>
+<p class="muted" style="margin-top:14px">Move to where the ball will be after the rebound, not to the spot where it hits the glass. A ball that comes in straight goes out straight; a cross-court ball comes out at an angle, so move back and a little to the side.</p></div></section>
 {AD.format("bg-mid")}
-<section><div class="wrap"><div class="sh"><h2>How to read the rebound</h2></div><div class="grid">
+<section id="height"><div class="wrap"><div class="sh"><h2>Which shot should you play off the back glass?</h2><p class="muted">The height of the ball when you meet it decides most of it. Prepare your racket at the same height as the ball.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Ball height after the glass</th><th scope="col">What to do</th><th scope="col">Best shots</th></tr></thead><tbody>
+<tr><td>Ankle to knee</td><td>Defend. Get low, lift it, no power.</td><td>High <a href="{href("padel-lob.html")}">lob</a>, or a soft <a href="{href("padel-chiquita.html")}">chiquita</a> to the feet if they are not close to the net</td></tr>
+<tr><td>Waist to chest</td><td>Control, with a little more pace if you are well placed.</td><td>Low drive at the net player's feet or down the middle, or a lob</td></tr>
+<tr><td>Shoulder or higher</td><td>Attack, if you have space and time.</td><td>Bajada: a flat or sliced drive taken as the ball comes down, then move to the net</td></tr>
+<tr><td>Comes out too far, or you are stuck in the corner</td><td>Do not be a hero.</td><td>A safe lob back, or let it go to your own back glass and play a contrapared (below)</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
 <div class="card"><h3>Fast and flat</h3><p>Comes off the glass fast and low and travels a long way back towards the net. Stand further from the wall.</p></div>
 <div class="card"><h3>Slow and high</h3><p>A lob loses speed in the glass and drops close to the wall. Move in closer, or it bounces twice before you get there.</p></div>
-<div class="card"><h3>Topspin</h3><p>Kicks up and forward off the glass. Expect it higher and further out.</p></div>
-<div class="card"><h3>Slice (backspin)</h3><p>Stays low after the glass. Get down early and lift it.</p></div>
+<div class="card"><h3>Topspin</h3><p>Kicks up and forward. Expect it higher and further out.</p></div>
+<div class="card"><h3>Slice (backspin)</h3><p>Sits down and stays low after the glass. Get down early and lift it.</p></div>
 <div class="card"><h3>Side glass, then back glass</h3><p>Usually comes out towards the middle of the court, nearer your partner. Agree who takes these.</p></div>
-<div class="card"><h3>Back glass, then side glass</h3><p>Runs further along the side wall and comes out nearer the net, on the same side. Follow it along the wall.</p></div>
+<div class="card"><h3>Back glass, then side glass</h3><p>Runs further along the side wall and comes out nearer the net, on the same side. Read the first wall it hits to guess the second.</p></div>
 </div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Common back glass mistakes</h2></div><div class="grid">{_cards(bg_err)}</div>
-<p class="muted" style="margin-top:14px">Back glass drill: a partner feeds slow, deep balls past the service line. First let each ball bounce twice (court, glass, court) before you hit, then take away the extra bounce. Mix forehand and backhand feeds. Next level: the feeder sends waist-high rebounds and you drive them low, then move to the net. Build a full session in the <a href="{href("drills.html")}">drills planner</a>.</p>
-<p class="muted" style="margin-top:14px">When is a ball off the glass in or out? See the <a href="{href("wall-rules.html")}">wall and fence rules checker</a>. Lobbing from the back: <a href="{href("padel-lob.html")}">how to hit a lob</a>. Playing balls that leave the court: <a href="{href("out-of-court-play.html")}">out-of-court play</a>. Defending smashes and hard volleys: <a href="{href("padel-defence.html")}">defence picker</a>.</p>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: LTA Padel "How to play off the back glass in padel" (side-on, early racket, small steps, get low, slow balls need you closer, the feed drill); Padel Browser "How to play off the back wall in padel" (18 Jun 2026: read speed, height and spin, let the rebound finish, waist-high balls to drive, bajada, mistakes, drills); Tennis Warehouse "Using the walls in padel" (let balls past the service line come off the wall, double-wall paths); Nox "Bajada de pared de revés"; The Padel School "Hit against the back glass" (lob most of the time, or low to the feet). Advice in our own words; the picker is our own summary.</p></div></section>'''
+<section style="padding-top:0" id="contrapared"><div class="wrap"><div class="sh"><h2>Contrapared: hitting into your own back glass</h2><p class="muted">A contrapared is a shot you hit backwards into your own back glass so it bounces off and flies over the net. It is legal (FIP rule 14.1(b)) but a last resort.</p></div>
+<div class="grid">
+<div class="card"><h3>When to use it</h3><p>Only when you cannot play the ball any other way: a lob has gone over you and the ball is in the last metre before your back glass, or a corner rebound will not come out far enough.</p></div>
+<div class="card"><h3>Lob contrapared (most common)</h3><p>Continental grip, open racket face, hit up into the top part of the glass. The ball comes back as a high lob. The best choice for beginners and intermediate players.</p></div>
+<div class="card"><h3>Flat contrapared (advanced)</h3><p>A more closed face, hitting the middle of the glass, so the ball crosses low and the other pair must volley it. Use it when they smash every lob well.</p></div>
+<div class="card"><h3>Make it high and deep</h3><p>A short contrapared is an easy smash for the net pair. Hit up and hard enough to clear the net, but not so hard it goes over their back wall.</p></div>
+<div class="card"><h3>Watch your head</h3><p>A ball that hits the glass low can bounce back at your body. Keep space between you and the glass and aim high.</p></div>
+<div class="card"><h3>Weather changes it</h3><p>Wet glass sends the ball higher; a cold or damp ball travels less. Test it in the warm-up.</p></div>
+</div></div></section>
+<section style="padding-top:0" id="mistakes"><div class="wrap"><div class="sh"><h2>Common back glass mistakes</h2></div><div class="grid">{_cards(bg_err)}</div>
+<div class="sh" style="margin-top:26px"><h2>Back glass drills</h2></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Drill</th><th scope="col">How</th><th scope="col">Level</th></tr></thead><tbody>
+<tr><td>Throw and catch</td><td>Throw the ball over your head into the glass and catch it after the rebound, at waist height. Learn how it comes out with no racket.</td><td>First weeks</td></tr>
+<tr><td>Extra bounce</td><td>A partner feeds slow, deep balls past the service line. Let each one bounce twice (court, glass, court) before you hit, then take away the extra bounce. Mix forehand and backhand.</td><td>Beginner</td></tr>
+<tr><td>Lob and recover</td><td>The feeder lobs deep. You only move back, let it come off the glass and lift it high and deep.</td><td>Beginner to intermediate</td></tr>
+<tr><td>Bajada</td><td>The feeder sends waist-to-shoulder rebounds. Drive them low, then run to the net.</td><td>Intermediate+</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">Build a full session in the <a href="{href("drills.html")}">drills planner</a>. Defending smashes and hard volleys: <a href="{href("padel-defence.html")}">defence picker</a>. Where to stand at the back: <a href="{href("positioning.html")}">positioning</a>.</p></div></section>
+<section style="padding-top:0" id="rules"><div class="wrap"><div class="sh"><h2>Back glass rules in padel</h2><p class="muted">From the FIP Rules of Padel (in force from 1 January 2026). Every wall call: <a href="{href("wall-rules.html")}">wall and fence rules checker</a>.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">What happened?</th><th scope="col">The call</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Their shot bounces on your side, then hits your back glass</td><td>In play. Return it before it bounces a second time.</td><td style="white-space:nowrap">12.3, 14.1(c)</td></tr>
+<tr><td>It hits your back glass, then the side glass or fence</td><td>Still in play. There is no limit on wall touches; only the second bounce ends the rally.</td><td style="white-space:nowrap">12.3</td></tr>
+<tr><td>Their shot hits your back glass before bouncing on your ground</td><td>Out: your point.</td><td style="white-space:nowrap">13.1(g)</td></tr>
+<tr><td>You hit it into your own back glass and it goes over the net (contrapared)</td><td>Good shot, as long as it lands on their side before their walls.</td><td style="white-space:nowrap">14.1(b)</td></tr>
+<tr><td>Your shot touches your own metal fence on the way</td><td>You lose the point.</td><td style="white-space:nowrap">13.1(l)</td></tr>
+<tr><td>The ball bounces twice before you hit it</td><td>You lose the point.</td><td style="white-space:nowrap">12.3, 13.1</td></tr>
+<tr><td>Your shot bounces on their side and goes out over their back wall</td><td>Your point on every court, even with out-of-court play.</td><td style="white-space:nowrap">13.1(e)</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">Playing balls that leave the court: <a href="{href("out-of-court-play.html")}">out-of-court play</a>. Lobbing from the back: <a href="{href("padel-lob.html")}">how to hit a lob</a>. Every padel shot named: <a href="{href("shots.html")}">padel shots</a>.</p>
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, read 10-11 Dec 2026: LTA Padel "How to play off the back glass in padel" (side-on, early racket, small steps, get low, slow balls need you closer, control over power, the feed drill); Padel Browser "How to play off the back wall in padel" (18 Jun 2026: about 1 to 1.5 m of space, reading speed, height and spin, bajada, double walls, mistakes, self-feed, lob-and-recover and bajada drills); The Padel School "Back glass common errors" (prepare early, contact in front, racket at the ball's height; height zones) and "Struggling with the back glass? Fix your position first" (move to where the ball will be, back and to the side); HEAD "Beginner's guide to padel shots" (contrapared: high and deep, move back then forward); Padel Addict "Cómo hacer la contrapared" (9 Jan 2025: last resort, lob and flat types, open face high on the glass, danger of low contact, weather); Tennis Warehouse "Using the walls in padel" (double-wall paths, back-wall lob height and power). Rules: FIP Rules of Padel (review of application 1 Jan 2026), rules 12.3, 13.1 and 14.1, as checked for our wall rules page on 9 Dec 2026. Only one source gives a distance from the glass (1 to 1.5 m); the rebound viewer is our own simple model. Advice in our own words.</p></div></section>'''
+
 bg_faq = [
     ("How do you play off the back wall in padel?", "Turn side-on, move away from the glass, watch the ball into the wall and let it finish its rebound, then bend your knees and step into the shot. It is already coming towards the net, so use a smooth swing."),
-    ("How far from the back glass should I stand?", "Further than you think for fast, flat balls, which come out a long way. Closer for slow, high lobs, which drop near the wall. Reading the speed is the key."),
+    ("How far from the back glass should I stand?", "Leave about 1 to 1.5 m of space for a medium ball, more for fast, flat balls, which come out a long way, and less for slow, high lobs, which drop near the wall. Reading the speed is the key; too much space is better than too little."),
     ("What shot should I play off the back glass?", "Most of the time a high lob over the net pair, or a low ball at their feet. If the ball comes off high, at waist to shoulder height, you can attack with a bajada."),
-    ("What is a bajada in padel?", "An attacking shot played on a ball that comes off the back glass high. You take it on the way down, at about shoulder height, and drive it low and hard, then move to the net."),
+    ("What is a bajada in padel?", "An attacking shot played on a ball that comes off the back glass high. You take it on the way down, at waist to shoulder height, and drive it low, flat or with a little slice, then move to the net."),
     ("Why do I keep missing balls off the back glass?", "Usually you stand too close to the glass, face the wall square on or hit too early. Turn side-on, give the ball more room and wait for it."),
     ("Should I let the ball hit the back glass or take it before?", "Let balls that land past the service line come off the glass. The exception is a soft ball that will die right at the wall: take that one before it reaches the glass."),
+    ("What is a contrapared in padel?", "A shot you hit backwards into your own back glass so it rebounds over the net. It is legal (FIP rule 14.1(b)) but a last resort, used when the ball is too close to your glass to play any other way. Hit it high on the glass with an open face so it comes back as a high, deep lob."),
+    ("Can the ball hit the back glass and the side glass in padel?", "Yes. After one bounce on your side the ball may touch the back glass, side glass and fence as many times as it likes; you just have to hit it before it bounces a second time (FIP rule 12.3)."),
+    ("Is it out if the ball hits the back glass without bouncing?", "Yes. If the other pair's shot hits your back glass before it bounces on your ground, it is out and you win the point (FIP rule 13.1(g)). Let it go."),
+    ("Why does the ball come out so far off the back glass?", "Because it was hit fast and flat, often with topspin. A fast ball keeps a lot of its speed after the glass and comes a long way back towards the net, so stand further back and let it come to you."),
+    ("Is playing off the back glass hard for tennis players?", "It is the skill most tennis players find hardest at first, because in tennis you never wait for a ball to come back to you. Start with the throw-and-catch and extra-bounce drills, and use the glass as often as you can."),
 ]
-page("padel-back-glass.html", "How to Play Off the Back Glass in Padel + Rebound Picker",
-     "How to play off the back glass in padel: five basics, how to read fast, slow and double-wall rebounds, a free shot picker, common mistakes and a drill.",
+page("padel-back-glass.html", "Padel Back Glass: How to Play Off the Back Wall (Rebound Viewer)",
+     "How to play off the back glass (back wall) in padel: where to stand, a rebound viewer, which shot at which height, the contrapared, drills and FIP back glass rules.",
      bg, bg_faq, "Back glass")
 
 DEMAND_PAGES += ["padel-volley.html", "padel-return-of-serve.html", "padel-back-glass.html"]

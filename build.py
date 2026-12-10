@@ -282,6 +282,15 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 11 Dec 2026 striking distance: /padel-back-glass ("padel back glass", "how to play off the back glass", "padel back wall", "contrapared") links in with query wording
+for _f, _row in [
+    ("beginners.html", ("padel-back-glass.html", "The hardest skill for new players", "Let it come off the back glass: where to stand, with a rebound viewer: {a}.", "how to play off the back glass")),
+    ("padel-defence.html", ("padel-back-glass.html", "Defend off the back wall", "Which shot at which height, the contrapared and drills: {a}.", "padel back wall defence")),
+    ("positioning.html", ("padel-back-glass.html", "How far from the back glass?", "See where the ball comes out for slow, medium and fast balls: {a}.", "padel back glass guide")),
+    ("padel-racket-for-tennis-players.html", ("padel-back-glass.html", "Coming from tennis?", "The back glass is the big new skill. Basics, drills and rules: {a}.", "playing off the back glass")),
+    ("wall-rules.html", ("padel-back-glass.html", "Now play it", "How to return a ball off your back glass, and the contrapared: {a}.", "how to play off the back wall")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 10 Dec 2026 striking distance: /padel-return-of-serve ("padel return of serve", "how to return serve in padel", "where to stand to return serve padel") links in with query wording
 for _f, _row in [
     ("serve-rules.html", ("padel-return-of-serve.html", "On the receiving end?", "Return rules with FIP numbers, where to stand and a return tracker: {a}.", "padel return of serve")),

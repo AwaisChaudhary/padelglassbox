@@ -4418,6 +4418,62 @@
     bjrender("net");
   }
 
+  /* ---------- back glass rebound viewer (simple model) ---------- */
+  var rbvb = $("#rbv-svg");
+  if (rbvb) {
+    var RBP = { lob: { xb: 2, vx: 3.5, vy: 9.5 }, med: { xb: 3.6, vx: 12, vy: 6 }, fast: { xb: 5, vx: 19, vy: 5 } };
+    var RBS = { none: { fx: 0.8, e: 0.75 }, top: { fx: 0.9, e: 0.72 }, slice: { fx: 0.8, e: 0.6 } };
+    var rbv = { spd: "med", spin: "none" };
+    var PX = function (m) { return 40 + m * 75; }, PY = function (h) { return 200 - h * 55; };
+    var f1 = function (n) { return (Math.round(n * 10) / 10).toFixed(1).replace(".0", ""); };
+    var rbrender = function () {
+      var P = RBP[rbv.spd], S = RBS[rbv.spin], g = 9.81, dt = 0.004, i;
+      var inPts = [];
+      for (var t = 0.6; t >= 0; t -= 0.02) {
+        var xi = P.xb + P.vx * t, yi = P.vy * t - 0.5 * g * t * t;
+        if (xi <= 7.4 && yi >= 0 && yi <= 3.2) inPts.push(PX(xi).toFixed(1) + " " + PY(yi).toFixed(1));
+      }
+      inPts.push(PX(P.xb).toFixed(1) + " " + PY(0));
+      var x = P.xb, y = 0, vx = -P.vx * S.fx, vy = P.vy * S.e, hit = false, gy = 0;
+      var out = [PX(x).toFixed(1) + " " + PY(0)], zs = null, ze = null, maxAfter = 0, x2 = 0;
+      for (i = 0; i < 2000; i++) {
+        x += vx * dt; vy -= g * dt; y += vy * dt;
+        if (!hit && x <= 0) { x = 0; vx = -vx * 0.6; vy *= 0.9; hit = true; gy = y; }
+        if (y <= 0 && i > 2) { y = 0; x2 = x; out.push(PX(x).toFixed(1) + " " + PY(0)); break; }
+        if (i % 4 === 0) out.push(PX(x).toFixed(1) + " " + PY(y).toFixed(1));
+        if (hit) {
+          if (y > maxAfter) maxAfter = y;
+          if (vy <= 0 && y >= 0.45 && y <= 1.35 && x >= 0.4) { if (zs === null) zs = x; ze = x; }
+        }
+      }
+      $("#rbv-in").setAttribute("d", "M" + inPts.join("L"));
+      $("#rbv-out").setAttribute("d", "M" + out.join("L"));
+      var b1 = $("#rbv-b1"); b1.setAttribute("cx", PX(P.xb)); b1.setAttribute("cy", PY(0));
+      var gc = $("#rbv-g"); gc.setAttribute("cx", PX(0) - 2); gc.setAttribute("cy", PY(gy));
+      var b2 = $("#rbv-b2"); b2.setAttribute("cx", PX(x2)); b2.setAttribute("cy", PY(0));
+      var zr = $("#rbv-zone");
+      if (zs !== null) { var a = Math.min(zs, ze), b = Math.max(zs, ze); zr.setAttribute("x", PX(a)); zr.setAttribute("width", Math.max(6, PX(b) - PX(a))); }
+      else { zr.setAttribute("width", 0); }
+      var h, p, tip;
+      if (zs === null) { h = "It stays below the knee"; p = "In this example the ball never comes up above knee height after the glass. Bend your knees early, keep the racket low and lift it high and deep: a lob is the safe choice."; }
+      else {
+        var lo = Math.min(zs, ze), hi = Math.max(zs, ze);
+        var best = lo + (hi - lo) * 0.6;
+        h = "Best contact: about " + f1(best) + " m from the glass";
+        p = "The ball hits the glass about " + f1(gy) + " m high, drops between knee and shoulder height " + f1(lo) + " to " + f1(hi) + " m out (green) and would bounce again about " + f1(x2) + " m out. Wait side-on a little closer to the glass than that, then step forward into the ball.";
+      }
+      if (rbv.spd === "fast") tip = "Fast and flat: it keeps a lot of speed, so give it more room than feels right and use a short, smooth swing.";
+      else if (rbv.spd === "lob") tip = "Slow lob: it drops close to the wall. Move in, get low and lift it high and deep.";
+      else tip = "Medium ball: about 1 to 1.5 m of space is a good start. Play low to the feet or lob.";
+      if (maxAfter > 1.5) tip += " It comes off high: a chance for a bajada if you are set.";
+      if (rbv.spin === "slice") tip += " Slice keeps it lower: bend your knees early.";
+      if (rbv.spin === "top") tip += " Topspin pushes it further out: start a step further from the glass.";
+      $("#rbv-h").textContent = h; $("#rbv-p").textContent = p; $("#rbv-t").textContent = tip;
+    };
+    $$("[data-rbv]").forEach(function (gr) { choose(gr, function (v) { rbv[gr.dataset.rbv] = v; rbrender(); }); });
+    rbrender();
+  }
+
   /* ---------- overhead contact point viewer ---------- */
   var ohcb = $("#ohc");
   if (ohcb && window.OHC) {
