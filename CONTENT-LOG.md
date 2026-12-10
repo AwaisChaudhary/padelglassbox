@@ -803,3 +803,13 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /padel-back-glass or /padel
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/padel-back-glass https://padelglassbox.com/beginners https://padelglassbox.com/padel-defence https://padelglassbox.com/positioning https://padelglassbox.com/padel-racket-for-tennis-players https://padelglassbox.com/wall-rules
 Next: refresh list from GSC Monday 14 Dec; otherwise /padel-chiquita.
+
+## 2026-12-11 (run: striking distance) /padel-chiquita
+- Improved https://padelglassbox.com/padel-chiquita for "chiquita padel", "what is a chiquita in padel", "how to hit a chiquita", "chiquita vs lob", "how to return a chiquita". Named next candidate after /padel-back-glass. No GSC position on file; refresh Monday 14 Dec.
+- New: title "Chiquita in Padel: What It Is, How to Hit It and When" + meta; H1; 2-sentence quick answer; jump links; side-view SVG (good chiquita just over the 0.88 m net dropping at the feet vs a too-high ball); chiquita practice tracker (app.js #cqt-aim: target middle / cross-court feet / down the line, result at feet / too high / net / too long -> success %, by target, best run, fix tip; localStorage with try/catch); technique keys (knees bent, racket low, slightly open face, a little slice); where-to-aim table (3 targets, net 0.88 m middle vs 0.92 m posts); chiquita vs lob vs low drive table; chiquita rules table (FIP 2026: 14.1(e), 13.1(h), 13.1, 13.1(a), 13.1(f), 12.3/13.1); facing-a-chiquita card "take it early". 5 new FAQs (11 in FAQPage JSON-LD); 2 updated.
+- Links in (RELATED): /padel-lob, /padel-volley, /padel-defence, /padel-tactics, /padel-return-of-serve.
+- Sources (read 11 Dec 2026): HEAD "Beginner's guide to padel shots"; Padel Addict "Cómo y cuándo hacer la chiquita" (26 Jan 2024); The Padel School "What is the chiquita?"; Esprit Padel "When and how to play the chiquita" (28 Nov 2025); plus 27 Nov sources (The Padel School x2, Nox, Padel USA). Net heights + rule numbers as verified for /net-rules (8 Dec) and /bandeja-vs-vibora (10 Dec).
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; tracker clicked through (8 entries, 2 targets).
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/padel-chiquita https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-defence https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-return-of-serve
+Next: refresh list from GSC Monday 14 Dec; otherwise /padel-defence.

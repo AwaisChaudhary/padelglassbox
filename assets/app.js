@@ -4095,6 +4095,45 @@
     crender();
   }
 
+  /* ---------- chiquita practice tracker (padel-chiquita, 11 Dec 2026) ---------- */
+  (function () {
+    var aimSeg = $("#cqt-aim"), hh = $("#cqt-h"), rows = $("#cqt-rows"), tip = $("#cqt-tip");
+    if (!aimSeg || !hh || !rows || !tip) return;
+    var KEY = "pgb-chiquita-tracker", st = { aim: "mid", r: [] };
+    try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && sv.r && sv.r.length !== undefined) st = sv; } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    function pct(a, n) { return n ? Math.round(a * 100 / n) + "%" : "-"; }
+    var NAMES = { mid: "Middle", cross: "Cross-court feet", line: "Down the line" };
+    function render() {
+      $$("button", aimSeg).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.aim ? "true" : "false"); });
+      var n = st.r.length, c = { good: 0, high: 0, net: 0, long: 0 }, by = {}, run = 0, best = 0;
+      st.r.forEach(function (x) {
+        c[x.k] = (c[x.k] || 0) + 1;
+        by[x.a] = by[x.a] || { n: 0, g: 0 }; by[x.a].n++;
+        if (x.k === "good") { by[x.a].g++; run++; if (run > best) best = run; } else run = 0;
+      });
+      if (!n) { hh.textContent = "Log your first chiquita"; rows.innerHTML = ""; tip.textContent = "Pick your target, then tap what happened after each chiquita."; return; }
+      hh.textContent = pct(c.good, n) + " of your chiquitas made them hit up";
+      var list = [["Chiquitas logged", n], ["At their feet", c.good + " (" + pct(c.good, n) + ")"], ["Too high", c.high + " (" + pct(c.high, n) + ")"], ["Into the net", c.net + " (" + pct(c.net, n) + ")"], ["Too long or too fast", c.long + " (" + pct(c.long, n) + ")"], ["Best run in a row", best], ["Current run", run]];
+      ["mid", "cross", "line"].forEach(function (a) { if (by[a]) list.push([NAMES[a], by[a].g + " of " + by[a].n + " good (" + pct(by[a].g, by[a].n) + ")"]); });
+      rows.innerHTML = list.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+      var t;
+      if (n < 5) t = "Log at least 10 for a fair picture.";
+      else if (c.high / n >= 0.3) t = "Too many float up. Take pace off and aim to clear the net by a hand, not a metre. A little slice helps it drop.";
+      else if (c.net / n >= 0.25) t = "Too many in the net. Bend your knees more and lift the ball from below with a smooth swing; aim at the middle, where the net is lowest.";
+      else if (c.long / n >= 0.25) t = "Too fast or too long: it reaches them at waist height. Shorten the swing; think 'place it', not 'hit it'.";
+      else if (c.good / n < 0.6) t = "Getting there. Practise to the middle until 6 in 10 are good, then try the cross-court feet.";
+      else if (best < 10) t = "Good touch. Now go for 10 in a row, and move forward after every one as you would in a match.";
+      else t = "Great chiquitas. Next step: disguise it like a lob so the net pair cannot read it, and mix both in practice games.";
+      tip.textContent = t;
+    }
+    $$("button", aimSeg).forEach(function (b) { b.addEventListener("click", function () { st.aim = b.dataset.v; save(); render(); }); });
+    $$("[data-cqt]").forEach(function (b) { b.addEventListener("click", function () { st.r.push({ k: b.dataset.cqt, a: st.aim }); save(); render(); }); });
+    var u = $("#cqt-undo"); if (u) u.addEventListener("click", function () { st.r.pop(); save(); render(); });
+    var rs = $("#cqt-reset"); if (rs) rs.addEventListener("click", function () { st.r = []; save(); render(); });
+    render();
+  })();
+
   /* ---------- padel weather checker ---------- */
   var wxb = $("#wxc");
   if (wxb) {

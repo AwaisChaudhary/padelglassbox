@@ -282,6 +282,15 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 11 Dec 2026 striking distance: /padel-chiquita ("chiquita padel", "what is a chiquita in padel", "how to hit a chiquita") links in with query wording
+for _f, _row in [
+    ("padel-lob.html", ("padel-chiquita.html", "The lob's low partner", "What a chiquita in padel is, where to aim it and a practice tracker: {a}.", "chiquita padel")),
+    ("padel-volley.html", ("padel-chiquita.html", "Low ball at your feet?", "How to deal with a chiquita, and how to hit one yourself: {a}.", "what is a chiquita in padel")),
+    ("padel-defence.html", ("padel-chiquita.html", "From defence to the net", "A soft, low ball that makes the net pair hit up: {a}.", "how to hit a chiquita")),
+    ("padel-tactics.html", ("padel-chiquita.html", "Win back the net", "Chiquita vs lob vs drive, and when each one works: {a}.", "chiquita vs lob")),
+    ("padel-return-of-serve.html", ("padel-chiquita.html", "A low return", "When to play a chiquita at the incoming server's feet: {a}.", "chiquita in padel")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 10 Dec 2026 striking distance: /padel-back-glass ("padel back glass", "how to play off the back glass", "padel back wall", "contrapared") links in with query wording
 for _f, _row in [
     ("beginners.html", ("padel-back-glass.html", "The hardest skill for new players", "Let it come off the back glass: where to stand, with a rebound viewer: {a}.", "how to play off the back glass")),

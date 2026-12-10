@@ -132,43 +132,104 @@ cq_err = [
     ("Standing to watch", "If you wait, a good volley leaves you stuck in the middle. Go forward as you hit."),
     ("Only chiquitas", "Use it with the lob. Once they step in to cover the chiquita, the lob goes over them."),
 ]
-cq = f'''<header class="hero"><div class="wrap"><h1>The chiquita in padel: what it is, how to hit it, and when to play it.</h1>
-<p class="lead">The chiquita is a soft, low ball from the back that drops at the net players' feet, so your pair can take the net. Use the picker to see if this ball is a chiquita or a lob, learn the five steps, and see what to do when someone plays one at you.</p>
-{quick("A chiquita (say chee-KEE-ta, Spanish for 'small one') is a slow, low shot played from the middle or back of the court so it lands at the feet of the opponents at the net. It makes them volley up, so you and your partner can move forward and attack the next ball. Play it soft, from a ball you can reach comfortably, when the other pair expects a lob; never from right against the back glass.", "2026-11-27")}</div></header>
-<section style="padding-top:10px"><div class="wrap quiz" id="cqp">
+cq = f'''<header class="hero"><div class="wrap"><h1>Chiquita in padel: what it is, how to hit it and when to play it</h1>
+{quick("A chiquita (chee-KEE-ta, Spanish for 'small one') is a soft, slow, low shot from the back of the court that just clears the net and drops at the feet of the opponents at the net, so they have to volley up. Play it from a ball you can reach comfortably when the net pair is a little back or expects a lob, then move forward with your partner at once; never play it with your back against the glass.", "2026-12-11")}
+<p class="lead" style="margin-top:12px">The chiquita is the low partner of the lob: the lob sends the net pair back, the chiquita makes them bend. Below: a side-view drawing of a good and a bad chiquita, a chiquita-or-lob picker, a practice tracker, the five steps, where to aim, chiquita vs lob vs drive, the rules that matter and how to deal with one.</p>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#path">ball path</a> · <a href="#cqp">chiquita or lob?</a> · <a href="#cqt">practice tracker</a> · <a href="#how">how to hit it</a> · <a href="#aim">where to aim</a> · <a href="#vs">chiquita vs lob</a> · <a href="#rules">rules</a> · <a href="#facing">facing a chiquita</a></p></div></header>
+<section style="padding-top:10px" id="path"><div class="wrap"><div class="sh"><h2>What does a good chiquita look like?</h2><p class="muted">Side view (simplified, not to scale). You hit from the back of your half (left); the net player stands about 2 to 3 m from the net on their side (right).</p></div>
+<div class="card"><svg viewBox="0 0 640 230" role="img" aria-label="Side view of a padel court. A good chiquita (yellow) is hit slowly from the back, just clears the 0.88 m net and dips to land at the net player's feet. A bad chiquita (red) floats about a metre above the net into the player's volley zone." style="width:100%;display:block">
+<rect x="0" y="0" width="640" height="230" rx="12" fill="#0b1530"/>
+<path d="M20 190H620" stroke="#9cc4ea" stroke-width="2" opacity=".7"/>
+<rect x="318" y="150" width="4" height="40" fill="#e4eef6"/>
+<text x="320" y="208" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6" text-anchor="middle">net 0.88 m</text>
+<rect x="405" y="190" width="70" height="6" fill="#4be08a" opacity=".55"/>
+<text x="440" y="222" font-family="Onest, sans-serif" font-size="11" fill="#4be08a" text-anchor="middle">target: their feet</text>
+<g fill="none" stroke="#e4eef6" stroke-width="3" stroke-linecap="round" opacity=".75"><circle cx="500" cy="98" r="9"/><path d="M500 107v40M500 147l-10 43M500 147l10 43M500 118l-16 14M500 118l14 16"/></g>
+<text x="520" y="82" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6" opacity=".8">net player, 2-3 m back</text>
+<g fill="none" stroke="#e4eef6" stroke-width="3" stroke-linecap="round" opacity=".75"><circle cx="70" cy="110" r="9"/><path d="M70 119v34M70 153l-12 37M70 153l10 37M70 130l22 8"/></g>
+<text x="40" y="214" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6" opacity=".8">you, back of your half</text>
+<path d="M95 160Q250 105 325 140Q380 165 440 190" fill="none" stroke="#e8f84a" stroke-width="3"/>
+<path d="M95 160Q260 60 340 90Q420 110 500 120" fill="none" stroke="#ff8a8a" stroke-width="2.5" stroke-dasharray="6 5"/>
+<text x="210" y="70" font-family="Onest, sans-serif" font-size="11" fill="#ff8a8a">too high: easy volley down</text>
+<text x="140" y="180" font-family="Onest, sans-serif" font-size="11" fill="#e8f84a">good: slow, just over, dips</text>
+</svg>
+<p class="muted" style="margin:10px 0 0;font-size:.9rem">Net height 0.88 m in the middle and 0.92 m at the posts (FIP). The drawing is a guide, not a measurement: the aim is to clear the net by a little and make the ball drop below net height on their side, so they must hit up.</p></div></div></section>
+<section style="padding-top:0"><div class="wrap quiz" id="cqp">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Chiquita or lob?</h2><p class="muted" style="margin-top:0">Three questions. You are at the back, they are at the net.</p>
 {_bq2("cqp", "pos", "Where are you hitting from?", [("mid", "Middle of my half"), ("back", "Near the back glass"), ("glass", "Off a high rebound")], "mid")}
 {_bq2("cqp", "opp", "Where are the net players?", [("close", "Very close to the net"), ("normal", "About 2 to 3 m from it"), ("back", "Stepping back for lobs")], "normal")}
 {_bq2("cqp", "ball", "What is the ball like?", [("easy", "Easy, I have time"), ("hard", "Fast or awkward")], "easy")}</div>
 <aside class="result" id="cqp-out" aria-live="polite"><h2 id="cqp-h"></h2><p id="cqp-p"></p><p id="cqp-t" class="wr-src"></p></aside>
 </div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you hit a chiquita?</h2><p class="muted">Five steps. Forehand or backhand; many players find the backhand easier to slice.</p></div>
-<div class="grid">{_cards(cq_steps, "Step")}</div></div></section>
+<section style="padding-top:0" id="cqt"><div class="wrap"><div class="sh"><h2>Chiquita practice tracker</h2><p class="muted">In practice, pick where you aimed, then tap what happened to each chiquita. The tracker shows your success rate by target, your best run in a row and what to fix. Saved on this device only.</p></div>
+<div class="grid" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card"><h3 style="margin-bottom:6px">Where did you aim?</h3>
+<div class="seg" id="cqt-aim" role="group" aria-label="Where did you aim?" style="background:var(--deep);flex-wrap:wrap"><button type="button" data-v="mid" aria-pressed="true">Middle</button><button type="button" data-v="cross" aria-pressed="false">Cross-court feet</button><button type="button" data-v="line" aria-pressed="false">Down the line</button></div>
+<h3 style="margin:14px 0 6px">What happened?</h3>
+<div class="seg" role="group" aria-label="Result of the chiquita" style="background:var(--deep);flex-wrap:wrap"><button type="button" data-cqt="good">At their feet: they hit up</button><button type="button" data-cqt="high">Too high: they attacked it</button><button type="button" data-cqt="net">Into the net</button><button type="button" data-cqt="long">Too long or too fast</button></div>
+<div class="seg" role="group" aria-label="Tracker controls" style="background:var(--deep);flex-wrap:wrap;margin-top:10px"><button type="button" id="cqt-undo">Undo last</button><button type="button" id="cqt-reset">Start again</button></div></div>
+<aside class="result" aria-live="polite" style="margin:0"><h2 id="cqt-h">Log your first chiquita</h2><div class="tbl"><table><tbody id="cqt-rows"></tbody></table></div><p id="cqt-tip" class="wr-src" style="margin-top:10px"></p></aside>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">How to use it: a partner stands at the net about 2 to 3 m back and feeds you balls in the middle of your half. Aim for 10 good chiquitas in a row, then switch target. "Good" means the ball dropped low enough that they had to lift it. Our own practice target, not an official standard: 6 in 10 good before you use it in matches.</p></div></section>
+<section style="padding-top:0" id="how"><div class="wrap"><div class="sh"><h2>How do you hit a chiquita in padel?</h2><p class="muted">Five steps. Forehand or backhand; many players find a sliced backhand the easiest way to take pace off.</p></div>
+<div class="grid">{_cards(cq_steps, "Step")}</div>
+<p class="muted" style="margin-top:14px">Technique keys: knees bent and racket low before you hit; a short, smooth swing with the racket face slightly open; a little slice (backspin) helps the ball drop. Touch matters more than power, so it takes practice: most coaches call it a hard shot to get right.</p></div></section>
 {AD.format("cq-mid")}
-<section><div class="wrap"><div class="sh"><h2>When should you play a chiquita?</h2></div><div class="grid">
+<section id="aim"><div class="wrap"><div class="sh"><h2>Where should you aim a chiquita?</h2><p class="muted">Three targets. The middle is the safest; the angles need a better position.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Target</th><th scope="col">When it works</th><th scope="col">Risk</th></tr></thead><tbody>
+<tr><td>Middle, between the two net players</td><td>Almost always. It causes doubt about who takes it, and the net is lowest in the middle (0.88 m).</td><td>Low</td></tr>
+<tr><td>Feet of the cross-court net player</td><td>From a good, balanced position, with time to move in after.</td><td>Medium: a fast reply can come straight back at your body</td></tr>
+<tr><td>Down the line, at the nearer net player</td><td>As a surprise, when that player is slow to bend or standing back.</td><td>Higher: shorter distance and a higher net near the post (0.92 m)</td></tr>
+</tbody></table></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>When should you play a chiquita?</h2></div><div class="grid">
 <div class="card"><h3>When they expect a lob</h3><p>If the net pair starts to step back for your lobs, a chiquita at their feet catches them out.</p></div>
-<div class="card"><h3>When they volley well from mid-court</h3><p>A pair that is comfortable volleying high balls has to bend and lift a low ball. That slows them down.</p></div>
-<div class="card"><h3>When you want the net</h3><p>The chiquita is not a winner. It is a way to swap places: they hit up, you come forward.</p></div>
-<div class="card"><h3>Down the middle or cross-court</h3><p>Through the middle is the safest. Cross-court at a player's body works too, but only from a good position, or a fast reply at your body can win them the point.</p></div>
+<div class="card"><h3>When they are a bit far from the net</h3><p>A net player 2 to 3 m back has to bend for a low ball. If they stand very close to the net, lob over them instead.</p></div>
+<div class="card"><h3>When they smash every lob</h3><p>Against a pair with strong overheads, or in wind that makes lobs risky, the chiquita is your other way to win back the net.</p></div>
+<div class="card"><h3>When you want the net</h3><p>The chiquita is not a winner. It is a way to swap places: they hit up, you and your partner come forward together.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="vs"><div class="wrap"><div class="sh"><h2>Chiquita vs lob vs low drive</h2><p class="muted">Three ways to answer a pair at the net from the back.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col"></th><th scope="col">Chiquita</th><th scope="col">Lob</th><th scope="col">Low drive / bajada</th></tr></thead><tbody>
+<tr><th scope="row">Ball path</th><td>Slow, just over the net, drops at their feet</td><td>High, over their heads, lands past the service line</td><td>Fast and low, at their body or feet</td></tr>
+<tr><th scope="row">What it does to them</th><td>Makes them bend and volley up</td><td>Sends them back to the glass</td><td>Rushes them; a quick volley</td></tr>
+<tr><th scope="row">Best when</th><td>They are a bit back or expect a lob</td><td>They are close to the net</td><td>The ball comes up high (waist or above), e.g. off the glass</td></tr>
+<tr><th scope="row">Main risk</th><td>Too high = easy volley down</td><td>Too short = smash</td><td>Fast ball back at you</td></tr>
+<tr><th scope="row">After the shot</th><td>Move forward at once</td><td>Move forward as they turn</td><td>Move forward if it is low</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Mix them. A pair that only sees lobs steps back; a pair that only sees chiquitas steps in. More: <a href="{href("padel-lob.html")}">how to hit a lob</a>, <a href="{href("padel-back-glass.html")}">the bajada off the back glass</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Common chiquita mistakes</h2></div><div class="grid">{_cards(cq_err)}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you deal with a chiquita?</h2><p class="muted">When you are at the net and a low ball comes at your feet.</p></div><div class="grid">
+<section style="padding-top:0" id="rules"><div class="wrap"><div class="sh"><h2>Chiquita rules: what is allowed?</h2><p class="muted">The calls that come up on low balls at the net, from the FIP Rules of Padel (in force 1 Jan 2026).</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">What happens</th><th scope="col">Call</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Your chiquita clips the net in the rally and drops over</td><td>In play</td><td>14.1(e)</td></tr>
+<tr><td>It clips the net and goes straight into their glass or fence</td><td>You lose the point</td><td>13.1(h)</td></tr>
+<tr><td>It hits a net player before it bounces</td><td>Your point</td><td>13.1</td></tr>
+<tr><td>The net player touches the net with racket or body while playing it</td><td>They lose the point</td><td>13.1(a)</td></tr>
+<tr><td>The net player hits it before it has crossed the net</td><td>They lose the point</td><td>13.1(f)</td></tr>
+<tr><td>It bounces twice on their side before they hit it</td><td>Your point</td><td>12.3, 13.1</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Every net call: <a href="{href("net-rules.html")}">padel net rules</a>. All the rules: <a href="{href("rules.html")}">padel rules</a>.</p></div></section>
+<section style="padding-top:0" id="facing"><div class="wrap"><div class="sh"><h2>How do you deal with a chiquita?</h2><p class="muted">When you are at the net and a low ball comes at your feet.</p></div><div class="grid">
 <div class="card"><h3>Bend, don't attack</h3><p>You are below the net, so you cannot hit down. Bend your knees, keep the racket head up and play a soft, low volley back.</p></div>
 <div class="card"><h3>Play it deep or soft</h3><p>Either a slow, deep volley down the middle to keep them back, or a soft drop at the feet of the player coming in. More in the <a href="{href("padel-volley.html")}">volley guide</a> (try the low volley in the picker).</p></div>
-<div class="card"><h3>Don't stand too close</h3><p>About two to three metres from the net gives you time to bend for the chiquita and still turn for a lob.</p></div>
+<div class="card"><h3>Don't stand too close or too far</h3><p>About 2 to 3 metres from the net gives you time to bend for the chiquita and still turn for a lob. Further back, every chiquita lands at your feet.</p></div>
+<div class="card"><h3>Take it early if you can</h3><p>Step in and meet the ball before it drops below the net. The higher you take it, the more options you have.</p></div>
 </div>
-<p class="muted" style="margin-top:14px">Chiquita drill: one pair at the net, one at the back. The back pair must play a chiquita on any ball that bounces in the middle of the court, then move in. Score a point each time the net pair has to volley up. Then switch roles. More drills in the <a href="{href("drills.html")}">drills planner</a>. The chiquita's partner shot: <a href="{href("padel-lob.html")}">how to hit a lob</a>. Every shot: <a href="{href("shots.html")}">shot library</a>. Words like chiquita and globo: <a href="{href("glossary.html")}">glossary</a>.</p>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: The Padel School "Use the chiquita" and "Learn the chiquita" (slow ball at the feet, reachable ball, not against the back glass, soft so you can close in, cross-court only from a good position); Nox "La chiquita en pádel" (29 Jun 2021: counterattack from mid or back court, prepare like a lob, gentle and flat, move in at once); Padel USA "Learn about the chiquita" (12 May 2025: forehand or backhand, timing when they expect a lob, feet or the gap, use with the lob). Advice in our own words; the picker is our own summary.</p></div></section>'''
+<p class="muted" style="margin-top:14px">Chiquita drill: one pair at the net, one at the back. The back pair must play a chiquita on any ball that bounces in the middle of the court, then move in. Score a point each time the net pair has to volley up. Then switch roles. More drills in the <a href="{href("drills.html")}">drills planner</a>. Every shot: <a href="{href("shots.html")}">padel shots</a>. Words like chiquita and globo: <a href="{href("glossary.html")}">glossary</a>. Using it on the return: <a href="{href("padel-return-of-serve.html")}">return of serve</a>.</p>
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: The Padel School "Use the chiquita" and "Learn the chiquita" (slow ball at the feet, reachable ball, not against the back glass, soft so you can close in, cross-court only from a good position); Nox "La chiquita en pádel" (counterattack from mid or back court, prepare like a lob, gentle and flat, move in at once); Padel USA "Learn about the chiquita" (12 May 2025: forehand or backhand, timing when they expect a lob, feet or the gap, use with the lob). Read 11 Dec 2026: HEAD "Beginner's guide to padel shots" (soft, slow, just clears the net, at the feet; not when pushed to the back; needs touch); Padel Addict "Cómo y cuándo hacer la chiquita" (26 Jan 2024: falls just below net level, an alternative to the lob, when opponents are a bit back or volley slow balls badly, when lobs are smashed or it is windy; too high leaves you at their mercy); The Padel School "What is the chiquita?" (not too hard; only when they are not too close to the net); Esprit Padel "When and how to play the chiquita" (28 Nov 2025: transition shot, knees bent and racket low, backspin, middle or slightly cross-court, ten-in-a-row drill). Net heights and rule numbers: FIP Rules of Padel 2026, as checked for our net rules page on 8 Dec 2026. Advice in our own words; the picker, drawing and tracker are our own.</p></div></section>'''
 cq_faq = [
-    ("What is a chiquita in padel?", "A slow, low ball played from the back half of the court that drops at the feet of the players at the net. It makes them hit up, so your pair can move forward."),
+    ("What is a chiquita in padel?", "A soft, slow, low ball played from the back half of the court that just clears the net and drops at the feet of the players at the net. It makes them hit up, so your pair can move forward and take the net."),
     ("How do you pronounce chiquita?", "Chee-KEE-ta. It is Spanish and means 'small one'."),
-    ("When should you play a chiquita in padel?", "From a ball you can reach comfortably in the middle of your half, when the net pair expects a lob or is standing back a little. Not when you are pinned against the back glass."),
-    ("Where should a chiquita land?", "At the net player's feet or in the gap between the two net players, low over the net so they have to volley up."),
+    ("When should you play a chiquita in padel?", "From a ball you can reach comfortably in the middle of your half, when the net pair expects a lob or is standing 2 to 3 m back. Not when you are pinned against the back glass, and not when they stand very close to the net."),
+    ("Where should a chiquita land?", "At the net player's feet or in the gap between the two net players, low over the net so the ball drops below net height and they have to volley up. The middle is the safest target."),
     ("Chiquita or lob: which is better?", "Use both. The lob sends them back; the chiquita brings them in or makes them bend. Mixing them is what makes each one work."),
-    ("How do you return a chiquita?", "Bend your knees, keep the racket head up and play a soft, low volley, deep down the middle or at the feet of the player coming in. Do not try to hit down on a ball below the net."),
+    ("How do you return a chiquita?", "Bend your knees, keep the racket head up and play a soft, low volley, deep down the middle or at the feet of the player coming in. Do not try to hit down on a ball below the net. If you can, step in and take it before it drops."),
+    ("How high over the net should a chiquita go?", "Only just over. The net is 0.88 m in the middle and 0.92 m at the posts, and a good chiquita clears it by a little and then drops below net height on their side. A ball that floats a metre over the net is easy to volley down."),
+    ("Do you use spin on a chiquita?", "A little slice (backspin) helps: it slows the ball and makes it drop. Keep the racket face slightly open and the swing short and smooth. A flat, soft ball works too; topspin is rarely used because it adds pace."),
+    ("Can you hit a chiquita on the return of serve?", "Yes. The server usually follows the serve to the net, so a soft, low return at their feet as they arrive is a good option and a change from the lob. On a fast or deep serve that pushes you back, lob instead."),
+    ("What is the difference between a chiquita and a drop shot in padel?", "A chiquita is played from the back at net players' feet, to win back the net. A drop shot (dejada) is usually played from near the net to land just over it and die, when the opponents are at the back."),
+    ("Is the chiquita a beginner shot?", "It is useful at every level, but it needs touch, so most players add it once they can rally and lob. Start with the middle target and a partner feeding easy balls."),
 ]
-page("padel-chiquita.html", "Chiquita in Padel: How and When to Play It + Picker",
-     "The chiquita in padel: what it is, five steps to hit it, when to play it, mistakes, how to deal with one, and a free chiquita-or-lob picker for each ball.",
+page("padel-chiquita.html", "Chiquita in Padel: What It Is, How to Hit It and When",
+     "What is a chiquita in padel? A soft, low shot at the net players' feet. How to hit it, where to aim, chiquita vs lob, rules, and a picker and practice tracker.",
      cq, cq_faq, "Chiquita")
 
 DEMAND_PAGES += ["padel-smash.html", "padel-chiquita.html"]
