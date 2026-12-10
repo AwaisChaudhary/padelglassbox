@@ -773,3 +773,13 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /bandeja-vs-vibora or /pade
 - Remaining / acceptable: none.
 - Checks: seo_audit + extended checks clean, Playwright 390px /out-of-court-play and /: no page errors, no horizontal overflow.
 - IndexNow pending https://padelglassbox.com/out-of-court-play
+
+## 2026-12-10 (run: striking distance) /bandeja-vs-vibora
+- Improved https://padelglassbox.com/bandeja-vs-vibora for "bandeja vs víbora", "bandeja padel", "víbora padel", "how to hit a víbora", "how to hit a bandeja", "what is a bandeja in padel", "can a víbora hit the side glass". Named next candidate after /padel-lob (all 15 list items improved within 5 days). No GSC position on file; refresh Monday 14 Dec.
+- New: title "Bandeja vs Víbora: How to Hit Each Padel Overhead" + meta with query wording; H1; quick answer now defines both shots in the first sentence; jump links; contact point viewer (app.js #ohc: bandeja / víbora / flat smash -> side-view SVG with contact height, arm and swing finish, plus contact height, part of the ball, swing, finish, spin); "How do you hit a víbora, step by step?" (6 steps + 5-row víbora mistakes table); "Bandeja and víbora rules" table (8 calls: 12.3/14.1(c), 13.1(g), 13.1(e), 13.1(d)(e)/16, 13.1(a), 13.1(f), 14.1(e), 14.1(g)). 5 new FAQs (14 in FAQPage JSON-LD).
+- Links in (RELATED): /padel-smash, /padel-lob, /padel-volley, /positioning.
+- Sources (read 10 Dec 2026): Padel Browser "How to hit a víbora in padel" (6 May 2026: contact slightly in front, about top-of-head height, outside of the ball, rotational swing, continental grip, ~70% pace); NOX "How to hit the víbora shot in padel" (face-height contact, side of the ball, bandeja hit from under the ball, medium-high level shot); The Padel School "The víbora technique" (bandeja from under, víbora on the outside); HEAD "Beginner's guide to padel shots" (víbora = sidespin + slice, closer to the net). Sources disagree on víbora contact height and on pointing the free hand: both stated as such on the page. FIP Rules of Padel 2026 rule numbers as verified on /padel-lob, /padel-smash, /net-rules.
+- Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no horizontal overflow; contact viewer clicked through all 3 shots.
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-volley https://padelglassbox.com/positioning
+Next: refresh list from GSC Monday 14 Dec; otherwise /padel-return-of-serve.

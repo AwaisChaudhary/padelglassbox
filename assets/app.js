@@ -4378,6 +4378,24 @@
     bjrender("net");
   }
 
+  /* ---------- overhead contact point viewer ---------- */
+  var ohcb = $("#ohc");
+  if (ohcb && window.OHC) {
+    var ohcNames = { bandeja: "Bandeja", vibora: "Víbora", smash: "Flat smash" };
+    var ohcRender = function (k) {
+      var c = window.OHC[k]; if (!c) return;
+      var ball = $("#ohc-ball"), arm = $("#ohc-arm"), fin = $("#ohc-fin");
+      if (ball) { ball.setAttribute("cx", c.x + 6); ball.setAttribute("cy", c.y - 3); }
+      if (arm) arm.setAttribute("d", "M100 112L" + c.x + " " + c.y);
+      if (fin) fin.setAttribute("d", "M" + c.x + " " + c.y + "Q" + (c.x + 10) + " " + Math.round((c.y + c.fy) / 2 + 20) + " " + c.fx + " " + c.fy);
+      $("#ohc-h").textContent = ohcNames[k];
+      var rows = [["Contact height", c.h], ["Part of the ball", c.ball], ["Swing", c.sw], ["Finish", c.fin], ["Spin", c.sp]];
+      $("#ohc-dl").innerHTML = rows.map(function (r) { return "<dt><strong>" + r[0] + "</strong></dt><dd style=\"margin:0 0 8px\">" + r[1] + "</dd>"; }).join("");
+    };
+    choose($("[data-ohc]"), ohcRender);
+    ohcRender("bandeja");
+  }
+
   /* ---------- court surface checker ---------- */
   var csb = $("#cs-out");
   if (csb) {

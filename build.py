@@ -282,6 +282,14 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 10 Dec 2026 striking distance: /bandeja-vs-vibora ("bandeja padel", "víbora padel", "how to hit a víbora", "bandeja vs víbora") links in with query wording
+for _f, _row in [
+    ("padel-smash.html", ("bandeja-vs-vibora.html", "Not an easy smash?", "When to play a bandeja or víbora instead, and how to hit each one: {a}.", "bandeja vs víbora")),
+    ("padel-lob.html", ("bandeja-vs-vibora.html", "How they answer your lob", "The bandeja and víbora explained, with the contact point compared: {a}.", "padel bandeja and víbora")),
+    ("padel-volley.html", ("bandeja-vs-vibora.html", "Lobbed at the net?", "Bandeja to keep the net, víbora to attack, step by step: {a}.", "how to hit a víbora")),
+    ("positioning.html", ("bandeja-vs-vibora.html", "Your overhead from the net", "Pick bandeja, víbora or smash in four questions: {a}.", "bandeja vs víbora chooser")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 10 Dec 2026 striking distance: /padel-lob ("padel lob", "how to lob in padel", "padel lob rules", "types of lob") links in with query wording
 for _f, _row in [
     ("padel-smash.html", ("padel-lob.html", "On the other side of the smash", "How to hit a padel lob they cannot smash, plus a lob tracker: {a}.", "padel lob guide")),
@@ -3643,9 +3651,26 @@ OH_SVG = '''<svg class="wr-court" id="oh-svg" viewBox="0 0 440 240" role="img" a
 <circle class="oh-op" cx="390" cy="170" r="8" fill="#ff9b78" stroke="#0b1530" stroke-width="1.5"/>
 <g font-family="Onest, sans-serif" font-size="12" font-weight="700" fill="#e4eef6"><text x="30" y="236">Your side</text><text x="410" y="236" text-anchor="end">Their side</text></g>
 </svg>'''
-oh = f'''<header class="hero"><div class="wrap"><h1>Bandeja, víbora or smash: which overhead?</h1>
+OHC = {
+    "bandeja": {"y": 88, "x": 150, "fy": 150, "fx": 72, "ball": "The back and underneath of the ball, with an open face", "h": "Around eye height, beside and a little in front of you", "sw": "Forward and across the body, high to low. A short, calm swing.", "fin": "Low across your body, weight moving forward to the net", "sp": "Slice (backspin), so it stays low off their back glass"},
+    "vibora": {"y": 78, "x": 154, "fy": 104, "fx": 78, "ball": "The outside of the ball (the right side for a right-hander), going round it", "h": "Between face height and the top of your head, a little in front", "sw": "Wider and more rotational: throw the racket head sideways through the ball", "fin": "Across to the other shoulder as your body turns", "sp": "Side spin plus slice, so it skids low and sideways after the bounce"},
+    "smash": {"y": 28, "x": 140, "fy": 180, "fx": 86, "ball": "The back and top of the ball, face square to the target", "h": "As high as you can reach, arm fully stretched, in front of you", "sw": "Up and down, like a tennis serve", "fin": "Down past your opposite leg", "sp": "Little or none on a flat smash"},
+}
+OHC_JSON = json.dumps(OHC, ensure_ascii=False)
+OHC_SVG = '''<svg id="ohc-svg" viewBox="0 0 240 200" role="img" aria-label="Side view of a right-handed player. The yellow ball shows the contact height for the chosen overhead, the dashed line shows the swing finish." style="width:100%;max-width:340px;display:block;margin:0 auto">
+<rect x="0" y="0" width="240" height="200" rx="12" fill="#0b1530"/>
+<path d="M0 190h240" stroke="#9cc4ea" stroke-width="2" opacity=".6"/>
+<path d="M20 84h200" stroke="#e8f84a" stroke-width="1" stroke-dasharray="3 5" opacity=".35"/><text x="222" y="80" font-family="Onest, sans-serif" font-size="9" fill="#e4eef6" text-anchor="end" opacity=".7">eye height</text>
+<g stroke="#e4eef6" stroke-width="6" stroke-linecap="round" fill="none"><path d="M100 110v40M100 150l-14 38M100 150l14 38M100 112l-22 26"/></g>
+<circle cx="100" cy="86" r="13" fill="#e4eef6"/>
+<path id="ohc-arm" d="M100 112L150 62" stroke="#e4eef6" stroke-width="6" stroke-linecap="round"/>
+<path id="ohc-fin" d="M150 62Q150 130 70 150" fill="none" stroke="#9fd8ff" stroke-width="2.5" stroke-dasharray="5 5"/>
+<circle id="ohc-ball" cx="156" cy="85" r="7" fill="#e8f84a" stroke="#0b1530" stroke-width="1.5"/>
+</svg>'''
+oh = f'''<header class="hero"><div class="wrap"><h1>Bandeja vs víbora: which padel overhead, and how to hit it</h1>
 <p class="lead">A lob is coming. Do you smash it, play a bandeja, try a víbora or let it go to the glass? Answer four quick questions and see the shot, how to hit it and where to aim, drawn on the court.</p>
-{quick("Smash only easy, high balls close to the net. Play a bandeja when you are further back or a bit off balance: slow, sliced and deep, so you keep the net. Play a víbora when you are balanced around the service line and want to attack: firmer, with side spin, into the side glass. If the lob will go over you, let it bounce off your back glass and lob back.")}</div></header>
+{quick("A bandeja is a slow, sliced padel overhead hit deep to keep your team at the net; a víbora is a faster overhead hit round the outside of the ball with side spin, to attack the corner. Play the bandeja when you are further back or off balance, the víbora when the lob is shorter and you are balanced, and smash only easy balls close to the net. If the lob will go over you, let it come off your back glass and lob back.")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#oh">overhead chooser</a> · <a href="#contact">contact point</a> · <a href="#how-to-hit-a-bandeja">how to hit a bandeja</a> · <a href="#how-to-hit-a-vibora">how to hit a víbora</a> · <a href="#rules">overhead rules</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="oh">
 <div class="card">
 {"".join(ohq(*x) for x in OHQ)}
@@ -3673,6 +3698,14 @@ oh = f'''<header class="hero"><div class="wrap"><h1>Bandeja, víbora or smash: w
 <tr><td>Grip</td><td colspan="3">Continental for all three (see <a href="{href("padel-grip.html")}">how to hold a padel racket</a>)</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Coaching guides describe the spin in slightly different words: some call bandeja spin backspin, others slice or underspin, and some say it can be flat. They all agree it is slower and more controlled than a víbora.</p></div></section>
+<section style="padding-top:0" id="contact"><div class="wrap"><div class="sh"><h2>Where do you hit the ball on a bandeja and a víbora?</h2><p class="muted">The biggest difference is the contact: under and behind the ball for a bandeja, round the outside of it for a víbora. Tap a shot to compare.</p></div>
+<div class="quiz"><div class="card">
+<div class="opts" data-ohc="shot" role="group" aria-label="Choose an overhead"><button type="button" class="opt" data-v="bandeja" aria-pressed="true">Bandeja</button><button type="button" class="opt" data-v="vibora" aria-pressed="false">Víbora</button><button type="button" class="opt" data-v="smash" aria-pressed="false">Flat smash</button></div>
+<div style="margin-top:14px">{OHC_SVG}</div>
+<p class="muted" style="margin:10px 0 0;font-size:.9rem">Right-handed player seen from the side, facing the net on the right. Yellow: where you meet the ball. Dashed blue: where the swing finishes.</p></div>
+<aside class="result" id="ohc" aria-live="polite"><span class="pill b">Contact</span><h2 id="ohc-h" style="margin-top:10px">Bandeja</h2><dl class="b-why" id="ohc-dl" style="margin:0"></dl></aside></div>
+<script>window.OHC={OHC_JSON};</script>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Coaches don't all give the same víbora contact height: some say face height, others the top of the head. Both agree it is lower than a smash and higher than a bandeja. Use the continental grip for all three.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>When should you smash in padel?</h2></div><div class="grid">
 <div class="card"><h3>Yes: close and easy</h3><p>You are near the net, the ball is high and slow, and you are already under it. Hit down into the space between them.</p></div>
 <div class="card"><h3>Careful: from the service line</h3><p>From here a flat smash often bounces off their back glass and comes back as an easy ball. A bandeja or víbora is usually the better pick.</p></div>
@@ -3702,6 +3735,35 @@ oh = f'''<header class="hero"><div class="wrap"><h1>Bandeja, víbora or smash: w
 <p class="muted" style="margin-top:12px">Practise with the "defend the net" game: the pair at the back lobs, the net pair must land every bandeja past the service line. First to 10.</p></div>
 <aside class="result" id="bjf" aria-live="polite"><span class="pill b">Fix</span><h2 id="bjf-h" style="margin-top:10px"></h2><p id="bjf-p"></p></aside></div>
 <p class="muted" style="margin-top:12px;font-size:.9rem">Technique points in our own words, based on LTA Padel "Overheads: the bandeja and the smash" (checked 27 Nov 2026: side-on turn, racket held like a plate, contact around eye height, high-to-low swing across the body for slice, low power, move back to the net, "defend the net" drill) and common coaching advice. More fixes for every shot: <a href="{href("fix-my-padel.html")}">fix my padel</a>. Sore arm: <a href="{href("padel-elbow.html")}">padel elbow</a>.</p></div></section>
+<section style="padding-top:0" id="how-to-hit-a-vibora"><div class="wrap"><div class="sh"><h2>How do you hit a víbora, step by step?</h2><p class="muted">Learn it after your bandeja is reliable. It uses the same set-up, with a faster, rounder swing.</p></div>
+<div class="grid">
+<div class="card"><span class="pill a">Step 1</span><h3 style="margin-top:10px">Pick the right ball</h3><p>A lob that lands a little short, around the service line, when you are balanced and moving forward. If you are stretching or going back, play a bandeja instead.</p></div>
+<div class="card"><span class="pill a">Step 2</span><h3 style="margin-top:10px">Same set-up as a bandeja</h3><p>Turn fully side-on with small side steps. Elbow at about shoulder height, racket up behind your head, continental grip.</p></div>
+<div class="card"><span class="pill a">Step 3</span><h3 style="margin-top:10px">Let it drop a little</h3><p>Meet the ball slightly in front of you as it falls, lower than a smash: somewhere between face height and the top of your head.</p></div>
+<div class="card"><span class="pill a">Step 4</span><h3 style="margin-top:10px">Go round the outside</h3><p>Hit the outside of the ball (the right side for a right-hander) and swing sideways through it. This gives the side spin that makes the ball skid low.</p></div>
+<div class="card"><span class="pill a">Step 5</span><h3 style="margin-top:10px">Rotate and finish high</h3><p>Turn your body and let the racket finish across towards your other shoulder. If it finishes low by your stomach, you hit a smash.</p></div>
+<div class="card"><span class="pill a">Step 6</span><h3 style="margin-top:10px">Aim for the corner, then close in</h3><p>Aim deep, into the corner or the side glass after the bounce, at about 70% pace. Then move back to the net with your partner.</p></div>
+</div>
+<div class="card" style="margin-top:18px;padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Víbora mistake</th><th scope="col">What happens</th><th scope="col">Fix</th></tr></thead><tbody>
+<tr><td>Contact too high</td><td>It turns into a flat smash with no spin</td><td>Let the ball drop a little more</td></tr>
+<tr><td>Contact too low</td><td>No pace, or into the net</td><td>Meet it in front, not beside your hip</td></tr>
+<tr><td>Facing the net</td><td>The racket can't go round the ball</td><td>Turn fully side-on before you swing</td></tr>
+<tr><td>Going for a winner every time</td><td>Errors into the glass or net</td><td>Hit at about 70% and aim for depth</td></tr>
+<tr><td>Víbora from deep or off balance</td><td>A short ball they can attack</td><td>Bandeja, or let it go to the glass</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Technique points in our own words, based on Padel Browser "How to hit a víbora in padel" (6 May 2026), NOX "How to hit the víbora shot in padel", The Padel School "The víbora technique" and HEAD "Beginner's guide to padel shots" (all read 10 Dec 2026). Sources differ on whether the free hand should point at the ball; use whatever helps you turn side-on.</p></div></section>
+<section style="padding-top:0" id="rules"><div class="wrap"><div class="sh"><h2>Bandeja and víbora rules: what is allowed?</h2><p class="muted">Aiming "at the side glass" only works after the bounce. The calls that come up most on overheads, from the FIP Rules of Padel (in force 1 Jan 2026).</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">What happens on your overhead</th><th scope="col">Call</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>It bounces on their side, then hits their side or back glass</td><td>In play: they may return it off the wall before it bounces again</td><td>12.3, 14.1(c)</td></tr>
+<tr><td>It hits their glass or fence before bouncing on their ground</td><td>Out: you lose the point</td><td>13.1(g)</td></tr>
+<tr><td>It bounces and goes out over the back wall</td><td>Your point on every court</td><td>13.1(e)</td></tr>
+<tr><td>It bounces and leaves over the side wall or through a door</td><td>Your point, unless out-of-court play is on and they reach it before its 2nd bounce outside</td><td>13.1(d), 13.1(e), 16</td></tr>
+<tr><td>Your racket or body touches the net during the swing</td><td>You lose the point</td><td>13.1(a)</td></tr>
+<tr><td>You hit the ball before it has crossed the net to your side</td><td>You lose the point</td><td>13.1(f)</td></tr>
+<tr><td>It clips the net in the rally and drops over</td><td>In play</td><td>14.1(e)</td></tr>
+<tr><td>It bounces, kicks off their glass and spins back over the net</td><td>In play: they may reach over the net to play it, if they touch nothing</td><td>14.1(g)</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Every wall call: <a href="{href("wall-rules.html")}">padel wall rules</a>. Net touches and reaching over: <a href="{href("net-rules.html")}">net rules</a>. All the rules: <a href="{href("rules.html")}">padel rules</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you practise overheads?</h2></div><div class="grid">
 <div class="card"><h3>Bandeja to a target</h3><p>A partner feeds lobs from the other side. Every bandeja must land past their service line. Count how many in a row you can make.</p></div>
 <div class="card"><h3>Bandeja, then back to the net</h3><p>After each bandeja, touch the net area with your racket before the next feed. It builds the habit of moving forward.</p></div>
@@ -3723,10 +3785,15 @@ oh_faq = [
     ("How do you hit a bandeja in padel?", "Turn side-on early, hold the racket up like a tray, let the ball drop to about eye height in front of you, then swing high to low and across your body to slice it. Use little power, aim past their service line and walk back to the net."),
     ("Why does my bandeja go into the net?", "Usually because you let the ball drop too low or swing straight down like a smash. Hit it around eye height, in front of you, and swing forward and across."),
     ("What grip do you use for a bandeja?", "The continental grip, the same one you use for volleys and serves. The víbora and smash use it too."),
+    ("What does bandeja mean in padel?", "Bandeja is Spanish for tray. The name comes from the racket position: held up beside your head with the face open, as if you were carrying a tray. Víbora means viper, after the snake-like side spin."),
+    ("How do you hit a víbora in padel?", "Turn side-on with the racket up behind your head, let the ball drop to between face height and the top of your head, then hit round the outside of the ball and swing sideways through it so it gets side spin. Finish across your body, aim deep into the corner at about 70% pace and move back to the net."),
+    ("Can a bandeja or víbora hit the side glass first?", "No. Under the FIP rules your shot must bounce on their ground before it touches their glass or fence (rule 13.1(g)). Aiming at the side glass means the ball bounces first and then kicks off the glass, which is legal and hard to return."),
+    ("Where do you hit the ball on a víbora?", "On the outside of the ball (the right side for a right-hander), slightly in front of you and lower than a smash. A bandeja is hit more under and behind the ball, around eye height."),
+    ("Is the víbora harder than the bandeja?", "Yes. Coaching guides call the víbora a technically complex shot for intermediate and advanced players. It is riskier, so most players should make the bandeja reliable first."),
     ("What should I do if the lob goes over my head?", "Turn, follow the ball to your back glass, let it bounce and come off the glass, then lob it back deep. Running backwards to force an overhead is a common mistake."),
 ]
-page("bandeja-vs-vibora.html", "Bandeja vs Víbora vs Smash: Which Padel Overhead to Play?",
-     "Bandeja, víbora or smash? Answer 4 questions to pick your overhead, learn how to hit a bandeja step by step, and fix it with the bandeja fault fixer.",
+page("bandeja-vs-vibora.html", "Bandeja vs Víbora: How to Hit Each Padel Overhead",
+     "Bandeja vs víbora in padel: what each one is, when to play it, how to hit both step by step, contact point compared, plus the overhead chooser and FIP rules.",
      oh, oh_faq, "Bandeja vs víbora")
 
 # ---------------- INTERMEDIATE RACKET UPGRADE CHECK ----------------
