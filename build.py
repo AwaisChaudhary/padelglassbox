@@ -282,7 +282,7 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
-# 11 Dec 2026 striking distance: /padel-back-glass ("padel back glass", "how to play off the back glass", "padel back wall", "contrapared") links in with query wording
+# 10 Dec 2026 striking distance: /padel-back-glass ("padel back glass", "how to play off the back glass", "padel back wall", "contrapared") links in with query wording
 for _f, _row in [
     ("beginners.html", ("padel-back-glass.html", "The hardest skill for new players", "Let it come off the back glass: where to stand, with a rebound viewer: {a}.", "how to play off the back glass")),
     ("padel-defence.html", ("padel-back-glass.html", "Defend off the back wall", "Which shot at which height, the contrapared and drills: {a}.", "padel back wall defence")),
