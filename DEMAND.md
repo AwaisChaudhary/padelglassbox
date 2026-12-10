@@ -1,3 +1,8 @@
+## TRAFFIC IDEAS 10 Dec 2026 (Awais: keep finding organic-traffic ideas) - existing pages only
+1. Premier Padel Finals 10-13 Dec: results + year-end rankings on the existing tour/rankings pages (14 Dec run scheduled).
+2. Embeddable score keeper / tournament bracket for clubs (iframe with credit link) = backlinks from club sites.
+3. Padel had ~260 impressions/day on 1-3 Dec, ~170 now: rewrite titles/metas of the 5 pages with most impressions and CTR < 1% to match the exact query wording.
+
 ## COMPETITOR WATCH 7 Dec 2026 (daily; premierpadel.com Finals page (10-13 Dec, Palau Sant Jordi, no qualified list or draw posted yet), Red Bull Finals preview, padelspeak Finals pages; racketguide (2,512 rackets) gap re-checked)
 We have 135 html pages; /padel-racket-database now lists 29 rackets.
 1. GAP (traffic now): Premier Padel Finals start in 3 days; padelspeak and Red Bull already have preview/draw pages. Plan: /premier-padel-finals gets the official draw, order of play in UK/Spain/US times and live results each day 10-13 Dec, then the year-end top 20 on /padel-rankings (WEEKLY FOCUS).
