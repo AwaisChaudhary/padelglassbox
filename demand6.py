@@ -256,7 +256,7 @@ rt_faq = [
     ("What happens if the serve hits the fence after the bounce?", "It is a fault. A serve that bounces in your box and then touches the metal fence before its second bounce is not good (FIP 7.1(e)). If it hits the glass instead, it is in play and you must return it."),
     ("What is a good return percentage in padel?", "There is no official number. As a practice goal we suggest getting at least 8 of 10 returns in play. Track it with the return tracker on this page and look at first and second serves separately."),
 ]
-page("padel-return-of-serve.html", "Padel Return of Serve: How to Return Serve (Where to Stand, Rules)",
+page("padel-return-of-serve.html", "Padel Return of Serve: Where to Stand, Best Returns, Rules",
      "Padel return of serve: where to stand, which return beats each serve, a return picker and tracker, what pro data shows, and the FIP 2026 return rules.",
      rt, rt_faq, "Return of serve")
 
@@ -372,8 +372,8 @@ bg_faq = [
     ("Why does the ball come out so far off the back glass?", "Because it was hit fast and flat, often with topspin. A fast ball keeps a lot of its speed after the glass and comes a long way back towards the net, so stand further back and let it come to you."),
     ("Is playing off the back glass hard for tennis players?", "It is the skill most tennis players find hardest at first, because in tennis you never wait for a ball to come back to you. Start with the throw-and-catch and extra-bounce drills, and use the glass as often as you can."),
 ]
-page("padel-back-glass.html", "Padel Back Glass: How to Play Off the Back Wall (Rebound Viewer)",
-     "How to play off the back glass (back wall) in padel: where to stand, a rebound viewer, which shot at which height, the contrapared, drills and FIP back glass rules.",
+page("padel-back-glass.html", "Padel Back Glass: How to Play Off the Back Wall (Drills)",
+     "How to play off the back glass (back wall) in padel: where to stand, a rebound viewer, which shot at which height, the contrapared, drills and the FIP rules.",
      bg, bg_faq, "Back glass")
 
 DEMAND_PAGES += ["padel-volley.html", "padel-return-of-serve.html", "padel-back-glass.html"]

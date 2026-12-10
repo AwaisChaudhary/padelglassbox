@@ -813,3 +813,10 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /padel-chiquita.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/padel-chiquita https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-defence https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-return-of-serve
 Next: refresh list from GSC Monday 14 Dec; otherwise /padel-defence.
+
+## 2026-12-11 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 135 files / 132 indexable, sitemap 132 URLs): 3 issues on the two pages improved 10 Dec: /padel-return-of-serve title 66 chars; /padel-back-glass title 64 chars + meta description 164 chars. Otherwise: No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders).
+- Fixed (demand6.py page() calls): /padel-return-of-serve title -> "Padel Return of Serve: Where to Stand, Best Returns, Rules" (58); /padel-back-glass title -> "Padel Back Glass: How to Play Off the Back Wall (Drills)" (56), description 164 -> 157 chars ("drills and the FIP rules"). Rebuilt (OG images regenerated with the new titles; sitemap lastmod 2026-12-11). Tracked tools/__pycache__ .pyc rebuild diff reverted.
+- Remaining / acceptable: none.
+- Checks: seo_audit + extended checks clean, Playwright 390px /padel-back-glass and /padel-return-of-serve: no page errors, no horizontal overflow.
+- IndexNow pending https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-return-of-serve
