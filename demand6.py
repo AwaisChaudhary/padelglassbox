@@ -170,9 +170,10 @@ rt_prob = [
     ("Racket back too late", "See which side the serve goes, then take the racket back at once, before the bounce. Then only your feet need to adjust."),
     ("Not reading the server", "Most servers repeat their spin and target. After a few points, start a step towards where their serve usually goes."),
 ]
-rt = f'''<header class="hero"><div class="wrap"><h1>How to return serve in padel: where to stand and which return to play.</h1>
-<p class="lead">Half your points start with a return. Most club players lose them by trying too much. Use the return picker to choose a safe, smart return for the serve you face, and fix the five most common return problems.</p>
-{quick("To return serve in padel, stand about one step behind the service line and close to (not against) the side glass, take the racket back as soon as you see the serve's direction, and let a good serve come off the side glass before you hit. The goal is not a winner: return deep or low at the feet of the server coming to the net, or lob over the net player. You must let the serve bounce once in your box; you may not volley it.", "2026-11-27")}</div></header>
+rt = f'''<header class="hero"><div class="wrap"><h1>Padel return of serve: how to return serve, where to stand and which return to play</h1>
+{quick("To return serve in padel, stand between the back glass and the service line on the diagonal from the server, let the serve bounce in your box (and off the side glass if it is a good one), and play a safe return: low and cross-court towards the server's feet, or a deep lob over the net player. The return's job is not to win the point but to stop the serving pair winning it quickly; pro data shows the server's pair wins almost every point that ends in the first two shots.", "2026-12-10")}
+<p class="lead" style="margin-top:12px">Half your points start with a return. Below: a return picker for the serve you face, a return tracker for practice, which return beats which serve, what the research says, the five most common return problems and the return rules with FIP rule numbers.</p>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#rtp">return picker</a> · <a href="#rtt">return tracker</a> · <a href="#stand">where to stand</a> · <a href="#which">which return</a> · <a href="#data">what the data says</a> · <a href="#rules">return rules</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="rtp">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Return picker</h2><p class="muted" style="margin-top:0">Tell it about the serve. It tells you where to stand and what to hit.</p>
 {_bq2("rtp", "tgt", "Where does the serve go?", [("glass", "Into the side glass"), ("t", "Down the middle (T)"), ("body", "At my body"), ("easy", "Slow, to the middle of the box")], "glass")}
@@ -180,34 +181,83 @@ rt = f'''<header class="hero"><div class="wrap"><h1>How to return serve in padel
 {_bq2("rtp", "srv", "What does the server do next?", [("net", "Runs to the net"), ("stay", "Stays back")], "net")}</div>
 <aside class="result" id="rtp-out" aria-live="polite"><h2 id="rtp-h"></h2><p id="rtp-p"></p><p id="rtp-t" class="wr-src"></p></aside>
 </div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Where should you stand to return serve in padel?</h2></div><div class="grid">
-<div class="card"><h3>Just behind the service line</h3><p>Start about one small step behind the service line, facing the server, not turned sideways. Too far back and you rush in late; too close and good serves jam you.</p></div>
+<section style="padding-top:0" id="rtt"><div class="wrap"><div class="sh"><h2>Return tracker: how many returns do you get in?</h2><p class="muted">In practice or a friendly match, tap one button after every return. It counts returns in play, splits them by side and by first or second serve, and tells you what to work on. Saved on this device only.</p></div>
+<div class="grid" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card">
+<p style="margin:0 0 6px;font-weight:700">I am returning on the</p>
+<div class="seg" id="rtt-side" role="group" aria-label="Which side are you returning on?" style="background:var(--deep);flex-wrap:wrap"><button type="button" data-v="R" aria-pressed="true">Right side</button><button type="button" data-v="L" aria-pressed="false">Left side</button></div>
+<p style="margin:12px 0 6px;font-weight:700">This serve was a</p>
+<div class="seg" id="rtt-serve" role="group" aria-label="First or second serve?" style="background:var(--deep);flex-wrap:wrap"><button type="button" data-v="1" aria-pressed="true">First serve</button><button type="button" data-v="2" aria-pressed="false">Second serve</button></div>
+<p style="margin:12px 0 6px;font-weight:700">What happened to my return?</p>
+<div class="seg" role="group" aria-label="Returns in play" style="background:var(--deep);flex-wrap:wrap"><button type="button" data-rtt="lob">In: lob</button><button type="button" data-rtt="low">In: low or flat</button></div>
+<div class="seg" role="group" aria-label="Return errors" style="background:var(--deep);flex-wrap:wrap;margin-top:8px"><button type="button" data-rtt="net">Into the net</button><button type="button" data-rtt="out">Out: long or wide</button><button type="button" data-rtt="miss">Missed it</button></div>
+<div class="seg" role="group" aria-label="Tracker controls" style="background:var(--deep);flex-wrap:wrap;margin-top:8px"><button type="button" id="rtt-undo">Undo last</button><button type="button" id="rtt-reset">Start again</button></div></div>
+<aside class="result" id="rtt-out" aria-live="polite" style="margin:0"><h2 id="rtt-h">Log your first return</h2><div class="tbl"><table><tbody id="rtt-rows"></tbody></table></div><p id="rtt-tip" class="wr-src" style="margin-top:10px"></p></aside>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">The target of 8 returns in play out of 10 is our own suggestion for club players, not an official number. "Missed it" includes aces and serves that jam you. A volleyed serve is not a return: it loses the point (FIP 8.1, 8.5).</p></div></section>
+<section style="padding-top:0" id="stand"><div class="wrap"><div class="sh"><h2>Where should you stand to return serve in padel?</h2><p class="muted">Coaches give slightly different distances. Most put you between the back glass and the service line, which is 3.05 m from the glass.</p></div><div class="grid">
+<div class="card"><h3>Between the glass and the service line</h3><p>Against a strong server, start about 1 m in front of the back glass so a deep serve has room to come off the wall. Against a soft server, move up to about one step behind the service line. Facing the server, not turned sideways.</p></div>
 <div class="card"><h3>Near the side glass, not on it</h3><p>Stand close enough to the side glass to cover a serve into it, with room to swing. Against a left-hander, or on the backhand side, the ball hugs the wall more: move a little closer.</p></div>
 <div class="card"><h3>On your toes</h3><p>Split step as the server hits, read the side, and turn. The racket goes back before the ball bounces.</p></div>
-<div class="card"><h3>Your partner</h3><p>Your partner usually stands back too, about level with you, ready to defend. Formation choices: <a href="{href("positioning.html")}">where to stand on court</a>.</p></div>
+<div class="card"><h3>Your partner</h3><p>The FIP rules let you and your partner stand anywhere on your side (rule 3.2). Club players usually keep the partner back near the receiver; stronger pairs put the partner up near the service line or the net. Formations: <a href="{href("positioning.html")}">where to stand on court</a>.</p></div>
 </div></div></section>
 {AD.format("rt-mid")}
-<section><div class="wrap"><div class="sh"><h2>Five common return problems and the fix</h2></div><div class="grid">{_cards(rt_prob)}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Return of serve rules in padel</h2><p class="muted">The short version. Full detail and a checker: <a href="{href("serve-rules.html")}">serve rules</a>.</p></div>
-<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><tbody>
-<tr><td>Must it bounce?</td><td>Yes. The serve must bounce in your service box before you hit it. Volleying the serve loses the point.</td></tr>
-<tr><td>Which player returns?</td><td>The player on the side the serve goes to. The returning pair keeps the same sides for the whole set and can only swap at the start of a new set.</td></tr>
-<tr><td>Serve hits the fence</td><td>If the serve touches the wire fence before you hit it, it is a fault. If it hits the glass after bouncing in the box, it is in play.</td></tr>
-<tr><td>Net touch</td><td>A serve that clips the net and lands in the box is a let: serve again.</td></tr>
-<tr><td>Golden point</td><td>At 40-40 with golden point, the returning pair chooses which side receives. See <a href="{href("golden-point-star-point.html")}">golden point vs star point</a>.</td></tr>
+<section style="padding-top:0" id="which"><div class="wrap"><div class="sh"><h2>Which return for which serve?</h2><p class="muted">The safe choice first. Go for more only when the serve is easy.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">The serve</th><th scope="col">Best return</th><th scope="col">Aim for</th><th scope="col">Avoid</th></tr></thead><tbody>
+<tr><td>Good serve into the side glass</td><td>Let it come off the glass, then a short, controlled block</td><td>Back to the server, deep or low at their feet</td><td>A big swing: you have little room</td></tr>
+<tr><td>Serve down the middle (T)</td><td>High lob</td><td>Over the net player, deep, ideally towards the backhand corner</td><td>A low drive at the net player: little angle and they are waiting</td></tr>
+<tr><td>Serve at your body</td><td>Step aside, then block</td><td>Deep, down the middle</td><td>Swinging with the ball jammed into you</td></tr>
+<tr><td>Slow, central serve</td><td>Attack: a low ball (chiquita) or a lob, then take the net</td><td>The feet of the server coming in, or over the net player</td><td>Wasting it with a soft ball to the net player</td></tr>
+<tr><td>Slice that stays low</td><td>Slow and deep, or a lob</td><td>Cross-court, past the service line</td><td>Hitting a low ball hard: it goes into the net</td></tr>
+<tr><td>Weak second serve</td><td>Step in and take it early</td><td>Low cross-court, or down the line as a surprise</td><td>Going for a winner off a ball you are not set for</td></tr>
 </tbody></table></div>
-<p class="muted" style="margin-top:14px">Practise both ends: <a href="{href("how-to-serve-padel.html")}">how to serve + serve tracker</a>. Can't decide which side to play? <a href="{href("which-side-padel.html")}">Left or right side quiz</a>.</p>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: The Padel School "How to return serve in padel: fix these common problems first" (stance, racket back before the bounce, let good serves come off the glass, side spin and slice adjustments, reading the server), "The Padel Return", "Where to hit the return" (block a serve into the glass, lob a serve down the T, attack an easy serve), "Essential padel return rules" and "How to dominate an easy serve"; FIP Rules of Padel (bounce before return, fence fault, let, sides kept for the set). Advice in our own words.</p></div></section>'''
+<p class="muted" style="margin-top:12px">Down the line straight at the net player is usually a gift: they are already in position. Cross-court gives you the longest line and the most room. More on the low return: <a href="{href("padel-chiquita.html")}">the chiquita</a>. More on the lob return: <a href="{href("padel-lob.html")}">padel lob guide</a>.</p></div></section>
+<section style="padding-top:0" id="data"><div class="wrap"><div class="sh"><h2>What the research says about the return</h2><p class="muted">One study filmed 18 matches between national and regional level Spanish players (Ramón-Llin and others, Frontiers in Psychology, 2019).</p></div>
+<div class="grid">
+<div class="card"><span class="pill b">Return types</span><h3 style="margin-top:10px">About 7 in 10 returns were flat</h3><p>70.6% of returns were flat (low) and 29.4% were lobs. Most flat returns went at the server (71.9%); lobs were split almost evenly between the server and the net player.</p></div>
+<div class="card"><span class="pill b">Why it matters</span><h3 style="margin-top:10px">Long rallies help the receivers</h3><p>The serving pair won almost every rally that ended within two shots, but less than half of rallies that lasted 9 shots or more. The return's main job is to keep the point going.</p></div>
+<div class="card"><span class="pill b">Lobs</span><h3 style="margin-top:10px">Depth beats direction</h3><p>The authors found that how deep the lob landed mattered more than which player it went to. A short lob gives the net pair an easy overhead.</p></div>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><table class="mt"><thead><tr><th scope="col">Rally length</th><th scope="col">Serving pair won (national level)</th><th scope="col">Serving pair won (regional level)</th></tr></thead><tbody>
+<tr><td>1 to 2 shots</td><td>97.9%</td><td>94.9%</td></tr>
+<tr><td>3 to 4 shots</td><td>64.5%</td><td>65.8%</td></tr>
+<tr><td>5 to 6 shots</td><td>63.7%</td><td>56.8%</td></tr>
+<tr><td>7 to 8 shots</td><td>56.7%</td><td>51.6%</td></tr>
+<tr><td>9 shots or more</td><td>41.6%</td><td>46.8%</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">A small study (2012 tournaments in Valencia, 18 matches), so treat the numbers as a guide. It did not measure where serves went.</p></div></section>
+<section><div class="wrap"><div class="sh"><h2>Five common return problems and the fix</h2></div><div class="grid">{_cards(rt_prob)}</div>
+<p class="muted" style="margin-top:14px">Return drill: put a target (a towel or cone) about 1 m square in the opposite back corner. Your partner serves 20 balls; score one point for each return that lands near the target and one for each return you follow to the net. Log the session in the <a href="#rtt">return tracker</a> above. More drills: <a href="{href("drills.html")}">drills planner</a>.</p></div></section>
+<section style="padding-top:0" id="rules"><div class="wrap"><div class="sh"><h2>Return of serve rules in padel</h2><p class="muted">From the FIP Rules of Padel (in force from 1 January 2026). Full detail and a checker: <a href="{href("serve-rules.html")}">serve rules</a>.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Question</th><th scope="col">The rule</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Must the serve bounce?</td><td>Yes. Let it bounce in your service box, then hit it before it bounces a second time.</td><td style="white-space:nowrap">8.1</td></tr>
+<tr><td>The serve hit me (or my racket) before it bounced</td><td>Point to the serving pair. So you cannot volley the serve.</td><td style="white-space:nowrap">8.5</td></tr>
+<tr><td>Who receives on which side?</td><td>In the first game of each set, your pair decides who receives first. That player receives the first point of every game for the whole set; you alternate during each game.</td><td style="white-space:nowrap">8.2, 8.3</td></tr>
+<tr><td>Can we swap receiving sides mid-set?</td><td>No. You can only change the order at the start of a new set. If you swap by mistake, finish that game as you are, then go back to the first order.</td><td style="white-space:nowrap">8.3, 8.4</td></tr>
+<tr><td>Where can my partner stand?</td><td>Anywhere on your side of the court.</td><td style="white-space:nowrap">3.2</td></tr>
+<tr><td>I was not ready</td><td>The server must wait until you are ready, and a serve hit before you were ready is replayed. But if you try to return it, you were ready, and you must keep to the server's rhythm.</td><td style="white-space:nowrap">6.10, 6.11, 9.2(a)</td></tr>
+<tr><td>Serve bounced in, then hit the metal fence</td><td>Fault. Hitting the glass after the bounce is fine: play it.</td><td style="white-space:nowrap">7.1(e)</td></tr>
+<tr><td>Serve clipped the net and landed in</td><td>A net serve: replayed (on a second serve, only the second serve is replayed). Fault if it then touches the fence before its second bounce.</td><td style="white-space:nowrap">9.1, 9.2</td></tr>
+<tr><td>Golden point or Star Point</td><td>On the deciding point, the receiving pair chooses whether the player on the right or the left receives.</td><td style="white-space:nowrap">1 (options 2 and 3)</td></tr>
+<tr><td>Time between points</td><td>Up to 20 seconds. Repeated delays by a receiver can cost a point.</td><td style="white-space:nowrap">2.4, etiquette</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">Practise both ends: <a href="{href("how-to-serve-padel.html")}">how to serve + serve picker</a>. Can't decide which side to play? <a href="{href("which-side-padel.html")}">Left or right side quiz</a>. Deciding points explained: <a href="{href("golden-point-star-point.html")}">golden point vs Star Point</a>.</p>
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources: FIP Rules of Padel (review of application 1 Jan 2026), rules 1, 2, 3.2, 6.10-6.11, 7.1, 8.1-8.5 and 9, read 10 Dec 2026. Ramón-Llin J., Guzmán J.F., Llana S., Martínez-Gallego R., James N., Vučković G. "The effect of the return of serve on the server pair's movement parameters and rally outcome in padel using cluster analysis", Frontiers in Psychology 10:1194 (2019), read 10 Dec 2026. Padel Browser "How to return serve in padel" (5 May 2026: stand near the back glass on the diagonal, step in against soft servers, low cross-court or lob, avoid down the line at the server, move to the net after, target drill). The Padel School "How to return serve in padel: fix these common problems first", "The Padel Return", "Where to hit the return" (block a serve into the glass, lob a serve down the T, attack an easy serve) and "Essential padel return rules", checked 27 Nov and 10 Dec 2026. Sources differ on the exact distance from the glass; we give the range. Advice in our own words; the picker and tracker are our own summary.</p></div></section>'''
 rt_faq = [
-    ("Where do you stand to return serve in padel?", "About one step behind the service line, facing the server, near but not against the side glass. Adjust a little after a few serves once you see what the server does."),
-    ("Can you volley a serve in padel?", "No. The serve must bounce in your service box first. If you volley it, you lose the point."),
-    ("What is the best return of serve in padel?", "The safe one. A deep or low return at the feet of the server coming in, or a lob over the net player when the serve is hard. Save winners for slow, easy serves."),
+    ("Where do you stand to return serve in padel?", "Between the back glass and the service line, on the diagonal from the server and near but not against the side glass. Against a strong server start about 1 m from the back glass; against a soft one move up to just behind the service line."),
+    ("Can you volley a serve in padel?", "No. The serve must bounce in your service box first (FIP rule 8.1). If it touches you or your racket before it bounces, the serving pair wins the point (rule 8.5)."),
+    ("What is the best return of serve in padel?", "The safe one. A low return cross-court at the feet of the server coming in, or a deep lob over the net player when the serve is hard. Save winners for slow, easy serves."),
     ("Should I hit the return before or after the glass?", "Against a good serve into the side glass, let it come off the glass first: you get more room and better timing. Take an easy, central serve early and be more aggressive."),
     ("How do I return a serve with side spin?", "Give it more space. A side-spin serve moves away from the glass towards you after the bounce, so stand a little further from the glass and let it come in."),
     ("How do I return a low, sliced serve?", "Stand a little closer to the glass and bend your knees early, because the ball stays low after the glass. Play it slow and deep or lob; do not try to hit it hard."),
+    ("Should I lob or drive the return in padel?", "Both work. In one study of Spanish national and regional players, about 7 in 10 returns were flat and 3 in 10 were lobs. Lob when the serve is good or down the middle, or when the net player stands close; play low when the serve is easy or the server is slow to come in."),
+    ("Can the receiving pair change sides during a set?", "No. The receiving order is chosen in the first game of each set and kept until the set ends (FIP rules 8.2 and 8.3). You can change it at the start of the next set."),
+    ("Where should my partner stand when I return serve?", "Anywhere on your side: the rules do not limit it (FIP 3.2). Beginners usually keep the partner back near the receiver; stronger pairs put the partner near the service line or at the net, ready to move in after the return."),
+    ("What happens if the serve hits the fence after the bounce?", "It is a fault. A serve that bounces in your box and then touches the metal fence before its second bounce is not good (FIP 7.1(e)). If it hits the glass instead, it is in play and you must return it."),
+    ("What is a good return percentage in padel?", "There is no official number. As a practice goal we suggest getting at least 8 of 10 returns in play. Track it with the return tracker on this page and look at first and second serves separately."),
 ]
-page("padel-return-of-serve.html", "How to Return Serve in Padel: Where to Stand + Return Picker",
-     "How to return serve in padel: where to stand, a free return picker for each type of serve, the five most common return mistakes, and the return rules.",
+page("padel-return-of-serve.html", "Padel Return of Serve: How to Return Serve (Where to Stand, Rules)",
+     "Padel return of serve: where to stand, which return beats each serve, a return picker and tracker, what pro data shows, and the FIP 2026 return rules.",
      rt, rt_faq, "Return of serve")
 
 # ---------- 3. BACK GLASS ----------

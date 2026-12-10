@@ -282,6 +282,15 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 10 Dec 2026 striking distance: /padel-return-of-serve ("padel return of serve", "how to return serve in padel", "where to stand to return serve padel") links in with query wording
+for _f, _row in [
+    ("serve-rules.html", ("padel-return-of-serve.html", "On the receiving end?", "Return rules with FIP numbers, where to stand and a return tracker: {a}.", "padel return of serve")),
+    ("how-to-serve-padel.html", ("padel-return-of-serve.html", "Now return it", "Which return beats each serve, plus a return tracker: {a}.", "how to return serve in padel")),
+    ("positioning.html", ("padel-return-of-serve.html", "Receiving the serve", "Where to stand to return serve, and where your partner goes: {a}.", "where to stand to return serve")),
+    ("golden-point-star-point.html", ("padel-return-of-serve.html", "Receiving the deciding point", "Which return to play under pressure, and the receiving rules: {a}.", "padel return of serve guide")),
+    ("padel-chiquita.html", ("padel-return-of-serve.html", "The chiquita as a return", "When to play it low off the serve, and when to lob: {a}.", "return of serve in padel")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 10 Dec 2026 striking distance: /bandeja-vs-vibora ("bandeja padel", "víbora padel", "how to hit a víbora", "bandeja vs víbora") links in with query wording
 for _f, _row in [
     ("padel-smash.html", ("bandeja-vs-vibora.html", "Not an easy smash?", "When to play a bandeja or víbora instead, and how to hit each one: {a}.", "bandeja vs víbora")),

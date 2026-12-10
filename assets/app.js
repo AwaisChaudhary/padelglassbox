@@ -3821,6 +3821,46 @@
     render();
   })();
 
+  /* ---------- return of serve tracker (padel-return-of-serve, 10 Dec 2026) ---------- */
+  (function () {
+    var sideSeg = $("#rtt-side"), srvSeg = $("#rtt-serve"), hh = $("#rtt-h"), rows = $("#rtt-rows"), tip = $("#rtt-tip");
+    if (!sideSeg || !srvSeg || !hh || !rows || !tip) return;
+    var KEY = "pgb-return-tracker", st = { side: "R", sv: "1", r: [] };
+    try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && sv.r && sv.r.length !== undefined) st = sv; } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    function pct(a, n) { return n ? Math.round(a * 100 / n) + "%" : "-"; }
+    function isIn(x) { return x.k === "lob" || x.k === "low"; }
+    function part(f) { var a = st.r.filter(f), i = a.filter(isIn).length; return a.length ? i + " of " + a.length + " (" + pct(i, a.length) + ")" : "-"; }
+    function render() {
+      $$("button", sideSeg).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.side ? "true" : "false"); });
+      $$("button", srvSeg).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.sv ? "true" : "false"); });
+      var n = st.r.length;
+      if (!n) { hh.textContent = "Log your first return"; rows.innerHTML = ""; tip.textContent = "Pick your side and first or second serve, then tap what happened after each return."; return; }
+      var c = { lob: 0, low: 0, net: 0, out: 0, miss: 0 }, streak = 0, best = 0;
+      st.r.forEach(function (x) { c[x.k]++; if (isIn(x)) { streak++; if (streak > best) best = streak; } else streak = 0; });
+      var inn = c.lob + c.low;
+      hh.textContent = inn + " of " + n + " returns in play (" + pct(inn, n) + ")";
+      rows.innerHTML = [["First serves", part(function (x) { return x.s === "1"; })], ["Second serves", part(function (x) { return x.s === "2"; })], ["Right side", part(function (x) { return x.d === "R"; })], ["Left side", part(function (x) { return x.d === "L"; })], ["Lobs (of returns in play)", inn ? c.lob + " (" + pct(c.lob, inn) + ")" : "-"], ["Into the net", c.net], ["Out", c.out], ["Missed", c.miss], ["In-play streak", streak + " (best " + best + ")"]]
+        .map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+      var s2 = st.r.filter(function (x) { return x.s === "2"; }), s2in = s2.filter(isIn).length, t;
+      if (n < 8) t = "Log at least 10 returns for a fair picture.";
+      else if (c.miss / n >= 0.25) t = "Many serves get past you. Split step as the server hits, take the racket back before the bounce, and start a little deeper.";
+      else if (c.net >= c.out && c.net / n >= 0.15) t = "Most errors go into the net. Bend your knees, open the face a little and aim higher over the net, or lob more.";
+      else if (c.out / n >= 0.15) t = "Most errors fly long or wide. Shorten the swing to a block and aim cross-court, the longest line.";
+      else if (s2.length >= 4 && s2in / s2.length < 0.8) t = "You miss too many second serves. They are slower: stay calm, step in and play a safe, deep return.";
+      else if (inn / n < 0.8) t = "Close. Our practice target is 8 in 10 in play: choose the safe return more often and save winners for easy serves.";
+      else if (inn && c.lob / inn < 0.15) t = "Very reliable. Mix in a deep lob over the net player now and then, so they cannot crowd the net.";
+      else t = "Great returning. Next step: follow each return to the net with your partner.";
+      tip.textContent = t;
+    }
+    $$("button", sideSeg).forEach(function (b) { b.addEventListener("click", function () { st.side = b.dataset.v; save(); render(); }); });
+    $$("button", srvSeg).forEach(function (b) { b.addEventListener("click", function () { st.sv = b.dataset.v; save(); render(); }); });
+    $$("[data-rtt]").forEach(function (b) { b.addEventListener("click", function () { st.r.push({ k: b.dataset.rtt, d: st.side, s: st.sv }); if (st.sv === "2") st.sv = "1"; save(); render(); }); });
+    var u = $("#rtt-undo"); if (u) u.addEventListener("click", function () { st.r.pop(); save(); render(); });
+    var rs = $("#rtt-reset"); if (rs) rs.addEventListener("click", function () { st.r = []; save(); render(); });
+    render();
+  })();
+
   /* ---------- overgrip change calculator + worn signs ---------- */
   var ogb = $("#ogc");
   if (ogb) {
@@ -3982,7 +4022,7 @@
   if (rpb) {
     var rv = { tgt: "glass", spin: "flat", srv: "net" };
     var rrender = function () {
-      var stand = { flat: "one step behind the service line, near the side glass", side: "a little further from the side glass, so the ball can come in to you", slice: "a little closer to the glass, knees bent early, ready for a low ball", fast: "a little deeper than usual, racket back early" }[rv.spin];
+      var stand = { flat: "between the back glass and the service line (about 1 m from the glass against a strong server, up to just behind the service line against a soft one), near the side glass", side: "a little further from the side glass, so the ball can come in to you", slice: "a little closer to the glass, knees bent early, ready for a low ball", fast: "a little deeper than usual, racket back early" }[rv.spin];
       var h, p;
       if (rv.tgt === "glass") { h = "Let it off the glass, then block it back"; p = "A good serve into the side glass is hard to attack. Let it come off the glass, then play a simple, controlled return deep to the server" + (rv.srv === "net" ? ", or low at their feet as they come in." : "."); }
       else if (rv.tgt === "t") { h = "Lob, to buy time"; p = "A serve down the middle gives you little angle. A high lob over the net player is the safest return" + (rv.srv === "net" ? ". Better players can also play a soft ball at the server's feet." : ". The server stayed back, so you can also play low and deep and come in."); }
