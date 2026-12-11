@@ -110,7 +110,7 @@ pf_faq = [
     ("How hard should I hit a padel forehand?", "Less hard than you think. Most forehand errors come from overhitting. Control the pace and aim low, cross-court or at the feet of the net player."),
 ]
 page("padel-forehand.html", "Padel Forehand: How to Hit It, Types + Forehand Picker",
-     "How to hit a padel forehand in 4 steps: flat, topspin or slice, where to aim, bounce or glass, FIP rules and mistakes, with a free forehand picker and fault fixer.",
+     "How to hit a padel forehand in 4 steps: flat, topspin or slice, where to aim, bounce or glass, FIP rules, mistakes, plus a free forehand picker and fault fixer.",
      pf, pf_faq, "Padel forehand")
 
 # ---------- 2. PADEL RACKET SHAPES ----------
