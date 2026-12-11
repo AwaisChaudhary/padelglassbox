@@ -851,3 +851,14 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /padel-footwork.
 - No new page this run.
 - IndexNow pending https://padelglassbox.com/padel-footwork https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-shoes https://padelglassbox.com/drills https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-defence
 Next: refresh list from GSC Monday 14 Dec; otherwise /padel-forehand or /padel-backhand.
+
+## 12 Dec 2026 (striking distance): /padel-forehand
+- Improved https://padelglassbox.com/padel-forehand (targets "padel forehand", "how to hit a forehand in padel", "types of forehand in padel", "padel topspin forehand", "where to aim a forehand in padel"; no GSC position on file). Striking-distance list 1-22 all done; /tie-break (next by date) was fully rebuilt 5 Dec, so this run took the candidate named by the 11 Dec run.
+- Title "Padel Forehand: How to Hit It, Types + Forehand Picker", meta under 160; H1 + 2-sentence quick answer (12 Dec 2026); jump links.
+- New: forehand picker (#fhp in app.js: ball height x bounce/glass x opponents -> forehand type, aim, why, top-view SVG of their half with opponents and target); forehand types table (flat, topspin, slice, forehand lob); "Where should you aim a padel forehand?" cards; FIP forehand rules table; 4 new FAQs (10 total).
+- Links in (RELATED): /shots, /padel-back-glass, /padel-return-of-serve, /padel-lob, /padel-racket-for-tennis-players.
+- Sources (read 12 Dec 2026): The Padel School "Which padel forehand should you use?"; HEAD "Beginner's guide to padel shots"; LTA Padel "How to play padel forehands and backhands"; FIP Rules of Padel 2026 (rule numbers as on /rules). Not stated by sources, so left out: a target height over the net.
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; all 18 picker combinations give a result.
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/padel-forehand https://padelglassbox.com/shots https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-racket-for-tennis-players
+Next: refresh list from GSC Monday 14 Dec; otherwise /padel-backhand.

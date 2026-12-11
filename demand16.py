@@ -2,10 +2,30 @@
 # Executed from demand15.py (shares page(), quick(), href(), e(), AD, go(), AFF_ATTR, AFF_NOTE, _bq2, _cards).
 
 # ---------- 1. PADEL FOREHAND ----------
-pf = f'''<header class="hero"><div class="wrap"><h1>How to hit a padel forehand (and fix the one you have)</h1>
-<p class="lead">The padel forehand is shorter and calmer than a tennis forehand. Learn the four steps, when to hit off the bounce or wait for the glass, and use the fault fixer to find out why your forehand goes into the net, flies long or comes late.</p>
-{quick("To hit a padel forehand, take the racket back early with a short backswing, turn sideways so your weight can move from the back foot to the front foot, and meet the ball out in front of your body at about hip height. Push through the back of the ball with the face pointing at your target, and keep the finish short. If the ball bounces before the service line, play it off the bounce; if it bounces after the line, let it come off the back glass.", "2026-11-28")}</div></header>
-<section style="padding-top:10px"><div class="wrap"><div class="quiz">
+pf = f'''<header class="hero"><div class="wrap"><h1>Padel forehand: how to hit it, which type to play, and how to fix yours</h1>
+<p class="lead">The padel forehand is shorter and calmer than a tennis forehand. Learn the four steps, the three forehand types (flat, topspin, slice), when to play off the bounce or wait for the glass, and use two free tools: a forehand picker that shows where to aim, and a fault fixer for forehands that go into the net, fly long or come late.</p>
+{quick("To hit a padel forehand, take the racket back early with a short backswing, turn sideways, and meet the ball out in front of you at about hip height, pushing through the back of the ball towards your target with a short finish. Play it flat most of the time, use a little topspin only on easy balls in front of you, and slice balls at chest height or off the back glass to keep them low; if the ball bounces after the service line, let it come off the glass first.", "12 December 2026")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#fh-picker">which forehand?</a> · <a href="#fixer">fault fixer</a> · <a href="#steps">4 steps</a> · <a href="#types">forehand types</a> · <a href="#glass">bounce or glass</a> · <a href="#fh-rules">rules</a> · <a href="#mistakes">mistakes</a></p></div></header>
+<section style="padding-top:10px" id="fh-picker"><div class="wrap"><div class="sh"><h2>Which forehand should I hit? Forehand picker</h2><p class="muted">Pick how high the ball is, where you meet it and where your opponents are. You get the forehand type, where to aim on their side and why. These are coaching rules of thumb, not rules.</p></div>
+<div class="quiz" id="fhp">
+<div class="card">
+{_bq2("fhp", "h", "How high is the ball when you hit it?", [("low", "Low, below the knee"), ("hip", "Hip height"), ("chest", "Chest height or higher")], "hip")}
+{_bq2("fhp", "w", "Where do you meet it?", [("bounce", "Off the bounce"), ("glass", "After it comes off the back glass")], "bounce")}
+{_bq2("fhp", "o", "Where are your opponents?", [("back", "Both at the back"), ("net", "Both at the net"), ("split", "One at the net, one back")], "net")}
+</div>
+<aside class="result" id="fhp-out" aria-live="polite"><span class="pill b" id="fhp-pill">Forehand</span><h2 id="fhp-h" style="margin-top:10px"></h2>
+<svg id="fhp-svg" viewBox="0 0 220 236" width="100%" style="max-width:260px;display:block;margin:10px auto" role="img" aria-label="Opponents' half of the court seen from behind you, with your target marked">
+<rect x="10" y="16" width="200" height="200" fill="#16306e" stroke="#9fb7ff" stroke-width="2"/>
+<line x1="10" y1="16" x2="210" y2="16" stroke="#fff" stroke-width="4"/><text x="110" y="11" fill="#cfd9ff" font-size="10" text-anchor="middle">Net</text>
+<line x1="10" y1="155" x2="210" y2="155" stroke="#cfd9ff" stroke-width="1.5"/><line x1="110" y1="16" x2="110" y2="155" stroke="#cfd9ff" stroke-width="1.5"/>
+<text x="110" y="230" fill="#cfd9ff" font-size="10" text-anchor="middle">Their back glass</text><text x="206" y="168" fill="#cfd9ff" font-size="8" text-anchor="end">service line</text>
+<g id="fhp-opp" fill="#ff8a65"></g>
+<ellipse id="fhp-t" cx="60" cy="190" rx="34" ry="16" fill="rgba(232,248,74,.4)" stroke="#e8f84a" stroke-width="2" stroke-dasharray="4 3"/>
+</svg>
+<p class="muted" style="text-align:center;margin:0;font-size:.85rem">Their half, seen from behind you, hitting from the right side of your court. Orange: opponents. Yellow: your target.</p>
+<dl class="spec" id="fhp-spec"></dl><p id="fhp-why"></p><p id="fhp-link" class="wr-src"></p></aside>
+</div></div></section>
+<section style="padding-top:10px" id="fixer"><div class="wrap"><div class="quiz">
 <div class="card">
 <h2 style="font-size:1.3rem;margin-bottom:4px">Forehand fault fixer</h2><p class="muted" style="margin-top:0">Pick what goes wrong and where you are when it happens.</p>
 {_bq2("pf", "prob", "What goes wrong most?", [("net", "Into the net"), ("long", "Too long or into the glass"), ("late", "I am late or rushed"), ("ctrl", "No control, sprays wide"), ("weak", "No depth, sits up"), ("arm", "Sore arm or wrist")], "net")}
@@ -18,14 +38,28 @@ pf = f'''<header class="hero"><div class="wrap"><h1>How to hit a padel forehand 
 </div>
 <p class="muted" style="margin-top:12px">The fixes follow LTA Padel and coaching advice listed at the bottom of the page. The matching of problems to fixes is our own.</p></div></section>
 {AD.format("pf-mid")}
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you hit a forehand in padel, step by step?</h2></div><div class="grid">{_cards([
+<section style="padding-top:0" id="steps"><div class="wrap"><div class="sh"><h2>How do you hit a forehand in padel, step by step?</h2></div><div class="grid">{_cards([
     ("Prepare early, swing short", "Take the racket back as soon as you see the ball coming to your forehand. Padel needs little power, so a short backswing is enough, and it gives you more time to read the ball."),
     ("Turn sideways", "Turn your shoulders and stand side-on, so your weight can move from the back foot to the front foot. An open stance turns the shot into an arm-only hit."),
     ("Contact in front, at hip height", "Let the ball come to the side of your body and meet it out in front, at about hip height. Move your feet so you are not too close to the ball or reaching for it."),
     ("Push through, finish short", "Push through the back of the ball on a flat, front-to-back path, with the face pointing at your target. No big tennis follow-through over the shoulder."),
 ], pill="Step")}</div>
 <p style="margin-top:12px">Grip: a continental grip works for every padel shot; some coaches let improving players turn the hand one bevel towards the forehand for drives from the back only. See <a href="{href("padel-grip.html")}">how to hold a padel racket</a>.</p></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Off the bounce or off the glass?</h2><p class="muted">The service line is your decision line.</p></div>
+<section style="padding-top:0" id="types"><div class="wrap"><div class="sh"><h2>What are the types of forehand in padel?</h2><p class="muted">Coaches name three: flat, topspin and slice. The forehand lob is a flat or slightly sliced forehand hit high.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Forehand</th><th scope="col">How it is hit</th><th scope="col">Use it when</th><th scope="col">Avoid it when</th></tr></thead><tbody>
+<tr><td><strong>Flat</strong></td><td>Face square to the target, push straight through the ball</td><td>Most of the time. It is easy to disguise: the same swing can go fast at a player, slow to the feet or up as a lob</td><td>The ball is very high or very low and you need spin to keep it in</td></tr>
+<tr><td><strong>Topspin</strong></td><td>Short take-back, then a light brush up and over the ball, much less than in tennis</td><td>An easy ball at about hip height that you can meet in front of you, to make it dip to the feet</td><td>The ball is at chest height or higher, or it is coming off the back glass</td></tr>
+<tr><td><strong>Slice</strong></td><td>Slightly open face, swing a little high to low and through the ball</td><td>The ball is at chest height, or you are under pressure near the glass and want it to stay low</td><td>You chop down hard: too much slice floats or dies in the net</td></tr>
+<tr><td><strong>Forehand lob</strong></td><td>Open face, lift the ball high and deep with a slow swing</td><td>Both opponents are at the net and you want to push them back and take the net yourself</td><td>It would land short: a short lob gives them an easy smash</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Coming from tennis and hitting only topspin? Coaches suggest learning the flat forehand first, because it surprises opponents more. More on high balls: <a href="{href("padel-lob.html")}">how to hit a lob</a> and <a href="{href("padel-chiquita.html")}">the chiquita</a>.</p></div></section>
+<section style="padding-top:0" id="aim"><div class="wrap"><div class="sh"><h2>Where should you aim a padel forehand?</h2></div><div class="grid">{_cards([
+    ("Cross-court by default", "The diagonal is longer than the line, so a cross-court forehand gives you more court and more room for error. Go down the line only on an easy ball."),
+    ("Low against net players", "When both opponents are at the net, keep the ball low so they have to volley up, or lob over them. Hitting hard at their chest usually comes back faster."),
+    ("Deep against back players", "When they are both back, a deep flat or topspin forehand lets you and your partner move up to the net."),
+    ("Safe first", "From the back, your forehand's main job is to keep the rally going, not to win it. Attack only an easy ball in front of you."),
+], pill="Aim")}</div></div></section>
+<section style="padding-top:0" id="glass"><div class="wrap"><div class="sh"><h2>Off the bounce or off the glass?</h2><p class="muted">The service line is your decision line.</p></div>
 <div class="tbl"><table><thead><tr><th>The ball bounces</th><th>Play it</th><th>Why</th></tr></thead><tbody>
 <tr><td>Before the service line</td><td>Straight off the bounce</td><td>It will not reach the back glass with enough pace to play after it</td></tr>
 <tr><td>After the service line</td><td>Let it hit the back glass, then play it</td><td>The glass slows it down and gives you more time and a better contact point</td></tr>
@@ -33,6 +67,16 @@ pf = f'''<header class="hero"><div class="wrap"><h1>How to hit a padel forehand 
 <tr><td>Fast ball, deep</td><td>Off the glass</td><td>Let the wall take the pace</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Drill, "yellow card, red card" (LTA Padel): play normal points. If a ball bounces past the service line and you hit it before the glass, that is a yellow card. A second one in the same rally is a red card and you lose the point. More on the glass: <a href="{href("padel-back-glass.html")}">playing off the back glass</a>.</p></div></section>
+<section style="padding-top:0" id="fh-rules"><div class="wrap"><div class="sh"><h2>Padel forehand rules: what you can and cannot do</h2><p class="muted">From the FIP Rules of Padel (2026 edition). They apply to every groundstroke, forehand or backhand.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Situation</th><th scope="col">Allowed?</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Hit the forehand after the ball has bounced and come off your back or side glass</td><td>Yes, as long as it has not bounced twice on the ground</td><td style="white-space:nowrap">12.3, 13.1c</td></tr>
+<tr><td>Hit your forehand into your own glass so it goes back over the net</td><td>Yes, if it then bounces on their side</td><td style="white-space:nowrap">14.1b</td></tr>
+<tr><td>Hit your forehand into your own metal fence</td><td>No: you lose the point</td><td style="white-space:nowrap">13.1l</td></tr>
+<tr><td>Your forehand hits their glass before their ground</td><td>No: it is out and you lose the point</td><td style="white-space:nowrap">13.1g</td></tr>
+<tr><td>Your forehand hits an opponent before it bounces</td><td>Yes: you win the point</td><td style="white-space:nowrap">14.1a</td></tr>
+<tr><td>Hit the ball twice in one swing by accident</td><td>Only if it was one single swing with no real change in the ball's path</td><td style="white-space:nowrap">13.1i, 14.1h</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">All the walls in one place: <a href="{href("wall-rules.html")}">padel wall rules</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Padel forehand vs tennis forehand</h2></div>
 <div class="tbl"><table><thead><tr><th></th><th>Tennis forehand</th><th>Padel forehand</th></tr></thead><tbody>
 <tr><td>Backswing</td><td>Big loop</td><td>Short, racket back early</td></tr>
@@ -42,7 +86,7 @@ pf = f'''<header class="hero"><div class="wrap"><h1>How to hit a padel forehand 
 <tr><td>Wrist</td><td>Often brushes up for topspin</td><td>Firmer and quieter</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Coming from tennis? The <a href="{href("padel-racket-for-tennis-players.html")}">racket picker for tennis players</a> lists the habits that cost the most padel points.</p></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What are the most common padel forehand mistakes?</h2></div><div class="grid">{_cards([
+<section style="padding-top:0" id="mistakes"><div class="wrap"><div class="sh"><h2>What are the most common padel forehand mistakes?</h2></div><div class="grid">{_cards([
     ("Hitting too hard", "The forehand feels like your strongest shot, so you swing harder. Most forehand errors are pace errors: aim for control and vary the pace."),
     ("Too much slice", "Chopping down on the ball makes it float or die in the net. Push through the ball so slices stay low off the glass."),
     ("Late preparation", "If the racket goes back only when the ball arrives, you rush the finish. Get it back as soon as you know it is a forehand."),
@@ -52,17 +96,21 @@ pf = f'''<header class="hero"><div class="wrap"><h1>How to hit a padel forehand 
 <p>The padel backhand works on the same ideas: racket back early, short backswing, turn sideways, contact in front, push through towards the target. Most players hit it one-handed with the continental grip, which also makes it easier to play off the glass and at the net. If a ball is high on your backhand side, it is often a chance to play a <a href="{href("bandeja-vs-vibora.html")}">bandeja</a> or a <a href="{href("padel-volley.html")}">volley</a> instead.</p>
 <p style="margin-top:12px">Next steps: <a href="{href("padel-lob.html")}">the lob</a>, <a href="{href("padel-chiquita.html")}">the chiquita</a>, <a href="{href("padel-return-of-serve.html")}">return of serve</a>, <a href="{href("padel-solo-practice.html")}">solo practice</a> and the full <a href="{href("fix-my-padel.html")}">problem fixer</a>.</p>
 <p style="margin-top:12px">Full guide with a one- vs two-handed table and a fault fixer: <a href="{href("padel-backhand.html")}">how to hit a padel backhand</a>.</p>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 28 Nov 2026: LTA Padel "How to play padel forehands and backhands" (early preparation, short backswing, push-through motion, contact in front of the body, face to target, service line as the decision line, "yellow card, red card" drill); The Padel School "The Padel Forehand" (take the racket back early, sideways feet with weight back to front, horizontal swing, hip-height contact, open-stance error) and "The Padel Forehand Biggest Mistakes" (too much slice, distance from the ball, not turning, hitting too hard). Grip advice from our <a href="{href("padel-grip.html")}">grip guide</a>. Written in our own words.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 28 Nov 2026: LTA Padel "How to play padel forehands and backhands" (early preparation, short backswing, push-through motion, contact in front of the body, face to target, service line as the decision line, "yellow card, red card" drill); The Padel School "The Padel Forehand" (take the racket back early, sideways feet with weight back to front, horizontal swing, hip-height contact, open-stance error) and "The Padel Forehand Biggest Mistakes" (too much slice, distance from the ball, not turning, hitting too hard). Checked 12 Dec 2026: The Padel School "Which padel forehand should you use?" (flat, topspin and slice; flat is easy to disguise; no topspin on high balls or off the back glass; light brush for topspin) and HEAD "Beginner's guide to padel shots" (flat, topspin and slice forehands; slice at chest height to keep it low; light topspin to dip to the feet; cross-court gives more margin; lob when opponents hold the net, short lobs get smashed). Rules: FIP Rules of Padel, 2026 edition. Grip advice from our <a href="{href("padel-grip.html")}">grip guide</a>. Written in our own words.</p></div></section>'''
 pf_faq = [
     ("How do you hit a forehand in padel?", "Take the racket back early with a short backswing, turn sideways, meet the ball in front of you at about hip height and push through it towards your target with a short finish."),
     ("What grip do you use for a padel forehand?", "The continental grip works for every padel shot. Some coaches let improving players turn the hand slightly towards an eastern forehand grip for drives from the back, but never at the net."),
     ("Why does my padel forehand go into the net?", "Usually you chop down with too much slice, let the ball drop too low, or stand too close. Push through the back of the ball and meet it in front at about hip height."),
     ("Should I hit the forehand before or after the glass?", "If the ball bounces before the service line, play it off the bounce. If it bounces after the service line, let it hit the back glass first."),
     ("Is a padel forehand like a tennis forehand?", "No. It uses a shorter backswing, a flatter path, a short finish and much less pace. Placement and keeping the ball low matter more than power."),
+    ("What are the types of forehand in padel?", "Flat, topspin and slice. Flat is the main one and is easy to disguise; light topspin makes an easy ball dip to the feet; slice keeps a chest-high ball or a ball off the glass low. A forehand lob is a flat or sliced forehand hit high and deep."),
+    ("Should I use topspin on my padel forehand?", "Only a little, and only on easy balls about hip height that you meet in front of you. Do not use topspin on balls at chest height or coming off the back glass: play those flat or with slice."),
+    ("Where should I aim my forehand in padel?", "Cross-court most of the time, because it gives you more room. Keep it low at the feet when both opponents are at the net, or lob over them; hit deep when they are both at the back."),
+    ("Can you hit a forehand off your own glass in padel?", "Yes. After the ball bounces on your side it may hit your glass and you can still play it before the second bounce. You may also hit the ball into your own glass so it goes over the net, but never into your own metal fence."),
     ("How hard should I hit a padel forehand?", "Less hard than you think. Most forehand errors come from overhitting. Control the pace and aim low, cross-court or at the feet of the net player."),
 ]
-page("padel-forehand.html", "Padel Forehand: How to Hit It + Free Forehand Fault Fixer",
-     "How to hit a padel forehand in 4 steps, when to play it off the bounce or the glass, padel vs tennis forehand, common mistakes and a free fault fixer.",
+page("padel-forehand.html", "Padel Forehand: How to Hit It, Types + Forehand Picker",
+     "How to hit a padel forehand in 4 steps: flat, topspin or slice, where to aim, bounce or glass, FIP rules and mistakes, with a free forehand picker and fault fixer.",
      pf, pf_faq, "Padel forehand")
 
 # ---------- 2. PADEL RACKET SHAPES ----------

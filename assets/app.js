@@ -4469,6 +4469,42 @@
     fprender();
   }
 
+
+  /* ---------- forehand picker (12 Dec 2026) ---------- */
+  var fhpb = $("#fhp");
+  if (fhpb) {
+    var fhv = { h: "hip", w: "bounce", o: "net" };
+    var lkh = function (f, t) { return '<a href="' + (location.protocol === "file:" ? f + ".html" : "/" + f) + '" style="color:#e8f84a">' + t + "</a>"; };
+    var OPP = { back: [[60, 180], [160, 180]], net: [[60, 60], [160, 60]], split: [[60, 60], [160, 180]] };
+    var fhcalc = function () {
+      var h = fhv.h, w = fhv.w, o = fhv.o, r;
+      if (o === "net") {
+        if (h === "low" && w === "bounce") r = { n: "Soft, low forehand to their feet", t: "Flat or a little slice, slow", a: "Low over the net, landing at the feet of the net player cross-court", c: [60, 70, 30, 14], y: "Both opponents are at the net and the ball is low, so you cannot hit down. A slow ball that dips at their feet makes them volley up. If it sits up, they will put it away.", l: ["padel-chiquita", "the chiquita"] };
+        else r = { n: "Forehand lob", t: "Flat or slightly open face, slow swing", a: "High and deep, landing past the service line, cross-court", c: [60, 190, 34, 16], y: "Both opponents hold the net. A deep lob pushes them back and lets you and your partner take the net. A short lob gives them an easy smash, so aim deep.", l: ["padel-lob", "how to hit a lob"] };
+      } else if (o === "back") {
+        if (h === "chest") r = { n: "Sliced forehand", t: "Slice, firm wrist", a: "Deep cross-court, staying low after the bounce", c: [60, 175, 34, 18], y: "At chest height topspin is hard to control. Slice keeps the ball low so it does not sit up off their glass.", l: ["padel-volley", "slice and the volley"] };
+        else if (h === "hip" && w === "bounce") r = { n: "Flat or light topspin drive", t: "Flat, or a light brush of topspin", a: "Deep cross-court, then move up to the net with your partner", c: [60, 180, 34, 18], y: "An easy ball in front of you with both opponents back is your chance to take the net. Keep the pace controlled: depth matters more than speed.", l: ["positioning", "where to stand at the net"] };
+        else if (w === "glass") r = { n: "Flat forehand off the glass", t: "Flat, no topspin", a: "Deep cross-court, well over the net", c: [60, 180, 34, 18], y: "Balls coming off the back glass are hard to put topspin on. Let the ball drop, then push it flat and deep to keep the rally going.", l: ["padel-back-glass", "playing off the back glass"] };
+        else r = { n: "Lifted flat forehand", t: "Flat or a little slice, lift the ball", a: "Deep cross-court, 1 m or more over the net", c: [60, 175, 34, 18], y: "From a low ball you have to hit up. Aim for safe height and depth rather than pace.", l: ["padel-chiquita", "low balls"] };
+      } else {
+        if (h === "chest" || w === "glass") r = { n: "Lob over the net player", t: "Flat or slightly open face", a: "Deep, over the net player, landing past the service line", c: [60, 190, 34, 16], y: "With one opponent at the net and you under some pressure, a deep lob over the net player is the safer choice. Keep it cross-court for more room.", l: ["padel-lob", "how to hit a lob"] };
+        else r = { n: "Low forehand to the net player's feet", t: "Flat or light topspin", a: "Low, at the feet of the net player", c: [60, 70, 30, 14], y: "The net player has the least time to react. Keep the ball low so they have to volley up; avoid feeding the player at the back an easy ball.", l: ["padel-tactics", "padel tactics"] };
+      }
+      return r;
+    };
+    var fhrender = function () {
+      var r = fhcalc();
+      $("#fhp-h").textContent = r.n;
+      $("#fhp-spec").innerHTML = "<dt>Type</dt><dd>" + r.t + "</dd><dt>Aim</dt><dd>" + r.a + "</dd>";
+      $("#fhp-why").textContent = r.y;
+      $("#fhp-link").innerHTML = "More: " + lkh(r.l[0], r.l[1]) + " · problems with it? Try the " + '<a href="#fixer" style="color:#e8f84a">fault fixer</a>';
+      var t = $("#fhp-t"); t.setAttribute("cx", r.c[0]); t.setAttribute("cy", r.c[1]); t.setAttribute("rx", r.c[2]); t.setAttribute("ry", r.c[3]);
+      $("#fhp-opp").innerHTML = OPP[fhv.o].map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="8"/>'; }).join("");
+    };
+    $$("[data-fhp]", fhpb).forEach(function (g) { choose(g, function (v) { fhv[g.dataset.fhp] = v; fhrender(); }); });
+    fhrender();
+  }
+
   /* ---------- middle ball decider ---------- */
   var pcb = $("#pcd");
   if (pcb) {

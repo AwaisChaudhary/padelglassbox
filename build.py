@@ -441,6 +441,15 @@ for _f, _row in [
     ("padel-defence.html", ("padel-footwork.html", "Quicker in defence", "Which step to use for lobs, wide balls and balls at your body: {a}.", "padel footwork")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 12 Dec 2026 striking distance: /padel-forehand ("padel forehand", "types of forehand in padel", "where to aim forehand padel") links in with query wording
+for _f, _row in [
+    ("shots.html", ("padel-forehand.html", "Flat, topspin or slice?", "The three padel forehands and a picker that shows where to aim: {a}.", "padel forehand types")),
+    ("padel-back-glass.html", ("padel-forehand.html", "The forehand off the glass", "Why flat beats topspin off the back glass, step by step: {a}.", "padel forehand guide")),
+    ("padel-return-of-serve.html", ("padel-forehand.html", "Forehand return breaking down?", "Four steps, three types and a fault fixer: {a}.", "how to hit a padel forehand")),
+    ("padel-lob.html", ("padel-forehand.html", "Lob or drive?", "When the forehand lob beats a low ball, by where the opponents stand: {a}.", "padel forehand picker")),
+    ("padel-racket-for-tennis-players.html", ("padel-forehand.html", "Your tennis forehand in padel", "Shorter swing, less topspin, cross-court: {a}.", "padel forehand vs tennis forehand")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
