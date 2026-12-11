@@ -282,6 +282,15 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 11 Dec 2026 striking distance (run 2): /positioning ("where to stand in padel", "padel positioning") links in with query wording
+for _f, _row in [
+    ("padel-footwork.html", ("positioning.html", "Where should your feet take you?", "Net, back glass and transition spots for every moment: {a}.", "where to stand in padel")),
+    ("padel-communication.html", ("positioning.html", "Moving as a pair", "How far apart to stand and when to go up together: {a}.", "padel positioning guide")),
+    ("which-side-padel.html", ("positioning.html", "Picked your side?", "Now see where to stand on it, with a tap-the-court trainer: {a}.", "where to stand in padel")),
+    ("how-to-serve-padel.html", ("positioning.html", "After the serve", "Where the server and partner stand, and where to go next: {a}.", "padel positioning")),
+    ("beginners.html", ("positioning.html", "Lost on court?", "Test yourself on seven match moments: {a}.", "where to stand in padel trainer")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 11 Dec 2026 striking distance: /padel-defence ("padel defence", "how to defend a smash in padel", "padel block volley", "where to stand when defending") links in with query wording
 for _f, _row in [
     ("padel-smash.html", ("padel-defence.html", "On the other end of a smash?", "Where to stand and how to keep it alive, with a defence tracker: {a}.", "how to defend a smash in padel")),
@@ -1471,8 +1480,8 @@ POS_SVG = '''<svg viewBox="0 0 340 640" id="pos-court" role="img" aria-label="To
 <g id="pos-zones"></g><g id="pos-arrows"></g><g id="pos-players"></g>
 </svg>'''
 pos = f'''<header class="hero"><div class="wrap"><h1>Where to stand in padel.</h1>
-<p class="lead">Pick a moment in the point and see where all four players should be. Your team is at the bottom: you on the left, your partner on the right.</p>
-{quick("At the net, stand about 2 to 2.5 metres from the net. When you defend, stand about 1 metre in front of the back glass. Move up and back with your partner as a pair, about 3 metres apart, and both slide towards the side the ball is on. Avoid one up and one back: it opens a gap down the diagonal.")}</div></header>
+<p class="lead">Where to stand in padel for every moment of the point: serving, receiving, at the net and in defence. Pick a moment to see all four players on the court, then test yourself with the position trainer. Your team is at the bottom: you on the left, your partner on the right.</p>
+{quick("In padel, stand about 2 to 2.5 metres from the net when you attack, and about 1 to 1.5 metres in front of the back glass when you defend or receive. Move up and back together with your partner, about 3 metres apart, both shading towards the side the ball is on, and never stop between the service line and the net while an opponent is hitting.", "11 December 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap">
 <div class="opts" id="pos-pick" role="group" aria-label="Choose a situation" style="margin-bottom:12px">
 <button class="opt" type="button" data-s="serve" aria-pressed="true">Your team serves</button>
@@ -1489,6 +1498,26 @@ pos = f'''<header class="hero"><div class="wrap"><h1>Where to stand in padel.</h
 <aside class="card zpanel" id="pos-panel" aria-live="polite"></aside>
 </div></div></section>
 {AD.format("pos-mid")}
+<section id="pos-trainer"><div class="wrap"><div class="sh"><h2>Position trainer: tap where you would stand</h2><p class="muted">Seven real match moments. Read the situation, then tap the court where you (yellow) should be. The trainer shows the good zone, how far off you were in metres and why. Your best score is saved on this device only.</p></div>
+<div class="rules-layout">
+<div class="court-art" style="max-width:400px;margin-inline:auto;width:100%"><svg viewBox="0 0 340 640" id="pt-court" role="img" aria-label="Padel court: tap where you would stand" style="cursor:crosshair;touch-action:manipulation">
+<rect x="20" y="20" width="300" height="600" fill="#1e46c8"/>
+<rect x="20" y="20" width="300" height="600" fill="none" stroke="#9cc4ea" stroke-width="8" opacity=".55"/>
+<path d="M20 111.5h300M20 528.5h300M170 111.5v417" stroke="#fff" stroke-width="2"/>
+<path d="M14 320h312" stroke="#e4eef6" stroke-width="5"/>
+<text x="326" y="533" text-anchor="end" fill="#c9d6fb" font-family="sans-serif" font-size="11">service line</text>
+<text x="326" y="314" text-anchor="end" fill="#c9d6fb" font-family="sans-serif" font-size="11">net</text>
+<g id="pt-zone"></g><g id="pt-players"></g><g id="pt-tap"></g>
+</svg></div>
+<aside class="card zpanel" aria-live="polite">
+<p class="muted" id="pt-step" style="margin:0 0 6px">Moment 1 of 7</p>
+<h3 id="pt-q">Loading…</h3>
+<p id="pt-fb" class="muted">Tap the court where you would stand.</p>
+<div class="btns" style="margin-top:12px"><button class="btn sm" type="button" id="pt-next" disabled>Next moment</button><button class="btn sm" type="button" id="pt-again">Start again</button></div>
+<p id="pt-score" class="wr-src" style="margin-top:12px"></p>
+</aside></div>
+<p class="muted" style="margin-top:12px">Zones use coaching rules of thumb from the sources below, not rules. Taller or faster players can stand a little closer to the net; against a strong lobber, stand a little further back.</p>
+</div></section>
 <section><div class="wrap"><div class="sh"><h2>What are the habits of good padel positioning?</h2></div><div class="grid">
 <div class="card"><h3>Move as a pair</h3><p>Imagine a rope of about 3 metres between you and your partner. When one moves up, back or across, the other follows. Gaps open when you move on your own.</p></div>
 <div class="card"><h3>Win the net</h3><p>Most points are won at the net. Stand about 2 to 2.5 metres from it, close enough to volley and far enough back to reach a lob.</p></div>
@@ -1504,14 +1533,35 @@ pos = f'''<header class="hero"><div class="wrap"><h1>Where to stand in padel.</h
 </div>
 <p class="muted" style="margin-top:14px">New to the shots named here? See the <a href="{href("shots.html")}">shot library</a>. For court measurements, see the <a href="{href("court-dimensions.html")}">court dimensions</a> page.</p>
 </div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How far from the net and the glass should you stand?</h2><p class="muted">Rules of thumb that coaches use. Adjust for your height, speed and the opponents' lobs.</p></div>
-<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Moment</th><th scope="col">Where to stand</th><th scope="col">Why</th></tr></thead><tbody>
-<tr><td>Volleying at the net</td><td>About 2 to 2.5 m from the net</td><td>Close enough to volley, far enough back to reach a lob</td></tr>
-<tr><td>Defending at the back</td><td>About 1 m in front of the back glass</td><td>Room to let the ball come off the glass</td></tr>
-<tr><td>Receiving the serve</td><td>Near the back, about 1 m off the glass, on your half</td><td>Most serves bounce and then reach the glass</td></tr>
-<tr><td>Gap to your partner</td><td>About 3 m, moving together</td><td>No hole in the middle or down the diagonal</td></tr>
-<tr><td>After a lob goes over you</td><td>Both back together, then forward again</td><td>One up and one back leaves the diagonal open</td></tr>
-</tbody></table></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How far from the net and the glass should you stand?</h2><p class="muted">Rules of thumb that coaches use, in metres and feet, with the court line nearest to each spot. The service line is 6.95 m from the net and 3.05 m from the back glass (FIP court rules). Adjust for your height, speed and the opponents' lobs.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Moment</th><th scope="col">Where to stand</th><th scope="col">On the court</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>Volleying at the net</td><td>About 2 to 2.5 m (6.5 to 8 ft) from the net</td><td>Roughly a third of the way from the net to the service line</td><td>Close enough to volley, far enough back to reach a lob</td></tr>
+<tr><td>Server's partner at the net</td><td>About 2 m from the net, in the middle of their half</td><td>Same spot as a net player</td><td>Ready to volley the return or cover a lob</td></tr>
+<tr><td>Defending at the back</td><td>About 1 to 1.5 m (3 to 5 ft) in front of the back glass</td><td>Between the service line and the glass, a step behind the line</td><td>Room to let the ball come off the glass</td></tr>
+<tr><td>Receiving the serve</td><td>About 1 m in front of the back glass, a little towards the side wall</td><td>Behind the service line, on your half</td><td>Most serves bounce and then reach the glass</td></tr>
+<tr><td>Receiver's partner</td><td>Back level with the receiver, or at the net if your pair is attacking</td><td>Your own half</td><td>Two at the back is the safe default for beginners</td></tr>
+<tr><td>Gap to your partner</td><td>About 3 to 3.5 m (10 to 12 ft), moving together</td><td>Level with each other</td><td>No hole in the middle or down the diagonal</td></tr>
+<tr><td>Moving forward</td><td>Never stop between the service line and the net while an opponent hits</td><td>The transition zone ("no man's land")</td><td>Balls at your feet there are very hard to play</td></tr>
+<tr><td>After a lob goes over you</td><td>Both back together, then forward again</td><td>Back to the defending spot</td><td>One up and one back leaves the diagonal open</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Coaches do not all give the same numbers: Padel Browser (July 2026) gives 2 to 2.5 m from the net and 1 to 1.5 m off the glass, while Stock Padel (June 2025) suggests 70 cm to 1 m off the glass. We show the common middle ground. Where the ball comes out of the glass for slow, medium and fast balls: <a href="{href("padel-back-glass.html")}">back glass viewer</a>.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What is no man's land in padel?</h2><p>The space between the service line and the net is the transition zone. You have to cross it to reach the net, but it is the worst place to stand still.</p></div><div class="grid">
+<div class="card"><h3>Why it hurts</h3><p>From there, a low ball lands at your feet and a lob goes over you. You can neither volley well nor let the ball come off the glass.</p></div>
+<div class="card"><h3>Cross it in steps</h3><p>Move forward after a shot that puts the opponents under pressure: a deep lob, a deep bandeja or a serve that forces a weak return. Take a split-step each time an opponent hits.</p></div>
+<div class="card"><h3>Cross it together</h3><p>Both players move up at the same time. If only one goes, the pair ends up one up and one back, with a gap down the diagonal.</p></div>
+</div>
+<p class="muted" style="margin-top:12px">Train the split-step with the <a href="{href("padel-footwork.html")}">footwork trainer</a>.</p></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Where can you stand? What the rules say</h2><p class="muted">Positioning is mostly tactics, but a few FIP rules (2026 edition) decide where players may stand and what happens if the serve hits someone.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Question</th><th scope="col">The rule</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Where must the server stand?</td><td>With a foot behind the service line, between the centre line and the side wall, until the ball is hit. Feet may not touch the service line or the centre line.</td><td style="white-space:nowrap">6.1, 6.3</td></tr>
+<tr><td>Where may the receiver stand?</td><td>Anywhere on their side of the court. The serve must bounce in the box before they hit it.</td><td style="white-space:nowrap">3.2, 8.1</td></tr>
+<tr><td>Where may the two partners stand?</td><td>Anywhere on their own side, for both the server's partner and the receiver's partner.</td><td style="white-space:nowrap">3.2</td></tr>
+<tr><td>The serve hit the server's partner</td><td>Fault.</td><td style="white-space:nowrap">7.1(d)</td></tr>
+<tr><td>The serve hit a receiving player before it bounced</td><td>Point to the server.</td><td style="white-space:nowrap">8.5</td></tr>
+<tr><td>Can we swap who receives on which side?</td><td>Not during a set or tie-break. The pair chooses at the start of each set and keeps that order.</td><td style="white-space:nowrap">8.2, 8.3</td></tr>
+<tr><td>Can we change serving order?</td><td>Only at the start of a new set.</td><td style="white-space:nowrap">6.8</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Source: FIP Rules of Padel, applying from 1 January 2026 (padelfip.com). More detail: <a href="{href("serve-rules.html")}">serve rules checker</a> and <a href="{href("rules.html")}">all padel rules</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Partner calls</h3><p>Who takes the middle ball, and the eight calls good pairs use: <a href="{href("padel-communication.html")}">partner communication</a>.</p></div>
 <div class="card"><h3>What shot should I play?</h3><p>Test your decisions in 10 drawn match situations with the <a href="{href("padel-tactics.html")}">padel tactics trainer</a>.</p></div>
@@ -1529,9 +1579,13 @@ pos_faq = [
     ("Should I play on the left or the right side?", "For right-handers, the left side suits players who like to attack and smash, and the right side suits steady players who like control. Both are important."),
     ("Where should I stand to receive a serve in padel?", "Near the back of your half, about 1 metre in front of the back glass and a little towards the side wall. Most serves bounce and reach the glass, so give the ball room."),
     ("Should both padel players be at the net?", "Yes, when you can. Most points are won at the net, so move forward together after a good lob or a deep ball, and go back together when you are lobbed."),
+    ("How far apart should padel partners stand?", "About 3 to 3.5 metres (10 to 12 feet), level with each other. Think of a rope between you: when one moves up, back or across, the other moves the same way."),
+    ("Can the receiver's partner stand anywhere in padel?", "Yes. FIP rule 3.2 lets the receiver, the receiver's partner and the server's partner stand anywhere on their own side of the court. Only the server has a fixed spot, behind the service line."),
+    ("What is no man's land in padel?", "The area between the service line and the net. You pass through it to reach the net, but you should not stop there while an opponent is hitting, because balls at your feet and lobs over you are both hard to play."),
+    ("Can partners swap receiving sides during a set?", "No. Under FIP rules 8.2 and 8.3 the receiving pair decides who receives on which side at the start of each set and keeps that order until the set ends. You can change at the start of the next set."),
 ]
-page("positioning.html", "Padel Positioning: Where to Stand on Court (Interactive) | Padel Glass Box",
-     "Where to stand in padel: about 2 to 2.5 m from the net or 1 m off the back glass, moving as a pair. Tap the court for serve, return, net and lob positions.", pos, pos_faq, "Positioning")
+page("positioning.html", "Where to Stand in Padel: Positioning Guide + Court Trainer",
+     "Where to stand in padel: 2-2.5 m from the net, 1-1.5 m off the back glass, moving as a pair. Interactive court, position trainer and the FIP rules.", pos, pos_faq, "Where to stand in padel")
 
 # ---------------- SERVE RULES + CHECKER ----------------
 def _q(qid, label, opts):

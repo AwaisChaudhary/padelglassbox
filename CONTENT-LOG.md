@@ -831,3 +831,15 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /padel-defence.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/padel-defence https://padelglassbox.com/padel-smash https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/positioning https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-tactics
 Next: refresh list from GSC Monday 14 Dec; otherwise /padel-footwork.
+
+## 2026-12-11 STRIKING DISTANCE (run 2): /positioning
+- Improved https://padelglassbox.com/positioning (targets "where to stand in padel", "padel positioning", "how far from the net in padel", "padel no man's land", "where does the receiver's partner stand"; no GSC position on file). Chosen over /tie-break: tie-break is next by date (5 Dec) but was fully rebuilt 6 days ago; /padel-footwork or /positioning was the named next candidate.
+- Title "Where to Stand in Padel: Positioning Guide + Court Trainer" (57), meta 150 chars; lead + 2-sentence quick answer (updated 11 Dec 2026). Quick answer glass distance changed from "about 1 m" to "about 1 to 1.5 m" to match sources and /padel-defence.
+- New: position trainer (#pt-court in app.js: 7 match moments, tap the court, shows good zone, metres off, no-man's-land warning, why; best score in localStorage with try/catch); distance table now in metres + feet with court-line reference and a note that coaches' numbers differ; "What is no man's land in padel?" H2; "Where can you stand? What the rules say" table with FIP 2026 rule numbers. 4 new FAQs (12 in FAQPage JSON-LD).
+- Links in (RELATED): /padel-footwork, /padel-communication, /which-side-padel, /how-to-serve-padel, /beginners.
+- Sources (read 11 Dec 2026): FIP Rules of Padel PDF (applies from 01.01.2026): 3.2 (receiver and both partners anywhere on their side), 6.1, 6.3, 6.8, 7.1(d), 8.1, 8.2, 8.3, 8.5, service lines 6.95 m from the net; Padel Browser positioning and court coverage guide (20 Jul 2026: 2-2.5 m from net, 1-1.5 m off glass, 10-12 ft rope, no man's land); Stock Padel "Don't know where to stand on the court?" (11 Jun 2025: 70 cm-1 m off glass, return ~1 m off glass, move up together); LTA Padel serve tips (server gets to the net, covering side and middle); The Padel School serve formation; Red Bull "Padel positions explained" (Oct 2026).
+- Left out: Stock Padel's "half a metre from the net" (single source, conflicts with Padel Browser); Australian formation detail.
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; trainer clicked through all 7 moments; seo_audit clean.
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/positioning https://padelglassbox.com/padel-footwork https://padelglassbox.com/padel-communication https://padelglassbox.com/which-side-padel https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/beginners
+Next: refresh list from GSC Monday 14 Dec; otherwise /padel-footwork.

@@ -4134,6 +4134,86 @@
     render();
   })();
 
+  /* ---------- position trainer (positioning, 11 Dec 2026) ---------- */
+  (function () {
+    var svg = $("#pt-court"), q = $("#pt-q"), fb = $("#pt-fb"), nx = $("#pt-next"), ag = $("#pt-again"), sc = $("#pt-score"), stp = $("#pt-step");
+    if (!svg || !q || !fb || !nx || !ag || !sc || !stp) return;
+    var NS = "http://www.w3.org/2000/svg", gz = $("#pt-zone"), gp = $("#pt-players"), gt = $("#pt-tap");
+    var px = function (x) { return 20 + x * 30; }, py = function (y) { return 20 + y * 30; };
+    var mk = function (tag, a) { var n = document.createElementNS(NS, tag); for (var k in a) n.setAttribute(k, a[k]); return n; };
+    // metres: x 0-10 left to right, y 0 (far glass) to 20 (your glass), net at 10. z = good zone for "you" [x1, y1, x2, y2]
+    var M = [
+      { q: "Your partner serves from the right. Where do you wait?", o: [[2.6, 18.8], [7.2, 16]], pr: [7, 17.2], b: [7, 17.2], z: [1.2, 11.4, 4.6, 13.0],
+        w: "At the net on your half, about 2 metres from it. You are ready to volley the return, and your partner joins you after the serve." },
+      { q: "You receive the serve on your half. Where do you stand?", o: [[7.2, 1.6], [2.6, 7.8]], pr: [7.2, 18.6], b: [7.2, 1.6], z: [0.8, 18.2, 4.6, 19.4], fl: true,
+        w: "About 1 metre in front of your back glass, a little towards the side wall. Most serves bounce and reach the glass, so give the ball room." },
+      { q: "Both pairs are at the net. The ball is on your side (left). Where are you?", o: [[2.8, 7.8], [7.2, 8.2]], pr: [6.8, 12.9], b: [2.6, 8.4], z: [1.2, 11.4, 4.2, 12.9], fl: true,
+        w: "Close to the net on your half, about 2 metres from it, covering your line. Your partner stays half a step back, nearer the middle." },
+      { q: "The opponents hold the net. You and your partner defend. Where are you?", o: [[2.9, 7.7], [7.1, 7.9]], pr: [7.2, 18.6], b: [3.3, 8.2], z: [0.8, 17.9, 4.6, 19.4], fl: true,
+        w: "About 1 to 1.5 metres in front of the back glass, level with your partner. Too close and the ball comes off the glass into your body." },
+      { q: "Your deep lob has gone over both net players and they are running back. Where do you go?", o: [[2.8, 1.6], [7.2, 1.8]], pr: [7.2, 12.6], b: [3, 0.8], z: [1.2, 11.4, 4.6, 13.2], fl: true,
+        w: "Up to the net together, about 2 to 2.5 metres from it. A good lob is your ticket forward: take the net while they defend." },
+      { q: "You are both at the net. A lob goes over your partner and they run back. Where do you go?", o: [[2.8, 1.2], [7.2, 1.3]], pr: [6.8, 17.6], b: [6.9, 18], z: [0.8, 17.2, 4.6, 19.4], fl: true,
+        w: "Back with your partner. One up and one back leaves a gap down the diagonal, so you both defend from the back, then move up again together." },
+      { q: "Both at the net, the ball is on your partner's side (right). Where are you now?", o: [[2.8, 7.8], [7.2, 8.0]], pr: [7.2, 12.2], b: [7.4, 8.4], z: [3.0, 11.8, 5.2, 13.5], fl: true,
+        w: "Shade towards the middle and half a step back. Your partner covers the line; you cover the middle and the lob." }
+    ];
+    var KEY = "pgb-pos-trainer", best = 0;
+    try { best = +(localStorage.getItem(KEY) || 0) || 0; } catch (e) {}
+    var i = 0, got = 0, done = false;
+    function dot(x, y, col, lab) {
+      var g = mk("g", { transform: "translate(" + px(x) + " " + py(y) + ")" });
+      g.appendChild(mk("circle", { r: 12, fill: col, stroke: "#0b1530", "stroke-width": 2.5 }));
+      if (lab) { var t = mk("text", { y: 28, "text-anchor": "middle", fill: "#fff", "font-family": "sans-serif", "font-size": 12, "font-weight": 700 }); t.textContent = lab; g.appendChild(t); }
+      gp.appendChild(g);
+    }
+    function scoreLine() { sc.textContent = "Score: " + got + " of " + (i + (done ? 1 : 0)) + (best ? " · your best: " + best + " of 7" : ""); }
+    function show() {
+      var m = M[i]; done = false;
+      gz.textContent = ""; gp.textContent = ""; gt.textContent = "";
+      m.o.forEach(function (p) { dot(p[0], p[1], "#ff8a5c", ""); });
+      dot(m.pr[0], m.pr[1], "#fff", "Partner");
+      var b = mk("circle", { cx: px(m.b[0]), cy: py(m.b[1]), r: 6, fill: "#e8f84a", stroke: "#fff", "stroke-width": 2 }); gp.appendChild(b);
+      stp.textContent = "Moment " + (i + 1) + " of " + M.length;
+      q.textContent = m.q; fb.textContent = "Tap the court where you would stand.";
+      nx.disabled = true; nx.textContent = i === M.length - 1 ? "See your score" : "Next moment";
+      scoreLine();
+    }
+    function tap(ev) {
+      if (done) return;
+      var pt = svg.createSVGPoint(), src = ev.changedTouches ? ev.changedTouches[0] : ev;
+      pt.x = src.clientX; pt.y = src.clientY;
+      var ctm = svg.getScreenCTM(); if (!ctm) return;
+      var p = pt.matrixTransform(ctm.inverse()), x = (p.x - 20) / 30, y = (p.y - 20) / 30;
+      if (x < -0.3 || x > 10.3 || y < -0.3 || y > 20.3) return;
+      if (y < 10) { fb.textContent = "That is the opponents' side. Your team is at the bottom of the court."; return; }
+      var m = M[i], z = m.z;
+      var dx = Math.max(z[0] - x, 0, x - z[2]), dy = Math.max(z[1] - y, 0, y - z[3]), d = Math.sqrt(dx * dx + dy * dy);
+      var ok = d < 0.35;
+      done = true; if (ok) got++;
+      gz.appendChild(mk("rect", { x: px(z[0]), y: py(z[1]), width: (z[2] - z[0]) * 30, height: (z[3] - z[1]) * 30, rx: 10, fill: "rgba(232,248,74,0.2)", stroke: "#e8f84a", "stroke-width": 2, "stroke-dasharray": "5 5" }));
+      var g = mk("g", { transform: "translate(" + px(x) + " " + py(y) + ")" });
+      g.appendChild(mk("circle", { r: 12, fill: "#e8f84a", stroke: ok ? "#0b1530" : "#ff8a5c", "stroke-width": 3 }));
+      var t = mk("text", { y: 28, "text-anchor": "middle", fill: "#fff", "font-family": "sans-serif", "font-size": 12, "font-weight": 700 }); t.textContent = "You"; g.appendChild(t);
+      gt.appendChild(g);
+      var nml = y > 13.5 && y < 16.6 && !ok ? " You are in no man's land (between the service line and the net): don't stop there." : "";
+      fb.textContent = (ok ? "Good spot. " : "Not quite: about " + d.toFixed(1) + " m from the good zone." + nml + " ") + m.w;
+      nx.disabled = false;
+      if (i === M.length - 1) { if (got > best) { best = got; try { localStorage.setItem(KEY, String(best)); } catch (e) {} } }
+      scoreLine();
+    }
+    svg.addEventListener("click", tap);
+    nx.addEventListener("click", function () {
+      if (i < M.length - 1) { i++; show(); return; }
+      q.textContent = "You scored " + got + " of " + M.length;
+      fb.innerHTML = got >= 6 ? "Great positioning. Next, practise the movement between spots with the " + '<a href="' + lk2("padel-footwork") + '">footwork trainer</a>.' : got >= 4 ? "Good base. Read the moments you missed again, then try once more." : "Use the court above to see each moment, then try again. Most misses come from standing too close to the glass or stopping in no man's land.";
+      nx.disabled = true; sc.textContent = "Final score: " + got + " of 7 · your best: " + best + " of 7";
+    });
+    ag.addEventListener("click", function () { i = 0; got = 0; show(); });
+    function lk2(s) { return location.protocol === "file:" ? s + ".html" : "/" + s; }
+    show();
+  })();
+
   /* ---------- smash defence tracker (padel-defence, 11 Dec 2026) ---------- */
   (function () {
     var tSeg = $("#dft-type"), hh = $("#dft-h"), rows = $("#dft-rows"), tip = $("#dft-tip");
