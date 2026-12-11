@@ -4134,6 +4134,47 @@
     render();
   })();
 
+  /* ---------- smash defence tracker (padel-defence, 11 Dec 2026) ---------- */
+  (function () {
+    var tSeg = $("#dft-type"), hh = $("#dft-h"), rows = $("#dft-rows"), tip = $("#dft-tip");
+    if (!tSeg || !hh || !rows || !tip) return;
+    var KEY = "pgb-defence-tracker", st = { t: "flat", r: [] };
+    try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && sv.r && sv.r.length !== undefined) st = sv; } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    function pct(a, n) { return n ? Math.round(a * 100 / n) + "%" : "-"; }
+    var NAMES = { flat: "Flat smash", band: "Bandeja", vib: "Víbora", x3: "Smash for x3 / x4" };
+    function alive(k) { return k === "lob" || k === "low" || k === "they"; }
+    function render() {
+      $$("button", tSeg).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.t ? "true" : "false"); });
+      var n = st.r.length, c = { lob: 0, low: 0, err: 0, win: 0, they: 0 }, by = {}, run = 0, best = 0;
+      st.r.forEach(function (x) {
+        c[x.k] = (c[x.k] || 0) + 1;
+        by[x.t] = by[x.t] || { n: 0, g: 0 }; by[x.t].n++;
+        if (alive(x.k)) { by[x.t].g++; run++; if (run > best) best = run; } else run = 0;
+      });
+      if (!n) { hh.textContent = "Log your first overhead"; rows.innerHTML = ""; tip.textContent = "Pick the shot they hit, then tap what happened."; return; }
+      var ok = c.lob + c.low + c.they;
+      hh.textContent = pct(ok, n) + " of overheads survived";
+      var list = [["Overheads logged", n], ["Kept alive with a lob", c.lob + " (" + pct(c.lob, n) + ")"], ["Kept alive with a block or low ball", c.low + " (" + pct(c.low, n) + ")"], ["They missed", c.they + " (" + pct(c.they, n) + ")"], ["I missed", c.err + " (" + pct(c.err, n) + ")"], ["Winners past me", c.win + " (" + pct(c.win, n) + ")"], ["Best run survived", best]];
+      ["flat", "band", "vib", "x3"].forEach(function (t) { if (by[t]) list.push([NAMES[t], by[t].g + " of " + by[t].n + " survived (" + pct(by[t].g, by[t].n) + ")"]); });
+      rows.innerHTML = list.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+      var t, worst = null;
+      ["flat", "band", "vib", "x3"].forEach(function (k) { if (by[k] && by[k].n >= 3 && (!worst || by[k].g / by[k].n < by[worst].g / by[worst].n)) worst = k; });
+      if (n < 5) t = "Log at least 10 overheads for a fair picture.";
+      else if (c.err / n >= 0.25) t = "Too many of your own misses. Swing less: block or touch the ball over, and let fast balls come off the glass first.";
+      else if (c.win / n >= 0.3) t = "Too many winners past you. Start a step further back, turn side-on early and stay level with your partner behind the service line.";
+      else if (c.low > c.lob * 2 && n >= 10) t = "You keep it alive mostly with blocks. When the ball comes off the glass with time, lob high and deep instead to win back the net.";
+      else if (worst && by[worst].g / by[worst].n < 0.5) t = "Your weak spot is the " + NAMES[worst].toLowerCase() + ". Use the picker above for that shot and drill it.";
+      else t = "Solid defence. Next step: turn more of these into deep lobs and move up to the net together after each one.";
+      tip.textContent = t;
+    }
+    $$("button", tSeg).forEach(function (b) { b.addEventListener("click", function () { st.t = b.dataset.v; save(); render(); }); });
+    $$("[data-dft]").forEach(function (b) { b.addEventListener("click", function () { st.r.push({ k: b.dataset.dft, t: st.t }); save(); render(); }); });
+    var u = $("#dft-undo"); if (u) u.addEventListener("click", function () { st.r.pop(); save(); render(); });
+    var rs = $("#dft-reset"); if (rs) rs.addEventListener("click", function () { st.r = []; save(); render(); });
+    render();
+  })();
+
   /* ---------- padel weather checker ---------- */
   var wxb = $("#wxc");
   if (wxb) {

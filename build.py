@@ -282,6 +282,15 @@ for _f, _row in [
     ("shots.html", ("padel-volley.html", "The shot that keeps you at the net", "Types, rules and a practice counter: {a}.", "padel volley")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 11 Dec 2026 striking distance: /padel-defence ("padel defence", "how to defend a smash in padel", "padel block volley", "where to stand when defending") links in with query wording
+for _f, _row in [
+    ("padel-smash.html", ("padel-defence.html", "On the other end of a smash?", "Where to stand and how to keep it alive, with a defence tracker: {a}.", "how to defend a smash in padel")),
+    ("bandeja-vs-vibora.html", ("padel-defence.html", "Facing a bandeja or víbora", "Lob, block or let it off the glass: {a}.", "padel defence")),
+    ("positioning.html", ("padel-defence.html", "Defending from the back", "Where both defenders stand, with a court drawing: {a}.", "where to stand when defending in padel")),
+    ("padel-back-glass.html", ("padel-defence.html", "Defend the smash", "Read the overhead, block or lob, and the rules for defenders: {a}.", "padel defence tips")),
+    ("padel-tactics.html", ("padel-defence.html", "When you are pushed back", "How to defend until you can take the net again: {a}.", "padel defensive tactics")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 11 Dec 2026 striking distance: /padel-chiquita ("chiquita padel", "what is a chiquita in padel", "how to hit a chiquita") links in with query wording
 for _f, _row in [
     ("padel-lob.html", ("padel-chiquita.html", "The lob's low partner", "What a chiquita in padel is, where to aim it and a practice tracker: {a}.", "chiquita padel")),

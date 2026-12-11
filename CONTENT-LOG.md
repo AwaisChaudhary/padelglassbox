@@ -820,3 +820,14 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /padel-defence.
 - Remaining / acceptable: none.
 - Checks: seo_audit + extended checks clean, Playwright 390px /padel-back-glass and /padel-return-of-serve: no page errors, no horizontal overflow.
 - IndexNow pending https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-return-of-serve
+
+## 2026-12-11 STRIKING DISTANCE: /padel-defence
+- Improved https://padelglassbox.com/padel-defence (targets "padel defence", "padel defense", "how to defend a smash in padel", "padel block volley", "where to stand when defending in padel"; no GSC position on file, next in the striking-distance queue after /padel-chiquita).
+- Title "Padel Defence: How to Defend a Smash, Block and Lob" (50), meta 153 chars with the query wording; H1 + 2-sentence quick answer; jump links.
+- New: top-view SVG of the defending pair (defending band about 1-2 m off the glass, behind the service line 3.05 m from the glass, transition zone, deep lob path); smash defence tracker (app.js #dft-type, localStorage with try/catch); "contact height" and "touch it, don't hit it" cards; rules-for-defenders table (FIP 2026: 12.3, 14.1(b), 14.1(c), 14.1(g), 13.1(d), 13.1(e), 13.1(g), 13.1(l), 15.1, 16); 2 drills (extra-bounce glass feed, defend-the-net game). 4 new FAQs (10 in FAQPage JSON-LD).
+- Links in (RELATED): /padel-smash, /bandeja-vs-vibora, /positioning, /padel-back-glass, /padel-tactics.
+- Sources (read 11 Dec 2026): LTA Padel "How to play off the back glass"; LTA Padel "Overheads: bandeja and the smash"; Padelshop "3 tips for better defense" (23 Mar 2022); Esprit Padel "Tips for improving your defensive game" (17 May 2024); Ely Padel Club (LTA ClubSpark) "How to deal with lobs". Plus 29 Nov sources (The Padel School, Ely Padel Club block volley, Padel Browser, Padel Magazine). Court sizes and rule numbers as verified for /court-dimensions and /wall-rules (9 Dec).
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; tracker clicked through (6 entries, 4 shot types).
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/padel-defence https://padelglassbox.com/padel-smash https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/positioning https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-tactics
+Next: refresh list from GSC Monday 14 Dec; otherwise /padel-footwork.

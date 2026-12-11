@@ -8,10 +8,37 @@
 # LTA Padel volleys + overheads tips. DEMAND.md A4. No defence page on the site (only lob / back glass pages).
 df_in = [("flat", "Hard flat smash"), ("band", "Bandeja (slow, sliced)"), ("vib", "Víbora (sidespin)"), ("drive", "Hard ball at me at the net"), ("corner", "Ball into the back corner"), ("low", "Low ball at my feet")]
 df_time = [("lots", "Plenty of time"), ("little", "Very little time")]
-df = f'''<header class="hero"><div class="wrap"><h1>How to defend in padel: smashes, hard volleys and the back corner</h1>
-<p class="lead">Pick what is coming at you and how much time you have. The defence picker tells you the safest answer (block, lob, let it off the glass or a soft low ball), where to stand, and the mistake to avoid. Then learn to read the smash before it is hit.</p>
-{quick("Good padel defence is about keeping the point alive, not winning it. Against a hard flat smash, stand about a metre off the back glass, keep a relaxed grip and <strong>block</strong> it with a short movement, low and deep, or let it come off the glass first. Against a slow bandeja, don't block: hit a <strong>deep lob</strong> or a soft ball at the net players' feet. At the net against a hard ball, use a <strong>block volley</strong>: racket in front, no backswing, aim at the open space or the corners. When you have time, the high defensive lob is the best reset.", "2026-11-29")}</div></header>
-<section style="padding-top:10px"><div class="wrap"><div class="quiz" id="df">
+df = f'''<header class="hero"><div class="wrap"><h1>Padel defence: how to defend a smash, block a hard ball and lob back</h1>
+{quick("Good padel defence keeps the point alive until you can win back the net: stand about a metre in front of the back glass, behind the service line, relaxed and side-on, and let fast smashes come off the glass before you play them. Then answer with a <strong>high, deep lob</strong> when you have time, a <strong>block</strong> (no backswing, low and deep) when you don't, or a soft ball at the net players' feet against a slow bandeja.", "2026-12-11")}
+<p class="lead" style="margin-top:12px">Below: a court drawing of where the two defenders stand, a defence picker for each attacking shot, a smash defence tracker for practice, how to read the overhead early, the block volley, the FIP rules that matter when you defend, and drills.</p>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#where">where to stand</a> · <a href="#df">defence picker</a> · <a href="#dft">defence tracker</a> · <a href="#smash">defend a smash</a> · <a href="#read">read the overhead</a> · <a href="#block">block volley</a> · <a href="#rules">rules</a> · <a href="#drills">drills</a></p></div></header>
+<section style="padding-top:10px" id="where"><div class="wrap"><div class="sh"><h2>Where should you stand when defending in padel?</h2><p class="muted">Top view of your half, simplified (10 m from net to back glass, 10 m wide). The service line is 6.95 m from the net, 3.05 m from the back glass.</p></div>
+<div class="card"><svg viewBox="0 0 640 360" role="img" aria-label="Top view of one padel half. The net is at the top, the back glass at the bottom. Two defenders stand side by side about one metre in front of the back glass, behind the service line. The area between the service line and about two metres from the net is marked as the transition zone, where you should not stop. A curved arrow shows a lob going high over the net players." style="width:100%;display:block">
+<rect x="0" y="0" width="640" height="360" rx="12" fill="#0b1530"/>
+<rect x="120" y="20" width="400" height="320" fill="#1d4f8f" stroke="#9cc4ea" stroke-width="2"/>
+<rect x="120" y="20" width="400" height="6" fill="#e4eef6"/>
+<text x="320" y="16" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6" text-anchor="middle">net</text>
+<rect x="120" y="84" width="400" height="154" fill="#ff8a8a" opacity=".13"/>
+<text x="320" y="165" font-family="Onest, sans-serif" font-size="12" fill="#ffb3b3" text-anchor="middle">transition zone: move through it, don't stop here</text>
+<path d="M120 238H520" stroke="#e4eef6" stroke-width="2"/>
+<path d="M320 26V238" stroke="#e4eef6" stroke-width="2" opacity=".8"/>
+<text x="526" y="242" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6">service line</text>
+<text x="526" y="256" font-family="Onest, sans-serif" font-size="10" fill="#e4eef6" opacity=".75">3.05 m from glass</text>
+<rect x="120" y="336" width="400" height="6" fill="#9cc4ea"/>
+<text x="320" y="356" font-family="Onest, sans-serif" font-size="11" fill="#9cc4ea" text-anchor="middle">back glass</text>
+<rect x="120" y="270" width="400" height="40" fill="#4be08a" opacity=".2"/>
+<text x="20" y="290" font-family="Onest, sans-serif" font-size="11" fill="#4be08a">defending band</text>
+<text x="20" y="304" font-family="Onest, sans-serif" font-size="10" fill="#4be08a" opacity=".85">about 1-2 m off glass</text>
+<circle cx="225" cy="296" r="13" fill="#e8f84a"/><text x="225" y="300" font-family="Onest, sans-serif" font-size="11" fill="#0b1530" text-anchor="middle">A</text>
+<circle cx="415" cy="296" r="13" fill="#e8f84a"/><text x="415" y="300" font-family="Onest, sans-serif" font-size="11" fill="#0b1530" text-anchor="middle">B</text>
+<path d="M240 296H400" stroke="#e8f84a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="320" y="290" font-family="Onest, sans-serif" font-size="10" fill="#e8f84a" text-anchor="middle">level, about 4-5 m apart</text>
+<path d="M415 282Q470 120 380 30" fill="none" stroke="#e8f84a" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="440" y="70" font-family="Onest, sans-serif" font-size="11" fill="#e8f84a">deep lob over the net pair</text>
+<text x="20" y="40" font-family="Onest, sans-serif" font-size="10" fill="#e4eef6" opacity=".8">10 m wide</text>
+</svg>
+<p class="muted" style="margin:10px 0 0;font-size:.9rem">Court sizes: FIP (20 x 10 m, service line 6.95 m from the net). The "defending band" and spacing are coaching guides, not rules: stand closer to the glass against a fast flat smash, a step or two further forward against a slow bandeja or a ball hit from above the head (it bounces further from the glass). Stay level with your partner and move up through the transition zone together once your lob is over them.</p></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="quiz" id="df">
 <div>
 {_bq2("df", "in", "What is coming at you?", df_in, "flat")}
 {_bq2("df", "time", "How much time do you have?", df_time, "little")}
@@ -20,6 +47,16 @@ df = f'''<header class="hero"><div class="wrap"><h1>How to defend in padel: smas
 </div>
 <p class="muted" style="margin-top:12px">General coaching advice in our own words. Your answers stay on this device.</p>
 </div></section>
+<section style="padding-top:0" id="dft"><div class="wrap"><div class="sh"><h2>Smash defence tracker</h2><p class="muted">In practice or a friendly match, pick the overhead you faced, then tap what happened. The tracker shows how many you kept alive for each shot, your best run and what to work on. Saved on this device only.</p></div>
+<div class="grid" style="align-items:start;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card"><h3 style="margin-bottom:6px">What did they hit?</h3>
+<div class="seg" id="dft-type" role="group" aria-label="Overhead you faced" style="background:var(--deep);flex-wrap:wrap"><button type="button" data-v="flat" aria-pressed="true">Flat smash</button><button type="button" data-v="band" aria-pressed="false">Bandeja</button><button type="button" data-v="vib" aria-pressed="false">Víbora</button><button type="button" data-v="x3" aria-pressed="false">Smash for x3 / x4</button></div>
+<h3 style="margin:14px 0 6px">What happened?</h3>
+<div class="seg" role="group" aria-label="Result of your defence" style="background:var(--deep);flex-wrap:wrap"><button type="button" data-dft="lob">Kept alive: lob</button><button type="button" data-dft="low">Kept alive: block or low ball</button><button type="button" data-dft="err">I missed (net or out)</button><button type="button" data-dft="win">Winner past me</button><button type="button" data-dft="they">They missed it</button></div>
+<div class="seg" role="group" aria-label="Tracker controls" style="background:var(--deep);flex-wrap:wrap;margin-top:10px"><button type="button" id="dft-undo">Undo last</button><button type="button" id="dft-reset">Start again</button></div></div>
+<aside class="result" aria-live="polite" style="margin:0"><h2 id="dft-h">Log your first overhead</h2><div class="tbl"><table><tbody id="dft-rows"></tbody></table></div><p id="dft-tip" class="wr-src" style="margin-top:10px"></p></aside>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">"Kept alive" means your ball went back over the net in play. "They missed it" counts the overheads that went in the net or out, so you can see how often patience alone wins the point. Our own practice tool, not an official statistic.</p></div></section>
 {AD.format("df-mid")}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What are the four ways to defend in padel?</h2></div>
 <div class="tbl"><table><thead><tr><th>Defence</th><th>When to use it</th><th>Aim for</th></tr></thead><tbody>
@@ -29,15 +66,17 @@ df = f'''<header class="hero"><div class="wrap"><h1>How to defend in padel: smas
 <tr><td>Soft low ball (chiquita)</td><td>When the net players stand close and you have a little time</td><td>Their feet, so they must volley up</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Step by step guides: <a href="{href("padel-lob.html")}">how to hit a lob</a>, <a href="{href("padel-back-glass.html")}">playing off the back glass</a>, <a href="{href("padel-chiquita.html")}">the chiquita</a> and <a href="{href("padel-volley.html")}">how to volley</a>.</p></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you defend a smash in padel?</h2></div><div class="grid">{_cards([
+<section style="padding-top:0" id="smash"><div class="wrap"><div class="sh"><h2>How do you defend a smash in padel?</h2></div><div class="grid">{_cards([
     ("Don't run at the ball", "The instinct is to rush forward and block a fast smash. Often it is better to wait: the ball may come off the back glass towards you and give you an easier shot."),
     ("Give the glass room", "Stand about a metre in front of the back glass, not against it. Against a flat smash, take another step back."),
     ("Turn side-on", "On a powerful smash, stay central until the last moment, then turn side-on with your back to the side fence and watch the ball past you before you hit."),
     ("Block, don't swing", "Hold the racket loosely, take no backswing and just put the face in the way. A low, deep block keeps the point alive."),
     ("Smash over the side wall?", "A smash that bounces high off the back glass can go over the side wall (por tres). Chase it out of the court only if your court and competition allow it: see <a href='" + href("out-of-court-play.html") + "'>out-of-court play</a>."),
     ("Keep it simple", "A safe, high lob or a low ball beats a trick shot. Make them hit one more overhead: many club teams miss after a few in a row."),
+    ("Watch the contact height", "A smash hit at about chest height tends to stay low and deep: stay near the glass. A ball hit from high above the head tends to bounce further from the glass: take a step forward."),
+    ("Touch it, don't hit it", "A ball coming off the glass is already travelling back towards the net. You rarely need to add pace: a smooth low-to-high swing that just sends it over is enough."),
 ])}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you read the smash early?</h2></div>
+<section style="padding-top:0" id="read"><div class="wrap"><div class="sh"><h2>How do you read the smash early?</h2></div>
 <div class="tbl"><table><thead><tr><th>What you see</th><th>Likely shot</th><th>What to do</th></tr></thead><tbody>
 <tr><td>They move backwards and hit the ball behind their head</td><td>Bandeja</td><td>Hold near the service line, then lob deep or play low</td></tr>
 <tr><td>Shoulders side-on, racket comes edge first</td><td>Víbora</td><td>Move wider, to where the ball will come off the side glass</td></tr>
@@ -45,17 +84,31 @@ df = f'''<header class="hero"><div class="wrap"><h1>How to defend in padel: smas
 <tr><td>Player looks relaxed and loose</td><td>Often a fake or a soft drop</td><td>Stay central and be ready to move forward</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">The overheads explained: <a href="{href("bandeja-vs-vibora.html")}">bandeja vs víbora vs smash</a>.</p></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you hit a block volley in padel?</h2></div><div class="grid">{_cards([
+<section style="padding-top:0" id="block"><div class="wrap"><div class="sh"><h2>How do you hit a block volley in padel?</h2></div><div class="grid">{_cards([
     ("Read the hitter", "If the opponent likes to hit hard, get ready before they swing: racket up and in front."),
     ("Racket position", "Beginners keep a small gap between racket and chest for quicker reactions. Better players hold it closer to the chest, mostly on the backhand side."),
     ("Where to stand", "About one small step in front of the second post. Creep forward a little to cut off sharp angles."),
     ("Aim at space", "Block into open space or the corners. Don't try to win the point: defend now, attack on the next ball."),
 ])}</div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Defence drills you can do this week</h2></div><div class="grid">{_cards([
+<section style="padding-top:0" id="rules"><div class="wrap"><div class="sh"><h2>Padel rules that matter when you defend</h2><p class="muted">From the FIP Rules of Padel (in force 1 Jan 2026), seen from the defending side.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">What happens</th><th scope="col">Call</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Their smash bounces on your side, then hits your back or side glass</td><td>In play: you may return it off the wall before it bounces again</td><td>12.3, 14.1(c)</td></tr>
+<tr><td>You hit the ball into your own back glass and it goes over the net (contrapared)</td><td>Good shot</td><td>14.1(b)</td></tr>
+<tr><td>Your shot touches your own metal fence on the way over</td><td>You lose the point</td><td>13.1(l)</td></tr>
+<tr><td>Their smash bounces and goes out over your back wall (x4)</td><td>Their point on every court, even with out-of-court play</td><td>13.1(e)</td></tr>
+<tr><td>It bounces and leaves over the side wall or through a door (x3)</td><td>Their point, unless out-of-court play is on and you reach it before its 2nd bounce outside</td><td>13.1(d), 13.1(e), 16</td></tr>
+<tr><td>It bounces, kicks off your glass and spins back over the net</td><td>Their shot is good: you may reach over the net to play it, if you touch nothing</td><td>14.1(g)</td></tr>
+<tr><td>Their smash hits your glass or fence before bouncing on your ground</td><td>Out: your point</td><td>13.1(g)</td></tr>
+<tr><td>Their smash bounces, then sticks in your fence or lands on top of the wall</td><td>Their point</td><td>15.1</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Every wall call: <a href="{href("wall-rules.html")}">padel wall rules</a>. Chasing x3 smashes: <a href="{href("out-of-court-play.html")}">out-of-court play</a>.</p></div></section>
+<section style="padding-top:0" id="drills"><div class="wrap"><div class="sh"><h2>Defence drills you can do this week</h2></div><div class="grid">{_cards([
     ("Feed and block", "Your partner feeds hard balls from the net. You block 20 in a row low over the net, then 20 deep."),
     ("Glass rebound", "Your partner feeds high balls onto the back glass. Let each one come out, then lob it deep. Count clean lobs out of 10."),
     ("Lob under pressure", "Two players smash or bandeja, two defend. The defending pair only scores by hitting a lob that lands behind the service line."),
     ("Call it", "In every drill, call 'mine' or 'yours' before the bounce. The player the smash is aimed at commits; the partner covers the middle."),
+    ("Extra bounce, then none", "A partner stands just in front of you and feeds slow, deep balls past the service line onto the back glass, forehand and backhand at random. Start by allowing an extra bounce, then take it away."),
+    ("Defend the net game", "One pair at the net, one at the back. The back pair starts with a lob; the net pair must land a bandeja past the service line, then play the point out. Swap ends every two points; first to 10."),
 ], "Drill")}</div>
 <p class="muted" style="margin-top:12px">More drills: <a href="{href("drills.html")}">padel drills planner</a>. Partner calls: <a href="{href("padel-communication.html")}">partner calls and the middle ball</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
@@ -63,7 +116,7 @@ df = f'''<header class="hero"><div class="wrap"><h1>How to defend in padel: smas
 <div class="card"><h3>Where to stand</h3><p>Defending positions for both players: <a href="{href("positioning.html")}">where to stand in padel</a>.</p></div>
 <div class="card"><h3>Tactics</h3><p>When to defend and when to attack: <a href="{href("padel-tactics.html")}">padel tactics trainer</a>.</p></div>
 </div>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 29 Nov 2026: The Padel School "Defend the padel smash" (don't block and run at a fast smash; the ball may come back off the glass); LTA ClubSpark, Ely Padel Club "Master the block volley" (read body language, racket gap for beginners vs close to chest for better players, a small step in front of the second post, block into space and corners); Padel Browser "How to defend the smash in padel" (28 Sep 2026: reading bandeja, víbora and flat smash from feet and shoulders; block don't swing; about a metre off the back glass; lob against the bandeja; the player aimed at commits; drills); Padel Magazine "How to defend an opponent's smash" (tension vs relaxed hitter, turn side-on and watch the ball past, keep returns simple). Written in our own words.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 29 Nov 2026: The Padel School "Defend the padel smash" (don't block and run at a fast smash; the ball may come back off the glass); LTA ClubSpark, Ely Padel Club "Master the block volley" (read body language, racket gap for beginners vs close to chest for better players, a small step in front of the second post, block into space and corners); Padel Browser "How to defend the smash in padel" (28 Sep 2026: reading bandeja, víbora and flat smash from feet and shoulders; block don't swing; about a metre off the back glass; lob against the bandeja; the player aimed at commits; drills); Padel Magazine "How to defend an opponent's smash" (tension vs relaxed hitter, turn side-on and watch the ball past, keep returns simple). Read 11 Dec 2026: LTA Padel "How to play off the back glass" (use the glass against a fast volley or smash; ready position, turn side-on, prepare early, little steps, low-to-high swing; a slower ball means moving closer to the glass; little pace needed; extra-bounce drill); LTA Padel "Overheads: bandeja and the smash" (defend-the-net game); Padelshop "3 tips for better defense" (23 Mar 2022: defend behind the service line, never stop in the middle; chest-height smash = stay near the glass, smash from above the head = move forward); Esprit Padel "Tips for improving your defensive game" (17 May 2024: don't run straight at the ball, lob to buy time, communicate). Court sizes and rule numbers: FIP Rules of Padel 2026, as checked for our court dimensions (9 Dec) and wall rules (9 Dec) pages. Written in our own words; the drawing, picker and tracker are our own.</p></div></section>'''
 df_faq = [
     ("How do you defend a smash in padel?", "Stand about a metre off the back glass, keep a relaxed grip and block a hard smash with no backswing, low and deep. Often the best move is to wait and let it come off the glass first. Against a slower bandeja, answer with a deep lob instead of a block."),
     ("Should you lob or block in padel?", "Block when the ball is fast and you have no time to swing. Lob when you have time: a high, deep lob is the best way to push the net players back and take the net yourselves."),
@@ -71,9 +124,13 @@ df_faq = [
     ("Where should I stand when defending in padel?", "About a metre in front of the back glass, a little further back against a hard flat smash, and closer to the service line against a slow bandeja. Your partner covers the middle."),
     ("How do you defend a por tres smash?", "Stay well back and be ready to run. If the ball bounces over the side wall, you may chase it out of the court only where the court and competition allow out-of-court play; otherwise the point is lost."),
     ("How do you defend against good net players in padel?", "Keep the ball low at their feet or lob high and deep, and be patient. Don't try to hit through them: make them play one more overhead, and wait for a short ball to attack."),
+    ("Can you hit the ball against your own back glass in padel?", "Yes. Under FIP rule 14.1(b) you may play the ball into your own back or side glass and it is good if it then goes over the net. This shot is called the contrapared. Hitting your own metal fence on the way over loses the point (13.1(l))."),
+    ("What is the transition zone in padel?", "The middle part of your half, roughly between the service line and about 2 m from the net. If you stop there, the net pair can hit the ball at your feet. Defend behind the service line, and move through the middle together with your partner when your lob is over them."),
+    ("Is defence important in padel?", "Yes. Padel walls keep many balls in play, so points are rarely won by one hard shot. The pair that keeps the ball alive longer and lobs well usually wins back the net and forces mistakes, especially at club level."),
+    ("Padel defence or padel defense?", "Same thing: defence is the British spelling and defense the American one. Both mean keeping the point alive from the back of the court until you can take the net."),
 ]
-page("padel-defence.html", "How to Defend in Padel: Smash, Block Volley + Defence Picker",
-     "How to defend in padel: free defence picker for smashes, bandejas, víboras, hard volleys and corner balls, plus where to stand, the block volley and drills.",
+page("padel-defence.html", "Padel Defence: How to Defend a Smash, Block and Lob",
+     "Padel defence: where to stand, how to defend a smash, the block volley and the defensive lob, FIP rules for defenders, plus a defence picker and tracker.",
      df, df_faq, "Padel defence")
 DEMAND_PAGES += ["padel-defence.html"]
 
