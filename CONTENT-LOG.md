@@ -843,3 +843,11 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /padel-footwork.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/positioning https://padelglassbox.com/padel-footwork https://padelglassbox.com/padel-communication https://padelglassbox.com/which-side-padel https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/beginners
 Next: refresh list from GSC Monday 14 Dec; otherwise /padel-footwork.
+
+## 11 Dec 2026 (striking distance run 3): /padel-footwork
+- Improved https://padelglassbox.com/padel-footwork (targets "padel footwork", "split step padel", "padel footwork drills", "padel ready position", "how far do you run in a padel match"; no GSC position on file; named next candidate after /positioning).
+- Title/meta "Padel Footwork: Split Step, Movement + Drills (Trainer)"; H1 + 2-sentence quick answer; new step picker tool (where you are x where the ball goes -> step name, typical distance, steps in order, mistake to avoid, link); ready position table (net vs back); "How much do you move in a padel match?" table (distance, m/min, speed zones, hard accelerations, sprints, rallies) from Paulauskas, Šakinis & Figueira 2025 (Frontiers in Sports and Active Living 7:1540424), cross-checked with Castillo-Rodríguez et al. (~1,400 m) cited there; 4 new FAQs (10 total).
+- Links in (RELATED): /padel-volley, /padel-shoes, /drills, /padel-back-glass, /padel-defence.
+- No new page this run.
+- IndexNow pending https://padelglassbox.com/padel-footwork https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-shoes https://padelglassbox.com/drills https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-defence
+Next: refresh list from GSC Monday 14 Dec; otherwise /padel-forehand or /padel-backhand.

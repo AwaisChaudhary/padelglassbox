@@ -78,9 +78,17 @@ fw_mistakes = [
     ("Recovering too wide", "Drifting to the side wall opens the middle. Recover to the middle of your half, not the edge."),
     ("Crossing feet at the net", "Crossing your legs while volleying makes you slow to change direction. Shuffle instead."),
 ]
-fw = f'''<header class="hero"><div class="wrap"><h1>Padel footwork and the split step, with a reaction trainer.</h1>
-<p class="lead">Good padel footwork is mostly small things: a split step as they hit, short steps to the ball and a quick recovery. Learn the six movements, check the common mistakes, then use the trainer: it cues your split step and flashes a direction to move, like a coach with a ball basket.</p>
-{quick("The split step is a small hop onto both feet that lands just as your opponent hits the ball, so you are balanced and ready to move any way. After it, use short side shuffles for close balls, a crossover step for wide ones, turn sideways to go back for lobs, take small steps before you hit, and recover to the middle of your half after every shot.", "2026-11-27")}</div></header>
+fw = f'''<header class="hero"><div class="wrap"><h1>Padel footwork: the split step, how to move and drills.</h1>
+<p class="lead">Good padel footwork means a split step every time an opponent hits, short quick steps to the ball and a recovery after every shot. Use the step picker to see which steps to use for each ball, learn the six movements, then train your reactions with the split-step trainer.</p>
+{quick("Padel footwork is a split step (a small hop) that lands as your opponent hits, then short steps to the ball and a quick recovery to the middle of your half. Shuffle sideways for close balls, use a crossover step for wide ones, turn sideways (never backpedal) for lobs, and keep the last two or three steps small so you hit the ball in front of you.", "11 December 2026")}</div></header>
+<section style="padding-top:10px" id="step-picker"><div class="wrap"><div class="sh"><h2>Which footwork step should I use? Step picker</h2><p class="muted">Pick where you are and where the ball is going. You get the steps in order, how far you usually move, and the mistake to avoid. These are coaching rules of thumb, not rules.</p></div>
+<div class="quiz" id="fwp">
+<div class="card">
+{_bq2("fwp", "where", "Where are you?", [("net", "At the net"), ("mid", "Between the service line and the net"), ("back", "At the back, near the glass")], "net")}
+{_bq2("fwp", "ball", "Where is the ball going?", [("near", "1 or 2 steps to my side"), ("wide", "Wide, towards the side wall"), ("lob", "Over my head (a lob)"), ("short", "Short, in front of me"), ("body", "Straight at my body")], "near")}
+</div>
+<aside class="result" id="fwp-out" aria-live="polite"><span class="pill" id="fwp-pill"></span><h2 id="fwp-h" style="margin-top:10px"></h2><ol id="fwp-steps" style="padding-left:20px;margin:10px 0"></ol><p id="fwp-avoid"></p><p id="fwp-link" class="wr-src"></p></aside>
+</div></div></section>
 <section style="padding-top:10px"><div class="wrap"><div class="card" id="fwt">
 <h2 style="font-size:1.4rem;margin-bottom:4px">Split-step reaction trainer</h2>
 <p class="muted" style="margin-top:0">Stand in your ready position, in a room or on court. On "Split", hop. Then move two or three steps the way the arrow shows, shadow the shot and recover to the start. A beep helps if you can't watch the screen.</p>
@@ -107,6 +115,25 @@ fw = f'''<header class="hero"><div class="wrap"><h1>Padel footwork and the split
 {AD.format("fw-mid")}
 <section><div class="wrap"><div class="sh"><h2>Common padel footwork mistakes</h2></div>
 <div class="grid">{_cards(fw_mistakes)}</div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What is the ready position in padel?</h2><p class="muted">The position you land in after every split step.</p></div>
+<div class="tbl"><table><thead><tr><th>Body part</th><th>At the net</th><th>At the back</th></tr></thead><tbody>
+<tr><td>Feet</td><td>A little wider than your shoulders, weight on the balls of your feet</td><td>The same, slightly wider for a stable push off</td></tr>
+<tr><td>Knees</td><td>Slightly bent, ready to hop</td><td>Bent a bit more, so you can get low to balls off the glass</td></tr>
+<tr><td>Racket</td><td>Up in front of your chest, head above your hands</td><td>In front of you at waist to chest height</td></tr>
+<tr><td>Body</td><td>Facing the net, leaning slightly forward</td><td>Facing the net, ready to turn your shoulders to the side wall</td></tr>
+<tr><td>Eyes</td><td>On the opponent's racket, not only the ball</td><td>On the ball and the opponent who will hit it</td></tr>
+</tbody></table></div></div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How much do you move in a padel match?</h2><p class="muted">Less distance than tennis, but lots of short starts and stops. That is why footwork matters more than speed.</p></div>
+<div class="tbl"><table><thead><tr><th>Measure (one 40-minute padel match)</th><th>Average</th><th>What it means for footwork</th></tr></thead><tbody>
+<tr><td>Total distance</td><td>About 1,390 m (0.9 miles)</td><td>Tennis doubles in the same study: about 1,710 m. Padel is less running, more short moves.</td></tr>
+<tr><td>Distance per minute</td><td>About 35 m</td><td>A few steps at a time, then a split step and recover.</td></tr>
+<tr><td>Distance walked or jogged (under 7 km/h)</td><td>About 1,000 m (over 70%)</td><td>Most movement is small adjustment steps and recovery.</td></tr>
+<tr><td>Distance at 7 to 12 km/h</td><td>About 360 m (about a quarter)</td><td>Quick shuffles, crossovers and runs back for lobs.</td></tr>
+<tr><td>Hard accelerations (over 3 m/s²)</td><td>About 14 per match</td><td>Explosive first steps: a good split step makes each one quicker.</td></tr>
+<tr><td>Sprints over 15 km/h</td><td>About 10 per match</td><td>Usually chasing a lob or a ball off the glass.</td></tr>
+<tr><td>Rallies / rally length</td><td>About 92 rallies, 6.5 s and 4.5 shots each</td><td>Short bursts with about 17 s rest between points.</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Source: Paulauskas, Šakinis and Figueira, "Padel vs. tennis doubles: a comparison of performance demands and game attributes", Frontiers in Sports and Active Living, 2025 (8 national-level male players in Lithuania, simulated 40-minute matches, sensors worn on the back). An earlier study it cites (Castillo-Rodríguez and others) also measured about 1,400 m in simulated padel. Small samples: club players and longer matches will differ. Rounded by us.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Padel footwork drills</h2></div>
 <div class="tbl"><table><thead><tr><th>Drill</th><th>How</th><th>Time</th></tr></thead><tbody>
 <tr><td>Shadow split steps</td><td>Use the trainer above at the net setting, then the back setting. Racket in hand, full shadow swing on each rep.</td><td>3 x 1 min, 1 min rest</td></tr>
@@ -117,7 +144,7 @@ fw = f'''<header class="hero"><div class="wrap"><h1>Padel footwork and the split
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">Build a full session around these with the <a href="{href("drills.html")}">drills planner</a>, warm up first with the <a href="{href("warm-up.html")}">warm-up timer</a>, and plan the week with the <a href="{href("padel-training-plan.html")}">training plan generator</a>. Footwork also needs grip: worn or wrong soles slide. See <a href="{href("padel-shoes.html")}">padel shoes</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="aff-box"><h3>Shoes for quick feet</h3><p>Padel shoes with a herringbone or mixed sole grip the sandy turf when you split and push off. Running shoes don't.</p><ul class="aff-links"><li><a href="{go("padel-shoes")}" {AFF_ATTR}>Padel shoes</a></li><li><a href="{go("padel-balls")}" {AFF_ATTR}>Padel balls for drills</a></li></ul>{AFF_NOTE}</div>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: The Padel School "The one padel skill you're ignoring: why footwork matters most" (split step timed to the opponent's contact, recover after every shot, arrive early and set your feet, small steps, don't cross feet, common mistakes), "Padel footwork: the key to agile movement" and "How to move your feet during a padel match"; Tienda Padel Point split-step guides (split step, initial reaction, split-step exercises, padel vs tennis split step, in 4 languages); USA Pickleball "The one footwork step every player needs to know: the split step". The trainer and drill times are our own.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: The Padel School "The one padel skill you're ignoring: why footwork matters most" (split step timed to the opponent's contact, recover after every shot, arrive early and set your feet, small steps, don't cross feet, common mistakes), "Padel footwork: the key to agile movement" and "How to move your feet during a padel match"; Tienda Padel Point split-step guides (split step, initial reaction, split-step exercises, padel vs tennis split step, in 4 languages); USA Pickleball "The one footwork step every player needs to know: the split step". Movement figures: Paulauskas R, Šakinis D, Figueira B (2025), Frontiers in Sports and Active Living 7:1540424 (read 11 Dec 2026). The step picker, trainer and drill times are our own coaching rules of thumb.</p></div></section>'''
 fw_faq = [
     ("What is a split step in padel?", "A small hop onto both feet that lands just as your opponent hits the ball. You land balanced on the balls of your feet, so you can push off quickly in any direction."),
     ("When should you split step in padel?", "Every time an opponent is about to hit: start the hop as they swing and land as the racket meets the ball. At the net it can be just a quick bounce on your toes."),
@@ -125,9 +152,13 @@ fw_faq = [
     ("Should you cross your feet in padel?", "Not for short movements: shuffle sideways instead, especially at the net. A crossover step is useful to cover a big distance, such as going back for a lob, before small steps into the shot."),
     ("How do you move back for a lob in padel?", "Turn sideways first, then move back with side or crossover steps. Don't backpedal on your heels. If the lob is too good, keep going and play it off the back glass."),
     ("Is footwork different in padel and tennis?", "Yes. The padel court is smaller and the walls give second chances, so steps are shorter, you split step more often, and you need to leave space for the ball off the glass."),
+    ("How far do you run in a padel match?", "About 1.4 km (just under a mile) in a 40-minute match, according to a 2025 study of national-level players, which also found about 14 hard accelerations per match. That is less than tennis doubles in the same study, but with many short starts and stops."),
+    ("What is the ready position in padel?", "Feet a little wider than your shoulders, knees slightly bent, weight on the balls of your feet, racket up in front of your chest at the net (waist to chest height at the back), and eyes on the opponent who is about to hit."),
+    ("What are the best padel footwork drills?", "Shadow split steps with a reaction cue, a sideways cone shuffle along the service line, a lob turn-and-chase from the net, and a feed-and-recover drill where you return to the middle after every ball. A few minutes each, every session, beats one long block."),
+    ("How do you move sideways at the net in padel?", "Split step as the opponent hits, then shuffle: push off the foot furthest from the ball and step with the nearer foot first, without crossing your legs. For a ball more than two steps away, cross over once, then finish with a small step."),
 ]
-page("padel-footwork.html", "Padel Footwork and Split Step + Reaction Trainer",
-     "Padel footwork made simple: the split step, side shuffle, crossover, lob turn and recovery, common mistakes, drills, and a free split-step reaction trainer.",
+page("padel-footwork.html", "Padel Footwork: Split Step, Movement + Drills (Trainer)",
+     "Padel footwork explained: the split step, which step to use for every ball, ready position, how far you move in a match, drills and a free reaction trainer.",
      fw, fw_faq, "Padel footwork")
 
 # ---------- 3. PARTNER COMMUNICATION + MIDDLE BALL ----------

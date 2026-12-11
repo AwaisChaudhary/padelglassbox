@@ -4438,6 +4438,37 @@
     $("#fwt-stop").addEventListener("click", function () { fstop(false); });
   }
 
+  /* ---------- footwork step picker (11 Dec 2026) ---------- */
+  var fwpb = $("#fwp");
+  if (fwpb) {
+    var fpv = { where: "net", ball: "near" };
+    var lkf = function (f, t) { return '<a href="' + (location.protocol === "file:" ? f + ".html" : "/" + f) + '" style="color:#e8f84a">' + t + "</a>"; };
+    var FW = {
+      near: { t: "Side shuffle", d: "Usually 1 to 2 m", s: ["Split step as the opponent hits.", "Turn your shoulders a little towards the ball.", "Shuffle: push off the far foot, step with the near foot first, feet never cross.", "Small last step so the ball is in front of you, then hit.", "Shuffle straight back to your spot."], a: "Reaching with your arm instead of moving your feet. Stretched shots float up.", l: ["padel-volley", "how to volley"] },
+      wide: { t: "Crossover, then small steps", d: "Usually 2 to 4 m", s: ["Split step as the opponent hits.", "Turn your hips towards the side wall.", "One crossover step to cover ground fast.", "Shuffle or small steps to set your distance.", "Hit, then crossover back towards the middle."], a: "Running straight at the ball. Arrive a little behind and to the side of it so you can swing.", l: ["positioning", "where to stand"] },
+      lob: { t: "Turn sideways and go back", d: "Usually 3 to 6 m back", s: ["Split step, read the lob early.", "Turn sideways at once (shoulder to the net).", "Move back with side steps or crossover steps, eyes on the ball.", "If you get under it: bandeja or víbora. If not, keep turning and let it come off the back glass.", "Move forward again with your partner if you hit a good overhead."], a: "Backpedalling on your heels while facing the net. It is slow and you can fall.", l: ["padel-lob", "how to deal with lobs"] },
+      short: { t: "Run in, then brake", d: "Usually 2 to 4 m forward", s: ["Split step as the opponent hits.", "Push off fast with short running steps.", "Take a longer last step to brake, knees bent, low.", "Play it soft or deep: you are now close to the net.", "Keep moving forward to the net, or back if you are alone up there."], a: "Arriving upright and hitting the ball up. Get low with the last step.", l: ["padel-chiquita", "low balls and the chiquita"] },
+      body: { t: "Step out of the way", d: "Half a step to 1 m", s: ["Split step as the opponent hits.", "Small step to the side so the ball comes to your forehand or backhand.", "If there is no time, block it in front of your chest with the racket face.", "Reset to the ready position."], a: "Freezing. A ball that hits you loses the point, so even a half step helps.", l: ["padel-defence", "how to defend"] }
+    };
+    var WH = {
+      net: "At the net the ball comes fast: keep the split step small, almost a bounce on your toes, about 2 to 2.5 m from the net.",
+      mid: "Between the service line and the net you are in no man's land. Split as they hit, play the ball, and keep going forward or go back: do not stop here.",
+      back: "At the back, stand about 1 to 1.5 m in front of the glass. Split as they hit, read whether the ball will reach the glass, and leave it room."
+    };
+    var fprender = function () {
+      var b = FW[fpv.ball], steps = b.s.slice();
+      if (fpv.where === "back" && fpv.ball === "lob") steps = ["Split step and read the lob over the net player.", "Turn sideways and move back towards the glass with side steps.", "Let the ball come off the back glass, staying about 1 m away from it.", "Hit it as it drops, usually a lob back or a low drive.", "Recover to your defending spot with your partner."];
+      if (fpv.where === "net" && fpv.ball === "short") steps[3] = "From the net it is usually an easy ball: step in and put it away, or play it at their feet.";
+      $("#fwp-pill").textContent = (fpv.where === "back" && fpv.ball === "lob") ? "Usually 1 to 3 m back" : b.d;
+      $("#fwp-h").textContent = b.t;
+      $("#fwp-steps").innerHTML = steps.map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      $("#fwp-avoid").innerHTML = "<b>Avoid:</b> " + b.a + " " + WH[fpv.where];
+      $("#fwp-link").innerHTML = "More: " + lkf(b.l[0], b.l[1]) + " · train it with the " + '<a href="#fwt" style="color:#e8f84a">split-step trainer</a>';
+    };
+    $$("[data-fwp]", fwpb).forEach(function (g) { choose(g, function (v) { fpv[g.dataset.fwp] = v; fprender(); }); });
+    fprender();
+  }
+
   /* ---------- middle ball decider ---------- */
   var pcb = $("#pcd");
   if (pcb) {

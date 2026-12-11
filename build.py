@@ -432,6 +432,15 @@ for _f, _row in [
     ("padel-court-revenue-calculator.html", ("court-dimensions.html", "How much space per court?", "Footprint for 1 to 6 courts and the height you need: {a}.", "padel court dimensions and space")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 11 Dec 2026 striking distance (run 3): /padel-footwork ("padel footwork", "split step padel", "padel footwork drills") links in with query wording
+for _f, _row in [
+    ("padel-volley.html", ("padel-footwork.html", "Late to the volley?", "Split step as they hit, then shuffle: a step picker for every ball: {a}.", "padel footwork")),
+    ("padel-shoes.html", ("padel-footwork.html", "Put the grip to work", "The split step, side shuffle and lob turn, with a reaction trainer: {a}.", "padel footwork and split step")),
+    ("drills.html", ("padel-footwork.html", "Footwork-only session", "Shadow split steps, cone shuffles and lob turns, timed: {a}.", "padel footwork drills")),
+    ("padel-back-glass.html", ("padel-footwork.html", "Getting to the glass in time", "Turn sideways, side steps back, leave 1 m: {a}.", "padel footwork step picker")),
+    ("padel-defence.html", ("padel-footwork.html", "Quicker in defence", "Which step to use for lobs, wide balls and balls at your body: {a}.", "padel footwork")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
