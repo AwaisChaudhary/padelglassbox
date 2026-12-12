@@ -5935,6 +5935,34 @@
     calc();
   })();
 
+  /* ---------- world cup country record finder (#wcf) ---------- */
+  (function () {
+    var root = $("#wcf"), t = $("#wcf-t"), out = $("#wcf-out"); if (!root || !t || !out) return;
+    var rows = $$("tbody tr", t);
+    function yrs(a) { return a.length ? a.join(", ") : "none"; }
+    function run(c) {
+      if (c === "all") {
+        rows.forEach(function (r) { r.style.background = ""; r.style.opacity = ""; });
+        out.innerHTML = "<p style=\"margin:0\"><strong>All editions:</strong> 17 men's titles awarded (no final in 2018). Argentina 12, Spain 5.</p>";
+        return;
+      }
+      var g = [], s = [], b = [];
+      rows.forEach(function (r) {
+        var y = r.dataset.y, hit = false;
+        if (r.dataset.g === c) { g.push(y); hit = true; }
+        if (r.dataset.s === c) { s.push(y); hit = true; }
+        if (r.dataset.b === c) { b.push(y); hit = true; }
+        r.style.background = hit ? "rgba(212,245,60,.22)" : "";
+        r.style.opacity = hit ? "" : ".45";
+      });
+      var n = g.length + s.length + b.length;
+      var line = g.length ? c + " has won the men's World Cup " + g.length + " time" + (g.length === 1 ? "" : "s") + ", most recently in " + g[0] + "." : c + " has not won the men's World Cup yet; its best finish is " + (s.length ? "silver (" + s[0] + ")." : "bronze (" + b[0] + ").");
+      out.innerHTML = "<p style=\"margin:0 0 6px\"><strong>" + c + ": " + n + " medal" + (n === 1 ? "" : "s") + "</strong> &middot; " + line + "</p>" +
+        "<p class=\"muted\" style=\"margin:0\">Gold: " + yrs(g) + "<br>Silver: " + yrs(s) + "<br>Bronze: " + yrs(b) + "</p>";
+    }
+    $$("[data-wcf]", root).forEach(function (grp) { choose(grp, run); });
+  })();
+
   /* ---------- best players filter ---------- */
   (function () {
     var root = $("#bpl"), t = $("#bpl-t"); if (!root || !t) return;

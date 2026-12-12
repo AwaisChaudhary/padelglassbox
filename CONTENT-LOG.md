@@ -880,3 +880,9 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /padel-backhand.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/padel-backhand https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/which-side-padel https://padelglassbox.com/padel-chiquita https://padelglassbox.com/padel-defence
 Next: refresh list from GSC Monday 14 Dec; otherwise /tie-break or /padel-rankings (after the Finals).
+
+## 12 Dec 2026 (striking distance): /padel-world-cup second pass
+- Improved https://padelglassbox.com/padel-world-cup (pos ~23.6) for "padel world cup", "padel world cup winners list", "who won the first padel world cup", "has brazil won the padel world cup".
+- Added: full men's national-team winners list 1992-2026 (18 editions, gold/silver/bronze, hosts), country record finder tool, men's medal table, 4 FAQs (14 total), new title/meta, quick answer update. Link text updated on /padel-trivia, /history-of-padel, /padel-rankings, /is-padel-an-olympic-sport, /best-padel-players.
+- Sources: FIP roll of honour "FIP World Cup Teams Men" (padelfip.com/roll-of-honour-world, read 12 Dec 2026); cross-checked with Wikipedia "Padel World Championship" medal table (Argentina 12 gold, Spain 4 gold/10 silver to 2024 match), Qatar Tribune Nov 2026 (Spain titles 1998, 2008, 2010, 2021, 2026). Brazil bronze count differs (Wikipedia 9, FIP 10): FIP followed and noted.
+- IndexNow pending https://padelglassbox.com/padel-world-cup https://padelglassbox.com/padel-trivia https://padelglassbox.com/history-of-padel

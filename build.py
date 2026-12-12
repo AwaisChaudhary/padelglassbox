@@ -198,17 +198,17 @@ RELATED = {
     "drills.html": [("padel-coach.html", "Running sessions for others?", "Turn your drills into a qualification: {a}.", "how to become a padel coach"), ("padel-tactics-board.html", "Show the pattern first", "Draw the play your drill trains and animate it: {a}.", "padel tactics board")],
     "padel-training-plan.html": [("padel-coach.html", "Planning for a group?", "Qualifications that let you coach at a club: {a}.", "padel coaching courses")],
     "padel-rankings.html": [("best-padel-players.html", "The all-time greats", "Belasteguín, Navarro, Lebrón and every men's No.1 since 2013: {a}.", "best padel players of all time"),
-                            ("padel-world-cup.html", "Countries, not pairs", "Spain won both 2026 titles in Doha: {a}.", "Padel World Cup 2026 results"),
+                            ("padel-world-cup.html", "Countries, not pairs", "Spain won both 2026 titles in Doha. Every winner since 1992: {a}.", "Padel World Cup 2026 results and winners"),
                             ("is-padel-an-olympic-sport.html", "Padel at the big games", "Asian Games 2026 results and the Olympic bid: {a}.", "is padel an Olympic sport?"),
                             ("padel-statistics.html", "Padel beyond the pros", "How many people play and how many courts exist: {a}.", "padel statistics 2026")],
-    "is-padel-an-olympic-sport.html": [("padel-world-cup.html", "The sport's own world title", "Spain swept the 2026 FIP World Cup in Doha: {a}.", "Padel World Cup 2026 results")],
+    "is-padel-an-olympic-sport.html": [("padel-world-cup.html", "The sport's own world title", "Spain swept the 2026 FIP World Cup in Doha; Argentina leads the all-time list with 12: {a}.", "Padel World Cup winners")],
     "premier-padel-2027.html": [("is-padel-an-olympic-sport.html", "Beyond the tour", "Where padel stands for LA 2028 and Brisbane 2032: {a}.", "padel and the Olympics"),
                                 ("padel-world-cup.html", "Country v country", "The next national-team world title is Doha 2028. 2026 results and past winners: {a}.", "Padel World Cup")],  # 6 Dec striking distance
     "premier-padel-finals.html": [("padel-world-cup.html", "The other world title", "Spain swept the national-team event in Doha in November: {a}.", "Padel World Cup 2026 results")],  # 6 Dec striking distance
-    "padel-trivia.html": [("padel-world-cup.html", "Know your world champions?", "Every recent winner, titles by country and the 2028 host: {a}.", "Padel World Cup winners")],  # 6 Dec striking distance
+    "padel-trivia.html": [("padel-world-cup.html", "Know your world champions?", "Every winner since 1992, the medal table and a country record finder: {a}.", "Padel World Cup winners list")],  # 6 Dec striking distance
     "how-to-watch-premier-padel.html": [("padel-world-cup.html", "Watching the national teams", "Results, format and the next edition in Doha 2028: {a}.", "Padel World Cup")],  # 6 Dec striking distance
     "history-of-padel.html": [("best-padel-players.html", "The legends", "From Gattiker and Lasaigues to Coello and Triay: {a}.", "best padel players of all time"),
-                              ("padel-world-cup.html", "World Championships today", "2026 results and the title records: {a}.", "Padel World Cup"),
+                              ("padel-world-cup.html", "Every World Cup winner", "From Madrid and Seville 1992 to Doha 2026, with the full medal table: {a}.", "Padel World Cup winners list"),
                               ("padel-trivia.html", "Test what you learned", "Twenty questions on history, gear and the pro game: {a}.", "padel trivia quiz"),
                               ("padel-statistics.html", "How big is padel now?", "40 million players, 91,234 courts and a growth calculator: {a}.", "padel statistics 2026")],
     "positioning.html": [("padel-tactics-board.html", "Draw your own plays", "Drag players, draw runs and shots, animate steps and share a link: {a}.", "padel tactics board")],  # 5 Dec run 46
