@@ -868,3 +868,15 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /padel-backhand.
 - Fixed: nothing needed.
 - Remaining / acceptable: none.
 - Checks: Playwright 390px / and /best-padel-rackets-2026: no page errors, no horizontal overflow.
+
+## 12 Dec 2026 (striking distance run 2): /padel-backhand
+- Improved https://padelglassbox.com/padel-backhand (targets "padel backhand", "how to hit a backhand in padel", "types of backhand in padel", "padel backhand slice", "two handed backhand padel"; no GSC position on file). List 1-23 done; /tie-break (next by date) was fully rebuilt 5 Dec, so this run took the candidate named by the forehand run.
+- Title "Padel Backhand: How to Hit It, Types, One vs Two Hands", meta under 160; H1 + 2-sentence quick answer (12 Dec 2026); jump links.
+- New: backhand picker (#bhp in app.js: ball height x bounce/glass x opponents -> 8 outcomes: type, aim, why, top-view SVG target for a right-hander on the left side); backhand types table (flat, slice, topspin, lob, chiquita); "Where should you aim a padel backhand?" cards; FIP backhand rules table (12.3, 13.1c/g/l, 14.1a/b; two hands: no rule limits it); contact point corrected to "beside the front hip"; new mistake card "wrong spin for the height"; 4 new FAQs (10 total).
+- Links in (RELATED): /padel-back-glass, /padel-return-of-serve, /which-side-padel, /padel-chiquita, /padel-defence.
+- Sources (read 12 Dec 2026): The Padel School "The Padel Backhand Biggest Mistakes", "You Must Learn the Flat Backhand", "Best Time To Slice At The Back"; HEAD "Beginner's guide to padel shots"; bet365 News "Different types of shots in padel" (30 Apr 2026; favours two hands for stability, noted as a differing view); FIP Rules of Padel 2026.
+- Left out: a wrist-strap rule number (not verified); exact target heights over the net.
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; all 12 picker combinations give a result (8 distinct).
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/padel-backhand https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/which-side-padel https://padelglassbox.com/padel-chiquita https://padelglassbox.com/padel-defence
+Next: refresh list from GSC Monday 14 Dec; otherwise /tie-break or /padel-rankings (after the Finals).

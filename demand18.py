@@ -2,10 +2,30 @@
 # Executed from demand17.py (shares page(), quick(), href(), e(), AD, go(), AFF_ATTR, AFF_NOTE, _bq2, _cards).
 
 # ---------- 1. PADEL BACKHAND ----------
-pb = f'''<header class="hero"><div class="wrap"><h1>How to hit a padel backhand (one or two hands)</h1>
-<p class="lead">The backhand is where most padel players lose points, because opponents aim at it. Learn the four steps, decide between one and two hands, and use the fault fixer to find out why your backhand floats, hits the net or comes late.</p>
-{quick("To hit a padel backhand, hold a continental grip, turn your shoulders sideways early with your free hand on the throat of the racket, and step across with your front foot. Keep the backswing short, meet the ball slightly in front of your front foot with a firm wrist and a slightly closed face, and finish towards your target. Most padel players hit one-handed because it reaches further and works better off the glass; two hands give more stability on balls close to the body.", "2026-11-28")}</div></header>
-<section style="padding-top:10px"><div class="wrap"><div class="quiz">
+pb = f'''<header class="hero"><div class="wrap"><h1>Padel backhand: how to hit it, which type to play, one or two hands</h1>
+<p class="lead">The backhand is where most padel players lose points, because opponents aim at it. Learn the four steps and the three backhand types (flat, slice, lob), decide between one and two hands, and use two free tools: a backhand picker that shows where to aim, and a fault fixer for backhands that float, hit the net or come late.</p>
+{quick("To hit a padel backhand, use the continental grip, turn your shoulders sideways early with your free hand on the racket throat, and meet the ball beside your front hip with a short swing and a firm wrist, then finish towards your target. Play balls below your waist flat, slice balls above your waist to keep them low, and lob when both opponents are at the net; most players hit with one hand, which reaches further and works better off the glass.", "12 December 2026")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#bh-picker">which backhand?</a> · <a href="#fixer">fault fixer</a> · <a href="#steps">4 steps</a> · <a href="#types">backhand types</a> · <a href="#hands">one or two hands</a> · <a href="#aim">where to aim</a> · <a href="#bh-rules">rules</a> · <a href="#mistakes">mistakes</a></p></div></header>
+<section style="padding-top:10px" id="bh-picker"><div class="wrap"><div class="sh"><h2>Which backhand should I hit? Backhand picker</h2><p class="muted">Pick how high the ball is, where you meet it and where your opponents are. You get the backhand type, where to aim on their side and why. These are coaching rules of thumb, not rules.</p></div>
+<div class="quiz" id="bhp">
+<div class="card">
+{_bq2("bhp", "h", "How high is the ball when you hit it?", [("low", "Below your waist"), ("chest", "Above your waist, chest height")], "low")}
+{_bq2("bhp", "w", "Where do you meet it?", [("bounce", "Off the bounce"), ("glass", "After it comes off the back glass")], "bounce")}
+{_bq2("bhp", "o", "Where are your opponents?", [("back", "Both at the back"), ("net", "Both at the net"), ("split", "One at the net, one back")], "net")}
+</div>
+<aside class="result" id="bhp-out" aria-live="polite"><span class="pill b">Backhand</span><h2 id="bhp-h" style="margin-top:10px"></h2>
+<svg viewBox="0 0 220 236" width="100%" style="max-width:260px;display:block;margin:10px auto" role="img" aria-label="Opponents' half of the court seen from behind you, with your target marked">
+<rect x="10" y="16" width="200" height="200" fill="#16306e" stroke="#9fb7ff" stroke-width="2"/>
+<line x1="10" y1="16" x2="210" y2="16" stroke="#fff" stroke-width="4"/><text x="110" y="11" fill="#cfd9ff" font-size="10" text-anchor="middle">Net</text>
+<line x1="10" y1="155" x2="210" y2="155" stroke="#cfd9ff" stroke-width="1.5"/><line x1="110" y1="16" x2="110" y2="155" stroke="#cfd9ff" stroke-width="1.5"/>
+<text x="110" y="230" fill="#cfd9ff" font-size="10" text-anchor="middle">Their back glass</text><text x="14" y="168" fill="#cfd9ff" font-size="8">service line</text>
+<g id="bhp-opp" fill="#ff8a65"></g>
+<ellipse id="bhp-t" cx="160" cy="190" rx="34" ry="16" fill="rgba(232,248,74,.4)" stroke="#e8f84a" stroke-width="2" stroke-dasharray="4 3"/>
+</svg>
+<p class="muted" style="text-align:center;margin:0;font-size:.85rem">Their half, seen from behind you, for a right-hander hitting from the left side of your court. Orange: opponents. Yellow: your target.</p>
+<dl class="spec" id="bhp-spec"></dl><p id="bhp-why"></p><p id="bhp-link" class="wr-src"></p></aside>
+</div></div></section>
+<section style="padding-top:10px" id="fixer"><div class="wrap"><div class="quiz">
 <div class="card">
 <h2 style="font-size:1.3rem;margin-bottom:4px">Backhand fault fixer</h2><p class="muted" style="margin-top:0">Pick what goes wrong, where, and how you hit it now.</p>
 {_bq2("pbh", "prob", "What goes wrong most?", [("float", "It floats up, easy volley for them"), ("net", "Into the net"), ("late", "I am late or cramped"), ("glass", "I miss it off the back glass"), ("weak", "No depth or pace"), ("arm", "Sore elbow or wrist")], "float")}
@@ -19,14 +39,23 @@ pb = f'''<header class="hero"><div class="wrap"><h1>How to hit a padel backhand 
 </div>
 <p class="muted" style="margin-top:12px">The fixes follow the coaching sources at the bottom of the page. The matching of problems to fixes is our own.</p></div></section>
 {AD.format("pbh-mid")}
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you hit a backhand in padel, step by step?</h2></div><div class="grid">{_cards([
+<section style="padding-top:0" id="steps"><div class="wrap"><div class="sh"><h2>How do you hit a backhand in padel, step by step?</h2></div><div class="grid">{_cards([
     ("Continental grip, free hand on the throat", "Use the same continental grip as for your forehand and volleys, so you never change grip in a fast rally. Keep your free hand on the throat of the racket as you turn: it helps you turn the shoulders and keeps the backswing short."),
     ("Turn sideways early", "As soon as you see the ball coming to your backhand, turn your shoulders and step across with your front foot (the right foot for a right-hander). Bend your knees and stay low."),
-    ("Short backswing, contact in front", "Take the racket back no higher than your shoulder. Meet the ball a little in front of your front foot, at the side of your body, with a firm wrist."),
+    ("Short backswing, contact beside the front hip", "Take the racket back no higher than your shoulder. Meet the ball at the side of your body, about level with your front hip, with a firm wrist. Too far in front and the wrist bends to reach it."),
     ("Slightly closed face, finish to target", "Keep the face slightly closed so the ball stays low over the net, then finish smoothly towards your target. Do not slow the racket down at contact."),
 ], pill="Step")}</div>
 <p style="margin-top:12px">Grip help: <a href="{href("padel-grip.html")}">how to hold a padel racket</a>. Forehand side: <a href="{href("padel-forehand.html")}">how to hit a padel forehand</a>.</p></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>One-handed or two-handed backhand in padel?</h2><p class="muted">Most padel players hit one-handed. Two hands is allowed and some good players use it.</p></div>
+<section style="padding-top:0" id="types"><div class="wrap"><div class="sh"><h2>What are the types of backhand in padel?</h2><p class="muted">Coaches name flat, slice and topspin backhands. In padel the flat and slice backhands do most of the work; the backhand lob and the low chiquita are the two soft options.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Backhand</th><th scope="col">How it is hit</th><th scope="col">Use it when</th><th scope="col">Avoid it when</th></tr></thead><tbody>
+<tr><td><strong>Flat</strong></td><td>Face square to the target, elbow slightly bent, a short "block" through the ball</td><td>The ball is below your waist. Aim at their feet, at a player's body or into open space</td><td>The ball is at chest height: flat contact up there tends to send it long or let it sit up</td></tr>
+<tr><td><strong>Slice</strong></td><td>Slightly open face, swing a little high to low and through the ball</td><td>The ball is above your waist, an easy ball sits up in front of you, or you want it to stay low off their glass</td><td>The ball is low: slicing a low ball makes it float up for an easy volley</td></tr>
+<tr><td><strong>Topspin</strong></td><td>A light brush up the back of the ball, far less than in tennis</td><td>Rarely; an easy, waist-high ball in front of you that you want to dip</td><td>Off the glass or under pressure. Many coaches say it is not worth the risk for most players</td></tr>
+<tr><td><strong>Backhand lob</strong></td><td>Open face, slow swing, lift the ball high and deep</td><td>Both opponents are at the net, or you are late and need time</td><td>It would land short: a short lob gives them an easy smash</td></tr>
+<tr><td><strong>Backhand chiquita</strong></td><td>Soft, low flat ball that dips at the net player's feet</td><td>Both opponents are at the net and the ball is low</td><td>The ball is high: a chiquita that floats gets punished</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Simple rule from The Padel School: flat below the waist, slice above it. Higher-level opponents read a slice early, so learn the flat backhand too. More on the soft shots: <a href="{href("padel-lob.html")}">how to hit a lob</a> and <a href="{href("padel-chiquita.html")}">the chiquita</a>.</p></div></section>
+<section style="padding-top:0" id="hands"><div class="wrap"><div class="sh"><h2>One-handed or two-handed backhand in padel?</h2><p class="muted">Most padel coaches teach one hand. Two hands is allowed and some good players use it; a few sources, such as bet365's shot guide, favour two hands for stability.</p></div>
 <div class="tbl"><table><thead><tr><th></th><th>One-handed</th><th>Two-handed</th></tr></thead><tbody>
 <tr><td>Reach</td><td>More: you can stretch for wide balls</td><td>Less: you need to move closer to the ball</td></tr>
 <tr><td>Off the back glass</td><td>Easier, often with slice</td><td>Harder when the ball comes off the glass close to you</td></tr>
@@ -36,6 +65,12 @@ pb = f'''<header class="hero"><div class="wrap"><h1>How to hit a padel backhand 
 <tr><td>Good for</td><td>Most players, especially from the start</td><td>Tennis players with a two-handed backhand, players who lack wrist strength</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">A common mix: two hands when you have time and the ball is close, one hand when you have to reach or play off the back wall. Volleys and blocks at the net are almost always one-handed.</p></div></section>
+<section style="padding-top:0" id="aim"><div class="wrap"><div class="sh"><h2>Where should you aim a padel backhand?</h2></div><div class="grid">{_cards([
+    ("Cross-court by default", "The diagonal is the longest line on the court, so a cross-court backhand has the most room for error. Down the line only on an easy ball."),
+    ("Low against net players", "When both opponents are at the net, keep it low at their feet so they volley up, or lob over them. Hard at the chest usually comes back faster."),
+    ("Deep against back players", "When both are back, a deep flat or sliced backhand lets you and your partner move up to the net."),
+    ("Through the middle", "A low ball between the two opponents can make them hesitate over who takes it. It is also the safest target: the net is lowest in the middle."),
+], pill="Aim")}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do you play a backhand off the back glass?</h2></div><div class="grid">{_cards([
     ("Read the bounce", "If the ball bounces after the service line, let it hit the back glass. Follow it all the way to the wall."),
     ("Turn early, move away", "Turn sideways as soon as it passes you and take small steps towards the net, so the ball comes back to the side of your body."),
@@ -43,10 +78,21 @@ pb = f'''<header class="hero"><div class="wrap"><h1>How to hit a padel backhand 
     ("Aim deep and safe", "Play it back deep or cross-court, or lob if they are at the net. The glass ball is about getting back into the point, not winning it."),
 ], pill="Step")}</div>
 <p style="margin-top:12px">Full guide with a decision table: <a href="{href("padel-back-glass.html")}">playing off the back glass</a>.</p></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What are the most common padel backhand mistakes?</h2></div><div class="grid">{_cards([
+<section style="padding-top:0" id="bh-rules"><div class="wrap"><div class="sh"><h2>Padel backhand rules: what you can and cannot do</h2><p class="muted">From the FIP Rules of Padel (2026 edition). They apply to every groundstroke, backhand or forehand.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Situation</th><th scope="col">Allowed?</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Hit the backhand with two hands</td><td>Yes: no rule limits whether you use one hand or two</td><td style="white-space:nowrap">none</td></tr>
+<tr><td>Hit the backhand after the ball has bounced and come off your back or side glass</td><td>Yes, as long as it has not bounced twice on the ground</td><td style="white-space:nowrap">12.3, 13.1c</td></tr>
+<tr><td>Hit your backhand into your own glass so it goes back over the net</td><td>Yes, if it then bounces on their side</td><td style="white-space:nowrap">14.1b</td></tr>
+<tr><td>Hit your backhand into your own metal fence</td><td>No: you lose the point</td><td style="white-space:nowrap">13.1l</td></tr>
+<tr><td>Your backhand hits their glass before their ground</td><td>No: it is out and you lose the point</td><td style="white-space:nowrap">13.1g</td></tr>
+<tr><td>Your backhand hits an opponent before it bounces</td><td>Yes: you win the point</td><td style="white-space:nowrap">14.1a</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">All the walls in one place: <a href="{href("wall-rules.html")}">padel wall rules</a>.</p></div></section>
+<section style="padding-top:0" id="mistakes"><div class="wrap"><div class="sh"><h2>What are the most common padel backhand mistakes?</h2></div><div class="grid">{_cards([
     ("Late contact", "The racket goes back only when the ball arrives, so you hit it next to or behind your body. Turn as soon as you know it is a backhand."),
     ("Open face, ball floats", "A face tilted up sends the ball high, which gives the net pair an easy volley or smash. Close the face a little."),
     ("Reaching instead of moving", "Stretching with the arm, not the feet, kills control and strains the elbow. Take small steps so the ball is at the side of you."),
+    ("Wrong spin for the height", "Slicing a low ball sends it up; hitting a chest-high ball flat sends it long. Flat below the waist, slice above it."),
     ("Slowing down at contact", "Fear of hitting long makes players stop the racket at contact. Keep a smooth, full but short swing and control the ball with the face."),
 ], pill="Mistake")}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which drills improve a padel backhand?</h2></div><div class="grid">{_cards([
@@ -55,7 +101,7 @@ pb = f'''<header class="hero"><div class="wrap"><h1>How to hit a padel backhand 
     ("Glass rebound feeds", "A partner feeds balls into your back glass on the backhand side. Turn, move, let it drop, play it deep. 10 balls, then swap."),
 ], pill="Drill")}</div>
 <p style="margin-top:12px">Plan sessions with the <a href="{href("drills.html")}">drills planner</a>, practise alone with the <a href="{href("padel-solo-practice.html")}">solo practice timer</a>, or see the <a href="{href("padel-volley.html")}">volley</a>, <a href="{href("padel-lob.html")}">lob</a> and <a href="{href("bandeja-vs-vibora.html")}">bandeja</a> guides for the other backhand-side shots.</p>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 28 Nov 2026: Padel Browser "How to hit a backhand in padel" (19 Jun 2026: continental grip, early shoulder turn, free hand on the throat, short backswing, contact slightly in front, firm wrist and slightly closed face, one- vs two-handed reach and stability, glass backhand, common mistakes, drills); LTA Padel "How to play padel forehands and backhands" (early preparation, short backswing, contact in front, face to target); The Padel School "How to hit a good padel backhand?"; Nox "How to do the backhand in padel". Written in our own words.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Checked 12 Dec 2026: The Padel School "The Padel Backhand Biggest Mistakes" (flat below the waist, slice above it; contact beside the right hip, not too far in front; free hand only guides), "You Must Learn the Flat Backhand" (flat backhand for low balls, to the feet, the body or open space; short block action; elbow slightly bent) and "Best Time To Slice At The Back" (slice above chest height or on easy balls, not on low balls; opponents read slice); HEAD "Beginner's guide to padel shots" (flat, slice and topspin backhands); bet365 News "Different types of shots in padel" (30 Apr 2026: slice keeps the ball low; favours two hands for stability). Rules: FIP Rules of Padel, 2026 edition (rule numbers as on our <a href="{href("rules.html")}">rules page</a>). Sources, checked 28 Nov 2026: Padel Browser "How to hit a backhand in padel" (19 Jun 2026: continental grip, early shoulder turn, free hand on the throat, short backswing, contact slightly in front, firm wrist and slightly closed face, one- vs two-handed reach and stability, glass backhand, common mistakes, drills); LTA Padel "How to play padel forehands and backhands" (early preparation, short backswing, contact in front, face to target); The Padel School "How to hit a good padel backhand?"; Nox "How to do the backhand in padel". Written in our own words.</p></div></section>'''
 pb_faq = [
     ("How do you hit a backhand in padel?", "Use a continental grip, turn sideways early with your free hand on the racket throat, step across with the front foot, keep the backswing short and meet the ball slightly in front of you with a firm wrist. Finish towards your target."),
     ("Should I use a one-handed or two-handed backhand in padel?", "Most players use one hand because it reaches further and is easier off the glass and at the net. Two hands give more stability on balls close to the body, so some tennis players keep it for those."),
@@ -63,9 +109,13 @@ pb_faq = [
     ("Why does my padel backhand float?", "Usually the racket face is open (tilted up) or you hit late, under the ball. Turn earlier, meet the ball in front and close the face a little."),
     ("How do you hit a backhand off the back glass?", "Let the ball hit the glass, turn sideways early, move with it towards the net and wait until it drops to about waist height. Then play a short, controlled swing deep or cross-court."),
     ("Is a two-handed backhand allowed in padel?", "Yes. The rules do not limit how many hands you use. It is just less common because padel rewards reach and quick volleys."),
+    ("What are the types of backhand in padel?", "Flat, slice and topspin, plus the soft backhand lob and backhand chiquita. Flat and slice do most of the work: flat for balls below the waist, slice for balls above it. Topspin is rare in padel."),
+    ("Should I slice my backhand in padel?", "Slice balls above your waist and easy balls that sit up, so the ball stays low. Do not slice low balls: they float up and give the net pair an easy volley. Play those flat."),
+    ("Where should I aim my backhand in padel?", "Cross-court most of the time, because the diagonal gives you the most room. Keep it low at the feet when both opponents are at the net, or lob over them; hit deep when both are at the back."),
+    ("Why does everyone hit to my backhand in padel?", "Because for most players it is the weaker side, especially off the glass. A reliable flat backhand on low balls and a slice on high balls take away that easy target."),
 ]
-page("padel-backhand.html", "Padel Backhand: How to Hit It, One vs Two Hands + Fixer",
-     "How to hit a padel backhand in 4 steps, one-handed vs two-handed, how to play it off the back glass, common mistakes, drills and a free backhand fault fixer.",
+page("padel-backhand.html", "Padel Backhand: How to Hit It, Types, One vs Two Hands",
+     "How to hit a padel backhand: flat, slice or lob, one or two hands, where to aim, off the glass, FIP rules, plus a free backhand picker and fault fixer.",
      pb, pb_faq, "Padel backhand")
 
 # ---------- 2. PADEL TEAM GENERATOR ----------

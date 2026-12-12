@@ -4505,6 +4505,40 @@
     fhrender();
   }
 
+  /* ---------- backhand picker (12 Dec 2026) ---------- */
+  var bhpb = $("#bhp");
+  if (bhpb) {
+    var bhv = { h: "low", w: "bounce", o: "net" };
+    var lkb = function (f, t) { return '<a href="' + (location.protocol === "file:" ? f + ".html" : "/" + f) + '" style="color:#e8f84a">' + t + "</a>"; };
+    var OPB = { back: [[60, 180], [160, 180]], net: [[60, 60], [160, 60]], split: [[60, 180], [160, 60]] };
+    var bhcalc = function () {
+      var h = bhv.h, w = bhv.w, o = bhv.o;
+      if (o === "net") {
+        if (h === "low" && w === "bounce") return { n: "Backhand chiquita to their feet", t: "Flat, soft, short block", a: "Low over the net, dipping at the feet of the cross-court net player", c: [160, 70, 30, 14], y: "Both opponents hold the net and the ball is below your waist, so you cannot hit down. A soft flat ball at their feet makes them volley up. Do not slice it: a sliced low ball floats.", l: ["padel-chiquita", "the chiquita"] };
+        return { n: "Backhand lob", t: "Slightly open face, slow swing", a: "High and deep, landing past the service line, cross-court", c: [160, 190, 34, 16], y: "Both opponents are at the net and you have no easy ball to attack. A deep lob pushes them back so you and your partner can take the net. Aim deep: a short lob gets smashed.", l: ["padel-lob", "how to hit a lob"] };
+      }
+      if (o === "back") {
+        if (w === "glass" && h === "chest") return { n: "Sliced backhand off the glass", t: "Slice, firm wrist", a: "Deep cross-court, staying low after the bounce", c: [160, 182, 34, 18], y: "The ball has come off the glass and is still above your waist. Slice keeps it low so it does not sit up off their glass. Wait for it to drop if you have time.", l: ["padel-back-glass", "playing off the back glass"] };
+        if (w === "glass") return { n: "Flat backhand off the glass", t: "Flat, short swing", a: "Deep cross-court, well over the net", c: [160, 182, 34, 18], y: "Let the ball drop beside your front hip, then push it flat and deep. The glass ball is about getting back into the rally, not winning it.", l: ["padel-back-glass", "playing off the back glass"] };
+        if (h === "chest") return { n: "Sliced backhand", t: "Slice, slightly open face", a: "Deep cross-court, or into space towards their back glass", c: [160, 182, 34, 18], y: "Above the waist, slice gives control and keeps the ball low. With both opponents back, a deep slice lets you move up to the net.", l: ["positioning", "where to stand at the net"] };
+        return { n: "Flat backhand, lifted deep", t: "Flat, elbow slightly bent", a: "Deep cross-court, 1 m or more over the net", c: [160, 182, 34, 18], y: "Below the waist you have to hit up, so play it flat with safe height and depth, then follow your ball to the net with your partner.", l: ["positioning", "where to stand at the net"] };
+      }
+      if (h === "chest" || w === "glass") return { n: "Backhand lob over the net player", t: "Slightly open face, slow swing", a: "Deep, over the net player, landing past the service line", c: [160, 190, 34, 16], y: "One opponent is at the net and you are under some pressure. A deep lob over the net player is the safer choice and keeps the ball away from their volley.", l: ["padel-lob", "how to hit a lob"] };
+      return { n: "Low flat backhand at the net player's feet", t: "Flat, short block", a: "Low, at the feet of the net player", c: [160, 70, 30, 14], y: "The net player has the least time to react. Keep it low so they have to volley up; avoid feeding the player at the back an easy ball.", l: ["padel-tactics", "padel tactics"] };
+    };
+    var bhrender = function () {
+      var r = bhcalc();
+      $("#bhp-h").textContent = r.n;
+      $("#bhp-spec").innerHTML = "<dt>Type</dt><dd>" + r.t + "</dd><dt>Aim</dt><dd>" + r.a + "</dd>";
+      $("#bhp-why").textContent = r.y;
+      $("#bhp-link").innerHTML = "More: " + lkb(r.l[0], r.l[1]) + " · problems with it? Try the " + '<a href="#fixer" style="color:#e8f84a">fault fixer</a>';
+      var t = $("#bhp-t"); t.setAttribute("cx", r.c[0]); t.setAttribute("cy", r.c[1]); t.setAttribute("rx", r.c[2]); t.setAttribute("ry", r.c[3]);
+      $("#bhp-opp").innerHTML = OPB[bhv.o].map(function (q) { return '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="8"/>'; }).join("");
+    };
+    $$("[data-bhp]", bhpb).forEach(function (g) { choose(g, function (v) { bhv[g.dataset.bhp] = v; bhrender(); }); });
+    bhrender();
+  }
+
   /* ---------- middle ball decider ---------- */
   var pcb = $("#pcd");
   if (pcb) {
