@@ -6001,6 +6001,34 @@
     $$("[data-wcf]", root).forEach(function (grp) { choose(grp, run); });
   })();
 
+  /* ---------- senior age group finder (#sag) ---------- */
+  (function () {
+    var root = $("#sag"), y = $("#sag-y"), out = $("#sag-out"); if (!root || !y || !out) return;
+    var yr = 2027, FIP = [40, 45, 50, 55, 60], LTA = [40, 50, 60];
+    function upto(list, age) { return list.filter(function (g) { return g <= age; }); }
+    function next(list, age) { for (var i = 0; i < list.length; i++) if (list[i] > age) return list[i]; return null; }
+    function fmt(a) { return a.length ? a.map(function (g) { return g + "+"; }).join(", ") : "none yet"; }
+    function run() {
+      var b = parseInt(y.value, 10);
+      if (!b || b < 1920 || b > yr) { out.innerHTML = "<h2>Your age groups</h2><p>Enter a year of birth between 1920 and " + yr + ".</p>"; return; }
+      var age = yr - b, f = upto(FIP, age), l = upto(LTA, age), nf = next(FIP, age), h = "";
+      h += "<h2>You reach " + age + " in " + yr + "</h2>";
+      if (age < 35) {
+        h += "<p>You are too young for senior groups in " + yr + ". Play open events and social games. Senior events start at 35+ in the UK (the year you turn " + 35 + ": " + (b + 35) + ").</p>";
+      } else {
+        h += "<p style=\"margin:0 0 6px\"><strong>FIP senior groups (as in 2026):</strong> " + fmt(f) + (f.length ? " &middot; your own group: <strong>" + f[f.length - 1] + "+</strong>" : "") + "</p>";
+        h += "<p style=\"margin:0 0 6px\"><strong>LTA Padel senior rankings:</strong> " + fmt(l) + "</p>";
+        h += "<p style=\"margin:0 0 6px\"><strong>LTA age-group events:</strong> run from 35+ up to 80+; you meet the age rule for any group of " + age + " or younger (check each event's groups).</p>";
+        if (nf) h += "<p class=\"muted\" style=\"margin:0\">Next FIP group: " + nf + "+ in " + (b + nf) + ".</p>";
+        else h += "<p class=\"muted\" style=\"margin:0\">You are in the oldest FIP group (60+).</p>";
+      }
+      out.innerHTML = h;
+    }
+    $$("[data-sag]", root).forEach(function (g) { choose(g, function (v) { yr = parseInt(v, 10); run(); }); });
+    y.addEventListener("input", run);
+    run();
+  })();
+
   /* ---------- best players filter ---------- */
   (function () {
     var root = $("#bpl"), t = $("#bpl-t"); if (!root || !t) return;

@@ -893,3 +893,14 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /tie-break or /padel-rankin
 - Sources: FIP Rules of Padel 2026 rule 1 + options (as already cited on /rules and /score); Playtomic help "Invalid Match Results" (tie-break set recorded 7-6, read 12 Dec 2026). Win chances are our own maths (independent-point model), labelled on the page. Bracket notation like 7-6(5) left out: not confirmed by 2 sources.
 - No new page this run (rule: at most one, only with evidence; none needed).
 - IndexNow pending https://padelglassbox.com/tie-break https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/padel-match-tracker https://padelglassbox.com/padel-mental-game https://padelglassbox.com/padel-tournament-bracket
+
+## 13 Dec 2026 (striking distance): /padel-for-seniors second pass
+- Improved https://padelglassbox.com/padel-for-seniors (GSC avg pos ~25.9; targets "padel for seniors", "padel over 50", "senior padel age groups", "what age is senior padel", "fip senior world cup 2026 results", "is padel good for 70 year olds"). Pages 1-3 of the list were improved in the last 5 days or (rankings) held for the post-Finals refresh, so this is the top eligible page.
+- New: senior age group finder (#sag in app.js: year of birth + year to play -> age reached, FIP 2026 senior groups 40+ to 60+, LTA Padel senior ranking groups 40+/50+/60+, next FIP group); age-reached table; "Who won the 2026 FIP Senior World Cup?" H2 + table (men Argentina 3-2 Spain, women Spain 3-0 USA, 3rd France 3-0 Italy / Netherlands 3-1 Belgium, semis, earlier titles); quick answer + meta updated; jump links; 4 new FAQs (15 total).
+- Links in (RELATED): /padel-world-cup, /first-padel-tournament, /padel-benefits, /padel-workout.
+- Sources (read 13 Dec 2026): FIP "Argentina triumph with comeback in Buenos Aires. Spain make it four straight women's titles" (20 Sep 2026); FIP "Day5, Spain reach two finals..." (19 Sep 2026); LTA support centre "What age groups am I able to play in?" (by year of birth, seniors 35+); LTA Padel GB Seniors Major Championship selection policy v1.2 (reach the age on your birthday in the year); LTA Padel rankings page.
+- Left out: men's winners 2018/2022 (not in the sources read), number of countries in 2026 beyond the 32 teams already cited, LTA Padel event age steps (only seen as URL parameters, not stated text), play-down/play-up rules (text not readable).
+- Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no horizontal overflow; finder tested for 1990/1975/1962/1950/invalid.
+- New pages: 0 (no evidenced demand needing one this run).
+- IndexNow pending https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-world-cup https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/padel-benefits https://padelglassbox.com/padel-workout
+Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.

@@ -270,6 +270,11 @@ for _f, _row in [
     ("padel-vs-tennis-vs-pickleball.html", ("padel-for-seniors.html", "Choosing as an older player?", "Padel, tennis and pickleball compared for over 50s: {a}.", "padel for seniors")),
     ("padel-racket-weight.html", ("padel-for-seniors.html", "Racket for an older player", "Light, round and soft is the usual start: {a}.", "padel for seniors guide")),
     ("padel-knee-pain.html", ("padel-for-seniors.html", "Playing in your 50s and beyond", "A first-month plan with rest days and strength work: {a}.", "padel for over 50s")),
+    # 13 Dec 2026 second pass: age group finder + 2026 Senior World Cup results
+    ("padel-world-cup.html", ("padel-for-seniors.html", "The senior world title", "Argentina and Spain won the 2026 FIP Senior World Cup in Buenos Aires: {a}.", "padel for seniors")),
+    ("first-padel-tournament.html", ("padel-for-seniors.html", "Entering a 40+, 50+ or 60+ event?", "Find your senior age group by year of birth: {a}.", "senior padel age groups")),
+    ("padel-benefits.html", ("padel-for-seniors.html", "Starting padel over 50?", "A safe first month, the right racket and senior events: {a}.", "padel for over 50s")),
+    ("padel-workout.html", ("padel-for-seniors.html", "Training in your 50s, 60s or 70s?", "Strength and balance alongside a gentle padel build-up: {a}.", "padel for seniors")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
 # 6 Dec 2026 striking distance: /padel-volley (pos ~55 for "padel volley") links in with query wording
