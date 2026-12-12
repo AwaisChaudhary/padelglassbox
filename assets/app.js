@@ -2148,6 +2148,44 @@
     $("#tbc-a").addEventListener("input", tbcRun); $("#tbc-b").addEventListener("input", tbcRun);
     tbcRun();
   }
+  /* ---------- tie-break: win chance calculator (simple point model) ---------- */
+  var tbw = $("#tbw"), tbwOut = $("#tbw-out");
+  if (tbw && tbwOut) {
+    var tbwT = 7;
+    var tbwP = function (a, b, T, p) {
+      var q = 1 - p, D = p * p / (p * p + q * q), memo = {};
+      var f = function (x, y) {
+        if (x >= T && x - y >= 2) return 1;
+        if (y >= T && y - x >= 2) return 0;
+        if (x >= T - 1 && y >= T - 1) { var d = x - y; return d === 0 ? D : (d > 0 ? p + q * D : p * D); }
+        var k = x + "-" + y;
+        if (!(k in memo)) memo[k] = p * f(x + 1, y) + q * f(x, y + 1);
+        return memo[k];
+      };
+      return f(a, b);
+    };
+    var tbwFmt = function (v) { var r = v * 100; return r > 0 && r < 1 ? "under 1" : r > 99 && r < 100 ? "over 99" : String(Math.round(r)); };
+    var tbwRun = function () {
+      var a = Math.max(0, Math.min(40, Math.floor(+$("#tbw-a").value || 0))), b = Math.max(0, Math.min(40, Math.floor(+$("#tbw-b").value || 0)));
+      var pc = +$("#tbw-p").value || 50, p = pc / 100, hi = Math.max(a, b), lo = Math.min(a, b), h, t;
+      $("#tbw-pv").textContent = pc;
+      $$("#tbw-t button").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.dataset.v === tbwT)); });
+      if (hi > tbwT && hi - lo > 2) { h = "Check the score"; t = "A tie-break to " + tbwT + " ends as soon as one pair has " + tbwT + " or more points and leads by 2, so " + a + "-" + b + " can't happen."; }
+      else if (hi >= tbwT && hi - lo >= 2) { h = a > b ? "You won it" : "They won it"; t = "The tie-break is over at " + a + "-" + b + "."; }
+      else {
+        var w = tbwP(a, b, tbwT, p), even = tbwP(a, b, tbwT, 0.5);
+        h = tbwFmt(w) + "% chance";
+        t = "At " + a + "-" + b + ", winning " + pc + "% of points, you take this " + (tbwT === 7 ? "set" : "match") + " tie-break about " + tbwFmt(w) + "% of the time.";
+        if (pc !== 50) t += " Between even pairs it would be " + tbwFmt(even) + "%.";
+        var need = Math.max(tbwT - a, b + 2 - a, 1);
+        t += " You need at least " + need + " more point" + (need === 1 ? "" : "s") + " to win it.";
+      }
+      tbwOut.innerHTML = "<h2></h2><p></p>"; $("h2", tbwOut).textContent = h; $("p", tbwOut).textContent = t;
+    };
+    $$("#tbw-t button").forEach(function (x) { x.addEventListener("click", function () { tbwT = +x.dataset.v; tbwRun(); }); });
+    ["#tbw-a", "#tbw-b", "#tbw-p"].forEach(function (id) { $(id).addEventListener("input", tbwRun); });
+    tbwRun();
+  }
   /* ---------- score caller (score page, 8 Dec 2026) ---------- */
   var scall = $("#scall"), scOut = $("#scall-out");
   if (scall && scOut) {

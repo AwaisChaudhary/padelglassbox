@@ -459,6 +459,14 @@ for _f, _row in [
     ("padel-defence.html", ("padel-backhand.html", "Defending on the backhand side", "Slice high balls, play low balls flat, lob when they hold the net: {a}.", "padel backhand guide")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 12 Dec 2026 striking distance: /tie-break 2nd pass ("padel tie break rules" pos ~31) links in with query wording
+for _f, _row in [
+    ("premier-padel-finals.html", ("tie-break.html", "How tie-breaks work at the Finals", "Every Premier Padel set is settled by a tie-break at 6-6. Who serves each point: {a}.", "padel tie break rules")),
+    ("padel-match-tracker.html", ("tie-break.html", "Lost a close tie-break?", "Who serves each point, and your win chance from any tie-break score: {a}.", "padel tie break rules and calculator")),
+    ("padel-mental-game.html", ("tie-break.html", "Down 3-5 in a tie-break?", "See your real chance of a comeback from any score: {a}.", "padel tie break win chance")),
+    ("padel-tournament-bracket.html", ("tie-break.html", "Deciding matches with a tie-break?", "Set tie-break, super tie-break or 4-4 in a short set: {a}.", "padel tie break rules")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
@@ -3069,6 +3077,20 @@ page("king-of-the-court.html", "King of the Court Padel Generator: Rounds, Court
 # 5 Dec 2026 striking-distance refresh: Premier Padel Rulebook 2026/2 s.11.9(A) (best of three, all sets decided by a tie-break, Star Point),
 # USPA Rules and Regulations (1 Jun 2026) 3.6.1-3.6.3 (Star Point; Div 1 main draws tie-break every set; others two sets + 10-point super tie-break, win by 2),
 # FFT formats A-F via Padel Magazine (15 Aug 2025).
+def _tb_win(a, b, T, p):
+    """Chance to win a tie-break from a-b, first to T with 2 clear, if you win each point with chance p (simple model)."""
+    q = 1 - p; D = p * p / (p * p + q * q); memo = {}
+    def f(x, y):
+        if x >= T and x - y >= 2: return 1.0
+        if y >= T and y - x >= 2: return 0.0
+        if x >= T - 1 and y >= T - 1:
+            d = x - y
+            return D if d == 0 else (p + q * D if d == 1 else p * D)
+        if (x, y) not in memo: memo[(x, y)] = p * f(x + 1, y) + q * f(x, y + 1)
+        return memo[(x, y)]
+    return f(a, b)
+def _tbw_row(a, b):
+    return "<tr><td>" + f"{a}-{b}" + "</td>" + "".join(f"<td>{round(100 * _tb_win(a, b, 7, p))}%</td>" for p in (0.45, 0.5, 0.55, 0.6)) + "</tr>"
 def _tb_row(n):
     srv = 0 if n == 0 else ((n + 1) // 2) % 4
     lab = ["Player 1 (team A)", "Player 2 (team B)", "Player 3 (team A)", "Player 4 (team B)"][srv]
@@ -3087,9 +3109,9 @@ TB_COURT = '''<svg viewBox="0 0 440 240" id="tb-court" role="img" aria-label="To
 <path id="tb-arrow" d="M60 170 L290 70" fill="none" stroke="#e8f84a" stroke-width="2.5" stroke-dasharray="6 6"/>
 <circle id="tb-srv" cx="60" cy="170" r="10" fill="#e8f84a" stroke="#0b1530" stroke-width="2"/>
 </svg>'''
-tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules, point by point.</h1>
+tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules: how a tie-break works, point by point.</h1>
 <p class="lead">Not sure who serves next in a tie-break, or when to change ends? Enter the four players, tap who wins each point, and the tracker shows the next server, the side to serve from and when to swap ends.</p>
-{quick("At 6-6 padel plays a tie-break: first to 7 points with a 2-point lead wins, and the set ends 7-6. The next server in the set's order serves point 1 from the right. After that each player serves two points in turn (first from the left, then the right), keeping the same order. Change ends after every 6 points. A match tie-break (super tie-break) at one set all is the same, but first to 10.", "5 December 2026")}</div></header>
+{quick("At 6-6 padel plays a tie-break: first to 7 points with a 2-point lead wins, and the set ends 7-6. The next server in the set's order serves point 1 from the right. After that each player serves two points in turn (first from the left, then the right), keeping the same order. Change ends after every 6 points. A match tie-break (super tie-break) at one set all is the same, but first to 10.", "12 December 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="score" id="tb">
 <div class="score-top"><div class="seg" id="tb-type" role="group" aria-label="Tie-break type"><button type="button" data-v="7" aria-pressed="true">Set tie-break (to 7)</button><button type="button" data-v="10" aria-pressed="false">Match tie-break (to 10)</button></div>
 <div class="btns" style="margin:0"><button class="btn sm" type="button" id="tb-undo">Undo</button><button class="btn sm" type="button" id="tb-reset">Start again</button></div></div>
@@ -3134,6 +3156,34 @@ tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules, point
 {"".join(_tb_row(n) for n in range(12))}
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">The pattern carries on the same way after point 12. "Right" and "left" are from the server's point of view, looking at the net. Player 1 is whoever is next to serve in the set; players 1 and 3 are partners.</p></div></section>
+<section style="padding-top:0" id="win-chance"><div class="wrap"><div class="sh"><h2>Tie-break win chance calculator</h2><p>How safe is a 5-3 lead? How likely is a comeback from 2-5? Enter the score and how often you win points against this pair. The calculator works out your chance of taking the tie-break.</p></div>
+<div class="gen">
+<div class="gen-main"><div class="card" id="tbw">
+<div class="q"><h3>Type of tie-break</h3><div class="opts" id="tbw-t" role="group" aria-label="Type of tie-break"><button class="opt" type="button" data-v="7" aria-pressed="true">Set tie-break (to 7)</button><button class="opt" type="button" data-v="10" aria-pressed="false">Match tie-break (to 10)</button></div></div>
+<div class="gen-nums"><div class="q"><h3><label for="tbw-a">Your points</label></h3><input class="search" id="tbw-a" type="number" min="0" max="40" value="0" inputmode="numeric"></div>
+<div class="q"><h3><label for="tbw-b">Their points</label></h3><input class="search" id="tbw-b" type="number" min="0" max="40" value="0" inputmode="numeric"></div></div>
+<div class="q"><h3><label for="tbw-p">You win <span id="tbw-pv">50</span>% of points</label></h3><input id="tbw-p" type="range" min="30" max="70" step="1" value="50" style="width:100%;accent-color:#1d55e6"></div>
+<p class="muted" style="margin:6px 0 0">Not sure of your %? Even pairs win about 50% of points. As a rough guide, a pair that usually beats you 6-3 or 6-4 wins around 55%, and one that beats you 6-1 wins 60% or more.</p>
+</div></div>
+<div class="gen-side"><div class="result" id="tbw-out" aria-live="polite"><h2>50% chance</h2><p>Level at 0-0 with even pairs: a coin flip.</p></div></div>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption style="text-align:left;padding:10px 0;font-weight:700">Chance of winning a 7-point tie-break, by the share of points you win</caption><thead><tr><th scope="col">Score</th><th scope="col">45%</th><th scope="col">50%</th><th scope="col">55%</th><th scope="col">60%</th></tr></thead><tbody>
+{"".join(_tbw_row(a, b) for a, b in [(0, 0), (2, 0), (3, 1), (4, 2), (5, 3), (6, 4), (6, 6), (3, 5), (1, 4), (1, 6)])}
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>A 2-point lead is big</h3><p>Between even pairs, 2-0 up already means about a 73% chance. One mini-break early matters, so start the tie-break focused.</p></div>
+<div class="card"><h3>Comebacks still happen</h3><p>From 3-5 down, even pairs still win about 1 time in 5. From 1-6 down it is about 2%, but not zero: play one point at a time.</p></div>
+<div class="card"><h3>Longer helps the better pair</h3><p>If you win 55% of points, you take a 7-point tie-break about 65% of the time and a 10-point super tie-break about 68% of the time. More points means less luck.</p></div>
+</div>
+<p class="muted" style="margin-top:12px">Our own maths, not an official statistic. It treats every point the same, so it ignores who is serving, nerves and tiredness. Use it as a guide, not a prediction.</p></div></section>
+<section style="padding-top:0" id="where-tie-breaks"><div class="wrap"><div class="sh"><h2>Where can a tie-break happen in padel?</h2><p>The rules for serving and changing ends stay the same. Only the moment it starts and the points needed change.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Format</th><th scope="col">Tie-break starts</th><th scope="col">Points to win</th><th scope="col">Result written as</th></tr></thead><tbody>
+<tr><td>Normal set</td><td>6-6 in games</td><td>7, 2 clear</td><td>7-6 to the winners</td></tr>
+<tr><td>Mini set (short set to 4 games)</td><td>4-4 in games</td><td>A tie-break, 2 clear (check the event rules)</td><td>5-4 to the winners</td></tr>
+<tr><td>Match tie-break instead of a third set</td><td>One set all</td><td>7 or 10, 2 clear, as the organiser chooses</td><td>Often listed as the third set, for example 10-8</td></tr>
+<tr><td>Final set with no tie-break</td><td>Never: play on until one pair leads by 2 games</td><td>-</td><td>For example 8-6</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Based on the FIP Rules of Padel (2026), rule 1 and its listed options (mini set, match tie-break, third set without a tie-break). Booking apps such as Playtomic record a set won on a tie-break as 7-6.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Tie-break or super tie-break: what is the difference?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col"></th><th scope="col">Set tie-break</th><th scope="col">Match tie-break (super tie-break)</th></tr></thead><tbody>
 <tr><td>When</td><td>A set reaches 6-6</td><td>At one set all, instead of a third set</td></tr>
@@ -3193,10 +3243,14 @@ tb_faq = [
     ("What is the score of a set won on a tie-break?", "7-6. The tie-break counts as the deciding game of the set."),
     ("Is there a tie-break in the third set in padel?", "In most official events, yes. Premier Padel plays best of three and decides every set, including the third, with a tie-break at 6-6. Many club, league and lower-level events replace the third set with a 10-point super tie-break instead."),
     ("Does Premier Padel use a super tie-break?", "Not in normal matches. The Premier Padel rulebook says matches are best of three sets and all sets are decided by a tie-break, with Star Point at 40-40."),
+    ("What are the chances of winning a tie-break from 3-5 down?", "Between two even pairs, about 19%, so roughly 1 time in 5. If you win 55% of points it rises to about 27%. Our win chance calculator on this page works it out for any score."),
+    ("Is a 2-0 lead in a padel tie-break good?", "Yes. Between even pairs, 2-0 up gives about a 73% chance of winning the tie-break, because the other pair now needs to win more points than you from here."),
+    ("Is there a tie-break at 4-4 in padel?", "Only in short sets. The FIP rules allow a mini set to 4 games, and that set is decided by a tie-break at 4-4. In a normal set the tie-break is at 6-6."),
+    ("How is a tie-break set written in the result?", "The set is written 7-6 to the pair that won the tie-break. Booking apps such as Playtomic record it as 7-6."),
     ("How do I know who serves at 4-3 in a tie-break?", "Count the points played (4 + 3 = 7), so the next point is point 8. Point 1 is player 1, points 2-3 player 2, 4-5 player 3, 6-7 player 4, so point 8 goes back to player 1, from the left. Or enter the score in the checker on this page."),
 ]
-page("tie-break.html", "Padel Tie Break Rules: Serving Order and Super Tie-Break",
-     "Padel tie break rules in plain English: first to 7, 2 clear, who serves each point, changing ends every 6 points, super tie-break to 10 and a free tracker.", tb, tb_faq, "Tie-break rules")
+page("tie-break.html", "Padel Tie Break Rules: How It Works, Who Serves + Tracker",
+     "Padel tie break rules in plain English: first to 7, 2 clear, who serves each point, changing ends every 6 points, the super tie-break and a win chance calculator.", tb, tb_faq, "Tie-break rules")
 
 # ---------------- OUT-OF-COURT PLAY ----------------
 # Calls follow the FIP Rules of Padel PDF (in force 01.01.2026): rule 16, 12.3, 13.1(b)(d)(e)(g)(p), 14.1(a)(j), 7.1(f), 10.1, 11, plus the Court section
