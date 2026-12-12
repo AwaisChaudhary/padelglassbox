@@ -904,3 +904,10 @@ Next: refresh list from GSC Monday 14 Dec; otherwise /tie-break or /padel-rankin
 - New pages: 0 (no evidenced demand needing one this run).
 - IndexNow pending https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-world-cup https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/padel-benefits https://padelglassbox.com/padel-workout
 Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
+
+## 2026-12-13 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 135 files / 132 indexable, sitemap 132 URLs): 1 issue. /tie-break meta description 162 chars (from last night's 2nd pass). Otherwise: No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links.
+- Fixed (build.py page() call): /tie-break description -> 160 chars ("ends change every 6 points"). Rebuilt; re-audit 0 issues.
+- Remaining / acceptable: none.
+- Checks: Playwright 390px /tie-break and /: no page errors, no horizontal overflow.
+- IndexNow pending https://padelglassbox.com/tie-break

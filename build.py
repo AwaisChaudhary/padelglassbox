@@ -3255,7 +3255,7 @@ tb_faq = [
     ("How do I know who serves at 4-3 in a tie-break?", "Count the points played (4 + 3 = 7), so the next point is point 8. Point 1 is player 1, points 2-3 player 2, 4-5 player 3, 6-7 player 4, so point 8 goes back to player 1, from the left. Or enter the score in the checker on this page."),
 ]
 page("tie-break.html", "Padel Tie Break Rules: How It Works, Who Serves + Tracker",
-     "Padel tie break rules in plain English: first to 7, 2 clear, who serves each point, changing ends every 6 points, the super tie-break and a win chance calculator.", tb, tb_faq, "Tie-break rules")
+     "Padel tie break rules in plain English: first to 7, 2 clear, who serves each point, ends change every 6 points, the super tie-break and a win chance calculator.", tb, tb_faq, "Tie-break rules")
 
 # ---------------- OUT-OF-COURT PLAY ----------------
 # Calls follow the FIP Rules of Padel PDF (in force 01.01.2026): rule 16, 12.3, 13.1(b)(d)(e)(g)(p), 14.1(a)(j), 7.1(f), 10.1, 11, plus the Court section
