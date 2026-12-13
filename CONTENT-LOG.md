@@ -911,3 +911,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Remaining / acceptable: none.
 - Checks: Playwright 390px /tie-break and /: no page errors, no horizontal overflow.
 - IndexNow pending https://padelglassbox.com/tie-break
+
+## 13 Dec 2026 (striking distance, 2nd run): /padel-volley second pass
+- Improved https://padelglassbox.com/padel-volley ("padel volley" GSC pos ~55; also "how to volley in padel", "drop volley padel", "half volley padel", "can you hit down on a low volley"). List items 1-4 were improved in the last 5 days and /padel-rankings is held for the post-Finals refresh, so item 5 (volley, last improved 6 Dec) was the top eligible page.
+- New: volley height checker (#vhd in app.js: contact height, distance from net, middle 88 cm / side 92 cm -> steepest angle down that clears the net + half a ball, where a hard flat ball on that line lands vs service line 6.95 m and back glass 10 m, side-view SVG, angle from one metre closer); table of contact heights 0.8-1.8 m x 1.5/2.5/4 m; 3 insight cards; "Drop volley and half volley in padel" H2 + comparison table; volley picker slow/back tip now names the drop volley; title/meta/H1/quick answer; jump links; 4 new FAQs (15 total).
+- Links in (RELATED): /padel-smash, /padel-lob, /padel-return-of-serve, /padel-solo-practice.
+- Sources (read 13 Dec 2026): HEAD "Beginner's guide to padel shots" (drop shot); Padel Lesson (sites.google.com/view/padellesson/english: drop shot only from the net, both opponents far back, backspin, knee-chest contact); Padel.fyi "Half volley"; The Padel School "Backhand half-volley"; Padel Browser "How to hit a volley in padel". Net heights from FIP Rules 2026 as on /net-rules. Height checker is our own straight-line geometry, labelled on the page as a guide (slower balls drop shorter).
+- Left out: any claim that a drop volley must bounce twice before the glass (not stated by 2 sources).
+- Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no horizontal overflow; checker tested at 0.8/1.2/1.8 m and 1.5/2.5/6 m.
+- New pages: 0 (no evidenced demand needing one this run).
+- IndexNow pending https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/padel-solo-practice

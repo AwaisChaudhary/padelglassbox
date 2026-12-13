@@ -3951,7 +3951,7 @@
       } else if (vv.spd === "slow") {
         h = vv.opp === "back" ? "Slice volley into the corner" : "Attacking volley at the feet";
         p = vv.opp === "back" ? "A slow ball at chest height can hurt them. Cut under it for backspin and send it deep into the corner, so it stays low after the back glass." : "Step in and play it firmly down at the feet of the player " + (vv.opp === "mid" ? "coming in." : "nearest you, or through the middle between them.");
-        t = "If it is not clearly easy, play a deep push instead.";
+        t = vv.opp === "back" ? "Close to the net with both of them on their glass? A drop volley (dejada) just over the net is the other choice. Not clearly easy? Play a deep push." : "If it is not clearly easy, play a deep push instead.";
       } else {
         h = vv.opp === "mid" ? "Volley at the feet of the player coming in" : vv.opp === "net" ? "Low, soft volley down the middle" : "Deep push volley";
         p = vv.opp === "mid" ? "One opponent is moving forward. A low volley at their feet makes them hit up to you." : vv.opp === "net" ? "All four at the net: keep it low so they must hit up. Down the middle makes them think about who takes it." : "Push it deep, past the service line and through the middle. Keep them back and wait for an easier ball. Or play a setup volley into the corner.";
@@ -6677,6 +6677,52 @@
   })();
 
 })();
+
+  /* ---------- volley height checker (padel-volley) ---------- */
+  (function () {
+    var box = document.getElementById("vhd"), out = document.getElementById("vhd-out");
+    if (!box || !out) return;
+    var hI = document.getElementById("vhd-h"), dI = document.getElementById("vhd-d"), svg = document.getElementById("vhd-svg"), net = 0.88;
+    function f(n, k) { return (+n).toFixed(k); }
+    function run() {
+      var h = +hI.value || 1.2, d = +dI.value || 2.5, n = net + 0.033, r, p, x = "", ang = 0, land = null;
+      document.getElementById("vhd-hv").textContent = f(h, 2) + " m";
+      document.getElementById("vhd-dv").textContent = f(d, 1) + " m";
+      if (h <= n) {
+        r = "You cannot hit down";
+        p = "At " + f(h, 2) + " m you meet the ball below the top of the net (" + Math.round(net * 100) + " cm). It has to go up first. Play a slow, deep volley with a little slice and wait for a higher ball.";
+        x = "To attack, take the ball higher: move in earlier, or let a dropping ball come off the glass.";
+      } else {
+        ang = Math.atan((h - n) / d) * 180 / Math.PI; land = n * d / (h - n);
+        if (land > 10) { r = "Only a flat line: control it"; p = "The steepest line is " + f(ang, 1) + "° down. A hard, flat ball on it would land about " + f(land, 1) + " m past the net, beyond the back glass (10 m). Use a controlled push deep, not a hit."; }
+        else if (land >= 6.95) { r = "You can hit down, deep"; p = "The steepest line is " + f(ang, 1) + "° down. A hard, flat ball lands about " + f(land, 1) + " m past the net, past the service line (6.95 m). A firm deep volley is on."; }
+        else { r = "Attack: you can put it away"; p = "The steepest line is " + f(ang, 1) + "° down. A hard, flat ball lands about " + f(land, 1) + " m past the net, short of the service line. Aim at the feet or an open space."; }
+        if (d > 1) { var a2 = Math.atan((h - n) / (d - 1)) * 180 / Math.PI; x = "One metre closer, the same ball allows " + f(a2, 1) + "° down."; }
+        else x = "You are very close: watch out for the lob over your head.";
+      }
+      document.getElementById("vhd-r").textContent = r; document.getElementById("vhd-p").textContent = p; document.getElementById("vhd-x").textContent = x;
+      // drawing: x from -7 to 11 m -> 10..370 px; y 0..2.4 m -> 135..15 px
+      var X = function (m) { return 10 + (m + 7) * 20; }, Y = function (m) { return 135 - m * 50; };
+      var g = '<line x1="' + X(-7) + '" y1="' + Y(0) + '" x2="' + X(10) + '" y2="' + Y(0) + '" stroke="#fff" stroke-width="2"/>' +
+        '<line x1="' + X(10) + '" y1="' + Y(0) + '" x2="' + X(10) + '" y2="' + Y(2.4) + '" stroke="#9fb4e8" stroke-width="3"/>' +
+        '<line x1="' + X(6.95) + '" y1="' + Y(0) + '" x2="' + X(6.95) + '" y2="' + (Y(0) + 6) + '" stroke="#d4f53c" stroke-width="2"/>' +
+        '<line x1="' + X(0) + '" y1="' + Y(0) + '" x2="' + X(0) + '" y2="' + Y(net) + '" stroke="#d4f53c" stroke-width="3"/>' +
+        '<g font-family="Onest, sans-serif" font-size="10" fill="#fff" text-anchor="middle"><text x="' + X(0) + '" y="' + (Y(net) - 6) + '">Net</text><text x="' + X(6.95) + '" y="148">Service line</text><text x="' + (X(10) - 14) + '" y="' + (Y(2.4) + 10) + '">Glass</text></g>';
+      if (land !== null) {
+        var ex = Math.min(land, 10), ey = land > 10 ? h - (h - n) * (10 + d) / d : 0;
+        g += '<line x1="' + X(-d) + '" y1="' + Y(h) + '" x2="' + X(ex) + '" y2="' + Y(Math.max(ey, 0)) + '" stroke="#d4f53c" stroke-width="2" stroke-dasharray="5 3"/>';
+      } else {
+        g += '<path d="M' + X(-d) + ' ' + Y(h) + ' Q ' + X(0) + ' ' + Y(net + 0.9) + ' ' + X(7.5) + ' ' + Y(0) + '" fill="none" stroke="#d4f53c" stroke-width="2" stroke-dasharray="5 3"/>';
+      }
+      g += '<circle cx="' + X(-d) + '" cy="' + Y(h) + '" r="6" fill="#d4f53c" stroke="#0b1530" stroke-width="2"/>';
+      svg.innerHTML = g;
+    }
+    [hI, dI].forEach(function (i) { i.addEventListener("input", run); });
+    Array.prototype.slice.call(document.querySelectorAll("#vhd-n button")).forEach(function (b, k, all) {
+      b.addEventListener("click", function () { all.forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); net = +b.dataset.v; run(); });
+    });
+    run();
+  })();
 
 /* ---------- rules page: rule finder (8 Dec 2026) ---------- */
 (function () {

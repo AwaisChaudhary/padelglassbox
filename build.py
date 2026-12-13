@@ -277,6 +277,14 @@ for _f, _row in [
     ("padel-workout.html", ("padel-for-seniors.html", "Training in your 50s, 60s or 70s?", "Strength and balance alongside a gentle padel build-up: {a}.", "padel for seniors")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 13 Dec 2026 striking distance 2nd pass: /padel-volley more links in
+for _f, _row in [
+    ("padel-smash.html", ("padel-volley.html", "Ball not high enough to smash?", "Can you still hit down? Check it with the volley height checker: {a}.", "padel volley")),
+    ("padel-lob.html", ("padel-volley.html", "After the lob, take the net", "How to volley in padel, plus the drop volley and half volley: {a}.", "how to volley in padel")),
+    ("padel-return-of-serve.html", ("padel-volley.html", "Serve and volley coming?", "The first volley, the half volley and where to aim: {a}.", "padel volley guide")),
+    ("padel-solo-practice.html", ("padel-volley.html", "Wall volleys alone", "Technique and a volley practice counter: {a}.", "padel volley drills")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 6 Dec 2026 striking distance: /padel-volley (pos ~55 for "padel volley") links in with query wording
 for _f, _row in [
     ("padel-forehand.html", ("padel-volley.html", "Forehand at the net?", "Grip, step and the short punch, plus a practice counter: {a}.", "padel volley technique")),
