@@ -6716,6 +6716,66 @@
     run();
   })();
 
+  // 13 Dec 2026: name-the-shot quiz on /shots
+  var snq = $("#snq");
+  if (snq) (function () {
+    function lk(slug) { return location.protocol === "file:" ? slug + ".html" : "/" + slug; }
+    // [situation, answer, why, guide slug]
+    var POOL = [
+      ["You are at the net. A lob comes over at a comfortable height but you can't kill it. You hit a sliced overhead deep so your team stays at the net.", "Bandeja", "A controlled overhead with slice whose job is to keep the net, not to win at once.", "bandeja-vs-vibora"],
+      ["You hit a fast overhead with sidespin that skids low off the side glass.", "Víbora", "The víbora is the attacking overhead with sidespin and slice.", "bandeja-vs-vibora"],
+      ["From the back, you play a soft, low ball that dips at the feet of the two net players.", "Chiquita", "The chiquita makes the net players volley up so your team can move forward.", "padel-chiquita"],
+      ["Both opponents are at the net. You send the ball high and deep over their heads.", "Lob", "The lob (globo) pushes them back so you can take the net.", "padel-lob"],
+      ["The ball has got past you, so you hit it up into your own back glass and it goes over the net.", "Contrapared", "Hitting into your own glass is legal (FIP 14.1b) and is an escape shot.", "padel-back-glass"],
+      ["A high ball bounces off your back glass. You meet it as it comes down and drive it low and deep.", "Bajada", "The bajada turns a ball off the back glass into an attack.", "padel-back-glass"],
+      ["A short lob arrives and you smash it so hard it bounces out over the side fence.", "x3 smash", "Por tres: the ball leaves the court over the side fence.", "padel-smash"],
+      ["Your smash bounces and flies back out over the opponents' back wall.", "x4 smash", "Por cuatro: the ball leaves the court over the back wall.", "padel-smash"],
+      ["At the net, you hit the ball before it bounces with a short punch and no big swing.", "Volley", "A volley is hit before the bounce; keep it short and compact.", "padel-volley"],
+      ["Both opponents are far back. At the net you play a soft backspin ball that dies just over the net.", "Drop shot (dejada)", "The dejada works best when both opponents are deep.", "padel-volley"],
+      ["You smash with topspin across the court at the side fence, so the bounce is awkward.", "Rulo", "The rulo uses topspin and the side fence for a tricky bounce.", "padel-smash"],
+      ["You bounce the ball behind the service line and hit it underhand into the diagonal box.", "Serve", "The padel serve is underhand, after a bounce, at or below the waist (FIP 6.2, 6.4).", "how-to-serve-padel"],
+      ["The serve bounces in your box and you play the first shot of the rally, low to the server's feet.", "Return of serve", "You must let the serve bounce first (FIP 8.1).", "padel-return-of-serve"],
+      ["The ball bounces, comes off the back glass on your forehand side and you play a steady ball deep after it.", "Forehand", "A ground shot after the bounce, often after the glass. Placement beats power.", "padel-forehand"]
+    ];
+    var NAMES = POOL.map(function (r) { return r[1]; });
+    var qs, i, score, missed, best = store.get("pgb-snq-best", 0);
+    var P = $("#snq-p"), Q = $("#snq-q"), O = $("#snq-o"), F = $("#snq-f"), N = $("#snq-n");
+    function shuffle(a) { a = a.slice(); for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)), t = a[k]; a[k] = a[j]; a[j] = t; } return a; }
+    function start() { qs = shuffle(POOL).slice(0, 10); i = 0; score = 0; missed = []; show(); }
+    function show() {
+      var r = qs[i];
+      P.textContent = "Question " + (i + 1) + " of 10 · Score " + score;
+      Q.textContent = r[0];
+      var opts = shuffle([r[1]].concat(shuffle(NAMES.filter(function (n) { return n !== r[1]; })).slice(0, 3)));
+      O.innerHTML = opts.map(function (n) { return '<button type="button" class="opt" aria-pressed="false">' + n + '</button>'; }).join("");
+      F.innerHTML = ""; N.hidden = true;
+      $$("button", O).forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (!N.hidden) return;
+          var ok = b.textContent === r[1];
+          if (ok) score++; else missed.push(r);
+          $$("button", O).forEach(function (x) { x.disabled = true; if (x.textContent === r[1]) x.setAttribute("aria-pressed", "true"); });
+          F.innerHTML = '<p class="et-fb ' + (ok ? "ok" : "no") + '"><strong>' + (ok ? "Right: " : "Not quite. It's the " + r[1] + ". ") + '</strong>' + r[2] + ' <a href="' + lk(r[3]) + '">Guide</a></p>';
+          N.textContent = i === 9 ? "See my score" : "Next question";
+          N.hidden = false; N.focus();
+        });
+      });
+    }
+    function end() {
+      if (score > best) { best = score; store.set("pgb-snq-best", best); }
+      P.textContent = "Quiz done";
+      Q.textContent = "You named " + score + " of 10 shots" + (score >= 9 ? ". You know your padel shots." : score >= 6 ? ". Good: a few names to brush up." : ". Worth another go after reading the table above.");
+      O.innerHTML = "";
+      F.innerHTML = '<p class="muted">Best score on this device: ' + best + ' of 10.</p>' + (missed.length ? '<p><strong>Read up on:</strong> ' + missed.map(function (r) { return '<a href="' + lk(r[3]) + '">' + r[1] + '</a>'; }).join(", ") + '</p>' : "");
+      N.textContent = "Play again"; N.hidden = false;
+    }
+    N.addEventListener("click", function () {
+      if (P.textContent === "Quiz done") return start();
+      i++; if (i >= 10) end(); else show();
+    });
+    start();
+  })();
+
 })();
 
   /* ---------- volley height checker (padel-volley) ---------- */

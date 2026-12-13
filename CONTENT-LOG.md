@@ -930,3 +930,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in (related cards): /score, /tie-break, /golden-point-star-point, /padel-etiquette.
 - Sources: FIP "Rules of Padel" PDF in force from 1 Jan 2026 (padelfip.com, rules 2.5, 5.1-5.3, 6.5, 6.7-6.9, 8.2-8.4, rule 1 options 2-3), read 13 Dec 2026. Bounce "Padel serve rules" checked; its claim that partners alternate who serves each service game conflicts with FIP 6.8 and was not used.
 - IndexNow pending https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/score https://padelglassbox.com/tie-break https://padelglassbox.com/golden-point-star-point https://padelglassbox.com/padel-etiquette
+
+## 2026-12-13 (evening run) Striking distance: /shots 2nd pass
+- Improved https://padelglassbox.com/shots for "padel shots", "types of padel shots", "padel shot names", "padel shots explained" (GSC pos ~36-56).
+- New: title/meta "Padel Shots: All Types and Names Explained (Picker + Quiz)"; jump links; "Padel shots by spin, timing and job" table (11 shots); "Padel shot rules: what is allowed?" table with FIP 2026 rule numbers (6.2, 6.4, 8.1, 8.5, 12.3, 13.1a/d/e/f/g/i/l/q, 14.1a/b/h, 16); name-the-shot quiz (#snq in app.js, 14 situations, 10 per round, best score in localStorage); 4 new FAQs (own wall, double hit, spin, globo).
+- Links in (RELATED): /padel-footwork, /padel-defence, /padel-forehand, /drills.
+- Sources (read 13 Dec 2026): HEAD "Beginner's guide to padel shots"; bet365 News "Different types of shots in padel" (Apr 2026); Babolat "Padel shots". Spin listed only where stated (bandeja backspin: bet365 + Babolat; víbora sidespin: all three; chiquita slice: bet365 + Babolat; drop shot backspin: HEAD + earlier /padel-volley sources; rulo topspin as on the page since 7 Dec). Lob, contrapared, bajada spin marked "Varies". FIP Rules of Padel 2026 numbers as already used on /rules.
+- IndexNow pending https://padelglassbox.com/shots https://padelglassbox.com/padel-footwork https://padelglassbox.com/padel-defence https://padelglassbox.com/padel-forehand https://padelglassbox.com/drills

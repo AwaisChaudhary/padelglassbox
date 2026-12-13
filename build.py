@@ -392,6 +392,14 @@ for _f, _row in [
     ("padel-back-glass.html", ("shots.html", "Shots off the glass and beyond", "Contrapared, bajada and every other padel shot: {a}.", "padel shots")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 13 Dec 2026 striking distance 2nd pass: more links in to /shots with query wording
+for _f, _row in [
+    ("padel-footwork.html", ("shots.html", "Footwork first, then the shot", "All padel shot types and names, with a picker: {a}.", "types of padel shots")),
+    ("padel-defence.html", ("shots.html", "From defence to attack", "Lob, chiquita, bajada and every other padel shot: {a}.", "padel shots explained")),
+    ("padel-forehand.html", ("shots.html", "Beyond the forehand", "Every padel shot name, its spin and the shot rules: {a}.", "padel shot names")),
+    ("drills.html", ("shots.html", "Know what you are drilling", "All padel shots explained, plus a name-the-shot quiz: {a}.", "padel shots")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 7 Dec 2026 striking distance: /how-to-serve-padel (pos ~56 for "padel serve") links in with query wording
 for _f, _row in [
     ("serve-rules.html", ("how-to-serve-padel.html", "Legal, now make it good", "Technique, where to aim and a serve picker: {a}.", "padel serve guide")),
@@ -978,8 +986,9 @@ _SPK_ROWS = [
 _spk_tbl = "".join(f'<tr><th scope="row"><a href="{href(f)}">{e(n)}</a></th><td>{e(sp)}</td><td>{e(w)}</td><td>{wh}</td><td>{lv}</td></tr>' for n, sp, w, wh, lv, f in _SPK_ROWS)
 shots = f'''<header class="hero"><div class="wrap"><h1>Padel shots: every type and name, explained.</h1>
 <p class="lead">What each padel shot is for, when to play it, and one tip to get it right. Each card shows the ball's path, with the net in the middle and the glass at the ends. Not sure which shot to hit? Use the shot picker below.</p>
-{quick("Padel has about 15 shot types. The basics are the serve, return, forehand, backhand, volley and lob (globo); the overheads are the bandeja, víbora, smash (remate, x3, x4) and rulo; the touch and wall shots are the chiquita, drop shot (dejada), contrapared and bajada. Learn the volley and lob first: most points are won with safe volleys, lobs and bandejas, not big smashes.", "2026-12-07")}
-<div class="btns"><a class="btn lime" href="#shot-picker">Which shot should I play?</a><a class="btn ghost" href="#shot-names">All padel shot names</a></div></div></header>
+{quick("Padel has about 15 shot types. The basics are the serve, return, forehand, backhand, volley and lob (globo); the overheads are the bandeja, víbora, smash (remate, x3, x4) and rulo; the touch and wall shots are the chiquita, drop shot (dejada), contrapared and bajada. Learn the volley and lob first: most points are won with safe volleys, lobs and bandejas, not big smashes.", "2026-12-13")}
+<div class="btns"><a class="btn lime" href="#shot-picker">Which shot should I play?</a><a class="btn ghost" href="#shot-names">All padel shot names</a><a class="btn ghost" href="#shot-quiz">Name-the-shot quiz</a></div>
+<p class="muted" style="margin-top:10px;color:#c9d6f5">Jump to: <a href="#shot-picker">shot picker</a> · <a href="#shot-names">shot names</a> · <a href="#shot-spin">spin and timing</a> · <a href="#shot-rules">shot rules</a> · <a href="#shot-quiz">quiz</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap">
 <div class="filters seg" id="shot-filter" role="group" aria-label="Filter shots by level" style="background:#fff;border:1px solid var(--line)"><button type="button" data-v="all" aria-pressed="true" style="color:var(--ink)">All</button><button type="button" data-v="Beginner" aria-pressed="false" style="color:var(--ink)">Beginner</button><button type="button" data-v="Intermediate" aria-pressed="false" style="color:var(--ink)">Intermediate</button><button type="button" data-v="Advanced" aria-pressed="false" style="color:var(--ink)">Advanced</button></div>
 <div class="grid">{shot_cards}</div></div></section>
@@ -997,6 +1006,38 @@ shots = f'''<header class="hero"><div class="wrap"><h1>Padel shots: every type a
 <section id="shot-names" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Padel shot names: the full list</h2><p class="muted">Padel comes from Spanish-speaking countries, so many shots keep their Spanish names. Tap a name for the step-by-step guide.</p></div>
 <div class="tbl"><table><thead><tr><th scope="col">Shot</th><th scope="col">Spanish name (meaning)</th><th scope="col">What it is</th><th scope="col">Where</th><th scope="col">Level</th></tr></thead><tbody>{_spk_tbl}</tbody></table></div>
 <p class="muted" style="margin-top:12px">x3 and x4 winners depend on the court: they need room around the court, and the ball may be chased outside only where the rules and the court allow it (see <a href="{href("out-of-court-play.html")}">out-of-court play</a>). Coaches don't all use the same names: some call any ball played after the back glass a bajada, and gancho is not used everywhere. Meanings of more words: <a href="{href("glossary.html")}">padel glossary</a>.</p></div></section>
+<section id="shot-spin" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Padel shots by spin, timing and job</h2><p class="muted">Two questions decide most padel shots: do you hit the ball before or after it bounces, and do you want to attack, keep the net or defend? Spin is listed only where coaching guides agree.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Shot</th><th scope="col">When you hit it</th><th scope="col">Usual spin</th><th scope="col">Main job</th></tr></thead><tbody>
+<tr><th scope="row">Volley</th><td>Before the bounce, near the net</td><td>Little or none: a short block</td><td>Keep the net, finish easy balls</td></tr>
+<tr><th scope="row">Bandeja</th><td>Before the bounce, overhead, against a lob</td><td>Slice (backspin)</td><td>Keep the net; ball stays low off their back glass</td></tr>
+<tr><th scope="row">Víbora</th><td>Before the bounce, overhead</td><td>Sidespin and slice</td><td>Attack: ball skids low off the side glass</td></tr>
+<tr><th scope="row">Smash</th><td>Before the bounce, overhead, on a short lob</td><td>Flat for power, or spin for a tricky rebound</td><td>Finish the point (x3, x4)</td></tr>
+<tr><th scope="row">Rulo</th><td>Before the bounce, overhead</td><td>Topspin</td><td>Attack: awkward bounce off the side fence</td></tr>
+<tr><th scope="row">Lob (globo)</th><td>After the bounce, often after your glass</td><td>Varies</td><td>Defend, or win back the net</td></tr>
+<tr><th scope="row">Chiquita</th><td>After the bounce, from the back</td><td>A soft push with a little slice</td><td>Make the net players volley up, then move in</td></tr>
+<tr><th scope="row">Drop shot (dejada)</th><td>Usually before the bounce, at the net</td><td>Slice (backspin)</td><td>Attack when both opponents are far back</td></tr>
+<tr><th scope="row">Forehand and backhand</th><td>After the bounce, often after the glass</td><td>Flat on low balls, light topspin on higher ones, slice to keep it low</td><td>Steady, well-placed ball</td></tr>
+<tr><th scope="row">Contrapared</th><td>After the ball has got past you</td><td>Varies</td><td>Escape: you hit into your own glass</td></tr>
+<tr><th scope="row">Bajada</th><td>After a high ball comes off your back glass</td><td>Varies</td><td>Turn defence into attack</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Our summary of the HEAD, Babolat and bet365 News padel shot guides (read 13 Dec 2026) and the guides on this site. "Varies" means coaches use more than one spin for it.</p></div></section>
+<section id="shot-rules" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Padel shot rules: what is allowed?</h2><p class="muted">The rules that matter most when you choose a shot, with the official FIP rule numbers (Rules of Padel 2026).</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Shot or situation</th><th scope="col">The rule</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Serve</td><td>Bounce the ball behind the service line, then hit it at or below the waist, into the diagonal box. Two tries.</td><td style="white-space:nowrap">6.2, 6.4, 13.1q</td></tr>
+<tr><td>Return of serve</td><td>The receiver must let the serve bounce. No volleying the serve.</td><td style="white-space:nowrap">8.1, 8.5</td></tr>
+<tr><td>Volley or smash over the net</td><td>Wait until the ball has crossed to your side. Don't touch the net, even on the follow-through.</td><td style="white-space:nowrap">13.1f, 13.1a</td></tr>
+<tr><td>Any shot after the bounce</td><td>The ball may bounce once on your side and come off your glass. Play it before the second bounce.</td><td style="white-space:nowrap">12.3</td></tr>
+<tr><td>Contrapared</td><td>Allowed: you may hit into your own glass if the ball then goes over the net and bounces on their side.</td><td style="white-space:nowrap">14.1b</td></tr>
+<tr><td>Hitting your own metal fence</td><td>Not allowed: your shot touching the fence on your own side loses the point.</td><td style="white-space:nowrap">13.1l</td></tr>
+<tr><td>Shot that hits their glass first</td><td>Out: your shot must bounce on their ground before it touches their walls.</td><td style="white-space:nowrap">13.1g</td></tr>
+<tr><td>x3 and x4 smashes</td><td>An x4 that bounces out over the back wall wins the point. An x3 out over the side fence wins too, unless out-of-court play is allowed and the opponents run out and play it back.</td><td style="white-space:nowrap">13.1d, 13.1e, 16</td></tr>
+<tr><td>Double hit</td><td>Loses the point, unless it was one single swing with no real change in the ball's path.</td><td style="white-space:nowrap">13.1i, 14.1h</td></tr>
+<tr><td>Hitting an opponent</td><td>If your shot hits an opponent before it bounces, you win the point.</td><td style="white-space:nowrap">14.1a</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">More rule calls in the <a href="{href("rules.html")}">padel rule finder</a> and the <a href="{href("wall-rules.html")}">wall rules checker</a>.</p></div></section>
+<section id="shot-quiz" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Name the padel shot: quick quiz</h2><p class="muted">Ten short situations. Pick the shot's name, see why, and tap through to the guide for any you miss.</p></div>
+<div class="card" id="snq" style="max-width:760px"><p class="muted" id="snq-p">Question 1 of 10</p><h3 id="snq-q" style="margin:6px 0 12px">Loading the quiz...</h3><div class="opts fx-opts" id="snq-o" role="group" aria-label="Pick the shot"></div><div id="snq-f" aria-live="polite"></div><div class="btns" style="margin-top:12px"><button type="button" class="btn lime" id="snq-n" hidden>Next question</button></div></div>
+<p class="muted" style="margin-top:12px">Your best score stays on this device.</p></div></section>
 <section><div class="wrap"><div class="sh"><h2>Which padel shots should I learn first?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Stage</th><th scope="col">Shots</th><th scope="col">Why</th></tr></thead><tbody>
 <tr><td>1. First weeks</td><td><a href="{href("padel-volley.html")}">Volley</a>, <a href="{href("padel-lob.html")}">lob (globo)</a>, <a href="{href("padel-return-of-serve.html")}">return of serve</a></td><td>The lob gets you to the net; the volley keeps you there.</td></tr>
@@ -1028,9 +1069,13 @@ shots_faq = [
     ("What is a gancho in padel?", "A name some coaches use for the overhead you hit when a lob has gone slightly behind you: you reach back and hook across the ball to send it deep and stay near the net. It sits between a bandeja and a víbora."),
     ("What do x3 and x4 mean in padel?", "They are smashes that leave the court. An x3 (por tres) bounces and goes out over the side fence; an x4 (por cuatro) usually means it bounces out over the back wall. An x3 can be chased outside where out-of-court play is allowed; an x4 over the back wall wins the point on every court (FIP rule 13.1(e))."),
     ("What is a bajada in padel?", "An attacking overhead you hit after a high ball has come off your back glass. Instead of just lobbing back, you meet the ball as it comes down and drive it low and deep."),
+    ("Can you hit the ball into your own wall in padel?", "Yes, into your own glass. A contrapared is legal if the ball then goes over the net and bounces on the other side (FIP rule 14.1b). Hitting your own metal fence is not: you lose the point (13.1l)."),
+    ("Is a double hit allowed in padel?", "No. Touching the ball twice loses the point, unless it happened in one single swing and the ball's path did not really change (FIP rules 13.1i and 14.1h)."),
+    ("What spin is used for padel shots?", "The bandeja uses slice (backspin) so the ball stays low off the back glass; the víbora adds sidespin; the rulo uses topspin; the chiquita and drop shot use a little slice. Volleys are mostly short blocks with little spin."),
+    ("What is a globo in padel?", "Globo is the Spanish word for the lob: a high, deep ball over the net players. It is the main way to push the other pair back and take the net yourself."),
 ]
-page("shots.html", "Padel Shots: Every Type and Name Explained + Shot Picker",
-     "All padel shots and their names in plain English: volley, lob, bandeja, víbora, chiquita, bajada, x3/x4 smash and more, plus a picker for which shot to play.", shots, shots_faq, "Shots")
+page("shots.html", "Padel Shots: All Types and Names Explained (Picker + Quiz)",
+     "Every padel shot type and name in plain English: volley, lob, bandeja, víbora, chiquita, bajada, x3/x4 smash, plus spin, shot rules, a picker and a quiz.", shots, shots_faq, "Shots")
 
 # ---------------- BEGINNERS ----------------
 kit = ["A padel racket (a round one is easiest to start with)", "Padel balls, not tennis balls (they have less pressure)", "Court shoes with good grip for artificial grass", "A wrist strap on your racket, and wear it", "Comfortable sports clothes and water", "A booked court and three other players"]
