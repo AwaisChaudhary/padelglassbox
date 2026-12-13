@@ -277,6 +277,14 @@ for _f, _row in [
     ("padel-workout.html", ("padel-for-seniors.html", "Training in your 50s, 60s or 70s?", "Strength and balance alongside a gentle padel build-up: {a}.", "padel for seniors")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 13 Dec 2026 striking distance 2nd pass: /how-to-serve-padel ("padel serve" pos ~56) more links in
+for _f, _row in [
+    ("score.html", ("how-to-serve-padel.html", "Whose serve is it?", "Who serves this game, from which side and who receives: {a}.", "padel serve: who serves now")),
+    ("tie-break.html", ("how-to-serve-padel.html", "Serve order in the rest of the set", "Who serves each game, and what to do if someone serves out of turn: {a}.", "padel serve order")),
+    ("golden-point-star-point.html", ("how-to-serve-padel.html", "Serving the deciding point", "Where to aim on a big point, and who serves next: {a}.", "padel serve guide")),
+    ("padel-etiquette.html", ("how-to-serve-padel.html", "Wrong server? Wrong side?", "What the rules say when it happens in a friendly: {a}.", "padel serve rules and order")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 13 Dec 2026 striking distance 2nd pass: /padel-volley more links in
 for _f, _row in [
     ("padel-smash.html", ("padel-volley.html", "Ball not high enough to smash?", "Can you still hit down? Check it with the volley height checker: {a}.", "padel volley")),

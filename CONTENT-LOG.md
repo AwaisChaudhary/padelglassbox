@@ -921,3 +921,12 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no horizontal overflow; checker tested at 0.8/1.2/1.8 m and 1.5/2.5/6 m.
 - New pages: 0 (no evidenced demand needing one this run).
 - IndexNow pending https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/padel-solo-practice
+
+## 13 Dec 2026 (afternoon run) - striking distance: /how-to-serve-padel (2nd pass)
+- IMPROVED https://padelglassbox.com/how-to-serve-padel - targets "padel serve" (GSC pos ~56), "how to serve in padel", "who serves in padel", "padel serve order", "do you serve from the right or left in padel", "what happens if the wrong player serves".
+- Title/meta now "Padel Serve: How to Serve in Padel, Rules and Who Serves"; H1, lead and quick answer mention the serve order; jump links.
+- New tool: "who serves now?" finder (#sso) - serve order names, first-serving pair, games, point score, deuce format -> who serves, from which side, who receives, golden point / Star Point receiver choice, change of ends after the game, next server; handles set over and 6-6.
+- New serve order table, 3 rule cards, "What if someone serves out of turn or from the wrong side?" table (FIP 6.7, 6.9, 8.4, 5.3), 3 new rows in the serve rules table (6.8, 8.2-8.3, 6.7/6.9), 4 new FAQs (16 total).
+- Links in (related cards): /score, /tie-break, /golden-point-star-point, /padel-etiquette.
+- Sources: FIP "Rules of Padel" PDF in force from 1 Jan 2026 (padelfip.com, rules 2.5, 5.1-5.3, 6.5, 6.7-6.9, 8.2-8.4, rule 1 options 2-3), read 13 Dec 2026. Bounce "Padel serve rules" checked; its claim that partners alternate who serves each service game conflicts with FIP 6.8 and was not used.
+- IndexNow pending https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/score https://padelglassbox.com/tie-break https://padelglassbox.com/golden-point-star-point https://padelglassbox.com/padel-etiquette

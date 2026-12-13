@@ -58,10 +58,11 @@ def _svq(name, title, opts, on):
     b = "".join(f'<button type="button" class="opt" data-v="{val}" aria-pressed="{"true" if val == on else "false"}">{e(lab)}</button>' for val, lab in opts)
     return f'<div class="q"><h3>{e(title)}</h3><div class="opts" data-svp="{name}" role="group" aria-label="{e(title)}">{b}</div></div>'
 
-sv = f'''<header class="hero"><div class="wrap"><h1>Padel serve: how to serve, where to aim and the rules.</h1>
-<p class="lead">Everything about the padel serve in one place: a 6-step technique, a serve picker that tells you where to aim, the FIP rules for 2026 in plain English, and a tracker to measure your serve percentage.</p>
-{quick("The padel serve is an underarm shot: you bounce the ball behind the service line and hit it at or below waist height, diagonally into the opponent's service box. You get two attempts, and placement matters more than power. To serve well, stand sideways with a continental grip, drop the ball just in front of your front foot, swing short and low to high, aim deep (wide into the side glass, at the body or down the T), then move up to the net.", "2026-12-07")}
-<p class="muted" style="margin-top:8px;font-size:.9rem">Last updated 7 Dec 2026. Rules checked against the FIP Rules of Padel in force from 1 Jan 2026. Technique is general coaching advice in our own words.</p>
+sv = f'''<header class="hero"><div class="wrap"><h1>Padel serve: how to serve in padel, where to aim, who serves and the rules.</h1>
+<p class="lead">Everything about the padel serve in one place: a 6-step technique, a serve picker that tells you where to aim, a "who serves now?" finder, the FIP rules for 2026 in plain English, and a tracker to measure your serve percentage.</p>
+<p class="muted" style="margin:10px 0 0"><a href="#sv">Serve tracker</a> · <a href="#svp">Serve picker</a> · <a href="#sso">Who serves now?</a> · <a href="#sv-wrong">Served out of turn?</a> · <a href="#sv-rules">Serve rules</a> · <a href="#sv-tennis">Padel vs tennis serve</a></p>
+{quick("The padel serve is an underarm shot: you bounce the ball behind the service line and hit it at or below waist height, diagonally into the opponent's service box. You get two attempts, and placement matters more than power. To serve well, stand sideways with a continental grip, drop the ball just in front of your front foot, swing short and low to high, aim deep (wide into the side glass, at the body or down the T), then move up to the net. One player serves the whole game, starting from the right and switching sides every point, and the four players take turns game by game in an order fixed for the set.", "2026-12-13")}
+<p class="muted" style="margin-top:8px;font-size:.9rem">Last updated 13 Dec 2026. Rules checked against the FIP Rules of Padel in force from 1 Jan 2026. Technique is general coaching advice in our own words.</p>
 </div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="sv">
 <div class="card">
@@ -106,6 +107,49 @@ sv = f'''<header class="hero"><div class="wrap"><h1>Padel serve: how to serve, w
 </div>
 <aside class="result" id="svp-out" aria-live="polite"><h2 id="svp-h">Your serve</h2><p id="svp-t"></p><p id="svp-k"></p><p id="svp-p"></p><p id="svp-f" class="wr-src"></p></aside>
 </div></section>
+<section style="padding-top:0" id="sso-s"><div class="wrap"><div class="sh"><h2>Who serves in padel? Who serves now finder</h2><p class="muted">Lost track of whose serve it is? Enter the serve order and the score. It shows who serves, from which side, who receives and whether you change ends after this game (FIP rules 5.1, 6.5, 6.8, 8.2).</p></div>
+<div class="gen" id="sso">
+<div class="gen-main"><div class="card">
+<div class="q"><h3>Serve order this set</h3><div class="gen-nums">
+<label class="muted" style="font-size:.9rem">Our pair, serves first<input class="search" id="sso-a1" value="You" maxlength="20"></label>
+<label class="muted" style="font-size:.9rem">Our pair, serves second<input class="search" id="sso-a2" value="Partner" maxlength="20"></label>
+<label class="muted" style="font-size:.9rem">Their pair, serves first<input class="search" id="sso-b1" value="Opponent 1" maxlength="20"></label>
+<label class="muted" style="font-size:.9rem">Their pair, serves second<input class="search" id="sso-b2" value="Opponent 2" maxlength="20"></label>
+</div></div>
+<div class="q"><h3>Who served the first game of this set?</h3><div class="opts" id="sso-f" role="group" aria-label="Who served the first game of the set"><button class="opt" type="button" data-v="a" aria-pressed="true">Our pair</button><button class="opt" type="button" data-v="b" aria-pressed="false">Their pair</button></div></div>
+<div class="q"><h3>Games in this set</h3><div class="gen-nums">
+<label class="muted" style="font-size:.9rem">Our pair<select class="search" id="sso-ga">{"".join(f'<option value="{i}">{i}</option>' for i in range(8))}</select></label>
+<label class="muted" style="font-size:.9rem">Their pair<select class="search" id="sso-gb">{"".join(f'<option value="{i}">{i}</option>' for i in range(8))}</select></label>
+</div></div>
+<div class="q"><h3><label for="sso-p">Score in this game</label></h3><select class="search" id="sso-p">
+<option value="0">0-0 (first point)</option><option value="1">15-0 or 0-15</option><option value="2">15-15, 30-0 or 0-30</option><option value="3">30-15, 15-30, 40-0 or 0-40</option><option value="4">30-30, 40-15 or 15-40</option><option value="5">40-30 or 30-40</option><option value="6">40-40 (deuce)</option><option value="7">Advantage</option></select></div>
+<div class="q"><h3>At 40-40 you play</h3><div class="opts" id="sso-d" role="group" aria-label="Deuce format"><button class="opt" type="button" data-v="adv" aria-pressed="true">Advantage</button><button class="opt" type="button" data-v="gold" aria-pressed="false">Golden point</button><button class="opt" type="button" data-v="star" aria-pressed="false">Star Point</button></div></div>
+</div></div>
+<aside class="gen-side"><div class="result" id="sso-out" aria-live="polite"><h2 id="sso-r"></h2><p id="sso-w"></p><p id="sso-x"></p><p id="sso-e"></p><p class="wr-src" id="sso-n"></p></div></aside>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption style="text-align:left;padding:10px 0;font-weight:700">The serve order in a padel set (the pair that serves first is pair A)</caption><thead><tr><th scope="col">Game</th><th scope="col">Who serves</th><th scope="col">Change ends after it?</th></tr></thead><tbody>
+<tr><td>1</td><td>Pair A, first server</td><td>Yes (no rest)</td></tr>
+<tr><td>2</td><td>Pair B, first server</td><td>No</td></tr>
+<tr><td>3</td><td>Pair A, second server</td><td>Yes (up to 90 s)</td></tr>
+<tr><td>4</td><td>Pair B, second server</td><td>No</td></tr>
+<tr><td>5</td><td>Pair A, first server again</td><td>Yes</td></tr>
+<tr><td>6, 7, 8 ...</td><td>Same order of four, round and round</td><td>After every odd game</td></tr>
+<tr><td>6-6</td><td>Tie-break: next player in the order serves 1 point, then 2 each</td><td>Every 6 points</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>One server per game</h3><p>The same player serves every point of a game. The first point is served from the right half, then the server switches sides after every point (rule 6.5).</p></div>
+<div class="card"><h3>The order is fixed for the set</h3><p>Before each set, each pair may choose which partner serves first. Once the order starts, it cannot change until the next set (rule 6.8).</p></div>
+<div class="card"><h3>Receivers keep their sides too</h3><p>In the first game of each set the receiving pair decides who receives first. That player receives the first serve of every game for the rest of the set (rules 8.2, 8.3).</p></div>
+</div>
+<p class="muted" style="margin-top:14px">The tie-break has its own order: see <a href="{href("tie-break.html")}">who serves in a padel tie-break</a>. Keeping score as you go: the <a href="{href("score.html")}">padel score keeper</a>.</p></div></section>
+<section style="padding-top:0" id="sv-wrong"><div class="wrap"><div class="sh"><h2>What if someone serves out of turn or from the wrong side?</h2><p class="muted">It happens in club games all the time. Here is what the FIP rules say. Points already played stay as they are.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Mistake</th><th scope="col">What you do</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>The wrong player serves, found during the game</td><td>The right server takes over as soon as you notice. Points already won count. A single first-serve fault by the wrong server is not counted.</td><td>6.9</td></tr>
+<tr><td>The wrong player serves, found after the game ended</td><td>Leave it. Keep the new order until the end of the set.</td><td>6.9</td></tr>
+<tr><td>Serving from the wrong side</td><td>Correct it as soon as you notice. All points count, and a fault on the first serve still counts.</td><td>6.7</td></tr>
+<tr><td>The wrong partner receives</td><td>Keep the changed order until the end of that game (or tie-break), then go back to the order you chose at the start of the set.</td><td>8.4</td></tr>
+<tr><td>Forgot to change ends</td><td>Change as soon as you notice. Points already won count. If a first serve was already a fault, the server has one serve left.</td><td>5.3</td></tr>
+</tbody></table></div></div></section>
 <section style="padding-top:0" id="sv-rules"><div class="wrap"><div class="sh"><h2>Padel serve rules (FIP 2026)</h2><p class="muted">The official rules in plain English. Want a ruling on one serve? Use the <a href="{href("serve-rules.html")}">serve rules checker</a>.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Rule</th><th scope="col">What it means</th><th scope="col">FIP rule</th></tr></thead><tbody>
 <tr><td>Where to stand</td><td>Behind the service line, between the centre line and the side wall. Your feet must not touch the service line or the centre line.</td><td>6.1, 6.3</td></tr>
@@ -118,6 +162,9 @@ sv = f'''<header class="hero"><div class="wrap"><h1>Padel serve: how to serve, w
 <tr><td>Receiver not ready</td><td>Wait until the receiver is ready. A serve to a receiver who was not ready is replayed, but a receiver who tries to return cannot claim this.</td><td>6.10, 6.11</td></tr>
 <tr><td>Serve hits the receiver</td><td>If the serve hits the receiver (or their racket) before it bounces, the server wins the point.</td><td>8.5</td></tr>
 <tr><td>Who serves first</td><td>A coin toss decides who serves first. At the start of each set, a pair chooses which partner serves first, and that order stays for the set.</td><td>4.1, 6.8</td></tr>
+<tr><td>Serve order</td><td>One player serves the whole game. Pairs take turns game by game, in an order of four players that stays fixed for the set. You may change it only at the start of a new set.</td><td>6.8</td></tr>
+<tr><td>Who receives</td><td>The receiving pair decides who receives first in the first game of the set. That player receives the first point of every game until the set ends.</td><td>8.2, 8.3</td></tr>
+<tr><td>Wrong server or wrong side</td><td>Fix it as soon as you notice. Points already played count. See the table above for the details.</td><td>6.7, 6.9</td></tr>
 <tr><td>Time</td><td>No more than 20 seconds between points.</td><td>2.4</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px;font-size:.92rem">Golden point and Star Point change who receives at 40-40, not how you serve: see <a href="{href("golden-point-star-point.html")}">golden point vs Star Point</a>. Local leagues and social games may play simpler rules.</p></div></section>
@@ -159,7 +206,7 @@ sv = f'''<header class="hero"><div class="wrap"><h1>Padel serve: how to serve, w
 <div class="card"><h3>Count your faults in matches</h3><p>Log serve errors with the rest of your game in the <a href="{href("padel-match-tracker.html")}">match tracker</a>.</p></div>
 </div></div></section>
 <section><div class="wrap"><div class="aff-box"><h3>Serve practice gear</h3><p>A basket of fresh balls makes serve practice quicker, and a control racket helps you place the ball.</p><ul class="aff-links"><li><a href="{go("padel-balls")}" {AFF_ATTR}>Padel balls</a></li><li><a href="{go("padel-round-rackets")}" {AFF_ATTR}>Round (control) rackets</a></li><li><a href="{go("padel-overgrips")}" {AFF_ATTR}>Overgrips</a></li></ul>{AFF_NOTE}</div>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Rules checked 7 Dec 2026 against the FIP "Rules of Padel" (padelfip.com, in force from 1 Jan 2026: rules 2.4, 4.1, 6.1 to 6.11, 7.1, 8.5, 9.1, 9.2, 13.1); 2026 changes as reported by Padel Magazine ("FIP 2026 regulations: the main changes") and Bounce ("Padel serve rules explained"). Sources, checked 26 Nov 2026: LTA Padel "How to serve in padel: expert tips" (underarm, diagonal, bounce first; placement over power; serve deep; side glass works at all levels; serve-and-net-marker drill); Padel Browser "How to serve in padel" (continental grip, sideways stance, drop in front of the front foot, weight transfer, flat/slice/side-spin/body serves, T/wide/body targets, about two-thirds pace, 80% first-serve goal). Rule points match our <a href="{href("serve-rules.html")}">serve rules page</a> (FIP rules). The tracker, tips and wording are our own.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Rules checked 7 Dec 2026 against the FIP "Rules of Padel" (padelfip.com, in force from 1 Jan 2026: rules 2.4, 4.1, 6.1 to 6.11, 7.1, 8.5, 9.1, 9.2, 13.1); serve order, receiving order, wrong server, wrong side and change of ends re-checked 13 Dec 2026 against the same FIP PDF (rules 2.5, 5.1 to 5.3, 6.5, 6.7 to 6.9, 8.2 to 8.4, rule 1 options 2 and 3); 2026 changes as reported by Padel Magazine ("FIP 2026 regulations: the main changes") and Bounce ("Padel serve rules explained"). Sources, checked 26 Nov 2026: LTA Padel "How to serve in padel: expert tips" (underarm, diagonal, bounce first; placement over power; serve deep; side glass works at all levels; serve-and-net-marker drill); Padel Browser "How to serve in padel" (continental grip, sideways stance, drop in front of the front foot, weight transfer, flat/slice/side-spin/body serves, T/wide/body targets, about two-thirds pace, 80% first-serve goal). Rule points match our <a href="{href("serve-rules.html")}">serve rules page</a> (FIP rules). The tracker, tips and wording are our own.</p></div></section>'''
 sv_faq = [
     ("How do you serve in padel?", "Stand behind the service line, drop the ball and let it bounce once, then hit it at or below waist height into the service box diagonally opposite. Use a short, low-to-high swing and move to the net after the serve."),
     ("Is the padel serve underarm?", "Yes. You must hit the ball at or below waist height, so the serve is underarm or side-arm. Overhead and jump serves are not allowed."),
@@ -172,10 +219,14 @@ sv_faq = [
     ("What is the difference between a padel serve and a tennis serve?", "The padel serve is underarm: you bounce the ball and hit it at or below the waist. The tennis serve is overhead from a toss. Both give you two attempts, but in padel the serve can come off the glass, so aces are rare and the serve is mainly a way to take the net."),
     ("How long do you have to serve in padel?", "Under FIP rules there are at most 20 seconds between points, so the serve must be hit within that time. You must also wait until the receiver is ready."),
     ("Should I serve hard in padel?", "Usually not. Very few padel serves are unreturnable, so placement and getting to the net matter more than speed. Many players serve at about two thirds pace with slice."),
+    ("Do you serve from the right or the left in padel?", "From the right first. Every game starts with a serve from the right half of the court, then the server switches sides after every point: right, left, right, left. So at 15-0 or 0-15 you serve from the left, and at 15-15 from the right again."),
+    ("Does the same player serve the whole game in padel?", "Yes. One player serves every point of a game. The next game is served by a player from the other pair, and the four players take turns in an order that stays the same for the whole set."),
+    ("Can you change who serves first between sets in padel?", "Yes. Before each new set, each pair may choose which partner serves first. Once the set starts, the order is fixed until the next set (FIP rule 6.8). The receiving pair can also change who receives on which side at the start of a new set."),
+    ("What happens if the wrong player serves in padel?", "As soon as you notice, the player who should be serving takes over. Points already played count. If you only notice after the game has finished, keep the new order until the end of the set (FIP rule 6.9)."),
     ("What is a good first-serve percentage in padel?", "Aim to get at least 8 in 10 first serves in. Missing first serves gives away free pressure on your second serve."),
 ]
-page("how-to-serve-padel.html", "Padel Serve: How to Serve, Rules (2026) + Serve Picker",
-     "Padel serve guide: how to serve in 6 steps, where to aim, the FIP 2026 serve rules (height, net, glass, fence) and a free serve picker and tracker.",
+page("how-to-serve-padel.html", "Padel Serve: How to Serve in Padel, Rules and Who Serves",
+     "Padel serve: how to serve in padel in 6 steps, where to aim, who serves and from which side, the FIP 2026 serve rules, and a free serve picker and tracker.",
      sv, sv_faq, "Padel serve")
 
 # ---------- 2. PADEL TACTICS TRAINER ----------

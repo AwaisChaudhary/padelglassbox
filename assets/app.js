@@ -4055,6 +4055,46 @@
     sprender();
   }
 
+  /* ---------- who serves now finder (13 Dec 2026; FIP 5.1, 6.5, 6.8, 8.2, rule 1 options 2-3) ---------- */
+  var ssb = $("#sso");
+  if (ssb) {
+    var ssv = { f: "a", d: "adv" };
+    var ssname = function (id, def) { var v = ($(id).value || "").trim(); return v || def; };
+    var ssrender = function () {
+      var a1 = ssname("#sso-a1", "Our first server"), a2 = ssname("#sso-a2", "Our second server");
+      var b1 = ssname("#sso-b1", "Their first server"), b2 = ssname("#sso-b2", "Their second server");
+      var ga = +$("#sso-ga").value, gb = +$("#sso-gb").value, pts = +$("#sso-p").value;
+      var r = $("#sso-r"), w = $("#sso-w"), x = $("#sso-x"), en = $("#sso-e"), nt = $("#sso-n"), out = $("#sso-out");
+      var hi = Math.max(ga, gb), lo = Math.min(ga, gb);
+      var over = (hi === 6 && lo <= 4) || (hi === 7 && (lo === 5 || lo === 6));
+      var bad = hi === 7 && lo < 5;
+      x.textContent = ""; en.textContent = ""; nt.textContent = "";
+      if (bad) { out.className = "result fault"; r.textContent = "Check the score"; w.textContent = "A set ends at 6 games with a 2-game lead, or 7-5, or 7-6 after a tie-break. " + ga + "-" + gb + " is not possible."; return; }
+      if (over) { out.className = "result let"; r.textContent = "The set is over (" + ga + "-" + gb + ")"; w.textContent = "Before the next set, each pair may choose again which partner serves first (rule 6.8), and the receivers may swap sides (rule 8.3)."; nt.textContent = "After a tie-break, the pair that did not serve first in the tie-break starts the next set."; return; }
+      if (ga === 6 && gb === 6) { out.className = "result let"; r.textContent = "6-6: tie-break"; w.textContent = "The next player in your order serves one point from the right, then each player serves two points in turn. Change ends every 6 points."; nt.textContent = "Track it point by point with the tie-break tracker (link below the table)."; return; }
+      var order = ssv.f === "a" ? [[a1, "a"], [b1, "b"], [a2, "a"], [b2, "b"]] : [[b1, "b"], [a1, "a"], [b2, "b"], [a2, "a"]];
+      var g = ga + gb + 1, sv = order[(g - 1) % 4];
+      var deuce = pts === 6, decider = deuce && ssv.d !== "adv";
+      var side = pts % 2 === 0 ? "right" : "left";
+      out.className = "result good";
+      r.textContent = sv[0] + (sv[0] === "You" ? " serve" : " serves") + " game " + g;
+      if (decider) {
+        w.textContent = (ssv.d === "gold" ? "Golden point: " : "Star Point (if this is the deciding 40-40): ") + "the receiving pair chooses whether to receive on the right or the left, and " + sv[0] + " serves to that player. The receivers cannot change positions for this point.";
+      } else {
+        w.textContent = "Serve from the " + side + " half, diagonally into the box opposite. " + (pts === 0 ? "This is the first point of the game." : "Points played so far in this game: " + pts + ".");
+        x.textContent = side === "right" ? "Receiver: the player in " + (sv[1] === "a" ? "their" : "your") + " pair who received the first point of this game (the same player every game this set)." : "Receiver: the partner of the player who took the first point of this game.";
+      }
+      var nxt = order[g % 4][0];
+      en.textContent = (g % 2 === 1 ? "Change ends after this game" + (g === 1 ? " (no rest after game 1)." : " (up to 90 seconds).") : "No change of ends after this game.") + " Next game: " + nxt + (nxt === "You" ? " serve." : " serves.");
+      if (ssv.d === "star" && deuce) nt.textContent = "Star Point: the first two deuces are played with advantage; only the third 40-40 is a deciding point.";
+    };
+    choose($("#sso-f"), function (v) { ssv.f = v; ssrender(); });
+    choose($("#sso-d"), function (v) { ssv.d = v; ssrender(); });
+    ["#sso-a1", "#sso-a2", "#sso-b1", "#sso-b2"].forEach(function (id) { $(id).addEventListener("input", ssrender); });
+    ["#sso-ga", "#sso-gb", "#sso-p"].forEach(function (id) { $(id).addEventListener("change", ssrender); });
+    ssrender();
+  }
+
   /* ---------- return of serve picker ---------- */
   var rpb = $("#rtp");
   if (rpb) {
