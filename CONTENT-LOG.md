@@ -937,3 +937,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in (RELATED): /padel-footwork, /padel-defence, /padel-forehand, /drills.
 - Sources (read 13 Dec 2026): HEAD "Beginner's guide to padel shots"; bet365 News "Different types of shots in padel" (Apr 2026); Babolat "Padel shots". Spin listed only where stated (bandeja backspin: bet365 + Babolat; víbora sidespin: all three; chiquita slice: bet365 + Babolat; drop shot backspin: HEAD + earlier /padel-volley sources; rulo topspin as on the page since 7 Dec). Lob, contrapared, bajada spin marked "Varies". FIP Rules of Padel 2026 numbers as already used on /rules.
 - IndexNow pending https://padelglassbox.com/shots https://padelglassbox.com/padel-footwork https://padelglassbox.com/padel-defence https://padelglassbox.com/padel-forehand https://padelglassbox.com/drills
+
+## 2026-12-14 AUDIT (daily technical SEO pass + Monday weekly CWV, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 135 files / 132 indexable, sitemap 132 URLs): 0 issues. No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders; /go/ affiliate links resolve via _redirects).
+- Fixed: nothing needed.
+- Weekly 10 heaviest HTML incl. inline (KB): /padel-injuries 61, /padel-racket-database 57, /how-to-serve-padel 55, /wall-rules 54, /padel-volley 54, /padel-rankings 53, /fix-my-padel 51, /padel-shoes 51, /bandeja-vs-vibora 51, /shots 51. None over 300 KB: no trim needed.
+- Remaining / acceptable: none.
+- IndexNow pending: none (no page changed).
