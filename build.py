@@ -426,6 +426,13 @@ for _f, _row in [
     ("padel-nutrition.html", ("padel-calories.html", "How much energy will you use?", "Calories per hour for your weight and match: {a}.", "padel calories burned")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 15 Dec 2026 striking distance 2nd pass: /padel-calories links in with query wording
+for _f, _row in [
+    ("padel-match-length.html", ("padel-calories.html", "How many calories does a match burn?", "Total and active calories for your weight and match length: {a}.", "padel calories calculator")),
+    ("padel-for-seniors.html", ("padel-calories.html", "Calories and effort over 50", "Add your age to see how hard a game is for you, plus active vs total calories: {a}.", "padel calories by age")),
+    ("padel-vs-tennis-vs-pickleball.html", ("padel-calories.html", "Which burns more calories?", "Padel vs tennis, squash and badminton per hour by weight: {a}.", "padel vs tennis calories")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 8 Dec 2026 striking distance: /rules ("padel rules", "how to play padel") links in with query wording
 for _f, _row in [
     ("beginners.html", ("rules.html", "The rules in 8 steps", "How to play padel, from the serve to the score: {a}.", "padel rules explained simply")),
@@ -2523,7 +2530,8 @@ def _cal_row(kg):
     return f"<tr><td>{kg} kg ({round(kg * 2.20462)} lb)</td>" + "".join(f"<td>{_kcal(m, kg, 60)}</td>" for _, _, m, _ in CAL_LV) + f"<td>{_kcal(6.8, kg, 90)}</td><td>{_kcal(6.8, kg, 120)}</td></tr>"
 cal = f'''<header class="hero"><div class="wrap"><h1>How many calories does padel burn?</h1>
 <p class="lead">Use the padel calories calculator: enter your weight, how long you play and how hard, and get an estimate per session, per hour and per week, how it compares with tennis, squash and badminton, and how much of the weekly activity target it covers.</p>
-{quick("An hour of padel burns roughly 390 to 630 kcal for a 75 kg (165 lb) adult: about 390 kcal for a relaxed social game, 535 kcal for a normal club match and 630 kcal for a hard, competitive match. Heavier players burn more, lighter players less. These are estimates, not measurements.")}</div></header>
+{quick("An hour of padel burns roughly 390 to 630 kcal for a 75 kg (165 lb) adult: about 390 kcal for a relaxed social game, 535 kcal for a normal club match and 630 kcal for a hard, competitive match. A fitness watch's \"active calories\" leave out what your body burns at rest, so it shows about 75 kcal an hour less at 75 kg. Heavier players burn more, lighter players less. These are estimates, not measurements (checked 15 Dec 2026).")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#cal">calculator</a> · <a href="#cal-goal-tool">time to reach a goal</a> · <a href="#active-total">active vs total calories</a> · <a href="#vs-sports">padel vs tennis and squash</a> · <a href="#heart-rate">heart rate</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="cal">
 <div class="card">
 <h2 style="font-size:1.6rem">Your game</h2>
@@ -2531,9 +2539,20 @@ cal = f'''<header class="hero"><div class="wrap"><h1>How many calories does pade
 <div class="q"><h3><label for="cal-t">How long you play: <b id="cal-tv">90 min</b></label></h3><input id="cal-t" class="cal-range" type="range" min="15" max="180" step="15" value="90"><p class="muted" style="margin:6px 0 0">Count the time you are actually playing or warming up, not the drive to the club.</p></div>
 <div class="q"><h3>How hard do you play?</h3><div class="opts" data-cal="lv" role="group" aria-label="How hard you play">{"".join(f'<button class="opt" type="button" data-v="{k}" aria-pressed="{"true" if k == "club" else "false"}">{t}</button>' for k, t, _, _ in CAL_LV)}</div><p class="muted" id="cal-lv-note" style="margin:10px 0 0"></p></div>
 <div class="q"><h3><label for="cal-s">Sessions a week: <b id="cal-sv">2</b></label></h3><input id="cal-s" class="cal-range" type="range" min="1" max="7" step="1" value="2"></div>
+<details class="q" id="cal-more"><summary><b>Optional: add sex, age and height</b> for your active calories and how hard the game is for you</summary>
+<div class="q" style="margin-top:12px"><h3>Sex (for the resting-rate formula)</h3><div class="opts" data-cal="sex" role="group" aria-label="Sex"><button class="opt" type="button" data-v="" aria-pressed="true">Skip</button><button class="opt" type="button" data-v="m" aria-pressed="false">Male</button><button class="opt" type="button" data-v="f" aria-pressed="false">Female</button></div></div>
+<div class="gen-nums"><div class="q"><h3><label for="cal-age">Age (years)</label></h3><input class="search" id="cal-age" type="number" min="18" max="95" step="1" placeholder="40" inputmode="numeric"></div>
+<div class="q"><h3><label for="cal-h">Height (cm)</label></h3><input class="search" id="cal-h" type="number" min="120" max="220" step="1" placeholder="175" inputmode="numeric"></div></div>
+<p class="muted" style="margin:0">Used only on this device. We estimate your resting rate with the Harris-Benedict equation, the method the Compendium of Physical Activities uses for its "corrected METs".</p></details>
 </div>
 <div class="result" id="cal-out" aria-live="polite"><h2>Your estimate</h2><p>Enter your weight to see your numbers.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="cal-goal-tool"><div class="wrap" style="max-width:860px"><div class="sh"><h2>How long do you need to play padel to burn 300, 500 or 1,000 calories?</h2></div>
+<div class="tool card"><p class="muted" style="margin-top:0">Uses the weight you entered above. Pick a number or type your own.</p>
+<div class="gen-nums"><div class="q"><h3><label for="cal-goal">Calories (kcal)</label></h3><input class="search" id="cal-goal" type="number" min="50" max="3000" step="50" value="500" inputmode="numeric"></div>
+<div class="opts" id="cal-goal-q" role="group" aria-label="Common goals"><button class="opt" type="button" data-v="300">300</button><button class="opt" type="button" data-v="500">500</button><button class="opt" type="button" data-v="1000">1,000</button></div></div>
+<div class="result" id="cal-goal-out" aria-live="polite"></div></div>
+<p class="muted" style="margin-top:12px">Total calories, the same kind as the tables on this page. Your watch's active calories reach the same number later (see below). Long sessions include more rest between games, so add a little time.</p></div></section>
 <script>window.CAL={json.dumps({k: [t, m, s] for k, t, m, s in CAL_LV})};window.CAL_VS=[["Tennis doubles",6.0],["Social badminton",5.5],["Squash",7.3]];</script>
 {AD.format("cal-mid")}
 <section><div class="wrap"><div class="sh"><h2>How many calories does padel burn per hour?</h2></div>
@@ -2546,6 +2565,17 @@ cal = f'''<header class="hero"><div class="wrap"><h1>How many calories does pade
 <div class="card"><h3>METs, in one line</h3><p>A MET compares an activity with sitting still. 1 MET is about 1 kcal per kg of body weight per hour, so a 6 MET activity burns about six times more than resting.</p></div>
 <div class="card"><h3>Padel has no official value yet</h3><p>The 2024 Adult Compendium of Physical Activities, the standard research list of METs, has no padel entry. We use its tennis values as the closest match: doubles for relaxed games, general tennis for club and hard matches.</p></div>
 <div class="card"><h3>Why it is only an estimate</h3><p>Fitness, age, sex, level and how long the rallies last all change the real number. Treat the result as a fair guide, accurate to maybe ± 20 to 30%, not a lab test.</p></div>
+</div></div></section>
+<section style="padding-top:0" id="active-total"><div class="wrap"><div class="sh"><h2>Why does my watch show fewer calories? Active vs total calories</h2><p class="muted">Last checked 15 Dec 2026.</p></div>
+<div class="card"><p style="margin:0"><strong>Short answer:</strong> the numbers on this page are <strong>total</strong> calories: everything your body burns while you play, including what it would burn sitting still. Apple Watch and most fitness apps show <strong>active</strong> calories, which leave out that resting part. Take away about 1 kcal per kg of body weight per hour (about 75 kcal an hour at 75 kg) to compare.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><table class="mt"><thead><tr><th scope="col">60 minutes of padel</th><th scope="col">Total, 60 kg</th><th scope="col">Active, 60 kg</th><th scope="col">Total, 75 kg</th><th scope="col">Active, 75 kg</th><th scope="col">Total, 90 kg</th><th scope="col">Active, 90 kg</th></tr></thead><tbody>
+{"".join(f"<tr><td>{t}</td>" + "".join(f"<td>{_kcal(m, kg, 60)}</td><td>{_kcal(m - 1, kg, 60)}</td>" for kg in (60, 75, 90)) + "</tr>" for _, t, m, _ in CAL_LV)}
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">kcal, rounded. Active = total minus 1 MET (the resting rate the Compendium uses). Add your sex, age and height in the calculator for a personal resting rate instead.</p>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Total calories</h3><p>Active plus resting. This is what the Compendium of Physical Activities formula gives, and what most "calories burned" tables online show.</p></div>
+<div class="card"><h3>Active calories</h3><p>Only the extra energy from moving. On Apple Watch these fill the Move ring. Compare them with the "active" column, not the total.</p></div>
+<div class="card"><h3>Is padel harder for some people?</h3><p>The standard 1 MET assumes everyone rests at the same rate. The Compendium notes this gets intensity wrong more often for women, older, heavier and less fit people. Its "corrected MET" uses your own resting rate. Add your details in the calculator to see yours.</p></div>
 </div></div></section>
 <section style="padding-top:0" id="vs-sports"><div class="wrap"><div class="sh"><h2>Does padel burn more calories than tennis, squash or badminton?</h2><p class="muted">Last checked 8 Dec 2026.</p></div>
 <div class="card"><p style="margin:0"><strong>Short answer:</strong> about the same as tennis doubles for a relaxed game and close to general tennis or competitive badminton for a hard match. Squash burns more per hour, table tennis less. Padel and pickleball have no official calorie value yet, so any exact "padel vs pickleball" number is a guess.</p></div>
@@ -2597,10 +2627,14 @@ cal_faq = [
     ("Does padel burn more calories than squash or badminton?", "Usually less than squash (7.3 METs for general play) and about the same as competitive badminton (7.0 METs) for a normal club match. Social badminton (5.5 METs) is close to a relaxed padel game."),
     ("What is a normal heart rate during padel?", "Studies of padel matches found average heart rates of roughly 125 to 160 bpm, about 70 to 77% of maximum, with short peaks close to maximum. Beginners and relaxed games are usually at the lower end."),
     ("How far do you run in a padel match?", "In a 2025 study, national-level men covered about 1.4 km in a 40-minute padel match (about 35 m a minute), less than the 1.7 km they covered in tennis doubles. A longer club match of 90 minutes would be around 2 to 3 km, but this depends a lot on level."),
+    ("What is the difference between active and total calories in padel?", "Total calories include what your body burns at rest; active calories are only the extra from playing. Apple Watch and most apps show active calories. For a 75 kg player an hour of club padel is about 535 kcal total and about 460 kcal active."),
+    ("How long do you need to play padel to burn 500 calories?", "For a 75 kg (165 lb) player, about 56 minutes of a normal club match, about 48 minutes of a hard match or about 76 minutes of a relaxed game (total calories). Lighter players need longer, heavier players less."),
+    ("Why does my watch say I burned fewer calories playing padel?", "Most watches show active calories, which leave out your resting burn of roughly 1 kcal per kg of body weight per hour. Wrist heart-rate sensors can also miss beats during fast racket swings, so numbers vary."),
+    ("Is padel harder work for older players or women?", "Calories per hour mainly depend on body weight and effort. But the standard MET assumes the same resting rate for everyone, and the Compendium of Physical Activities notes it gets intensity wrong more often for women, older, heavier and less fit people, so the same game can count as harder exercise for them. The calculator shows your corrected MET if you add sex, age and height."),
     ("How accurate is this padel calorie calculator?", "It gives a fair estimate, not a measurement. It uses published METs for tennis because padel has no entry in the Compendium of Physical Activities. Your real number can be 20 to 30% higher or lower."),
 ]
 page("padel-calories.html", "Padel Calories Calculator: How Many Calories Does It Burn?",
-     "How many calories does padel burn? Free calculator by weight, time and effort, kcal per hour chart, padel vs tennis, squash and badminton, and heart-rate data.",
+     "How many calories does padel burn? About 390-630 kcal an hour at 75 kg. Free calculator: active vs total calories, time to burn 500 kcal, padel vs tennis.",
      cal, cal_faq, "Padel calories calculator")
 
 # ---------------- PADEL COURT COST (senior SEO pass 25 Nov 2026; KP: "padel court cost"/"price" 100-1k medium, "padel court" 10k-100k) ----------------

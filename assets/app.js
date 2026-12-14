@@ -1636,11 +1636,17 @@
       var w = +S.w, kg = S.unit === "lb" ? w / 2.20462 : w;
       if (!(kg >= 25 && kg <= 200)) { out.innerHTML = "<h2>Your estimate</h2><p>Enter a body weight between " + (S.unit === "lb" ? "55 and 440 lb" : "25 and 200 kg") + ".</p>"; return; }
       var met = C[S.lv][1], one = kcal(met, kg, S.t), hr = kcal(met, kg, 60), wk = one * S.s;
+      var age = +S.age, ht = +S.h, rmr = 0;
+      if ((S.sex === "m" || S.sex === "f") && age >= 18 && age <= 95 && ht >= 120 && ht <= 220)
+        rmr = S.sex === "m" ? 66.473 + 5.0033 * ht + 13.7516 * kg - 6.755 * age : 655.0955 + 1.8496 * ht + 9.5634 * kg - 4.6756 * age;
+      var rest = rmr ? rmr / 1440 * S.t : kcal(1, kg, S.t), act = Math.max(0, one - rest);
+      var rml = rmr ? rmr / 1440 / 5 / kg * 1000 : 3.5, cmet = met * 3.5 / rml;
+      var personal = rmr ? "<p><b>For you:</b> your estimated resting rate is about " + (Math.round(rmr / 10) * 10).toLocaleString("en-GB") + " kcal a day, so this game is about <b>" + cmet.toFixed(1) + " corrected METs</b>: " + (cmet >= 6 ? "vigorous" : cmet >= 3 ? "moderate" : "light") + " exercise for your body" + (Math.abs(cmet - met) >= 0.3 ? " (standard value " + met + ")" : "") + ".</p>" : '<p class="muted">Add sex, age and height (optional, above) for a personal resting rate and intensity.</p>';
       var vig = met >= 6, mins = S.t * S.s, eq = vig ? mins * 2 : mins, pct = Math.round(eq / 150 * 100);
       var bars = ["easy", "club", "hard"].map(function (k) { var v = kcal(C[k][1], kg, S.t), mx = kcal(C.hard[1], kg, S.t); return "<dt>" + C[k][0] + "</dt><dd>" + r10(v) + ' kcal<div class="meter"><i style="width:' + Math.round(v / mx * 100) + '%"></i></div></dd>'; }).join("");
       out.innerHTML = '<span class="pill b">' + C[S.lv][0] + " · " + S.t + " min</span>" +
-        '<p class="cal-big"><b>' + r10(one) + "</b> kcal</p><p>About " + r10(hr * 0.85) + " to " + r10(hr * 1.15) + " kcal per hour for you at this effort, give or take.</p>" +
-        '<dl class="spec">' + bars + "</dl>" +
+        '<p class="cal-big"><b>' + r10(one) + "</b> kcal total</p><p><b>Active calories (what most watches show):</b> about " + r10(act) + " kcal.</p><p>About " + r10(hr * 0.85) + " to " + r10(hr * 1.15) + " kcal per hour for you at this effort, give or take.</p>" +
+        personal + '<dl class="spec">' + bars + "</dl>" +
         (window.CAL_VS ? "<p><b>Same time in other sports:</b> " + window.CAL_VS.map(function (x) { return x[0].toLowerCase() + " about " + r10(kcal(x[1], kg, S.t)) + " kcal"; }).join(", ") + '. <a href="#vs-sports">See the table</a>.</p>' : "") +
         "<p><b>Each week:</b> about " + (Math.round(wk / 50) * 50).toLocaleString("en-GB") + " kcal from " + S.s + " session" + (S.s > 1 ? "s" : "") + " (" + mins + " min, " + (vig ? "vigorous" : "moderate") + ").</p>" +
         "<p><b>Weekly activity target:</b> " + pct + "% of the NHS and WHO minimum" + (vig ? " (vigorous minutes count double)" : "") + ".</p>" +
@@ -1652,7 +1658,25 @@
         if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { toast("Copied"); }, function () { toast("Couldn't copy"); }); else toast("Couldn't copy");
       });
     };
-    var save = function () { store.set("pp-cal", S); render(); };
+    var goal = $("#cal-goal"), gout = $("#cal-goal-out");
+    var goalR = function () {
+      if (!goal || !gout) return;
+      var w = +S.w, kg = S.unit === "lb" ? w / 2.20462 : w, g = +goal.value;
+      $$("#cal-goal-q button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.v === g)); });
+      if (!(kg >= 25 && kg <= 200) || !(g >= 50 && g <= 3000)) { gout.innerHTML = "<p>Enter a weight above and a number from 50 to 3,000 kcal.</p>"; return; }
+      var fm = function (m) { m = Math.round(m / 5) * 5; return m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "") : m + " min"; };
+      gout.innerHTML = '<h2>' + g.toLocaleString("en-GB") + " kcal at " + Math.round(kg) + ' kg</h2><dl class="spec">' + ["easy", "club", "hard"].map(function (k) {
+        return "<dt>" + C[k][0] + "</dt><dd>about " + fm(g / kcal(C[k][1], kg, 1)) + " (" + fm(g / kcal(C[k][1] - 1, kg, 1)) + " for active calories)</dd>"; }).join("") + "</dl>";
+    };
+    if (goal) {
+      if (S.goal) goal.value = S.goal;
+      goal.addEventListener("input", function () { S.goal = goal.value; store.set("pp-cal", S); goalR(); });
+      $$("#cal-goal-q button").forEach(function (b) { b.addEventListener("click", function () { goal.value = b.dataset.v; S.goal = goal.value; store.set("pp-cal", S); goalR(); }); });
+    }
+    var ageEl = $("#cal-age"), hEl = $("#cal-h");
+    if (ageEl) { if (S.age) ageEl.value = S.age; ageEl.addEventListener("input", function () { S.age = ageEl.value; save(); }); }
+    if (hEl) { if (S.h) hEl.value = S.h; hEl.addEventListener("input", function () { S.h = hEl.value; save(); }); }
+    var save = function () { store.set("pp-cal", S); render(); goalR(); };
     $$("[data-cal]", cal).forEach(function (g) { $$("button", g).forEach(function (b) { b.addEventListener("click", function () {
       var k = g.dataset.cal, v = b.dataset.v;
       if (k === "unit" && v !== S.unit && +S.w) { S.w = Math.round(v === "lb" ? S.w * 2.20462 : S.w / 2.20462); wEl.value = S.w; }
@@ -1660,7 +1684,8 @@
     wEl.addEventListener("input", function () { S.w = wEl.value; save(); });
     tEl.addEventListener("input", function () { S.t = +tEl.value; save(); });
     sEl.addEventListener("input", function () { S.s = +sEl.value; save(); });
-    render();
+    if (S.sex === undefined) S.sex = "";
+    render(); goalR();
   })();
 
   /* ---------- padel ladder tracker ---------- */
