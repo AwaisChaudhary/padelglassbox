@@ -2964,6 +2964,46 @@
     cvRender();
   }
 
+  /* ---------- court sizes measure by measure (court sizes compared, 14 Dec 2026) ---------- */
+  var cmm = $("#cmm");
+  if (cmm) {
+    // [label, unit, note, rows: [sport, value, extra]] values in m (or m² for areas); same figures as the court pages
+    var CM = {
+      len: ["Length", "m", "Padel is 3.77 m shorter than tennis but 6.6 m longer than pickleball. With walls in play, you rarely run the full length.",
+        [["Tennis", 23.77], ["Padel", 20], ["Pickleball", 13.41], ["Badminton", 13.4], ["Squash", 9.75], ["Table tennis", 2.74]]],
+      wid: ["Width (doubles)", "m", "Padel and tennis doubles are within 1 m of each other in width. Pickleball and badminton are the same width: 6.10 m (20 ft).",
+        [["Tennis", 10.97], ["Padel", 10], ["Squash", 6.4], ["Pickleball", 6.1], ["Badminton", 6.1], ["Table tennis", 1.525]]],
+      area: ["Playing area", "m2", "A padel court is about 77% of a tennis doubles court and about 2.4 times a pickleball or badminton court.",
+        [["Tennis", 23.77 * 10.97], ["Padel", 200], ["Pickleball", 13.4112 * 6.096], ["Badminton", 13.4 * 6.1], ["Squash", 9.75 * 6.4], ["Table tennis", 2.74 * 1.525]]],
+      net: ["Net height in the centre", "m", "Padel, tennis and pickleball nets are within 5 cm of each other in the centre, so groundstrokes feel familiar. Badminton's net is far higher because the shuttle is hit up, not across.",
+        [["Badminton", 1.524], ["Tennis", 0.914], ["Padel", 0.88], ["Pickleball", 0.864], ["Squash", 0.48, "no net: top of the tin"], ["Table tennis", 0.1525]]],
+      svc: ["Net to service line", "m", "Padel's service line is the furthest from the net, but only 3.05 m of court is left behind it. Pickleball's 'line' is the kitchen line: the serve must land past it.",
+        [["Padel", 6.95], ["Tennis", 6.4], ["Squash", 5.44, "short line, from the front wall"], ["Pickleball", 2.13, "kitchen line"], ["Badminton", 1.98, "short service line"]]],
+      space: ["Space for one court", "m2", "Padel needs only about 0.4 m around the glass, so one court takes about a third of the land a tennis court with run-off needs.",
+        [["Tennis", 36.576 * 18.288, "36.6 × 18.3 m with run-off"], ["Padel", 20.8 * 10.8, "20.8 × 10.8 m (LTA Padel)"], ["Pickleball", 18.288 * 9.144, "60 × 30 ft"], ["Badminton", 17.4 * 9.1, "17.4 × 9.1 m"], ["Table tennis", 14 * 7, "14 × 7 m, competition"], ["Squash", 9.75 * 6.4, "the room itself"]]]
+    };
+    var FTm2 = 0.3048;
+    function cmFt(m) { var t = m / FTm2; if (t < 3) return Math.round(t * 12) + " in"; var f = Math.floor(t), i = Math.round((t - f) * 12); if (i === 12) { f++; i = 0; } return f + " ft" + (i ? " " + i + " in" : ""); }
+    function cmVal(v, u) { return u === "m2" ? Math.round(v) + " m² · " + Math.round(v / FTm2 / FTm2).toLocaleString("en-GB") + " sq ft" : (Math.round(v * 1000) / 1000) + " m · " + cmFt(v); }
+    function cmRender(k) {
+      var d = CM[k], rows = d[3], max = rows[0][1], pad = null, ten = null, h = "";
+      rows.forEach(function (r) { if (r[0] === "Padel") pad = r[1]; if (r[0] === "Tennis") ten = r[1]; });
+      h += '<p style="font-size:1.3rem;font-weight:700;margin:0 0 4px">' + d[0] + ": padel is " + cmVal(pad, d[1]) + "</p>";
+      if (ten) h += '<p class="muted" style="margin:0 0 12px">That is ' + Math.round(pad / ten * 100) + "% of tennis.</p>";
+      h += '<div class="cmm-bars">';
+      rows.forEach(function (r) {
+        h += '<div class="cmm-row' + (r[0] === "Padel" ? " on" : "") + '"><span>' + r[0] + '</span><span class="cmm-bar"><i style="width:' + Math.max(2, r[1] / max * 100).toFixed(1) + '%"></i></span><b>' + cmVal(r[1], d[1]) + (r[2] ? '<em>' + r[2] + "</em>" : "") + "</b></div>";
+      });
+      h += "</div><p style=\"margin-top:12px\">" + d[2] + "</p>";
+      var pre = location.protocol === "file:" ? "" : "/", ext = location.protocol === "file:" ? ".html" : "";
+      h += '<p style="margin-top:8px">Next: <a href="#overlay">lay two courts on top of each other</a> · <a href="#csp">how many courts fit in my space</a> · <a href="' + pre + "court-dimensions" + ext + '">every line of a padel court</a></p>';
+      $("#cmm-out").innerHTML = h;
+      $$("button", $("#cmm-k")).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === k ? "true" : "false"); });
+    }
+    $$("button", $("#cmm-k")).forEach(function (b) { b.addEventListener("click", function () { cmRender(b.dataset.v); }); });
+    cmRender("len");
+  }
+
   /* ---------- pickleball score keeper ---------- */
   var pbs = $("#pbs");
   if (pbs) {

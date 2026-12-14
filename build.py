@@ -1421,7 +1421,7 @@ court = f'''<header class="hero"><div class="wrap"><h1>Padel court dimensions: s
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What the measurements mean for your game</h2></div><div class="grid">
 <div class="card"><h3>Smaller than a tennis court</h3><p>At 20 m by 10 m, the court is about three quarters the area of a tennis doubles court (23.77 m by 10.97 m), and there is no run-off space behind the walls. You rarely sprint far, which is a big reason padel feels easy to start. See all three sports to scale on our <a href="{href("padel-vs-tennis-vs-pickleball.html")}">padel vs tennis vs pickleball</a> page, or check how many courts fit in your space with the <a href="{href("court-sizes-compared.html")}">court space planner</a>.</p></div>
-<div class="card"><h3>A short back area</h3><p>Only about 3 m sits behind the service line. Balls reach the back glass quickly, so learning to let the ball come off the wall matters early.</p></div>
+<div class="card"><h3>A short back area</h3><p>Only about 3 m sits behind the service line. Balls reach the back glass quickly, so learning to let the ball come off the wall matters early. Tennis has 5.49 m there: see the <a href="{href("court-sizes-compared.html")}#padel-vs-tennis">padel vs tennis court table</a>.</p></div>
 <div class="card"><h3>A low net</h3><p>The net is lower than in tennis, and dips a little in the middle. Low, flat balls over the centre are the safest way to keep the ball in play.</p></div>
 <div class="card"><h3>Where the glass steps down</h3><p>The side glass is tallest near the back walls. Balls that hit the mesh act differently from glass, which you can read about on our <a href="{href("wall-rules.html")}">wall and fence rules</a> page.</p></div>
 </div></div></section>
@@ -2828,7 +2828,7 @@ net = f'''<header class="hero"><div class="wrap"><h1>Padel net rules: can your r
 <tr><td>Net posts</td><td>1.05 m high at most</td></tr>
 <tr><td>White band on top</td><td>5.0 to 6.3 cm deep</td></tr>
 <tr><td>Net cable</td><td>Metal, 1 cm across at most</td></tr>
-</tbody></table></div></div>
+</tbody></table><p class="muted" style="margin-top:8px">Tennis: 0.914 m in the middle; pickleball: 0.864 m; badminton: 1.524 m. Compare all of them on <a href="{href("court-sizes-compared.html")}#measures">court sizes compared</a>.</p></div></div>
 <div class="card"><h3>Why it matters for the rules</h3><p>The net is low and only 10 m long, so the net posts sit right at the side walls. The FIP rules treat the posts like the net: touching them loses the point, and a ball that clips a post and lands in their court is good. The mesh must be fine enough that the ball cannot pass through it.</p><p>Full court sizes, with the net drawn to scale: <a href="{href("court-dimensions.html")}">padel court dimensions</a>.</p></div>
 </div></div></section>
 <section><div class="wrap"><div class="sh"><h2>What are the net rules in padel?</h2></div><div class="grid">

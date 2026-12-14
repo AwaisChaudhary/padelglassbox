@@ -963,3 +963,13 @@ table { font-variant-numeric: tabular-nums; }
 .wz-z:hover, .wz-z:focus { outline: none; stroke: #e8f84a; stroke-width: 2; }
 .wz-z.on { stroke: #e8f84a; stroke-width: 3; }
 #wz .seg { background: var(--deep); }
+/* court sizes: measure by measure (14 Dec 2026) */
+.cmm-bars { display: grid; gap: 8px; }
+.cmm-row { display: grid; grid-template-columns: 7.5em 1fr minmax(9em, 13em); gap: 10px; align-items: center; font-size: .92rem; padding: 4px 8px; border-radius: 10px; }
+.cmm-row.on { background: rgba(232,248,74,.28); font-weight: 700; }
+.cmm-bar { height: 12px; background: #e3eaf6; border-radius: 99px; overflow: hidden; }
+.cmm-bar i { display: block; height: 100%; background: var(--turf); border-radius: 99px; }
+.cmm-row.on .cmm-bar i { background: linear-gradient(90deg, var(--turf), var(--ball)); }
+.cmm-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.cmm-row em { display: block; font-style: normal; font-weight: 400; font-size: .8rem; color: #5a6b8f; }
+@media (max-width: 560px) { .cmm-row { grid-template-columns: 6em 1fr; } .cmm-row b { grid-column: 1 / -1; padding-left: 6.6em; margin-top: -4px; } }
