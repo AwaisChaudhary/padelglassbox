@@ -2320,6 +2320,42 @@
     grender();
   }
 
+  /* ---------- padel grip: what grip am I using? ---------- */
+  var gw = $("#gw");
+  if (gw && $("#gw-bev")) {
+    var gwb = $$("button", $("#gw-bev")), gws = $$("button", $("#gw-shot")), gwh = $$("button", $("#gw-hand"));
+    var gwst = store.get("pp-gw", { b: 1, s: "net", h: "r" });
+    if (!(gwst.b >= 1 && gwst.b <= 8)) gwst.b = 1;
+    var GWN = { 1: ["c", "Continental grip"], 2: ["ef", "Eastern forehand grip"], 3: ["sw", "Semi-western forehand grip"], 4: ["w", "Western forehand grip"], 5: ["x", "Upside-down or very unusual grip"], 6: ["wb", "Extreme backhand grip"], 7: ["sb", "Semi-western backhand grip"], 8: ["eb", "Eastern backhand grip"] };
+    var GWS = { net: "a volley at the net", serve: "the serve or return", over: "a bandeja, víbora or smash", glass: "a ball off the glass", fh: "a forehand drive from the back", bh: "a backhand from the back" };
+    var gwrender = function () {
+      store.set("pp-gw", gwst);
+      gwb.forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.v === gwst.b ? "true" : "false"); });
+      gws.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === gwst.s ? "true" : "false"); });
+      gwh.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === gwst.h ? "true" : "false"); });
+      /* bevels are numbered from the right-hander's view; mirror for left-handers */
+      var rb = gwst.h === "l" ? (gwst.b === 1 ? 1 : (gwst.b === 5 ? 5 : 10 - gwst.b)) : gwst.b;
+      var g = GWN[rb], k = g[0], s = gwst.s, ok;
+      $("#gw-h").textContent = g[1];
+      $("#gw-mark").setAttribute("transform", "translate(110 110) rotate(" + ((gwst.b - 1) * 45) + ") translate(0 -97)");
+      if (k === "c") ok = "good";
+      else if (k === "ef" && s === "fh") ok = "option";
+      else if (k === "eb" && s === "bh") ok = "option";
+      else ok = "change";
+      var v = $("#gw-v"), p = $("#gw-p");
+      if (ok === "good") { v.textContent = "Good grip for " + GWS[s] + "."; p.textContent = "The continental grip works for every padel shot. Keep the V on the top edge and reset it with your free hand on the throat after each shot."; }
+      else if (ok === "option") { v.textContent = "Fine for " + GWS[s] + ", for improving players."; p.textContent = "Some coaches use this grip from the back of the court only. Turn back to continental with your free hand as you move forward, and never use it at the net. In your first months, continental is simpler."; }
+      else if (k === "x") { v.textContent = "Change your grip."; p.textContent = "The V is on the bottom edge, so the racket is probably upside down in your hand or your hand has slid round. Stand the frame up, shake hands with the handle and put the V back on the top edge."; }
+      else if (k === "sw" || k === "w") { v.textContent = "Change to continental for " + GWS[s] + "."; p.textContent = "This is a tennis-style forehand grip. It closes the racket face, so volleys, low balls and balls off the glass are much harder to control. Turn your hand back towards the top edge until the V sits on bevel 1."; }
+      else { v.textContent = "Change to continental for " + GWS[s] + "."; p.textContent = (k === "ef" || k === "eb") ? "You are one bevel away from continental. That grip is only an option for " + (k === "ef" ? "forehand drives" : "backhands") + " from the back. Turn your hand one bevel back so the V sits on the top edge." : "This grip turns the racket face a long way. Turn your hand back so the V sits on the top edge, bevel 1."; }
+      $("#gw-next").textContent = (gwst.h === "l" ? "Left-handed: the numbers are the same as in the drawing, so for you the eastern forehand is bevel 8 and the eastern backhand bevel 2, as in the grip types table. " : "") + "Next: try the shot grip finder above, or tick what you notice in the grip check below.";
+    };
+    gwb.forEach(function (b) { b.addEventListener("click", function () { gwst.b = +b.dataset.v; gwrender(); }); });
+    gws.forEach(function (b) { b.addEventListener("click", function () { gwst.s = b.dataset.v; gwrender(); }); });
+    gwh.forEach(function (b) { b.addEventListener("click", function () { gwst.h = b.dataset.v; gwrender(); }); });
+    gwrender();
+  }
+
   /* ---------- padel grip: pressure meter ---------- */
   var gpm = $("#gpm-r");
   if (gpm) {
