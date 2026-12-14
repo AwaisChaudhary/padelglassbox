@@ -985,3 +985,9 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 4 changed pages, no page errors, no overflow; calculator tested (female, 62, 165 cm, 75 kg: RMR ~1,390 kcal/day, 9.3 corrected METs; goal tool 1,000 kcal).
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/padel-calories https://padelglassbox.com/padel-match-length https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-vs-tennis-vs-pickleball
+
+## 2026-12-15 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (seo_audit.py + extended checks, 135 files / 132 indexable, sitemap 132 URLs): 0 issues. No duplicate titles/descriptions, no titles over 60, no descriptions outside 120-160, no pages with fewer than 3 internal links in, no images missing alt/width/height, FAQPage JSON-LD questions all visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean and on the right host, no broken internal links (incl. subfolders; /go/ affiliate links resolve via _redirects).
+- Fixed: nothing needed.
+- Remaining / acceptable: none.
+- IndexNow pending: none (no page changed).
