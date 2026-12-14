@@ -959,3 +959,6 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no horizontal overflow; gap tool tested (same list, mixed lists, level players).
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/padel-rankings https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/how-to-watch-premier-padel https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/premier-padel-mexico-major
+
+## 14 Dec 2026 09:30 PKT - Premier Padel Finals results
+/premier-padel-finals: results table + quick answer (Lebron/Augsburger bt Coello/Tapia 7-5 6-7 7-6; Josemaria/Gonzalez bt Calvo/Fernandez 6-4 6-2), new title/meta "Premier Padel Finals 2026 Results: Who Won in Barcelona", FAQ "Who won the Premier Padel Finals 2026?". Sources: premierpadel.com results 13 Dec, Padel Addict 14 Dec. /padel-rankings already refreshed by the 07:43 run (c5f0018).
