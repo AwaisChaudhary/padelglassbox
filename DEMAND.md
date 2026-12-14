@@ -1,3 +1,10 @@
+## COMPETITOR WATCH 14 Dec 2026 (daily; racketguide.com (2,512 rackets), Central Sports + Padel USA racket finders, PadelReference PalaMatch, MATCHi levels, padel.fyi level guide, Tennis Warehouse University padel spin comparison; Premier Padel 2027 calendar search: still not published)
+We have 135 html pages; /padel-racket-database still 29 rackets (no growth since 7 Dec). Finals 2026 results are already on /premier-padel-finals and /padel-rankings (shipped 13-14 Dec).
+1. GAP: racket database 29 vs racketguide 2,512 (stalled a week). Plan: +10 most-searched 2026/2027 models per run (maker spec page + 1 retailer), feeding /racket-finder and /compare-padel-rackets; target 60 by 21 Dec.
+2. GAP: Tennis Warehouse University publishes lab spin/power comparisons for padel rackets; we only describe spin on /padel-racket-for-spin. Plan: 'surface + shape' spin score in the database from published specs (rough vs smooth face, shape, balance), clearly labelled as our spec-based estimate, not a lab test.
+3. GAP: Premier Padel 2027 calendar still unpublished (2026 calendar came out mid-Dec 2025). Plan: N8 stays OPEN; update /premier-padel-2027 the day it lands (2 sources).
+4. BETTER-THAN-THEM (new): 'Racket upgrade path' on /racket-finder: enter your current racket + level + any elbow pain, get the next racket to move to as you improve (control -> hybrid -> power) with weight/balance change shown. Finders elsewhere only pick a first racket.
+
 ## TRAFFIC IDEAS 10 Dec 2026 (Awais: keep finding organic-traffic ideas) - existing pages only
 1. Premier Padel Finals 10-13 Dec: results + year-end rankings on the existing tour/rankings pages (14 Dec run scheduled).
 2. Embeddable score keeper / tournament bracket for clubs (iframe with credit link) = backlinks from club sites.
