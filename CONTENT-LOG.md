@@ -944,3 +944,18 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Weekly 10 heaviest HTML incl. inline (KB): /padel-injuries 61, /padel-racket-database 57, /how-to-serve-padel 55, /wall-rules 54, /padel-volley 54, /padel-rankings 53, /fix-my-padel 51, /padel-shoes 51, /bandeja-vs-vibora 51, /shots 51. None over 300 KB: no trim needed.
 - Remaining / acceptable: none.
 - IndexNow pending: none (no page changed).
+
+## 14 Dec 2026 (morning run) - striking distance: /padel-rankings post-Finals refresh
+- IMPROVED https://padelglassbox.com/padel-rankings - targets "fip ranking" (GSC pos ~27), "padel ranking" (~67), "padel world ranking" (~60), "premier padel finals 2026 results", "padel world number 1 2026".
+- Meta rewritten; quick answer now gives the 2026 year-end number 1s and both Finals results; jump links.
+- New "Premier Padel Finals 2026 results: who won in Barcelona?" H2: men Lebrón/Augsburger bt Tapia/Coello 7-5 6-7 7-6; women Josemaría/González bt Calvo/Fernández 6-4 6-2; 3 cards (match length, 8th title together, what 1,500 points means).
+- New "Who finished 2026 as the padel world number 1?" table (points, lead, why it was safe, season summary).
+- New player gap tool (#rkg in app.js): two players from the same top 20 -> points gap, players between, Major / Finals / P1 / P2 titles needed; choice saved on device.
+- Finals section and "What next" card moved to past tense; 4 new FAQs (17 total).
+- Links in (RELATED): /premier-padel-finals, /how-to-watch-premier-padel, /premier-padel-2027, /premier-padel-mexico-major.
+- Sources (read 14 Dec 2026): Padel Addict "2026 Premier Padel Finals Champions" (EN, 14 Dec) + "Resultados de las finales" (ES); StudyPadel "Barcelona Finals 2026" results; FIP news "Triay and Brea end 2026 on the throne" (30 Nov 2026). Men's year-end No.1: Padel Addict + our maths (7,440-point lead vs 1,500 for the Finals).
+- Left out: semi-final and third-place scores (one source only, one SF score unclear); post-Finals ranking points (padelfip.com ranking pages refused the fetch; no second source yet). Top 20 tables stay at 30 Nov 2026, clearly dated.
+- Monday GSC refresh: not possible (no Claude in Chrome in this cloud run); STRIKING DISTANCE list left as is.
+- Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no horizontal overflow; gap tool tested (same list, mixed lists, level players).
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/padel-rankings https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/how-to-watch-premier-padel https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/premier-padel-mexico-major

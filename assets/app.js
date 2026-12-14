@@ -2771,6 +2771,44 @@
     rrender();
   }
 
+  /* ---------- padel rankings: gap between two players (14 Dec 2026) ---------- */
+  var rkgA = document.getElementById("rkg-a"), rkgB = document.getElementById("rkg-b");
+  if (rkgA && rkgB && window.RK) {
+    var gfmt = function (n) { return n.toLocaleString("en-GB"); };
+    var opts = function (sel) {
+      [["men", "Men"], ["women", "Women"]].forEach(function (g) {
+        var og = document.createElement("optgroup"); og.label = g[1];
+        window.RK[g[0]].forEach(function (r, i) {
+          var o = document.createElement("option"); o.value = g[0] + ":" + i;
+          o.textContent = r[0] + ". " + r[1] + " (" + gfmt(r[2]) + ")"; og.appendChild(o);
+        });
+        sel.appendChild(og);
+      });
+    };
+    opts(rkgA); opts(rkgB);
+    var gs = store.get("pp-rkg", { a: "men:2", b: "men:4" });
+    rkgA.value = gs.a; rkgB.value = gs.b;
+    if (!rkgA.value) rkgA.value = "men:2";
+    if (!rkgB.value) rkgB.value = "men:4";
+    var tim = function (gap, per) { var n = Math.ceil(gap / per); return n + (n === 1 ? " title" : " titles"); };
+    var grender = function () {
+      store.set("pp-rkg", { a: rkgA.value, b: rkgB.value });
+      var pa = rkgA.value.split(":"), pb = rkgB.value.split(":"), out = document.getElementById("rkg-out");
+      if (pa[0] !== pb[0]) { out.innerHTML = "<p><strong>Pick two players from the same list.</strong> Men and women have separate rankings with different points totals.</p>"; return; }
+      var rows = window.RK[pa[0]], A = rows[+pa[1]], B = rows[+pb[1]];
+      if (A[1] === B[1]) { out.innerHTML = "<p>Pick two different players.</p>"; return; }
+      var hi = A[2] >= B[2] ? A : B, lo = hi === A ? B : A, gap = hi[2] - lo[2];
+      if (gap === 0) { out.innerHTML = "<p><strong>" + A[1] + " and " + B[1] + " are level on " + gfmt(A[2]) + " points.</strong> Partners who play every event together often share a place.</p>"; return; }
+      var between = Math.abs(+pa[1] - +pb[1]) - 1;
+      out.innerHTML = '<h3 style="margin:0 0 6px">' + gfmt(gap) + " points apart</h3><p>" + hi[1] + " (rank " + hi[0] + ", " + gfmt(hi[2]) + ") is ahead of " + lo[1] + " (rank " + lo[0] + ", " + gfmt(lo[2]) + ")" + (between > 0 ? ", with " + between + " player" + (between === 1 ? "" : "s") + " between them" : "") + ".</p>" +
+        '<div class="tbl"><table><thead><tr><th>To close the gap with only</th><th>' + lo[1] + " would need about</th></tr></thead><tbody>" +
+        "<tr><td>Major titles (2,000 each)</td><td>" + tim(gap, 2000) + "</td></tr><tr><td>Finals title (1,500)</td><td>" + (gap <= 1500 ? "One Finals title is enough" : "Not enough on its own (" + gfmt(gap - 1500) + " short)") + "</td></tr><tr><td>P1 titles (1,000 each)</td><td>" + tim(gap, 1000) + "</td></tr><tr><td>P2 titles (600 each)</td><td>" + tim(gap, 600) + "</td></tr></tbody></table></div>" +
+        '<p class="muted" style="margin:8px 0 0">This assumes ' + hi[1] + " wins no new points and no old points drop off.</p>";
+    };
+    rkgA.addEventListener("change", grender); rkgB.addEventListener("change", grender);
+    grender();
+  }
+
   /* ---------- racket materials label decoder ---------- */
   var mtb = $("#mt");
   if (mtb && window.MTGO) {
