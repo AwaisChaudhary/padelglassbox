@@ -7044,3 +7044,42 @@
     z.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); st.z = z.dataset.z; render(); } });
   });
 })();
+
+/* ---------- rules page: match rules card (15 Dec 2026) ---------- */
+(function () {
+  var box = document.getElementById("mr"), out = document.getElementById("mr-out");
+  if (!box || !out) return;
+  var st = { d: "g", s: "6", t: "10", o: "n", w: "3" };
+  var PRE = { club: { d: "g", s: "6", t: "10", o: "n", w: "5" }, short: { d: "g", s: "4", t: "7", o: "n", w: "3" }, pro: { d: "s", s: "6", t: "f", o: "y", w: "3" } };
+  var D = { g: "golden point. One point decides the game and the receivers choose the side.", s: "Star Point. Play up to two advantages; at the third deuce one point decides and the receivers choose the side.", a: "advantage. Win two points in a row to take the game." };
+  var T = { "10": "a super tie-break to 10 points, 2 clear.", "7": "a tie-break to 7 points, 2 clear.", f: "play a full third set." };
+  var msg = document.getElementById("mr-msg");
+  function lines() {
+    return ["At 40-40: " + D[st.d],
+      st.s === "6" ? "Sets: first to 6 games, 2 clear, tie-break at 6-6." : "Sets: mini sets, first to 4 games, 2 clear, tie-break at 4-4.",
+      "At one set all: " + T[st.t],
+      "Outside the court: " + (st.o === "y" ? "allowed. You may go out and play the ball before its second bounce." : "not allowed."),
+      "Warm-up: " + st.w + " minutes."];
+  }
+  function text() { return "Our padel match rules\n- " + lines().join("\n- ") + "\nAll the rules: https://padelglassbox.com/rules"; }
+  function render() {
+    box.querySelectorAll("[data-mr]").forEach(function (g) {
+      g.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === st[g.dataset.mr] ? "true" : "false"); });
+    });
+    out.innerHTML = lines().map(function (l) { return "<li>" + l + "</li>"; }).join("");
+    document.getElementById("mr-wa").href = "https://wa.me/?text=" + encodeURIComponent(text());
+    msg.textContent = "";
+  }
+  box.querySelectorAll("[data-mr] button").forEach(function (b) {
+    b.addEventListener("click", function () { st[b.parentNode.dataset.mr] = b.dataset.v; render(); });
+  });
+  box.querySelectorAll("[data-mrp]").forEach(function (b) {
+    b.addEventListener("click", function () { Object.assign(st, PRE[b.dataset.mrp]); render(); });
+  });
+  document.getElementById("mr-copy").addEventListener("click", function () {
+    var no = function () { msg.textContent = "Copying is blocked here. Select the text instead."; };
+    if (!navigator.clipboard) { no(); return; }
+    navigator.clipboard.writeText(text()).then(function () { msg.textContent = "Copied. Paste it in your group chat."; }, no);
+  });
+  render();
+})();

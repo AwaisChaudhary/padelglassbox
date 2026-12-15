@@ -1001,3 +1001,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; both checkers tested.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/net-rules https://padelglassbox.com/serve-rules https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/padel-vs-tennis-vs-pickleball https://padelglassbox.com/glossary https://padelglassbox.com/padel-back-glass
+
+## 15 Dec 2026 (striking distance, afternoon run): /rules second pass
+- Improved https://padelglassbox.com/rules (targets "padel rules", "padel rules 2026", "new padel rules 2026", "padel rules for beginners", "served from the wrong side padel"; no GSC position on file). List items 1-8 were improved in the last 5 days, so item 9 (last improved 8 Dec) was next. Title kept.
+- New: "What changed in the padel rules for 2026?" table + 3 cards (#rule-changes-2026), "What if you serve from the wrong side or in the wrong order?" table (#wrong-order), match rules card tool (#match-card: 3 presets, 5 choices, copy / WhatsApp), 5 rule finder rows (37), 4 FAQs (22 in FAQPage JSON-LD), meta and lead.
+- CORRECTED: warm-up is 3 minutes in the 2026 FIP rules (2.2); tie-break change of ends is 20 seconds (2.10); tennis table now says the FIP rules do not cover singles.
+- Links in (RELATED): /golden-point-star-point, /serve-rules, /first-padel-tournament, /padel-etiquette, /which-side-padel.
+- Sources (read 15 Dec 2026): FIP Rules of Padel PDF (in force 1 Jan 2026) rules 1, 2, 5, 6, 8, 13, ball and racket sections; FIP Star Point release (18 Dec 2025); FIP 2027 changes (11 Jun 2026); for the old rules Padel Magazine, El Litoral, Canal26 (Canal26 reverses the ball colour change, the FIP text settles it). Old food and drink wording not confirmed and marked so on the page.
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; tool and finder tested.
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/rules https://padelglassbox.com/golden-point-star-point https://padelglassbox.com/serve-rules https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/padel-etiquette https://padelglassbox.com/which-side-padel
