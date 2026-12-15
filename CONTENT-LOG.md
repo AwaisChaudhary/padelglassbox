@@ -991,3 +991,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Fixed: nothing needed.
 - Remaining / acceptable: none.
 - IndexNow pending: none (no page changed).
+
+## 15 Dec 2026 (striking distance, 07:44 UTC run): /net-rules second pass
+- Improved https://padelglassbox.com/net-rules (GSC pos ~52 for Danish "padel regler bat over nettet"; also targets "can your racket go over the net in padel", "padel net rules", "what happens if the serve hits the net in padel", "can you touch the net after a smash"). List items 1-8 were improved in the last 5 days except this half of item 7 (last improved 8 Dec).
+- CORRECTED: the page said every net serve landing in the box is replayed. FIP 7.1(e) + 9.1(a): if it then hits the metal fence before the second bounce it is a fault (our /serve-rules already said so). Checker, table and FAQ fixed.
+- New: reach-over checker (#ro), checker +2 cases (net serve then fence, net serve hits receiver 9.1(b)), "What happens if the serve hits the net?" table, padel vs tennis vs pickleball net table, "Can you touch the net after a smash?", door post row (13.1(b)), Danish serve card, 4 FAQs (15 total). Removed two sections that repeated others. Title kept; meta updated.
+- Links in (RELATED): /serve-rules, /how-to-serve-padel, /padel-vs-tennis-vs-pickleball, /glossary, /padel-back-glass.
+- Sources (read 15 Dec 2026): FIP Rules of Padel PDF (in force 1 Jan 2026) rules 7.1, 9.1, 9.2, 12, 13.1, 14.1; Tennis Canada "Rules of the Court 2026" (Rules of Tennis 22, 24, 25); USA Pickleball 2026 rulebook (7.E, 10.C.4, 13.A-13.I); The Padel School and padel-rules.com as cross-checks. The Padel School's "may touch the net once the smash has come back" is named on the page as not found in the FIP text.
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; both checkers tested.
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/net-rules https://padelglassbox.com/serve-rules https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/padel-vs-tennis-vs-pickleball https://padelglassbox.com/glossary https://padelglassbox.com/padel-back-glass

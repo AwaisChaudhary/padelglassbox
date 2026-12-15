@@ -1803,6 +1803,37 @@
     $("#nt-reset").addEventListener("click", function () { nshow(null); });
   }
 
+  /* ---------- reach over the net checker (/net-rules) ---------- */
+  var ro = $("#ro");
+  if (ro) {
+    var rox = $("#ro-x"), rst = { b: "d", t: "n" };
+    var rdraw = function () {
+      var v = +rox.value, a = Math.abs(v), cx = 200 + v, c, h, p, s;
+      $("#ro-xv").textContent = v === 0 ? "right above the net" : a + " cm " + (v < 0 ? "on your side" : "past the net");
+      rox.setAttribute("aria-valuetext", $("#ro-xv").textContent);
+      $("#ro-ball").setAttribute("cx", cx); $("#ro-arm").setAttribute("d", "M95 88L" + (cx - 6) + " 64");
+      if (rst.t === "y") { c = "fault"; h = "You lose the point"; p = "Touching the net, a post or their court while the ball is in play loses the point, wherever you hit the ball."; s = "FIP rule 13.1(a)"; }
+      else if (rst.b === "s") { c = "good"; h = "Legal shot"; p = v > 0 ? "The ball bounced on your side and went back over the net, so you may reach over to play it. You must hit it before it bounces again." : "The ball bounced on your side and you hit it there. Your swing may carry on over the net."; s = v > 0 ? "FIP rule 14.1(g)" : "FIP rules 13.1(a) and 13.1(f)"; }
+      else if (v < 0) { c = "good"; h = "Legal shot"; p = "You hit the ball on your own side, so your swing may carry on over the net."; s = "FIP rules 13.1(a) and 13.1(f)"; }
+      else if (v === 0) { c = "let"; h = "Too close to call"; p = "The ball must have crossed the net before you hit it. Right above the net, an umpire decides. In a friendly game, agree on the call or replay the point."; s = "FIP rule 13.1(f)"; }
+      else { c = "fault"; h = "You lose the point"; p = "The ball had not crossed to your side yet. Wait for it, even if your racket can reach it."; s = "FIP rule 13.1(f)"; }
+      if (rst.t === "a" && c === "good") { p += " Touching the net after the point has ended does not change the result."; s = s.replace("rule 14.1(g)", "rules 13.1(a) and 14.1(g)"); }
+      $("#ro-out").className = "result " + c;
+      $("#ro-txt").innerHTML = "<h2>" + h + "</h2><p>" + p + "</p><p class=\"wr-src\">Based on " + s + ".</p>";
+    };
+    rox.addEventListener("input", rdraw);
+    $$("[data-ro]", ro).forEach(function (g) {
+      $$(".opt", g).forEach(function (o) {
+        o.addEventListener("click", function () {
+          rst[g.dataset.ro] = o.dataset.v;
+          $$(".opt", g).forEach(function (x) { x.setAttribute("aria-pressed", x === o ? "true" : "false"); });
+          rdraw();
+        });
+      });
+    });
+    rdraw();
+  }
+
   /* ---------- out-of-court play checker ---------- */
   var oc = $("#oc");
   if (oc && window.OC) {
