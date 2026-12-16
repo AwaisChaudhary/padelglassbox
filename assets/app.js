@@ -7083,3 +7083,87 @@
   });
   render();
 })();
+
+/* ---------- score page: read any padel result (17 Dec 2026) ---------- */
+(function () {
+  var inp = document.getElementById("srd-in"), out = document.getElementById("srd-out");
+  if (!inp || !out) return;
+  var P = ["the first pair", "the second pair"];
+  function parse(txt) {
+    var t = txt.toLowerCase().replace(/[\u2013\u2014\u2212:\/]/g, "-").replace(/\s*-\s*/g, "-").replace(/\s+\(/g, "(");
+    var wo = /\bw\.?-?o\b|walk\s?over/.test(t), ret = /\bret\b|retired/.test(t), sets = [], m;
+    var rest = t.replace(/\bw\.?-?o\b\.?|walk\s?over|\bret\b\.?|retired/g, " ");
+    var re = /\[?(?:(\d{1,2})-(\d{1,2})|\b(\d)(\d)(?![\d-]))\]?(?:\((\d{1,2})(?:-(\d{1,2}))?\))?/g;
+    while ((m = re.exec(rest))) {
+      var s = { a: +(m[1] !== undefined ? m[1] : m[3]), b: +(m[2] !== undefined ? m[2] : m[4]), tb: null };
+      if (m[5] !== undefined) s.tb = m[6] !== undefined ? Math.min(+m[5], +m[6]) : +m[5];
+      s.raw = s.a + "-" + s.b + (m[5] !== undefined ? "(" + m[5] + (m[6] !== undefined ? "-" + m[6] : "") + ")" : "");
+      sets.push(s);
+    }
+    var left = rest.replace(re, " ").replace(/[\s,;.]/g, "");
+    return { wo: wo, ret: ret, sets: sets, left: left };
+  }
+  /* kind: set | mini | super | short | long | open | bad */
+  function judge(s, third) {
+    var w = Math.max(s.a, s.b), l = Math.min(s.a, s.b), d = w - l;
+    if (third) {
+      if (w === 1 && l === 0) return { k: "super", t: "on a super tie-break" + (s.tb !== null ? ", " + Math.max(10, s.tb + 2) + " points to " + s.tb : "") };
+      if ((w === 10 && d >= 2) || (w > 10 && d === 2)) return { k: "super", t: "on a super tie-break to 10 points" };
+      if (w === 7 && l <= 4) return { k: "short", t: "on a 7-point tie-break played instead of a third set" };
+      if (w > 7 && d === 2) return { k: "long", t: "in a long last set with no tie-break, or on a 7-point tie-break that went past 7" };
+    }
+    if (w === 6 && d >= 2) return { k: "set", t: "" };
+    if (w === 7 && l === 5) return { k: "set", t: "from 5-5" };
+    if (w === 7 && l === 6) return { k: "set", tb: 1, t: "on a tie-break" + (s.tb !== null ? ", " + Math.max(7, s.tb + 2) + " points to " + s.tb : "") };
+    if (w === 4 && d >= 2) return { k: "mini", t: "as a mini set to 4 games" };
+    if (w === 5 && l === 3) return { k: "mini", t: "as a mini set to 4 games, from 3-3" };
+    if (w === 5 && l === 4) return { k: "mini", tb: 1, t: "as a mini set, on the tie-break at 4-4" + (s.tb !== null ? ", " + Math.max(7, s.tb + 2) + " points to " + s.tb : "") };
+    if (w <= 6) return { k: "open", t: w === 6 && l === 5 ? "not finished. Play one more game: 7-5, or 6-6 and a tie-break" : w === 6 ? "not finished. At 6-6 a tie-break is played" : "not finished. A set needs 6 games and a lead of 2 (or 4 games in a mini set)" };
+    if (w === 7) return { k: "bad", t: "not possible. The set was already over at 6-" + l };
+    return { k: "bad", t: "not possible before the last set. At 6-6 a tie-break ends the set 7-6" };
+  }
+  function show(cls, h, li, note) {
+    out.className = "result " + cls;
+    out.innerHTML = "<h3></h3>" + (li.length ? "<ul class=\"b-why\"></ul>" : "") + (note ? "<p></p>" : "");
+    out.querySelector("h3").textContent = h;
+    var ul = out.querySelector("ul");
+    li.forEach(function (x) { var e = document.createElement("li"); e.textContent = x; ul.appendChild(e); });
+    if (note) { var p = out.querySelector("p"); p.textContent = note; p.style.marginTop = "12px"; }
+  }
+  function run() {
+    var r = parse(inp.value), n = r.sets.length;
+    if (r.wo) { show("mid", "Walkover", [], "The match was not played. One pair goes through without hitting a ball."); return; }
+    if (r.left) { show("let", "Check the typing", [], "I could not read part of that. Write sets like 6-4 3-6 7-6(5), with a space between them."); return; }
+    if (!n) { show("let", r.ret ? "Retired" : "Type a result", [], r.ret ? "A pair stopped, so the other pair won." : "For example: 6-4 3-6 7-6(5)."); return; }
+    if (n > 3) { show("fault", "Too many sets", [], "A padel match is best of three sets, so there can be no set 4."); return; }
+    var won = [0, 0], games = [0, 0], li = [], bad = 0, open = 0, kinds = {}, over = 0, tbNote = "";
+    r.sets.forEach(function (s, i) {
+      var j = judge(s, i === 2), w = s.a > s.b ? 0 : 1, lab = "Set " + (i + 1) + ", " + s.raw + ": ";
+      if (won[0] === 2 || won[1] === 2) over = 1;
+      if (j.k === "bad" || j.k === "open") {
+        if (r.ret && i === n - 1 && j.k === "open") li.push(lab + "in play when a pair stopped.");
+        else { li.push(lab + j.t + "."); if (j.k === "bad") bad++; else open++; }
+        return;
+      }
+      kinds[j.k] = 1; won[w]++;
+      if (j.k === "set" || j.k === "mini") { games[0] += s.a; games[1] += s.b; }
+      if (s.tb !== null && !j.tb && j.k !== "super") tbNote = "Brackets only belong on a tie-break set, so check " + s.raw + ".";
+      li.push(lab + P[w] + " won it" + (j.t ? " " + j.t : "") + ".");
+    });
+    if (bad) { show("fault", "Not a possible result", li, "Check the numbers with the other pair before you send it."); return; }
+    if (over) { show("fault", "One set too many", li, "The match was over after two sets, because one pair had already won both."); return; }
+    if (r.ret && Math.max(won[0], won[1]) === 2) { show("let", "Already finished", li, "One pair has two sets, so the match was complete. RET does not belong here."); return; }
+    if (r.ret) { show("mid", "Match ended early", li, "RET means a pair retired. The other pair won, whatever the score was."); return; }
+    if (open) { show("let", "Not finished yet", li, ""); return; }
+    if (tbNote) { show("let", "Check the brackets", li, tbNote); return; }
+    if (kinds.set && kinds.mini) { show("let", "Two formats mixed", li, "One set was played to 6 games and another to 4. Check which format you agreed."); return; }
+    if (n === 1) { show("good", "One set: " + P[won[0] ? 0 : 1] + " won it", li, "A full match is best of three, so this is a one-set match or one set of a longer one."); return; }
+    if (won[0] === won[1]) { show("let", "One set each", li, "You still need a third set or, if agreed, a super tie-break to 10 points."); return; }
+    var W = won[0] > won[1] ? 0 : 1, gt = " Games: " + games[0] + "-" + games[1] + (kinds.super || kinds.short ? ", without the last tie-break" : kinds.long ? ", without the last set" : "") + ".";
+    var gw = games[W] < games[1 - W] ? " The winners won fewer games: only sets decide a match." : "";
+    show("good", P[W].charAt(0).toUpperCase() + P[W].slice(1) + " won " + won[W] + "-" + won[1 - W] + " in sets", li, "A possible result." + gt + gw);
+  }
+  inp.addEventListener("input", run);
+  document.querySelectorAll("#srd-ex button").forEach(function (b) { b.addEventListener("click", function () { inp.value = b.textContent; run(); }); });
+  run();
+})();

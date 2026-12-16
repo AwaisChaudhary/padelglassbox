@@ -537,6 +537,15 @@ for _f, _row in [
     ("premier-padel-mexico-major.html", ("padel-rankings.html", "After Acapulco", "How the Major moved the top 20 and who won the season Finals: {a}.", "FIP ranking after the Finals")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 17 Dec 2026 striking distance: /score 2nd pass ("padel scoring", "how does padel scoring work", "how to read a padel score") links in with query wording
+for _f, _row in [
+    ("premier-padel-finals.html", ("score.html", "Make sense of the final score", "Type any result and see who won each set, tie-breaks included: {a}.", "how to read a padel score")),
+    ("how-to-watch-premier-padel.html", ("score.html", "Follow the score on screen", "15, 30, 40, break points and what 7-6(5) means: {a}.", "padel scoring explained")),
+    ("padel-world-cup.html", ("score.html", "Reading the results", "Sets, tie-breaks, RET and W.O. in plain words: {a}.", "how padel scoring works")),
+    ("first-padel-tournament.html", ("score.html", "No umpire? Know the score rules", "How to call it, what to do if you disagree, and which set scores are possible: {a}.", "padel scoring rules")),
+    ("padel-booking-apps.html", ("score.html", "Result marked as invalid?", "Check whether your set scores are possible before you send them: {a}.", "padel score checker")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
@@ -736,9 +745,9 @@ page("racket-finder.html", "Padel Racket Finder: Which Racket Suits You? | Padel
      "Answer 3 questions and find the padel racket shape, weight, balance, core and face that suit your level and style. Free and instant.", finder + f'''<section><div class="wrap"><div class="aff-box"><h3>Shop padel gear</h3><p>Browse rackets by shape, plus the shoes, balls and grips you need for your first match.</p><ul class="aff-links"><li><a href="/go/padel-round-rackets" rel="sponsored nofollow noopener" target="_blank">Round rackets</a></li><li><a href="/go/padel-teardrop-rackets" rel="sponsored nofollow noopener" target="_blank">Teardrop rackets</a></li><li><a href="/go/padel-diamond-rackets" rel="sponsored nofollow noopener" target="_blank">Diamond rackets</a></li><li><a href="/go/padel-shoes" rel="sponsored nofollow noopener" target="_blank">Padel shoes</a></li><li><a href="/go/padel-balls" rel="sponsored nofollow noopener" target="_blank">Balls</a></li><li><a href="/go/padel-bags" rel="sponsored nofollow noopener" target="_blank">Bags</a></li><li><a href="/go/padel-overgrips" rel="sponsored nofollow noopener" target="_blank">Overgrips</a></li></ul>{AFF_NOTE}</div></div></section>''', finder_faq, "Racket finder")
 
 # ---------------- SCORE KEEPER ----------------
-score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><h1>Padel scoring explained + free score keeper</h1>
-<p class="lead">How padel scoring works in plain English, a score caller that tells you what to say and what is at stake, and a free scoreboard for your phone. Tap the side that wins each point: it handles deuce, golden point, Star Point, tie-breaks and sets.</p>
-{quick("Padel is scored like tennis: points go 0, 15, 30, 40, game. A set is first to 6 games with a 2-game lead, and at 6-6 a tie-break to 7 points (2 clear) decides it. Matches are usually best of three sets. At 40-40 you play advantage, golden point or Star Point, whichever the organiser picks.")}</div></header>
+score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><h1>Padel scoring explained: how it works + free score keeper</h1>
+<p class="lead">How padel scoring works in plain English, a score reader that explains any result such as 7-6(5), and a free scoreboard for your phone. Tap the side that wins each point: it handles deuce, golden point, Star Point, tie-breaks and sets.</p>
+{quick("Padel is scored like tennis: points go 0, 15, 30, 40, game. A set is first to 6 games with a 2-game lead, and at 6-6 a tie-break to 7 points (2 clear) decides it. Matches are usually best of three sets. At 40-40 you play advantage, golden point or Star Point, whichever the organiser picks.", "17 December 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="score" id="score">
 <div class="score-top"><div class="seg" id="mode" role="group" aria-label="Deuce format"><button type="button" data-v="adv" aria-pressed="true">Advantage</button><button type="button" data-v="golden" aria-pressed="false">Golden point</button><button type="button" data-v="star" aria-pressed="false">Star Point</button></div>
 <div class="btns" style="margin:0"><button class="btn sm" type="button" id="rename">Names</button><button class="btn sm" type="button" id="swap-srv">Switch server</button></div></div>
@@ -764,6 +773,33 @@ score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><
 <div class="gen-side"><div class="result" id="scall-out" aria-live="polite"><h2>Love all</h2><p>First point of the game.</p></div></div>
 </div>
 <p class="muted" style="margin-top:12px">Based on the FIP Rules of Padel (2026 edition), rules 1 and 5. In a tie-break the points are counted 1, 2, 3 instead: use the <a href="{href("tie-break.html")}">tie-break checker</a>.</p></div></section>
+<section style="padding-top:0" id="read-a-score"><div class="wrap"><div class="sh"><h2>How do you read a padel score?</h2><p>Each pair of numbers is one set, counted in games, and the winners' games normally come first: 6-4 3-6 7-5 means they won two sets and lost the middle one. Type any result to see what it means and whether it is possible.</p></div>
+<div class="gen">
+<div class="gen-main"><div class="card" id="srd">
+<div class="q"><h3><label for="srd-in">Match result</label></h3><input class="search" id="srd-in" type="text" maxlength="60" value="6-4 3-6 7-6(5)" autocomplete="off" spellcheck="false" aria-describedby="srd-h"><p class="muted" id="srd-h" style="margin:8px 0 0;font-size:.92rem">Put a space between sets. Add RET if a pair stopped, or type WO for a walkover.</p></div>
+<div class="q" style="margin-bottom:0"><h3>Or try one</h3><div class="opts" id="srd-ex" role="group" aria-label="Example results"><button class="opt" type="button">7-5 6-7 7-6</button><button class="opt" type="button">6-3 4-6 10-7</button><button class="opt" type="button">6-5 6-2</button><button class="opt" type="button">7-4 6-3</button><button class="opt" type="button">4-2 5-4</button><button class="opt" type="button">6-4 2-1 RET</button></div></div>
+</div></div>
+<div class="gen-side"><div class="result good" id="srd-out" aria-live="polite"><h3>Won in three sets</h3><ul class="b-why"><li>Set 1, 6-4: the first pair won it.</li><li>Set 2, 3-6: the second pair won it.</li><li>Set 3, 7-6(5): the first pair won it on a tie-break, 7 points to 5.</li></ul></div></div>
+</div>
+<div class="card" style="padding:8px 16px;overflow-x:auto;margin-top:14px"><table class="mt mt-plain" style="min-width:0"><thead><tr><th scope="col">You see</th><th scope="col">It means</th></tr></thead><tbody>
+<tr><td><span style="white-space:nowrap">6-4</span> <span style="white-space:nowrap">6-2</span></td><td>Won in two sets.</td></tr>
+<tr><td><span style="white-space:nowrap">7-6(5)</span></td><td>The set went to a tie-break. The number in brackets is the losing pair's tie-break points, so this one ended 7-5. With (8) it ended 10-8.</td></tr>
+<tr><td><span style="white-space:nowrap">6-3</span> <span style="white-space:nowrap">4-6</span> <span style="white-space:nowrap">10-7</span></td><td>One set each, then a super tie-break to 10 points instead of a third set. Some apps store it as 1-0 and keep the points in a separate box.</td></tr>
+<tr><td>RET</td><td>Retired: a pair could not finish, so the other pair wins.</td></tr>
+<tr><td>W.O.</td><td>Walkover: the match was not played. Under FIP rule 2.1 a pair not on court 10 minutes after the start time can lose this way.</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">A real one: Juan Lebrón and Leo Augsburger won the <a href="{href("premier-padel-finals.html")}">2026 Premier Padel Finals</a> 7-5, 6-7, 7-6. They won a close first set, lost the second on a tie-break and won the third on another. The FIP's own draw sheets put the tie-break loser's points in brackets too.</p></div></section>
+<section style="padding-top:0" id="possible-scores"><div class="wrap"><div class="sh"><h2>Can a padel set end 6-5? Every possible set score</h2><p class="muted">No. At 6-5 you play one more game: it ends 7-5, or goes to 6-6 and a tie-break.</p></div>
+<div class="card" style="padding:8px 16px;overflow-x:auto"><table class="mt mt-plain" style="min-width:0"><thead><tr><th scope="col">Set score</th><th scope="col">Possible?</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td><span style="white-space:nowrap">6-0</span> to <span style="white-space:nowrap">6-4</span></td><td>Yes</td><td>6 games with a lead of 2 or more.</td></tr>
+<tr><td><span style="white-space:nowrap">7-5</span></td><td>Yes</td><td>From 5-5, one pair won the next two games.</td></tr>
+<tr><td><span style="white-space:nowrap">7-6</span></td><td>Yes</td><td>Tie-break at 6-6. The winner gets one extra game, whatever the tie-break points were.</td></tr>
+<tr><td><span style="white-space:nowrap">6-5</span>, <span style="white-space:nowrap">6-6</span></td><td>Not finished</td><td>No 2-game lead yet.</td></tr>
+<tr><td><span style="white-space:nowrap">7-0</span> to <span style="white-space:nowrap">7-4</span></td><td>No</td><td>The set was over at 6 games. As the last score, it can be a 7-point tie-break played instead of a third set.</td></tr>
+<tr><td><span style="white-space:nowrap">8-6</span>, <span style="white-space:nowrap">9-7</span> and up</td><td>Third set only</td><td>If it was agreed to play the last set without a tie-break.</td></tr>
+<tr><td><span style="white-space:nowrap">4-0</span>, <span style="white-space:nowrap">4-1</span>, <span style="white-space:nowrap">4-2</span>, <span style="white-space:nowrap">5-3</span>, <span style="white-space:nowrap">5-4</span></td><td>Mini sets only</td><td>First to 4 games, 2 clear, with a tie-break at 4-4.</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Sending the result in an app? Playtomic marks a result as invalid if it breaks these set rules, so check it here first. Sources: FIP Rules of Padel 2026, rule 1; Playtomic help page on invalid results.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How does padel scoring work?</h2></div><div class="grid">
 <div class="card"><h3>Points</h3><p>0, 15, 30, 40, then the game. Exactly like tennis.</p></div>
 <div class="card"><h3>Deuce</h3><p>At 40-40 there are three official options: classic advantage, golden point (one deciding point) or the newer Star Point. All three are built in here. Not sure which to pick? See <a href="{href("golden-point-star-point.html")}">golden point vs Star Point</a>.</p></div>
@@ -780,6 +816,19 @@ score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><
 <tr><td>A match</td><td>Usually best of 3 sets</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Social nights often use other formats, scored by points or by rounds instead of sets.</p></div></section>
+<section style="padding-top:0" id="win-a-point"><div class="wrap"><div class="sh"><h2>How do you score a point in padel?</h2><p class="muted">You win the point when the other pair make one of these mistakes. Either pair can score, not only the servers.</p></div>
+<div class="card" style="padding:8px 16px;overflow-x:auto"><table class="mt mt-plain" style="min-width:0"><thead><tr><th scope="col">You win the point if the other pair</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>let the ball bounce twice on their side</td><td>13.1c</td></tr>
+<tr><td>hit the ball straight into your glass or fence, with no bounce on your ground first</td><td>13.1g</td></tr>
+<tr><td>hit the ball into their own ground or their own fence</td><td>13.1l</td></tr>
+<tr><td>are hit by the ball, on the body or clothes</td><td>13.1j, 13.1k</td></tr>
+<tr><td>touch the net or your side of the court during the point</td><td>13.1a</td></tr>
+<tr><td>hit the ball before it has crossed the net</td><td>13.1f</td></tr>
+<tr><td>serve two faults in a row</td><td>13.1q</td></tr>
+<tr><td>cannot return your shot because it bounced on their side and then left over the end wall</td><td>13.1d, 13.1e</td></tr>
+<tr><td>see your shot bounce on their side, then stick in the fence or go out through a hole in it</td><td>15.1a</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Not sure about a ball off the glass? Tap the wall it hit on the <a href="{href("wall-rules.html")}">padel wall rules</a> page. Playing balls from outside the court has its own <a href="{href("out-of-court-play.html")}">out of court rules</a>.</p></div></section>
 <section style="padding-top:0" id="example-game"><div class="wrap"><div class="sh"><h2>A padel game, point by point</h2><p class="muted">The same game scored two ways. The serving pair's score is always called first.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Point</th><th scope="col">Won by</th><th scope="col">Call with advantage</th><th scope="col">Call with golden point</th></tr></thead><tbody>
 <tr><td>1</td><td>Servers</td><td>15-love</td><td>15-love</td></tr>
@@ -813,10 +862,13 @@ score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><
 <tr><td>After game 1, 3, 5, 7 ... of each set</td><td>Change ends. After game 1 there is no rest; later changes allow up to 90 seconds.</td><td>5.1, 2.5</td></tr>
 <tr><td>Between points</td><td>Up to 20 seconds, from the end of the point to the next serve.</td><td>2.4, 2.7</td></tr>
 <tr><td>End of a set</td><td>Up to 120 seconds of rest.</td><td>2.6</td></tr>
-<tr><td>In a tie-break</td><td>Change ends after every 6 points, with only a short pause.</td><td>5.2</td></tr>
+<tr><td>In a tie-break</td><td>Change ends after every 6 points. You get 20 seconds, not a full rest.</td><td>5.2, 2.10</td></tr>
 <tr><td>Start of each set</td><td>Each pair may choose which player serves first; the order then stays for the whole set.</td><td>6.8</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">The score caller above tells you when the current game ends on an odd number, so you know to swap sides.</p></div></section>
+<section style="padding-top:0" id="score-dispute"><div class="wrap"><div class="sh"><h2>What if you disagree about the score?</h2><p>Keep every point you all agree on, drop the ones you cannot agree on, and carry on from there. The FIP rules give no method for this, so these steps follow the advice tennis bodies give for matches with no umpire.</p></div>
+<div class="card"><ol style="margin:0;padding-left:1.3em;line-height:1.65"><li><strong>Stop before the next serve.</strong> Each pair says what they think the score is.</li><li><strong>Go back over the game point by point.</strong> Count only the points both pairs remember the same way.</li><li><strong>Play on from the agreed score.</strong> You say 40-30, they say 30-40, and you agree on two points each: restart at 30 all.</li><li><strong>Do the same with games.</strong> If one game is in doubt, go back to the last game score you all agree on.</li><li><strong>Still stuck?</strong> Go back to any score you all accept, or toss a coin.</li></ol>
+<p class="muted" style="margin:12px 0 0;font-size:.92rem">Best prevention: the server says the score out loud before every point. In a tournament, ask the referee. Based on LTA, USTA and Tennis Australia advice for tennis matches without an umpire.</p></div></div></section>
 <section style="padding-top:0" id="other-formats"><div class="wrap"><div class="sh"><h2>Other official ways to score a padel match</h2><p class="muted">The FIP rules list these as options the organiser can choose. The normal match is still best of three sets with a tie-break at 6-6.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Format</th><th scope="col">How it works</th><th scope="col">Good for</th></tr></thead><tbody>
 <tr><td>Third set with no tie-break</td><td>If agreed before the match, the last set carries on until one pair leads by 2 games.</td><td>Finals with time to spare</td></tr>
@@ -863,9 +915,15 @@ score_faq = [
     ("When do you change ends in padel?", "After the 1st, 3rd, 5th and every other odd game of each set. After the first game there is no rest; later changes allow up to 90 seconds. In a tie-break, change ends after every 6 points."),
     ("What is a super tie-break in padel?", "An optional way to finish a match. At one set all, instead of a third set, the pairs play a tie-break to 10 points with a 2-point lead. The FIP rules list it as an option the organiser can choose."),
     ("How long can you rest between points in padel?", "Up to 20 seconds between points, up to 90 seconds when you change ends, and up to 120 seconds between sets, under the FIP rules."),
+    ("How do you score a point in padel?", "You win a point when the other pair let the ball bounce twice, hit the net, hit your walls or fence without a bounce on your ground first, are hit by the ball, touch the net or serve two faults in a row. Either pair can win the point, not only the servers."),
+    ("What does 7-6(5) mean in padel?", "The set went to a tie-break and the pair with 7 games won it. The number in brackets is the losing pair's tie-break points, so the tie-break ended 7-5."),
+    ("Can a padel set end 6-5?", "No. A set needs 6 games and a 2-game lead. At 6-5 another game is played, so the set ends 7-5 or goes to a tie-break at 6-6."),
+    ("What do RET and W.O. mean in a padel result?", "RET means a pair retired during the match, so the other pair won. W.O. means walkover: the match was not played, for example because a pair did not turn up in time."),
+    ("What happens if players disagree on the score in padel?", "Without an umpire, keep the points everyone agrees on, drop the ones in doubt and play on from there. If you still cannot agree, go back to a score you all accept or toss a coin. The FIP rules do not set a method, so this follows tennis advice."),
+    ("How many games are in a padel match?", "A best of three match has at least 12 games (6-0 6-0) and at most 39 if every set goes to a tie-break (7-6 6-7 7-6)."),
 ]
-page("score.html", "Padel Scoring Explained + Free Score Keeper | Padel Glass Box",
-     "How padel scoring works: 15, 30, 40, deuce, golden point, Star Point, sets and tie-breaks. Plus a score caller and a free score keeper for your phone.", score, score_faq, "Padel scoring")
+page("score.html", "Padel Scoring Explained: How It Works + Free Score Keeper",
+     "How padel scoring works: 15, 30, 40, deuce, golden point, sets and tie-breaks. Read any score such as 7-6(5), and keep score free on your phone.", score, score_faq, "Padel scoring")
 
 # ---------------- RULES ----------------
 court_svg = '''<svg viewBox="0 0 360 640" role="group" aria-label="Top-down padel court. Select a part to read the rule.">

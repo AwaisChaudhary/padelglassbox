@@ -1011,3 +1011,14 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; tool and finder tested.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/rules https://padelglassbox.com/golden-point-star-point https://padelglassbox.com/serve-rules https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/padel-etiquette https://padelglassbox.com/which-side-padel
+
+
+## 17 Dec 2026 (striking distance): /score second pass
+- Improved https://padelglassbox.com/score (targets "padel scoring", "how does padel scoring work", "how to read a padel score", "how do you score a point in padel", "can a padel set end 6-5"; no GSC position on file). List items 1-9 were improved in the last 5 days, so item 10 (last improved 8 Dec) was next.
+- New: score reader tool (#read-a-score: type any result, explains each set, flags impossible or unfinished scores, super tie-break, mini sets, RET, WO), notation table, possible set scores table (#possible-scores), "How do you score a point in padel?" table with FIP rule numbers (#win-a-point), "What if you disagree about the score?" steps (#score-dispute), 6 FAQs (20 in FAQPage JSON-LD), title "Padel Scoring Explained: How It Works + Free Score Keeper", H1, meta.
+- CORRECTED: change of ends in a tie-break is 20 seconds (FIP 2.10), was "a short pause".
+- Links in (RELATED): /premier-padel-finals, /how-to-watch-premier-padel, /padel-world-cup, /first-padel-tournament, /padel-booking-apps.
+- Sources (read 17 Dec 2026): FIP Rules of Padel PDF (in force 1 Jan 2026) rules 1, 2, 5, 13.1, 15.1; FIP Premier Padel Finals draw sheet (tie-break brackets); Playtomic "Invalid Match Results"; LTA Padel rules; LTA "Settling Disputes", USTA "What's the Score?", Tennis Australia FAQs for non-umpired matches (tennis advice, labelled so: FIP has no method); UTR help on 1-0 for a match tie-break; USTA help on retirement and walkover.
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; reader tested with 29 results.
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/score https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/how-to-watch-premier-padel https://padelglassbox.com/padel-world-cup https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/padel-booking-apps
