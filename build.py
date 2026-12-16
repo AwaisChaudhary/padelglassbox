@@ -17,7 +17,9 @@ e = html.escape
 
 
 def v(n): return hashlib.md5((ROOT / "assets" / n).read_bytes()).hexdigest()[:8]
-def href(p): return p if PREVIEW else ("/" if p == "index.html" else "/" + p[:-5])
+def href(p):
+    f, hsh, frag = p.partition("#")  # keep #fragments: "a.html#b" -> "/a#b"
+    return p if PREVIEW else ("/" if f == "index.html" else "/" + f[:-5]) + hsh + frag
 def canon(p): return DOMAIN + ("/" if p == "index.html" else "/" + p[:-5])
 def asset(n): return ("" if PREVIEW else "/") + "assets/" + n + "?v=" + v(n)
 
@@ -131,7 +133,7 @@ def signup(file):
 <input id="nl-email" type="email" name="email_address" required placeholder="Your email address" autocomplete="email">
 <button type="submit">Send my cheat sheet</button>
 </form>
-<p class="nl-fine">Free. No spam, unsubscribe in one click. See our <a href="/privacy.html">privacy policy</a>.</p>
+<p class="nl-fine">Free. No spam, unsubscribe in one click. See our <a href="/privacy">privacy policy</a>.</p>
 </div></div></section>"""
 NL_THANKS = """<section><div class="wrap nl-done"><h1>Check your inbox</h1>
 <p>We've just emailed you a confirmation link. Tap the button in that email and your padel rules cheat sheet opens straight away.</p>

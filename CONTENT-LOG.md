@@ -1022,3 +1022,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; reader tested with 29 results.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/score https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/how-to-watch-premier-padel https://padelglassbox.com/padel-world-cup https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/padel-booking-apps
+
+## 2026-12-17 AUDIT (daily technical SEO pass, 04:19 PKT)
+- Found (135 files / 132 indexable, sitemap 132 URLs): the newsletter box on 131 pages linked to /privacy.html (redirects to /privacy). Otherwise clean: no duplicate titles/descriptions, titles 25-60, descriptions 120-160, every indexable page has 3+ internal links in, images have alt/width/height, FAQPage JSON-LD questions and answers visible, BreadcrumbList on every indexable page except home, robots.txt + sitemap.xml valid, no noindex on a sitemap URL, canonicals clean, #fragment links resolve.
+- Fixed (build.py): link is /privacy; href() now keeps #fragments (it would have cut 5 characters off 'page.html#x'; no live page was hit). 0 internal .html links left.
+- Remaining / acceptable: none.
+- Checks: build OK (same 132 URLs, lastmod unchanged), re-audit clean, Playwright 390px /rules /score: no page errors, no overflow. Live site not reachable from this session.
+- IndexNow pending: none (only a footer-type link changed).
