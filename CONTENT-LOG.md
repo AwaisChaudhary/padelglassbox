@@ -1040,3 +1040,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the changed pages: no page errors, no horizontal overflow; checker tested with 13 sequences.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/wall-rules https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/padel-rankings https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/padel-etiquette https://padelglassbox.com/padel-court-surfaces https://padelglassbox.com/padel-smash https://padelglassbox.com/golden-point-star-point
+
+## 17 Dec 2026 (striking distance, evening run): /out-of-court-play second pass
+- Improved https://padelglassbox.com/out-of-court-play (targets "padel out of court rules", "can you play outside the court in padel", "por 3 padel"; no GSC position on file). Items 1-11 were improved within about 5 days, so item 12 (last improved 9 Dec) was next. Title kept.
+- New: por 3 chase calculator (#reach, gravity-only estimate, labelled as ours), "What can you do once you are outside the court?" table (#outside), "Did the out-of-court rules change in 2026?" table (#changed), 4 checker cases (no bounce, own fence, both players out, door post below 0.92 m), serve + no-bounce rows in the exit table, 5 FAQs (16 in FAQPage JSON-LD), quick answer, meta. Removed the "at a glance" table (it repeated the exit table).
+- Labelled "not stated" on the page because the FIP text does not cover it: running past the net line outside, playing the ball around the net post, older courts with only 2 m of space. "4 m long on either side" is quoted as FIP words it.
+- Links in (RELATED): /padel-footwork, /how-to-watch-premier-padel, /padel-court-surfaces, /first-padel-tournament, /positioning.
+- Sources (read 17 Dec 2026): FIP Rules of Padel PDF, English and Spanish (in force 1 Jan 2026), court section and rules 7.1, 12, 13.1, 14.1, 16; 2017 rules PDF on lta.org.uk and padel1969 (old 2 m width); LTA Padel beginner guide (doors may be used); padel-rules.com as cross-check; Padel Addict (coach advice, some events allow it only from a certain round).
+- Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; checker cases and calculator tested.
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/out-of-court-play https://padelglassbox.com/padel-footwork https://padelglassbox.com/how-to-watch-premier-padel https://padelglassbox.com/padel-court-surfaces https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/positioning

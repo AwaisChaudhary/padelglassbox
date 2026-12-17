@@ -1858,6 +1858,31 @@
     $("#oc-reset").addEventListener("click", function () { okey = null; orender(); });
     orender();
   }
+  /* ---------- por 3 chase calculator (simple gravity model) ---------- */
+  var rch = $("#rch");
+  if (rch) {
+    var RX = function (d) { return 260 - d * 24; }, RY = function (lat) { return 126 + lat * 24; };
+    var rseg = function (id) { return +$("#" + id + " [aria-pressed='true']").dataset.v; };
+    var rrun = function () {
+      var d = +$("#rch-d").value, s = +$("#rch-s").value, p = +$("#rch-p").value, w = +$("#rch-w").value;
+      var v = rseg("rch-v"), early = rseg("rch-t"), g = 9.81, L = 2, door = 0.6, reach = 1;
+      var have = Math.sqrt(2 * p / g) + Math.sqrt(2 * (p - 0.5) / g) + early;
+      var out = Math.hypot(w, L - door) - reach;
+      var need = function (x) { return (Math.hypot(s, x - door) + out) / v; };
+      var n = need(d), gap = have - n, far = 0, x;
+      for (x = 1; x <= 9; x += 0.5) if (need(x) <= have) far = x;
+      [["d", d], ["s", s], ["p", p], ["w", w]].forEach(function (a) { $("#rch-" + a[0] + "v").textContent = a[1] + " m"; });
+      $("#rch-me").setAttribute("cx", RX(d)); $("#rch-me").setAttribute("cy", RY(s));
+      $("#rch-ball").setAttribute("cx", RX(L)); $("#rch-ball").setAttribute("cy", RY(-w));
+      $("#rch-path").setAttribute("d", "M" + RX(d) + " " + RY(s) + "L" + RX(door) + " 126L" + RX(L) + " " + RY(-w));
+      $("#rch-out").className = "result " + (gap >= 0.25 ? "good" : gap >= 0 ? "let" : "fault");
+      $("#rch-txt").innerHTML = "<h2>" + (gap >= 0.25 ? "You get there" : gap >= 0 ? "Only just" : "Too far this time") + "</h2><p>You have about <b>" + have.toFixed(1) + " s</b> and need about <b>" + n.toFixed(1) + " s</b>.</p><p>" +
+        (far >= 9 ? "At this speed you could reach it from almost anywhere on your half." : far ? "From this far across, you can start up to <b>" + far + " m</b> from the net and still reach it." : "No start point this far from the side wall gets you there. Move closer to the wall, or start earlier.") + "</p>";
+    };
+    $$("input", rch).forEach(function (i) { i.addEventListener("input", rrun); });
+    $$(".seg button", rch).forEach(function (b) { b.addEventListener("click", function () { $$("button", b.parentNode).forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); }); rrun(); }); });
+    rrun();
+  }
   var occ = $("#occ");
   if (occ) {
     var obox = $$("#occ-list input"), oco = $("#occ-out");
