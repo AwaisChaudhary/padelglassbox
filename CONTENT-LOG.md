@@ -1029,3 +1029,14 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Remaining / acceptable: none.
 - Checks: build OK (same 132 URLs, lastmod unchanged), re-audit clean, Playwright 390px /rules /score: no page errors, no overflow. Live site not reachable from this session.
 - IndexNow pending: none (only a footer-type link changed).
+
+## 17 Dec 2026 (striking distance, 07:44 UTC run): /wall-rules second pass + 2027 calendar refresh
+- Improved https://padelglassbox.com/wall-rules (targets "padel wall rules", "padel glass rules", "padel fence rules", "can you hit the wall in padel"; no GSC position on file). List items 1-10 were improved within about 5 days, so item 11 (last improved 9 Dec) was next. Title kept.
+- New: touch-by-touch shot checker (#wall-path: rally or serve, any sequence of touches, 6 presets), "Does the metal frame count as glass or fence?" table (#glass-or-fence), "Can you touch the glass or fence?" (#touch-the-glass), "What if the ball hits the wall and comes back over the net?" (#back-over-the-net), 4 FAQs (18 in FAQPage JSON-LD), quick answer, meta.
+- Points the FIP text does not cover (joints between glass panels, accidental racket scrape on your own glass) are labelled so on the page. A retailer blog's "frame above the glass = out" is not in the FIP text.
+- Links in (RELATED): /how-to-serve-padel, /padel-etiquette, /padel-court-surfaces, /padel-smash, /golden-point-star-point.
+- Data refresh https://padelglassbox.com/premier-padel-2027 (said only "Miami in March"): 8 events now have dates (Gijon, Miami, Brussels, Rome, Bordeaux, Munich, Madrid, Paris provisional), Hexagon dates in their own table, 2 new FAQs, meta. Abu Dhabi opener shown as unconfirmed (one outlet only). /padel-rankings 2027 card and FAQ updated to match.
+- Sources (read 17 Dec 2026): FIP Rules of Padel PDF (in force 1 Jan 2026) rules 7.1, 9.1, 12, 13.1, 14.1, 15.1, 16 and conduct section; Actu Padel (15 Dec), Padel Magazine (23 Nov, 14 Dec), PadelReview (15 Dec), Radio Mitre via Beloud (14 Dec). Organiser sites could not be opened in this run, so dates rest on 2+ outlets each.
+- Checks: node --check; Playwright 1280 + 390 px on the changed pages: no page errors, no horizontal overflow; checker tested with 13 sequences.
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/wall-rules https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/padel-rankings https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/padel-etiquette https://padelglassbox.com/padel-court-surfaces https://padelglassbox.com/padel-smash https://padelglassbox.com/golden-point-star-point

@@ -548,6 +548,15 @@ for _f, _row in [
     ("padel-booking-apps.html", ("score.html", "Result marked as invalid?", "Check whether your set scores are possible before you send them: {a}.", "padel score checker")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 17 Dec 2026 striking distance: /wall-rules 2nd pass ("padel wall rules", "padel glass rules", "padel fence rules") links in with query wording
+for _f, _row in [
+    ("how-to-serve-padel.html", ("wall-rules.html", "Serve hit the glass, then the fence?", "Good off the glass, fault off the fence. Check the serve touch by touch: {a}.", "padel wall rules for the serve")),
+    ("padel-etiquette.html", ("wall-rules.html", "Settle a wall argument", "Tap each thing the ball touched and get the call with its FIP rule: {a}.", "padel glass and fence rules")),
+    ("padel-court-surfaces.html", ("wall-rules.html", "Glass, mesh and frame", "Which part counts as wall, which counts as fence, and why it matters: {a}.", "padel wall rules")),
+    ("padel-smash.html", ("wall-rules.html", "Smash hit the glass and flew back?", "Who may still play it, and who wins the point: {a}.", "padel wall rules after a smash")),
+    ("golden-point-star-point.html", ("wall-rules.html", "Big point, close call", "Was it ground first or fence first? Every wall call: {a}.", "padel wall and fence rules")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
@@ -2147,8 +2156,8 @@ WZ_SVG = """<svg viewBox="0 0 700 215" id="wz-svg" role="img" aria-label="Two fl
 </svg>"""
 wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass and fence calls explained</h1>
 <p class="lead">Can you hit the wall in padel? Yes, but only in the right order. Tap what your shot touched and see the call with the ball path, or tap any wall on the court diagram to see its rule for the rally and the serve.</p>
-{quick("In padel your shot must bounce on the other team's ground before it touches their glass or metal fence; after that bounce it may hit any wall and stays in play. On your own side you may hit the ball into your own glass to send it back, but never into your own metal fence (FIP rules 13.1 and 14.1).", "9 Dec 2026")}
-<p class="muted" style="margin-top:10px">Jump to: <a href="#tap-a-wall">tap a wall</a> · <a href="#at-a-glance">all wall calls with FIP rule numbers</a> · <a href="#before-the-wall">hit it before the wall?</a> · <a href="#serve-walls">walls on the serve</a> · <a href="#wall-height">wall heights</a></p></div></header>
+{quick("In padel your shot must bounce on the other team's ground before it touches their glass or metal fence; after that bounce it may hit any wall and stays in play. On your own side you may hit the ball into your own glass to send it back, but never into your own metal fence (FIP rules 13.1 and 14.1). The metal frame around the mesh counts as fence, not glass (12.4).", "17 Dec 2026")}
+<p class="muted" style="margin-top:10px">Jump to: <a href="#tap-a-wall">tap a wall</a> · <a href="#wall-path">check a whole rally, touch by touch</a> · <a href="#glass-or-fence">frame, joints and edges</a> · <a href="#at-a-glance">all wall calls with FIP rule numbers</a> · <a href="#before-the-wall">hit it before the wall?</a> · <a href="#touch-the-glass">can you touch the glass?</a> · <a href="#serve-walls">walls on the serve</a> · <a href="#wall-height">wall heights</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="wr">
 <div>
 {_wq("first", "1. After you hit it, what did the ball touch first?", [("a", "Their ground (it bounced on their side)"), ("b", "Their glass or fence"), ("c", "My own glass"), ("d", "My own metal fence"), ("e", "The net"), ("f", "The ceiling or a light"), ("h", "An opponent"), ("g", "Me or my partner")])}
@@ -2160,7 +2169,7 @@ wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass an
 <aside class="result" id="wr-out" aria-live="polite"><div class="wr-svg">{WR_SVG}</div><div id="wr-txt"><h2>Make the call</h2><p>Tap what the ball touched and the verdict appears here. These are rally rules; for the serve, use the <a href="{href("serve-rules.html")}" style="color:#e8f84a">serve checker</a>.</p></div></aside>
 </div></div></section>
 {AD.format("wall-mid")}
-<section id="tap-a-wall" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which walls can you hit in padel? Tap a wall</h2><p class="muted">Pick the moment, then tap a part of the court (or use the buttons). Last checked 9 Dec 2026 against the FIP Rules of Padel in force from 1 January 2026.</p></div>
+<section id="tap-a-wall" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which walls can you hit in padel? Tap a wall</h2><p class="muted">Pick the moment, then tap a part of the court (or use the buttons). Last checked 17 Dec 2026 against the FIP Rules of Padel in force from 1 January 2026.</p></div>
 <div class="card" id="wz">
 <div class="seg" role="group" aria-label="When did the ball touch it?" style="margin-bottom:14px"><button type="button" data-m="af" aria-pressed="true">Their side, after the bounce</button><button type="button" data-m="bf" aria-pressed="false">Their side, before the bounce</button><button type="button" data-m="own" aria-pressed="false">My own shot, on my side</button><button type="button" data-m="sv" aria-pressed="false">A serve, after it bounced in the box</button></div>
 {WZ_SVG}
@@ -2175,6 +2184,27 @@ wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass an
 <div class="card"><span class="pill b">Net</span><h3 style="margin-top:10px">Net cord is fine in a rally</h3><p>In a rally, a ball that clips the net and lands on their side is good. On the serve it is a let. Touching the net or the posts with your body or racket loses the point. More in the <a href="{href("net-rules.html")}">net rules checker</a>.</p></div>
 <div class="card"><span class="pill b">Outside</span><h3 style="margin-top:10px">Out of the court</h3><p>A ball that bounces on their side and then flies out of the court was a good shot. At clubs that allow it, they may run out and play it back. If not, you win the point.</p></div>
 </div></div></section>
+<section id="wall-path" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Glass, then fence, then out? Check a whole shot touch by touch</h2><p class="muted">Tap everything the ball touched, in order. The call changes after each touch, so you can see the moment the point was won or lost.</p></div>
+<div class="card" id="wp">
+<div class="seg wp-seg" role="group" aria-label="Type of shot" style="margin-bottom:14px"><button type="button" data-k="rally" aria-pressed="true">My shot in a rally</button><button type="button" data-k="serve" aria-pressed="false">My serve</button></div>
+<h3>What did the ball touch next?</h3>
+<div class="opts" id="wp-btns"></div>
+<p class="wp-path" id="wp-path" aria-live="polite">Touches so far: none</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" id="wp-undo">Undo last touch</button><button class="btn sm" type="button" id="wp-reset">Start again</button></div>
+<div id="wp-out" class="result" aria-live="polite" style="margin-top:14px"><h3>Tap the first touch</h3><p>Start with the first thing the ball touched after your racket.</p></div>
+<p style="margin:16px 0 8px"><b>Or try a common argument:</b></p>
+<div class="opts" id="wp-pre"><button class="opt" type="button" data-p="rally:tg,tw,tf">Smash: ground, glass, fence</button><button class="opt" type="button" data-p="rally:mw,tg">Off my own glass and over</button><button class="opt" type="button" data-p="rally:net,tf">Net cord, then their fence</button><button class="opt" type="button" data-p="rally:tg,tw,side">Ground, glass, out over the side</button><button class="opt" type="button" data-p="serve:box,tw,tf">Serve: box, glass, fence</button><button class="opt" type="button" data-p="serve:net,box,tw,tg">Serve: net, box, glass</button></div>
+</div></div></section>
+<section id="glass-or-fence" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Does the metal frame count as glass or fence?</h2><p class="muted">As fence. FIP rule 12.4 says the mesh and its whole frame are part of the fence. That matters in two cases: your own shot, and the serve.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">What the ball hit</th><th scope="col">Counts as</th><th scope="col">Their side, after the bounce</th><th scope="col">My own shot, my side</th><th scope="col">Serve, after the bounce</th></tr></thead><tbody>
+<tr><td>Glass or solid wall</td><td>Wall</td><td>In play</td><td>Allowed</td><td>Good</td></tr>
+<tr><td>Wire mesh</td><td>Fence</td><td>In play</td><td>You lose the point</td><td>Fault</td></tr>
+<tr><td>Metal frame that holds the mesh</td><td>Fence (12.4)</td><td>In play</td><td>You lose the point</td><td>Fault</td></tr>
+<tr><td>Corner where the wall meets the ground</td><td>Their ground (14.1i)</td><td>Good shot</td><td>Not a return: it has to land on their side</td><td>Not named in the serve rules</td></tr>
+<tr><td>Flat top of the wall, and it stays there</td><td>Stuck ball (15.1b)</td><td>You win the point</td><td>You lose the point</td><td>Not named in the serve rules</td></tr>
+<tr><td>Joint or clip between two glass panels</td><td>Not named in the rules</td><td>In play either way</td><td>Agree before you start</td><td>Agree before you start</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">You may read online that a ball off the frame above the glass is out. The FIP text does not say that: after a good bounce on the ground, the frame is part of the court and the ball is still in play.</p></div></section>
 <section id="at-a-glance" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Is it in if the ball hits the glass or the fence?</h2><p class="muted">Every common wall call in a rally, with the FIP rule it comes from.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Your shot</th><th scope="col">The call</th><th scope="col">FIP rule</th></tr></thead><tbody>
 <tr><td>Bounces on their side, then hits their glass</td><td>In play</td><td style="white-space:nowrap">12.3, 14.1c</td></tr>
@@ -2204,6 +2234,16 @@ wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass an
 <div class="card"><h3>When to wait for the glass</h3><p>Deep, fast balls are often easier after the glass, because they slow down and come back towards you. Learn the timing in our guide to <a href="{href("padel-back-glass.html")}">playing off the back glass</a>, and practise it with the <a href="{href("drills.html")}">drills planner</a>.</p></div>
 <div class="card"><h3>Fence balls are harder</h3><p>Glass gives a fairly true bounce. The metal fence often kills the ball or sends it out at an odd angle, so after a fence ball move in early and keep the swing short. It is still in play.</p></div>
 </div></div></section>
+<section id="touch-the-glass" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Can you touch the glass or fence in padel?</h2></div><div class="grid">
+<div class="card"><h3>With your body, on your side: yes</h3><p>You can bump into your own glass or push off it. The list of ways to lose a point (FIP 13.1) covers the net, the net posts and the other team's side, not your own walls.</p></div>
+<div class="card"><h3>With your racket: not on purpose</h3><p>We found no FIP rule that ends the point when your racket scrapes your own glass by accident as you play a ball. Hitting the glass or fence on purpose, in anger, is racket abuse under the conduct rules and can be punished.</p></div>
+<div class="card"><h3>Their side: never</h3><p>Touching any part of the opponents' court with your body, clothes or racket while the ball is in play loses the point (13.1a). Their walls are part of their court.</p></div>
+<div class="card"><h3>The door post is neutral</h3><p>Where out-of-court play is allowed, any player may touch or hold the upright post in the doorway above the height of the net post, 0.92 m (13.1b).</p></div>
+</div></div></section>
+<section id="back-over-the-net" style="padding-top:0"><div class="wrap"><div class="sh"><h2>What if the ball hits the wall and comes back over the net?</h2></div>
+<p>A hard smash can bounce once, hit the back glass and fly back to the hitter's side. The shot was good, and the point is still alive for one moment:</p>
+<ol class="b-why"><li><b>The team it was hit to</b> must still play it before it bounces a second time, on either side of the net.</li><li><b>They may reach over the net</b> to do it. It is a good return only if no body, clothes or racket touch the net, the posts or the other court (FIP 14.1g).</li><li><b>If nobody reaches it</b>, the second bounce ends the rally and the hitter wins the point (13.1c).</li><li><b>The hitters should leave it alone.</b> It is not their turn: the two pairs must hit the ball alternately (12.1).</li></ol>
+<p class="muted" style="margin-top:12px">Every reach-over call is on the <a href="{href("net-rules.html")}">padel net rules checker</a>, and the shot itself is in our <a href="{href("padel-smash.html")}">padel smash guide</a>.</p></div></section>
 <section id="wall-height" style="padding-top:0"><div class="wrap"><div class="sh"><h2>How high are the walls on a padel court?</h2><p class="muted">From the FIP court rules. All sizes are measured from inside the court.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Part of the court</th><th scope="col">Size</th></tr></thead><tbody>
 <tr><td>Back wall</td><td>4 m high in total: 3 m of glass (or solid wall) with 1 m of metal fence on top</td></tr>
@@ -2223,7 +2263,7 @@ wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass an
 </div></div></section>
 <section id="serve-walls" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Are the wall rules different on the serve?</h2></div><div class="grid">
 <div class="card"><h3>Glass after the bounce: fine</h3><p>A serve that bounces in the correct service box and then hits the glass is a good serve, just like in a rally.</p></div>
-<div class="card"><h3>Fence after the bounce: fault</h3><p>A serve that bounces in the box and then hits the metal fence before a second bounce is a fault (FIP 7.1e). In a rally the fence would be fine, so this catches many new players out. On a court with no space outside, a serve that bounces in and goes straight out through the door is also a fault (7.1f).</p></div>
+<div class="card"><h3>Fence after the bounce: fault</h3><p>A serve that bounces in the box and then hits the metal fence before a second bounce is a fault (FIP 7.1e). In a rally the fence would be fine, so this catches many new players out. It is still a fault if the ball touches the glass first and the fence second. On a court with no space outside, a serve that bounces in and goes straight out through the door is also a fault (7.1f).</p></div>
 <div class="card"><h3>Net, then in: let</h3><p>A serve that clips the net and lands in the right box is a let and is played again, unless it then hits the fence. All serve calls are on the <a href="{href("serve-rules.html")}">serve rules checker</a>.</p></div>
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
@@ -2246,9 +2286,13 @@ wall_faq = [
     ("How high are the walls on a padel court?", "The back walls are 4 m high: 3 m of glass with 1 m of metal fence on top. The side glass is 3 m high for 2 m from each back wall, then 2 m high for the next 2 m; the rest of the side is metal fence."),
     ("Can the ball hit your own fence after the opponents' shot bounces?", "Yes. If their shot bounces on your side and then hits your fence or glass, it is still in play and you can return it before a second bounce. You only lose the point if your own shot hits your own fence."),
     ("Can the ball hit more than one wall in padel?", "Yes. After it bounces once on the opponents' side, it may hit the glass, the fence or both, as many times as it likes. They must play it before it touches the ground a second time."),
+    ("Is the metal frame part of the glass or the fence in padel?", "The fence. FIP rule 12.4 says the mesh and its whole frame are part of the fence. After a bounce on the ground the ball is still in play off the frame, but your own shot into your own frame loses the point, and a serve that bounces in and then hits the frame is a fault."),
+    ("Can you touch the glass with your racket or body in padel?", "Yes, on your own side. FIP rule 13.1 takes the point away for touching the net, the net posts or any part of the opponents' court, not your own walls. Hitting the glass on purpose with your racket is racket abuse and can be punished."),
+    ("What happens if the ball hits the glass and goes back over the net in padel?", "The shot was good. The team it was hit to may still play it before the second bounce, even by reaching over the net, as long as they touch nothing (FIP rule 14.1(g)). If they can't, the team that hit it wins the point."),
+    ("Can a serve hit the glass and then the fence in padel?", "No, that is a fault. A serve may bounce in the box and hit the glass, but if it touches the metal fence at any time before its second bounce it is a fault (FIP rule 7.1(e))."),
 ]
 page("wall-rules.html", "Padel Wall Rules: Glass and Fence Rules Explained (FIP 2026)",
-     "Padel wall rules in plain English: the ball must bounce before it hits their glass or fence; use your own glass, never your own fence. Free call checker.", wall + f'<script>window.WR={json.dumps(WR)};window.WZ={json.dumps(WZ)};</script>', wall_faq, "Wall and fence rules")
+     "Padel wall rules in plain English: the ball must bounce before it hits their glass or fence; use your own glass, never your fence. Check any shot by touch.", wall + f'<script>window.WR={json.dumps(WR)};window.WZ={json.dumps(WZ)};</script>', wall_faq, "Wall and fence rules")
 
 # ---------------- PADEL VS TENNIS VS PICKLEBALL ----------------
 # Courts drawn to scale, 10 px per metre, centred on the net.
@@ -5005,7 +5049,7 @@ rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP
 <div class="card"><h3>Run your own ranking</h3><p>Keep a club or friends ranking with the <a href="{href("ladder.html")}">padel ladder tracker</a>, or run a social night with the <a href="{href("americano.html")}">Americano generator</a>.</p></div>
 </div>
 <div class="sh" style="margin-top:28px" id="calendar-2027"><h2>Which pro padel events are confirmed for 2027?</h2></div>
-<div class="card"><p>The Premier Padel 2027 calendar has not been published yet (checked 28 Nov 2026); the 2026 calendar was announced in December 2025. The new team event, the <strong>Hexagon World Series</strong> (eight teams, run with FIP), has confirmed its 2027 season:</p>
+<div class="card"><p>The full Premier Padel 2027 calendar has not been published yet (checked 17 Dec 2026), but eight events already have dates, starting with the Gijón P2 on 1 to 7 March: see the <a href="{href("premier-padel-2027.html")}">Premier Padel 2027 calendar</a>. The new team event, the <strong>Hexagon World Series</strong> (eight teams, run with FIP), has confirmed its 2027 season:</p>
 <div class="tbl"><table><thead><tr><th>Dates</th><th>Event</th><th>Place</th></tr></thead><tbody>
 <tr><td>21 to 24 Jan 2027</td><td>Hexagon Cup Madrid (season opener)</td><td>Caja Mágica, Madrid, Spain</td></tr>
 <tr><td>March 2027</td><td>Hexagon World Series</td><td>North America, city to be announced</td></tr>
@@ -5046,7 +5090,7 @@ rk_faq = [
     ("How many points is the Premier Padel Finals worth?", "The Premier Padel Finals winners get 1,500 FIP ranking points each. Those points replace the points the player won at the previous year's Finals."),
     ("What changes in the padel ranking in 2027?", "From 2027 the ranking counts the best 21 results instead of 22, and quarter-finals and earlier rounds give more points. Titles and finals keep the same points."),
     ("How are LTA Padel rankings calculated?", "In Great Britain, LTA Padel rankings add up your best 6 results from LTA Padel Tour or Senior Tour events in the previous 52 weeks. Points depend on the grade and type of tournament and how far you get, with one set of points per event."),
-    ("When is the first pro padel event of 2027?", "The Hexagon Cup Madrid, 21 to 24 January 2027 at the Caja Mágica, opens the 2027 Hexagon World Series. The Premier Padel 2027 calendar had not been published as of 28 November 2026."),
+    ("When is the first pro padel event of 2027?", "The Hexagon Cup Madrid, 21 to 24 January 2027 at the Caja Mágica, opens the 2027 Hexagon World Series. The full Premier Padel 2027 calendar had not been published as of 17 December 2026; the first event with announced dates is the Gijón P2, 1 to 7 March 2027."),
 ]
 page("padel-rankings.html", "Padel Ranking 2026: FIP World Ranking Top 20 Men and Women",
      "FIP padel world ranking 2026: men's and women's top 20 with points, year-end No.1, Premier Padel Finals results, a player gap tool and a points calculator.",

@@ -7167,3 +7167,63 @@
   document.querySelectorAll("#srd-ex button").forEach(function (b) { b.addEventListener("click", function () { inp.value = b.textContent; run(); }); });
   run();
 })();
+
+/* ---------- wall rules: check a shot touch by touch (17 Dec 2026) ---------- */
+(function () {
+  var box = document.getElementById("wp"), out = document.getElementById("wp-out");
+  if (!box || !out) return;
+  var kind = "rally", path = [];
+  var btns = document.getElementById("wp-btns"), pathEl = document.getElementById("wp-path");
+  var NAME = { net: "The net", mw: "My own glass", mf: "My own fence or its frame", mg: "My own ground", tg: "Their ground", tw: "Their glass", tf: "Their fence or its frame", ceil: "Ceiling or a light", opp: "An opponent", side: "Out over the side or door", back: "Out over the back wall", stuck: "Stuck in the fence or on top of the wall", box: "The correct service box", miss: "Outside the box", two: "Their ground again" };
+  function judge(k, p) {
+    var b = false, net = false, own = false, r = { c: "let", h: "Tap the first touch", t: "Start with the first thing the ball touched after your racket.", s: "", end: false, next: k === "serve" ? ["box", "net", "miss", "tw", "tf"] : ["tg", "net", "mw", "mf", "mg", "tw", "tf", "ceil", "opp", "side", "back"] };
+    function end(c, h, t, s) { r = { c: c, h: h, t: t, s: s, end: true, next: [] }; }
+    function go(c, h, t, s, n) { r = { c: c, h: h, t: t, s: s, end: false, next: n }; }
+    for (var i = 0; i < p.length && !r.end; i++) {
+      var x = p[i];
+      if (k === "serve") {
+        if (!b) {
+          if (x === "net") { net = true; go("let", "Wait for the bounce", "A serve that clips the net is a let only if it then lands in the correct box.", "FIP 9.1(a)", ["box", "miss", "tw", "tf"]); }
+          else if (x === "box") { b = true; if (net) go("let", "Let, unless it now hits the fence", "It clipped the net and landed in the box. Play the serve again, unless it touches the metal fence before its second bounce.", "FIP 9.1(a)", ["tw", "tf", "two"]); else go("good", "Good so far", "It landed in the correct box. The glass is fine now, but the metal fence before the second bounce makes it a fault.", "FIP 7.1(e)", ["tw", "tf", "two"]); }
+          else end("fault", "Fault", x === "miss" ? "The serve must bounce in the correct service box first." : "The serve touched their glass or fence before it bounced in the box.", "the FIP serve rules (6 and 7.1)");
+        } else if (x === "tw") { if (net) go("let", "Let, unless it now hits the fence", "The glass after the bounce changes nothing. Play the serve again, unless it goes on to touch the fence.", "FIP 9.1(a)", ["tf", "two"]); else go("good", "Still a good serve", "Glass after the bounce is allowed. The receiver must play it before the second bounce.", "FIP 7.1(e), which names only the fence", ["tf", "two"]); }
+        else if (x === "tf") end("fault", "Fault", net ? "It clipped the net, so it would have been a let, but it touched the fence before the second bounce." : "It bounced in the box, then touched the metal fence before the second bounce. It makes no difference if it hit the glass first.", net ? "FIP 7.1(e) and 9.1(a)" : "FIP 7.1(e)");
+        else if (net) end("let", "Let: serve again", "It clipped the net, landed in the box and never touched the fence. Replay this serve.", "FIP 9.1(a)");
+        else end("good", "Ace: you win the point", "A good serve that the receiver did not hit before the second bounce.", "FIP 13.1(c)");
+      } else if (!b) {
+        if (x === "tg") { b = true; go("good", "Good shot, play on", "It bounced on their ground. Now it may hit their glass, frame or fence, and they must hit it before it bounces again.", net ? "FIP 14.1(e)" : own ? "FIP 14.1(b)" : "FIP 12.3 and 14.1(c)", ["tw", "tf", "tg", "side", "back", "stuck", "ceil"]); }
+        else if (x === "net") { net = true; go("let", "Play on", "Touching the net is fine in a rally, if the ball then lands on their ground.", "FIP 14.1(e)", ["tg", "mg", "tw", "tf", "opp"]); }
+        else if (x === "mw") { own = true; go("let", "Allowed, keep going", "You may use your own glass. The ball must now cross the net and bounce on their ground.", "FIP 14.1(b)", ["tg", "net", "mf", "mg", "tw", "tf", "ceil", "opp"]); }
+        else if (x === "mf") end("fault", "You lose the point", "Your own shot touched the metal fence on your side. The frame around the mesh counts as fence too.", "FIP 13.1(l) and 12.4");
+        else if (x === "mg") end("fault", "You lose the point", net ? "The ball came back down on your side, so it never reached their court." : "Your own shot touched the ground on your side.", "FIP 13.1(l)");
+        else if (x === "opp") end("good", "You win the point", "It hit an opponent or their clothes before it bounced. (If it hit their racket and went back over, the rally goes on.)", "FIP 13.1(k)");
+        else if (x === "ceil") end("fault", "You lose the point", "It touched the ceiling or a light before it bounced on their ground.", "FIP 13.1(g)");
+        else if (x === "side" || x === "back") end("fault", "You lose the point", "It left the court before it bounced on their ground: out.", "FIP 13.1(g)");
+        else end("fault", "You lose the point", (net ? "After the net it" : "It") + " touched their " + (x === "tw" ? "glass" : "fence") + " before it bounced on their ground.", net ? "FIP 13.1(h)" : "FIP 13.1(g)");
+      } else {
+        if (x === "tg") end("good", "You win the point", "It bounced a second time before they hit it.", "FIP 13.1(c)");
+        else if (x === "tw" || x === "tf") go("good", "Still in play", "After the bounce it may hit their " + (x === "tw" ? "glass" : "fence or frame") + " as often as it likes. They must hit it before it bounces again.", "FIP 12.3 and 14.1(c)", ["tw", "tf", "tg", "side", "back", "stuck", "ceil"]);
+        else if (x === "side") end("good", "Good shot: they may have to run", "Where out-of-court play is allowed they can go out and hit it before its second bounce. If it is not allowed, you win the point at once.", "FIP 13.1(d), 13.1(e) and 16");
+        else if (x === "back") end("good", "You win the point", "It bounced on their side first, then left over the back wall.", "FIP 13.1(d) and 13.1(e)");
+        else if (x === "stuck") end("good", "You win the point", "It bounced on their side, then stuck in the fence, went out through a hole or stayed on top of the wall.", "FIP 15.1");
+        else end("good", "Good shot", "It bounced on their side first, then hit the ceiling or a light. That counts as a correct return.", "FIP 14.1(d)");
+      }
+    }
+    return r;
+  }
+  function render() {
+    var r = judge(kind, path);
+    box.querySelectorAll(".wp-seg button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === kind ? "true" : "false"); });
+    btns.innerHTML = r.end ? '<p style="margin:0">That settles it. Undo the last touch or start again.</p>' : r.next.map(function (n) { var t = n === "tg" && path.indexOf("tg") > -1 ? NAME.two : NAME[n]; return '<button class="opt" type="button" data-t="' + n + '">' + t + "</button>"; }).join("");
+    var seen = false;
+    pathEl.innerHTML = "Touches so far: " + (path.length ? path.map(function (n) { var t = n === "tg" && seen ? NAME.two : NAME[n]; if (n === "tg") seen = true; return "<b>" + t + "</b>"; }).join(" → ") : "none");
+    out.className = "result " + (path.length ? r.c : "");
+    out.innerHTML = "<h3>" + r.h + "</h3><p>" + r.t + "</p>" + (r.s ? '<p class="wr-src">Based on ' + r.s + ".</p>" : "");
+  }
+  btns.addEventListener("click", function (e) { var b = e.target.closest("[data-t]"); if (!b) return; path.push(b.dataset.t); render(); });
+  box.querySelectorAll(".wp-seg button").forEach(function (b) { b.addEventListener("click", function () { kind = b.dataset.k; path = []; render(); }); });
+  document.getElementById("wp-undo").addEventListener("click", function () { path.pop(); render(); });
+  document.getElementById("wp-reset").addEventListener("click", function () { path = []; render(); });
+  box.querySelectorAll("#wp-pre .opt").forEach(function (b) { b.addEventListener("click", function () { var a = b.dataset.p.split(":"); kind = a[0]; path = a[1].split(",").map(function (x) { return kind === "serve" && x === "tg" ? "two" : x; }); render(); }); });
+  render();
+})();
