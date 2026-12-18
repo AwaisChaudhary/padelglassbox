@@ -1060,3 +1060,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no horizontal overflow; fixer tested for all 5 mistakes x 2 fault states.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/tie-break https://padelglassbox.com/padel-etiquette https://padelglassbox.com/padel-communication https://padelglassbox.com/padel-group-stage-generator https://padelglassbox.com/glossary
+
+## 2026-12-18 (evening run) - striking distance: /padel-world-cup 3rd pass
+- IMPROVED https://padelglassbox.com/padel-world-cup (target: "padel world cup" pos ~24 in the 5 Dec GSC list, plus "padel world cup 2026 results / groups / quarter finals / semi finals", "great britain padel world cup 2026"): new H2 "Padel World Cup 2026: groups, quarter-finals and semi-finals" (#road) with a "follow a country through Doha 2026" tool (#wcp: 20 countries, men's and women's group, place, confirmed knockout ties and final place; last pick saved on device), men's and women's group order tables, quarter-final results table (8 ties), semi-finals and medal ties table, 3 fact cards; 4 new FAQs (18 total); quick answer dated 18 Dec with semi-final opponents; meta rewritten.
+- Links in (query wording): /padel-league, /padel-team-generator, /padel-statistics, /junior-padel.
+- Sources: FIP "Men's Day 3" and "Women's Day3" (padelfip.com, 4 Nov 2026), FIP "Men's Day 4" and "Women's Day4" (5 Nov 2026); finals/third-place ties as already sourced (The Peninsula, Qatar Tribune, Kuwait Times). Left out: semi-final tie scores, women's places 5-16, some men's 9-16 results (not in sources); women's team roll of honour (no FIP list; Wikipedia lists pairs only).
+- No new page this run (cap respected; no new demand with evidence beyond this page).
+- IndexNow pending https://padelglassbox.com/padel-world-cup https://padelglassbox.com/padel-league https://padelglassbox.com/padel-team-generator https://padelglassbox.com/padel-statistics https://padelglassbox.com/junior-padel

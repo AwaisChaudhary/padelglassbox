@@ -531,6 +531,14 @@ for _f, _row in [
     ("padel-tournament-bracket.html", ("tie-break.html", "Deciding matches with a tie-break?", "Set tie-break, super tie-break or 4-4 in a short set: {a}.", "padel tie break rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 18 Dec 2026 striking distance: /padel-world-cup 3rd pass (groups, quarter-finals, country path tool) links in with query wording
+for _f, _row in [
+    ("padel-league.html", ("padel-world-cup.html", "Team format, world stage", "How 16 nations played groups of four, then knockout ties of three matches: {a}.", "Padel World Cup 2026 groups and results")),
+    ("padel-team-generator.html", ("padel-world-cup.html", "Three pairs per team", "The World Cup format your club can copy, and every 2026 result: {a}.", "Padel World Cup 2026")),
+    ("padel-statistics.html", ("padel-world-cup.html", "Which countries win?", "Every winner since 1992, the 2026 groups and a medal table: {a}.", "Padel World Cup winners list")),
+    ("junior-padel.html", ("padel-world-cup.html", "Country v country", "Follow any of 20 countries through the 2026 World Cup in Doha: {a}.", "Padel World Cup 2026 results")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 18 Dec 2026 striking distance: /tie-break 3rd pass (tie-break mistakes fixer) links in with query wording
 for _f, _row in [
     ("padel-etiquette.html", ("tie-break.html", "Arguing over the tie-break?", "Wrong server, wrong side or forgot to swap ends: how the rules fix each one in the {a}.", "padel tie break rules")),

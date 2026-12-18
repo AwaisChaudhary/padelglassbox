@@ -56,6 +56,67 @@ def _wc_medal_rows():
 def _wc_cbtns():
     return "".join(f'<button type="button" class="opt" data-v="{e(c)}" aria-pressed="false">{e(c)}</button>' for c, v in _wc_medals())
 
+# 18 Dec 2026 striking distance 3rd pass: 2026 road to the final (FIP day reports, padelfip.com, 4-5 Nov 2026)
+_wc_groups = {
+    "m": [("A", ["Argentina", "Netherlands", "France", "Australia"]), ("B", ["Spain", "Sweden", "Paraguay", "UAE"]),
+          ("C", ["Portugal", "Germany", "Chile", "Qatar"]), ("D", ["Italy", "Brazil", "Mexico", "USA"])],
+    "w": [("A", ["Spain", "Brazil", "Great Britain", "Germany"]), ("B", ["Argentina", "France", "Belgium", "Chile"]),
+          ("C", ["Italy", "Sweden", "Indonesia", "Egypt"]), ("D", ["Netherlands", "Portugal", "USA", "Paraguay"])],
+}
+_wc_qf = {
+    "m": [("Argentina", "Germany", "3-0"), ("Italy", "Sweden", "2-0"), ("Spain", "Brazil", "2-0"), ("Portugal", "Netherlands", "2-0")],
+    "w": [("Spain", "Sweden", "3-0"), ("France", "Netherlands", "2-0"), ("Argentina", "Portugal", "3-0"), ("Italy", "Brazil", "2-0")],
+}
+# Path per team after the groups (winner first in each line). Only results in our sources; unknown = not listed.
+_wc_after = {
+    "m": {
+        "Spain": ["Quarter-final: beat Brazil 2-0", "Semi-final: beat Portugal", "Final: beat Argentina 2-1", "Finished 1st (gold)"],
+        "Argentina": ["Quarter-final: beat Germany 3-0", "Semi-final: beat Italy", "Final: lost to Spain 1-2", "Finished 2nd (silver)"],
+        "Portugal": ["Quarter-final: beat the Netherlands 2-0", "Semi-final: lost to Spain", "Third-place tie: beat Italy 2-1", "Finished 3rd (bronze)"],
+        "Italy": ["Quarter-final: beat Sweden 2-0", "Semi-final: lost to Argentina", "Third-place tie: lost to Portugal 1-2", "Finished 4th"],
+        "Sweden": ["Quarter-final: lost to Italy 0-2 (first top-8 finish)", "Places 5-8: beat Germany", "Fifth-place tie: beat Brazil 2-0", "Finished 5th"],
+        "Brazil": ["Quarter-final: lost to Spain 0-2", "Places 5-8: beat the Netherlands", "Fifth-place tie: lost to Sweden 0-2", "Finished 6th"],
+        "Netherlands": ["Quarter-final: lost to Portugal 0-2 (first quarter-final)", "Places 5-8: lost to Brazil", "Seventh-place tie: beat Germany 2-0", "Finished 7th"],
+        "Germany": ["Quarter-final: lost to Argentina 0-3 (first quarter-final)", "Places 5-8: lost to Sweden", "Seventh-place tie: lost to the Netherlands 0-2", "Finished 8th"],
+        "France": ["Places 9-16: played Qatar", "Ninth-place tie: beat Paraguay 2-0", "Finished 9th"],
+        "Paraguay": ["Places 9-16: played the USA", "Ninth-place tie: lost to France 0-2", "Finished 10th"],
+        "Qatar": ["Places 9-16: lost to France"], "USA": ["Places 9-16: lost to Paraguay"],
+        "Mexico": ["Places 9-16: played the UAE (result not in our sources)"], "UAE": ["Places 9-16: played Mexico (result not in our sources)"],
+        "Chile": ["Places 9-16: played Australia (result not in our sources)"], "Australia": ["Places 9-16: played Chile (result not in our sources)"],
+    },
+    "w": {
+        "Spain": ["Quarter-final: beat Sweden 3-0", "Semi-final: beat France", "Final: beat Argentina 2-0", "Finished 1st (gold, 7th title in a row)"],
+        "Argentina": ["Quarter-final: beat Portugal 3-0", "Semi-final: beat Italy", "Final: lost to Spain 0-2", "Finished 2nd (silver)"],
+        "Italy": ["Quarter-final: beat Brazil 2-0", "Semi-final: lost to Argentina", "Third-place tie: beat France 2-0", "Finished 3rd (bronze)"],
+        "France": ["Quarter-final: beat the Netherlands 2-0", "Semi-final: lost to Spain", "Third-place tie: lost to Italy 0-2", "Finished 4th"],
+        "Sweden": ["Quarter-final: lost to Spain 0-3", "Places 5-8: played the Netherlands (result not in our sources)"],
+        "Netherlands": ["Quarter-final: lost to France 0-2", "Places 5-8: played Sweden (result not in our sources)"],
+        "Portugal": ["Quarter-final: lost to Argentina 0-3", "Places 5-8: played Brazil (result not in our sources)"],
+        "Brazil": ["Quarter-final: lost to Italy 0-2", "Places 5-8: played Portugal (result not in our sources)"],
+        "Great Britain": ["Places 9-16: played Egypt (result not in our sources)"], "Egypt": ["Places 9-16: played Great Britain (result not in our sources)"],
+        "USA": ["Places 9-16: played Chile (result not in our sources)"], "Chile": ["Places 9-16: played the USA (result not in our sources)"],
+        "Belgium": ["Places 9-16: played Paraguay (result not in our sources)"], "Paraguay": ["Places 9-16: played Belgium (result not in our sources)"],
+        "Indonesia": ["Places 9-16: played Germany (result not in our sources)"], "Germany": ["Places 9-16: played Indonesia (result not in our sources)"],
+    },
+}
+def _wc_path_data():
+    d = {}
+    for ev in ("m", "w"):
+        for g, teams in _wc_groups[ev]:
+            for i, t in enumerate(teams):
+                d.setdefault(t, {})[ev] = {"g": g, "p": i + 1, "mates": [x for x in teams if x != t], "after": _wc_after[ev].get(t, [])}
+    return d
+def _wc_group_rows(ev):
+    return "".join(f'<tr><th scope="row">{g}</th>' + "".join(f'<td>{e(t)}</td>' for t in teams) + '</tr>' for g, teams in _wc_groups[ev])
+def _wc_qf_rows():
+    out = ""
+    for (a, b, sc), (c, d_, sc2) in zip(_wc_qf["m"], _wc_qf["w"]):
+        out += f'<tr><td>{e(a)} {sc} {e(b)}</td><td>{e(c)} {sc2} {e(d_)}</td></tr>'
+    return out
+_WCP_JSON = json.dumps(_wc_path_data(), ensure_ascii=False).replace("'", "&#39;")
+def _wc_country_opts():
+    return "".join(f'<option value="{e(c)}">{e(c)}</option>' for c in sorted(_wc_path_data()))
+
 def _wc_bars():
     rows = [("Argentina men", 12, False), ("Spain women", 10, True), ("Argentina women", 8, False), ("Spain men", 5, True)]
     out = ""
@@ -67,9 +128,9 @@ def _wc_bars():
     return f'<svg viewBox="0 0 530 120" role="img" aria-label="World titles: Argentina men 12, Spain women 10, Argentina women 8, Spain men 5" style="width:100%;height:auto;max-width:640px;color:inherit">{out}</svg>'
 
 wc = f'''<header class="hero"><div class="wrap"><h1>Padel World Cup 2026: results, winners and the next edition.</h1>
-<p class="lead">Spain won both titles at the 2026 FIP Padel World Cup in Doha. Here are the final scores pair by pair, the medal places, how the 16-team event works, the full winners list since 1992 with a country record finder, the 2028 edition and a tie scorer for your own club team matches.</p>
-{quick("Spain won the men's and women's FIP Padel World Cup 2026 in Doha (2-7 November 2026): the men beat Argentina 2-1 and the women beat Argentina 2-0. The next Padel World Cup is in Doha again in 2028, with a €1.35 million prize fund. Argentina has the most men's titles (12 of the 17 finals played since 1992, Spain the other 5); Spain's women have won 10, the last 7 in a row.", "2026-12-12")}
-<p class="muted" style="margin-top:10px">Jump to: <a href="#results">2026 results</a> · <a href="#how-it-works">format</a> · <a href="#records">titles by country</a> · <a href="#past-winners">winners list since 1992</a> · <a href="#next">2028</a> · <a href="#tie-scorer">tie scorer</a></p></div></header>
+<p class="lead">Spain won both titles at the 2026 FIP Padel World Cup in Doha. Here are the final scores pair by pair, every group and quarter-final, a tool to follow any country through Doha, the medal places, how the 16-team event works, the full winners list since 1992 with a country record finder, the 2028 edition and a tie scorer for your own club team matches.</p>
+{quick("Spain won the men's and women's FIP Padel World Cup 2026 in Doha (2-7 November 2026): the men beat Argentina 2-1 and the women beat Argentina 2-0. The next Padel World Cup is in Doha again in 2028, with a €1.35 million prize fund. Argentina has the most men's titles (12 of the 17 finals played since 1992, Spain the other 5); Spain's women have won 10, the last 7 in a row. Spain beat Portugal (men) and France (women) in the semi-finals.", "2026-12-18")}
+<p class="muted" style="margin-top:10px">Jump to: <a href="#results">2026 results</a> · <a href="#road">groups, quarter-finals, semis</a> · <a href="#how-it-works">format</a> · <a href="#records">titles by country</a> · <a href="#past-winners">winners list since 1992</a> · <a href="#next">2028</a> · <a href="#tie-scorer">tie scorer</a></p></div></header>
 <section style="padding-top:10px" id="results"><div class="wrap"><div class="sh"><h2>Who won the Padel World Cup 2026?</h2><p class="muted">Finals on Saturday 7 November 2026 at the Khalifa International Tennis and Squash Complex, Doha, Qatar. The men's final went past midnight.</p></div>
 <h3>Men's final: Spain 2-1 Argentina</h3>
 <div class="tbl"><table><thead><tr><th>Match</th><th>Spain</th><th>Argentina</th><th>Score (Spain first)</th><th>Point to</th></tr></thead><tbody>{_wc_rows(_wc_m)}</tbody></table></div>
@@ -87,6 +148,32 @@ wc = f'''<header class="hero"><div class="wrap"><h1>Padel World Cup 2026: result
 <tr><td>9th</td><td>France (beat Paraguay 2-0)</td><td>-</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Places 3 to 9 come from one source, The Peninsula (9 Nov 2026); we did not find a second report of them, and no source we read listed the women's places below 4th.</p></div></section>
+<section style="padding-top:0" id="road"><div class="wrap"><div class="sh"><h2>Padel World Cup 2026: groups, quarter-finals and semi-finals</h2><p class="muted">How every team got on in Doha, from the four groups to the medal ties. Group places and quarter-final scores are from the FIP's own day reports (4 and 5 November 2026).</p></div>
+<div id="wcp" class="card" style="padding:16px 18px;margin-bottom:14px" data-wcp='{_WCP_JSON}'>
+<h3 style="margin-bottom:8px"><label for="wcp-c">Follow a country through Doha 2026</label></h3>
+<p class="muted" style="margin:0 0 10px">Pick any of the 20 countries that played. You get its group, where it finished, every knockout tie we could confirm and its final place, for the men's and women's events.</p>
+<select class="search" id="wcp-c" style="max-width:320px"><option value="">Choose a country</option>{_wc_country_opts()}</select>
+<div id="wcp-out" aria-live="polite" style="margin-top:12px"><p class="muted" style="margin:0">Choose a country to see its 2026 World Cup.</p></div></div>
+<h3>Group stage: final order in each group</h3>
+<div class="tbl"><table><caption class="muted" style="text-align:left;padding-bottom:6px">Men</caption><thead><tr><th scope="col">Group</th><th scope="col">1st</th><th scope="col">2nd</th><th scope="col">3rd</th><th scope="col">4th</th></tr></thead><tbody>{_wc_group_rows("m")}</tbody></table></div>
+<div class="tbl" style="margin-top:12px"><table><caption class="muted" style="text-align:left;padding-bottom:6px">Women</caption><thead><tr><th scope="col">Group</th><th scope="col">1st</th><th scope="col">2nd</th><th scope="col">3rd</th><th scope="col">4th</th></tr></thead><tbody>{_wc_group_rows("w")}</tbody></table></div>
+<p class="muted" style="margin-top:10px">The top two in each group went into the quarter-finals for places 1 to 8. Third and fourth played for places 9 to 16. In the women's Group A, Brazil took second ahead of Great Britain on matches won.</p>
+<h3 style="margin-top:18px">Quarter-finals (5 November 2026)</h3>
+<div class="tbl"><table><thead><tr><th scope="col">Men</th><th scope="col">Women</th></tr></thead><tbody>{_wc_qf_rows()}</tbody></table></div>
+<p class="muted" style="margin-top:10px">A 2-0 means the third match was not played because the tie was already decided.</p>
+<h3 style="margin-top:18px">Semi-finals and medal ties</h3>
+<div class="tbl"><table><thead><tr><th scope="col">Round</th><th scope="col">Men</th><th scope="col">Women</th></tr></thead><tbody>
+<tr><td>Semi-final 1 (6 Nov)</td><td>Spain beat Portugal</td><td>Spain beat France</td></tr>
+<tr><td>Semi-final 2 (6 Nov)</td><td>Argentina beat Italy</td><td>Argentina beat Italy</td></tr>
+<tr><td>Third place (7 Nov)</td><td>Portugal 2-1 Italy</td><td>Italy 2-0 France</td></tr>
+<tr><td>Final (7 Nov)</td><td>Spain 2-1 Argentina</td><td>Spain 2-0 Argentina</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:14px">{_cards([
+    ("Three first-timers", "The Netherlands, Sweden and Germany all reached the men's quarter-finals for the first time (FIP, 4 Nov 2026). The Dutch did it in both events."),
+    ("Spain's women won 3-0, then 3-0", "Spain's women beat Brazil 3-0 in the group and Sweden 3-0 in the quarter-final, losing no more than two games in any set of that quarter-final."),
+    ("Italy in both semi-finals", "Italy topped its group in both events. The women took bronze; the men lost the bronze tie to Portugal 2-1."),
+], pill="2026")}</div>
+<p class="muted" style="margin-top:12px">Sources: FIP "Men's Day 3" and "Women's Day3" (4 Nov 2026), FIP "Men's Day 4" and "Women's Day4" (5 Nov 2026), all on padelfip.com, read 18 Dec 2026. The semi-final pairings are in the FIP day 4 reports; who won them follows from the finals and third-place ties reported by The Peninsula, Qatar Tribune and Kuwait Times. Semi-final tie scores, the women's places 5 to 16 and some men's 9-16 results were not in the sources we read, so we leave them out. Men's group places for third and fourth come from the FIP's 9-16 draw (3A, 4A and so on).</p></div></section>
 <section style="padding-top:0" id="how-it-works"><div class="wrap"><div class="sh"><h2>How did the 2026 Padel World Cup work?</h2><p class="muted">The FIP's own preview (23 Oct 2026) set out the format; Qatar Tribune and padel.fyi give the same team count and prize fund.</p></div>
 <div class="tbl"><table><thead><tr><th>Stage</th><th>What happened</th><th>Days (Nov 2026)</th></tr></thead><tbody>
 <tr><td>Teams</td><td>16 men's and 16 women's national teams: 32 in all, in two separate events</td><td>Opening and draw 1 Nov</td></tr>
@@ -181,10 +268,14 @@ wc_faq = [
     ("Has Brazil ever won the Padel World Cup?", "Not the men's team event. Brazil has 2 silver medals (2006 and 2012) and 10 bronze medals in the FIP roll of honour, more bronzes than any other country."),
     ("Was there a Padel World Cup final in 2018?", "No. The FIP roll of honour lists the 2018 men's final in Asunción, Paraguay, as not played, so no gold or silver was given that year. Brazil took bronze."),
     ("Which countries have hosted the Padel World Cup?", "Spain has hosted 4 men's editions (1992, 1996, 2006, 2014), Qatar 3 (2021, 2024, 2026, with 2028 next), Argentina 3 and Mexico 3. Canada, France, Portugal, Paraguay and the UAE have hosted once each."),
+    ("Who did Spain beat in the 2026 Padel World Cup semi-finals?", "Spain's men beat Portugal and Spain's women beat France in the semi-finals on 6 November 2026. In the other semi-finals Argentina beat Italy in both events."),
+    ("What were the 2026 Padel World Cup quarter-final results?", "Men: Argentina 3-0 Germany, Italy 2-0 Sweden, Spain 2-0 Brazil, Portugal 2-0 Netherlands. Women: Spain 3-0 Sweden, France 2-0 Netherlands, Argentina 3-0 Portugal, Italy 2-0 Brazil (FIP, 5 Nov 2026)."),
+    ("Which teams played in the 2026 Padel World Cup?", "Men: Argentina, Netherlands, France, Australia, Spain, Sweden, Paraguay, UAE, Portugal, Germany, Chile, Qatar, Italy, Brazil, Mexico and the USA. Women: Spain, Brazil, Great Britain, Germany, Argentina, France, Belgium, Chile, Italy, Sweden, Indonesia, Egypt, Netherlands, Portugal, the USA and Paraguay."),
+    ("How did Great Britain do at the 2026 Padel World Cup?", "Great Britain played in the women's event only. They finished third in Group A behind Spain and Brazil, missing the quarter-finals on matches won, and played Egypt in the 9-16 places draw. Great Britain was not among the 16 men's teams."),
     ("What is the difference between the World Cup and the World Cup Pairs?", "The World Cup is for national teams. The World Cup Pairs, first played in Kuwait in 2025, is for pairs, who can come from different countries."),
 ]
 page("padel-world-cup.html", "Padel World Cup 2026: Results, Winners List and Next Edition",
-     "Padel World Cup 2026 results: Spain won both finals in Doha. Every winner since 1992, medal table, country record finder, format, 2028 edition and tie scorer.",
+     "Padel World Cup 2026 results: Spain won both finals in Doha. Groups, quarter-finals, semi-finals, every winner since 1992, medal table and the 2028 edition.",
      wc, wc_faq, "Padel World Cup 2026")
 DEMAND_PAGES += ["padel-world-cup.html"]
 
