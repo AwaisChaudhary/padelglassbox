@@ -1050,3 +1050,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 6 changed pages: no page errors, no horizontal overflow; checker cases and calculator tested.
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/out-of-court-play https://padelglassbox.com/padel-footwork https://padelglassbox.com/how-to-watch-premier-padel https://padelglassbox.com/padel-court-surfaces https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/positioning
+
+## 18 Dec 2026 (striking distance, 07:44 UTC run): /tie-break third pass
+- Improved https://padelglassbox.com/tie-break (targets "padel tie break rules" pos ~31, "padel tie break" pos ~68, plus "wrong player served in a tie-break", "change ends after a tie-break"). Item 1 of the list, last improved 12 Dec (6 days ago). Title kept.
+- New: tie-break mistake fixer (#tbfix: 5 mistakes x first-serve fault already made -> what to do, whether points stand, serves left, FIP rule), mistakes table (#mistakes), "Do you change ends after a tie-break?" table (#change-ends-after), 4 FAQs (18 in FAQPage JSON-LD), quick answer (now dated 18 Dec) and meta.
+- Labelled on the page as not in the FIP text: ends after a set won 7-6, who serves first in a match/super tie-break, how to settle a score dispute (our suggestion, marked as such). Noted the FIP's own 2.5 (no rest) vs 2.10 (20 seconds) wording for ends in a tie-break. An ITF tennis comparison was planned but the ITF PDF could not be read, so it was left out.
+- Links in (RELATED): /padel-etiquette, /padel-communication, /padel-group-stage-generator, /glossary.
+- Sources (read 18 Dec 2026): FIP Rules of Padel PDF (in force 1 Jan 2026), rule 1 (tie-break points 1-5, options 1a-1c), 2.4-2.10, 5.1-5.3, 6.7-6.9, 8.2-8.4.
+- Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no horizontal overflow; fixer tested for all 5 mistakes x 2 fault states.
+- New pages: 0.
+- IndexNow pending https://padelglassbox.com/tie-break https://padelglassbox.com/padel-etiquette https://padelglassbox.com/padel-communication https://padelglassbox.com/padel-group-stage-generator https://padelglassbox.com/glossary

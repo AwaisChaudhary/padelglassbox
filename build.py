@@ -531,6 +531,14 @@ for _f, _row in [
     ("padel-tournament-bracket.html", ("tie-break.html", "Deciding matches with a tie-break?", "Set tie-break, super tie-break or 4-4 in a short set: {a}.", "padel tie break rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 18 Dec 2026 striking distance: /tie-break 3rd pass (tie-break mistakes fixer) links in with query wording
+for _f, _row in [
+    ("padel-etiquette.html", ("tie-break.html", "Arguing over the tie-break?", "Wrong server, wrong side or forgot to swap ends: how the rules fix each one in the {a}.", "padel tie break rules")),
+    ("padel-communication.html", ("tie-break.html", "Call the tie-break score out loud", "Who serves each point and what to do if someone serves out of turn: {a}.", "padel tie break rules")),
+    ("padel-group-stage-generator.html", ("tie-break.html", "Groups decided by tie-breaks?", "Set tie-break, super tie-break and who serves first: {a}.", "padel tie break rules")),
+    ("glossary.html", ("tie-break.html", "Tie-break, super tie-break, match tie-break", "How each one works, point by point: {a}.", "padel tie break rules")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 14 Dec 2026 striking distance: /padel-rankings post-Finals refresh ("fip ranking" pos ~27, "padel ranking") links in with query wording
 for _f, _row in [
     ("premier-padel-finals.html", ("padel-rankings.html", "Finals results and the ranking", "Who won in Barcelona and who ends 2026 as number 1: {a}.", "padel ranking 2026 and Finals results")),
@@ -3423,7 +3431,7 @@ TB_COURT = '''<svg viewBox="0 0 440 240" id="tb-court" role="img" aria-label="To
 </svg>'''
 tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules: how a tie-break works, point by point.</h1>
 <p class="lead">Not sure who serves next in a tie-break, or when to change ends? Enter the four players, tap who wins each point, and the tracker shows the next server, the side to serve from and when to swap ends.</p>
-{quick("At 6-6 padel plays a tie-break: first to 7 points with a 2-point lead wins, and the set ends 7-6. The next server in the set's order serves point 1 from the right. After that each player serves two points in turn (first from the left, then the right), keeping the same order. Change ends after every 6 points. A match tie-break (super tie-break) at one set all is the same, but first to 10.", "12 December 2026")}</div></header>
+{quick("At 6-6 padel plays a tie-break: first to 7 points with a 2-point lead wins, and the set ends 7-6. The next server in the set's order serves point 1 from the right. After that each player serves two points in turn (first from the left, then the right), keeping the same order. Change ends after every 6 points. A match tie-break (super tie-break) at one set all is the same, but first to 10. Served out of turn or forgot to swap ends? Fix it as soon as you notice: the points already played count.", "18 December 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="score" id="tb">
 <div class="score-top"><div class="seg" id="tb-type" role="group" aria-label="Tie-break type"><button type="button" data-v="7" aria-pressed="true">Set tie-break (to 7)</button><button type="button" data-v="10" aria-pressed="false">Match tie-break (to 10)</button></div>
 <div class="btns" style="margin:0"><button class="btn sm" type="button" id="tb-undo">Undo</button><button class="btn sm" type="button" id="tb-reset">Start again</button></div></div>
@@ -3468,6 +3476,30 @@ tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules: how a
 {"".join(_tb_row(n) for n in range(12))}
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">The pattern carries on the same way after point 12. "Right" and "left" are from the server's point of view, looking at the net. Player 1 is whoever is next to serve in the set; players 1 and 3 are partners.</p></div></section>
+<section style="padding-top:0" id="mistakes"><div class="wrap"><div class="sh"><h2>Made a mistake in the tie-break? What the rules say</h2><p>Wrong server, wrong side, forgot to swap ends: it happens in most club tie-breaks. Pick what went wrong and see how to fix it. In every case the points already played stand. Most mistakes are fixed as soon as you notice; a wrong receiving order stays until the tie-break ends.</p></div>
+<div class="gen">
+<div class="gen-main"><div class="card" id="tbfix">
+<div class="q"><h3>What went wrong?</h3><div class="opts" id="tbfix-m" role="group" aria-label="What went wrong"><button class="opt" type="button" data-v="server" aria-pressed="true">The wrong player served</button><button class="opt" type="button" data-v="side" aria-pressed="false">Served from the wrong side</button><button class="opt" type="button" data-v="ends" aria-pressed="false">We forgot to change ends</button><button class="opt" type="button" data-v="recv" aria-pressed="false">The wrong player received</button><button class="opt" type="button" data-v="score" aria-pressed="false">We can't agree on the score</button></div></div>
+<div class="q" id="tbfix-fq"><h3>When you noticed, had the server already missed a first serve on this point?</h3><div class="opts" id="tbfix-f" role="group" aria-label="First serve already missed"><button class="opt" type="button" data-v="0" aria-pressed="true">No</button><button class="opt" type="button" data-v="1" aria-pressed="false">Yes, one fault</button></div></div>
+</div></div>
+<div class="gen-side"><div class="result" id="tbfix-out" aria-live="polite"><h2>Switch to the right server now</h2><p>The player who should have served takes over from the next serve. Every point already played stands.</p></div></div>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><thead><tr><th scope="col">Mistake</th><th scope="col">Points already played</th><th scope="col">How to fix it</th><th scope="col">A first-serve fault before you noticed</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Wrong player served</td><td>Stand</td><td>The right player serves as soon as you notice</td><td>Not counted: the right server gets two serves</td><td>6.9</td></tr>
+<tr><td>Served from the wrong side</td><td>Stand</td><td>Move to the correct side as soon as you notice</td><td>Counts: one serve left</td><td>6.7</td></tr>
+<tr><td>Forgot to change ends</td><td>Stand</td><td>Change ends as soon as you notice, then keep the normal order</td><td>Counts: one serve left</td><td>5.3</td></tr>
+<tr><td>Wrong player received</td><td>Stand</td><td>Keep the new receiving order until the tie-break ends. Go back to your chosen order at the start of the next set</td><td>No change</td><td>8.3, 8.4</td></tr>
+<tr><td>Can't agree on the score</td><td colspan="3">Not covered by the FIP rules. See our suggestion in the tool above.</td><td>-</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">From the FIP Rules of Padel (in force 1 January 2026), rules 5.3, 6.7, 6.9, 8.3 and 8.4. The rules give no separate wording for these mistakes inside a tie-break, except rule 8.4 on the receiving order, which names the tie-break. Lost track of who should be serving? Use the <a href="#tbc">who serves checker</a> above.</p></div></section>
+<section style="padding-top:0" id="change-ends-after"><div class="wrap"><div class="sh"><h2>Do you change ends after a tie-break?</h2><p>Inside the tie-break, yes: every 6 points. After a set that ends 7-6, the FIP rules do not say.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Moment</th><th scope="col">What the FIP rules say</th><th scope="col">Rule</th></tr></thead><tbody>
+<tr><td>At 6, 12, 18 points in the tie-break</td><td>Change ends. Rule 2.5 says play is continuous with no rest; rule 2.10 allows 20 seconds for the change. Keep it quick.</td><td>5.2, 2.5, 2.10</td></tr>
+<tr><td>Right after a set won 7-6</td><td>Not stated. Rule 5.1 only covers odd games inside a set. There is a rest of up to 120 seconds at the end of every set.</td><td>5.1, 2.6</td></tr>
+<tr><td>First serve of the next set</td><td>A player from the pair that did not serve first in the tie-break</td><td>1 (tie-break, point 5)</td></tr>
+<tr><td>Match tie-break or super tie-break</td><td>It replaces the last set. The rules list it as an option but don't restate who serves first or when to change ends, so most players use the normal tie-break order.</td><td>1(b), 1(c)</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Because the rules are silent on ends after a 7-6 set, agree it with the other pair during the set break, or ask the organiser.</p></div></section>
 <section style="padding-top:0" id="win-chance"><div class="wrap"><div class="sh"><h2>Tie-break win chance calculator</h2><p>How safe is a 5-3 lead? How likely is a comeback from 2-5? Enter the score and how often you win points against this pair. The calculator works out your chance of taking the tie-break.</p></div>
 <div class="gen">
 <div class="gen-main"><div class="card" id="tbw">
@@ -3559,10 +3591,14 @@ tb_faq = [
     ("Is a 2-0 lead in a padel tie-break good?", "Yes. Between even pairs, 2-0 up gives about a 73% chance of winning the tie-break, because the other pair now needs to win more points than you from here."),
     ("Is there a tie-break at 4-4 in padel?", "Only in short sets. The FIP rules allow a mini set to 4 games, and that set is decided by a tie-break at 4-4. In a normal set the tie-break is at 6-6."),
     ("How is a tie-break set written in the result?", "The set is written 7-6 to the pair that won the tie-break. Booking apps such as Playtomic record it as 7-6."),
-    ("How do I know who serves at 4-3 in a tie-break?", "Count the points played (4 + 3 = 7), so the next point is point 8. Point 1 is player 1, points 2-3 player 2, 4-5 player 3, 6-7 player 4, so point 8 goes back to player 1, from the left. Or enter the score in the checker on this page."),
+    ("What happens if the wrong player serves in a padel tie-break?", "The player who should have served takes over as soon as someone notices. All points already played stand, and a single first-serve fault made before you noticed is not counted (FIP rule 6.9)."),
+ ("What if you forget to change ends in a padel tie-break?", "Change ends as soon as you notice and carry on in the normal order. The points already played stand. If the server had already missed a first serve on that point, they have one serve left (FIP rule 5.3)."),
+ ("What if the wrong player receives in a padel tie-break?", "Keep that receiving order until the tie-break ends. The FIP rules (8.4) say a changed receiving order stays until the end of the game or tie-break where it happened. You can choose again at the start of the next set."),
+ ("Do you change ends after a tie-break in padel?", "Inside the tie-break you change ends every 6 points. After a set that ends 7-6 the FIP rules do not say, so agree it with the other pair or ask the organiser. The next set starts with the pair that did not serve first in the tie-break."),
+ ("How do I know who serves at 4-3 in a tie-break?", "Count the points played (4 + 3 = 7), so the next point is point 8. Point 1 is player 1, points 2-3 player 2, 4-5 player 3, 6-7 player 4, so point 8 goes back to player 1, from the left. Or enter the score in the checker on this page."),
 ]
 page("tie-break.html", "Padel Tie Break Rules: How It Works, Who Serves + Tracker",
-     "Padel tie break rules in plain English: first to 7, 2 clear, who serves each point, ends change every 6 points, the super tie-break and a win chance calculator.", tb, tb_faq, "Tie-break rules")
+     "Padel tie break rules: first to 7, 2 clear, who serves each point, ends every 6 points, what to do if the wrong player serves, plus a win chance calculator.", tb, tb_faq, "Tie-break rules")
 
 # ---------------- OUT-OF-COURT PLAY ----------------
 # Calls follow the FIP Rules of Padel PDF (in force 01.01.2026): rule 16, 12.3, 13.1(b)(d)(e)(g)(p), 14.1(a)(j), 7.1(f), 10.1, 11, plus the Court section

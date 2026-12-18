@@ -2267,6 +2267,33 @@
     ["#tbw-a", "#tbw-b", "#tbw-p"].forEach(function (id) { $(id).addEventListener("input", tbwRun); });
     tbwRun();
   }
+  /* ---------- tie-break: mistake fixer (18 Dec 2026, FIP rules 5.3, 6.7, 6.9, 8.3, 8.4) ---------- */
+  var tbfix = $("#tbfix"), tbfixOut = $("#tbfix-out");
+  if (tbfix && tbfixOut) {
+    var tfM = "server", tfF = 0;
+    var TF = {
+      server: ["Switch to the right server now", "The player who should have served takes over from the next serve. Every point already played stands.", ["The right server gets two serves: a single fault made before you noticed is not counted.", "The right server takes over with two serves as normal."], "FIP rule 6.9"],
+      side: ["Move to the correct side now", "Serve from the correct side as soon as you notice. Every point already played stands. In a tie-break, point 1 is served from the right; after that each player serves the first of their two points from the left and the second from the right.", ["The fault counts: the server has one serve left.", "No fault to carry over: two serves as normal."], "FIP rule 6.7"],
+      ends: ["Change ends now", "Swap ends as soon as you notice, then carry on in the normal order. Every point already played stands. In a tie-break you change ends every 6 points: at 6, 12, 18 and so on.", ["The fault counts: the server has one serve left.", "No fault to carry over: two serves as normal."], "FIP rule 5.3"],
+      recv: ["Keep the new order until the tie-break ends", "If the receiving pair swapped who receives, they carry on that way until the end of the tie-break. Every point already played stands. At the start of the next set they can choose their receiving order again.", ["A receiving mix-up doesn't change the serve: the fault stands as normal.", "No change to the serve."], "FIP rules 8.3 and 8.4"],
+      score: ["Go back to the last score you all agree on", "The FIP rules don't cover score disputes. Our suggestion: replay from the last score both pairs agree on, then say the score out loud before every serve. In an event, call the umpire or organiser before you play on.", ["Replay the point in full: start with two serves.", "Replay from the agreed score."], "Not in the FIP rules: our suggestion"]
+    };
+    var tfRun = function () {
+      var d = TF[tfM];
+      $$("#tbfix-m button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.v === tfM)); });
+      $$("#tbfix-f button").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.dataset.v === tfF)); });
+      $("#tbfix-fq").hidden = (tfM === "score");
+      tbfixOut.className = "result " + (tfM === "score" ? "let" : "good");
+      tbfixOut.innerHTML = "<h2></h2><p></p><p></p><p class=\"muted\"></p>";
+      var ps = $$("p", tbfixOut);
+      $("h2", tbfixOut).textContent = d[0]; ps[0].textContent = d[1];
+      ps[1].textContent = tfM === "score" ? d[2][0] : (tfF ? d[2][0] : d[2][1]);
+      ps[2].textContent = d[3];
+    };
+    $$("#tbfix-m button").forEach(function (x) { x.addEventListener("click", function () { tfM = x.dataset.v; tfRun(); }); });
+    $$("#tbfix-f button").forEach(function (x) { x.addEventListener("click", function () { tfF = +x.dataset.v; tfRun(); }); });
+    tfRun();
+  }
   /* ---------- score caller (score page, 8 Dec 2026) ---------- */
   var scall = $("#scall"), scOut = $("#scall-out");
   if (scall && scOut) {
