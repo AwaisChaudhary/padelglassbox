@@ -6319,6 +6319,66 @@
     run();
   })();
 
+  /* ---------- senior weekly padel planner (#swp) ---------- */
+  (function () {
+    var root = $("#swp"), out = $("#swp-out"), dayBox = $("#swp-days"); if (!root || !out || !dayBox) return;
+    var NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+    var v = { age: "65", len: "60", eff: "social", stage: "new" }, days = [1, 5];
+    try { var sv = JSON.parse(localStorage.getItem("pgb-swp") || "null"); if (sv && sv.v && sv.days) { v = sv.v; days = sv.days; } } catch (err) {}
+    function sync() {
+      $$("button", dayBox).forEach(function (b) { b.setAttribute("aria-pressed", days.indexOf(+b.dataset.d) > -1 ? "true" : "false"); });
+      $$("[data-swp]", root).forEach(function (g) { var k = g.getAttribute("data-swp"); $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === v[k] ? "true" : "false"); }); });
+    }
+    function run() {
+      try { localStorage.setItem("pgb-swp", JSON.stringify({ v: v, days: days })); } catch (err) {}
+      var n = days.length, plan = [], i;
+      if (!n) { out.innerHTML = "<h2>Your padel week</h2><p>Tap at least one day you play padel.</p>"; return; }
+      for (i = 0; i < 7; i++) plan.push(days.indexOf(i) > -1 ? "padel" : "");
+      var free = []; for (i = 0; i < 7; i++) if (!plan[i]) free.push(i);
+      var needStr = 2, needBal = v.age === "65" ? 3 : 0, str = 0, bal = 0;
+      // strength + balance on free days, not right before a padel day if possible
+      var order = free.slice().sort(function (a, b) { return (plan[(a + 1) % 7] === "padel") - (plan[(b + 1) % 7] === "padel"); });
+      order.forEach(function (d) {
+        if (str < needStr && plan[(d + 6) % 7] !== "str") { plan[d] = "str"; str++; }
+      });
+      order.forEach(function (d) { if (str < needStr && !plan[d]) { plan[d] = "str"; str++; } });
+      bal = str;
+      var rest = 0;
+      free.forEach(function (d) { if (!plan[d]) { if (bal < needBal) { plan[d] = "bal"; bal++; } else if (rest < 1) { plan[d] = "rest"; rest++; } else plan[d] = "walk"; } });
+      if (bal < needBal) { // not enough free days: add short balance work after padel
+        for (i = 0; i < 7 && bal < needBal; i++) if (plan[i] === "padel") { plan[i] = "padel+bal"; bal++; }
+      }
+      var back = [], len = +v.len;
+      for (i = 0; i < 7; i++) if (days.indexOf(i) > -1 && days.indexOf((i + 1) % 7) > -1) back.push(NAMES[i] + "-" + NAMES[(i + 1) % 7]);
+      var share = v.eff === "comp" ? 0.85 : 0.75, act = Math.round(n * len * share), eq = v.eff === "comp" ? act * 2 : act;
+      var walks = plan.filter(function (x) { return x === "walk" || x === "bal"; }).length, total = eq + walks * 30;
+      var LAB = { padel: ["Padel", len + " min, warm up first"], "padel+bal": ["Padel", len + " min + 10 min balance after"], str: ["Strength + balance", "20 to 30 min: squats, calf raises, one-leg stands"], bal: ["Balance + walk", "10 min balance, 30 min brisk walk"], walk: ["Walk", "30 min brisk walk"], rest: ["Rest", "Easy day, gentle stretching"] };
+      var h = "<h2>" + n + " padel day" + (n > 1 ? "s" : "") + " a week</h2>";
+      h += "<ol style=\"list-style:none;padding:0;margin:10px 0;display:grid;gap:6px\">";
+      for (i = 0; i < 7; i++) { var L = LAB[plan[i]] || LAB.rest; h += "<li style=\"display:grid;grid-template-columns:3.2em 1fr;gap:8px\"><strong style=\"color:" + (plan[i].indexOf("padel") === 0 ? "var(--ball)" : "#9fb0e0") + "\">" + NAMES[i] + "</strong><span><strong>" + L[0] + "</strong> &middot; " + L[1] + "</span></li>"; }
+      h += "</ol><dl class=\"spec\">";
+      h += "<dt>Activity</dt><dd>About " + total + " moderate min (" + (total >= 150 ? "meets 150" : (150 - total) + " short of 150") + ")</dd>";
+      h += "<dt>Strength days</dt><dd>" + str + " of 2" + (str >= 2 ? " (met)" : "") + "</dd>";
+      if (needBal) h += "<dt>Balance days (65+)</dt><dd>" + Math.min(bal, 7) + " of 3" + (bal >= 3 ? " (met)" : "") + "</dd>";
+      h += "</dl>";
+      if (n >= 5) h += "<p><strong>That is a lot of padel.</strong> Keep at least one full rest day and make some games easy ones.</p>";
+      if (back.length && v.stage === "new") h += "<p><strong>Back-to-back days:</strong> " + back.join(", ") + ". In your first months, leave a rest day between games so your calves and Achilles can recover.</p>";
+      else if (back.length) h += "<p>Back-to-back days (" + back.join(", ") + "): fine if you feel good, but make the second game an easy one.</p>";
+      if (total < 150) h += "<p>Add a game, a longer booking or more brisk walks to reach 150 minutes.</p>";
+      h += "<p class=\"muted\" style=\"margin:0\">Next: " + pgbLk("padel-workout", "workout builder") + " &middot; " + pgbLk("warm-up", "warm-up timer") + "</p>";
+      out.innerHTML = h;
+    }
+    $$("button", dayBox).forEach(function (b) {
+      b.addEventListener("click", function () {
+        var d = +b.dataset.d, k = days.indexOf(d);
+        if (k > -1) days.splice(k, 1); else days.push(d);
+        days.sort(); sync(); run();
+      });
+    });
+    $$("[data-swp]", root).forEach(function (g) { var k = g.getAttribute("data-swp"); choose(g, function (x) { v[k] = x; run(); }); });
+    sync(); run();
+  })();
+
   /* ---------- best players filter ---------- */
   (function () {
     var root = $("#bpl"), t = $("#bpl-t"); if (!root || !t) return;

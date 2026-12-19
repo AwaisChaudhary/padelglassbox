@@ -276,6 +276,11 @@ for _f, _row in [
     ("padel-world-cup.html", ("padel-for-seniors.html", "The senior world title", "Argentina and Spain won the 2026 FIP Senior World Cup in Buenos Aires: {a}.", "padel for seniors")),
     ("first-padel-tournament.html", ("padel-for-seniors.html", "Entering a 40+, 50+ or 60+ event?", "Find your senior age group by year of birth: {a}.", "senior padel age groups")),
     ("padel-benefits.html", ("padel-for-seniors.html", "Starting padel over 50?", "A safe first month, the right racket and senior events: {a}.", "padel for over 50s")),
+    # 19 Dec 2026 third pass: weekly planner + "is padel safe for older players" (Achilles)
+    ("padel-injuries.html", ("padel-for-seniors.html", "Over 50? Protect your Achilles", "Why calves and Achilles tendons are the big risk for older players and a weekly plan with rest days: {a}.", "is padel safe for seniors")),
+    ("warm-up.html", ("padel-for-seniors.html", "Warming up in your 50s, 60s or 70s?", "Plan your padel week with rest, strength and balance days: {a}.", "padel for seniors weekly planner")),
+    ("padel-shoes.html", ("padel-for-seniors.html", "Shoes for older players", "Grip, calves and a safe build-up for over 50s: {a}.", "padel for seniors")),
+    ("padel-ankle-sprain.html", ("padel-for-seniors.html", "Coming back over 50?", "How many days a week to play, with rest and balance days built in: {a}.", "padel for over 50s planner")),
     ("padel-workout.html", ("padel-for-seniors.html", "Training in your 50s, 60s or 70s?", "Strength and balance alongside a gentle padel build-up: {a}.", "padel for seniors")),
 ]:
     RELATED.setdefault(_f, []).append(_row)

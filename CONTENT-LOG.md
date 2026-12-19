@@ -1073,3 +1073,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Fixed: nothing needed.
 - Remaining / acceptable: none.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-19 Striking distance: /padel-for-seniors (3rd pass)
+- Target searches: "padel for seniors" (GSC pos ~26 on 5 Dec), "is padel safe for seniors", "how many times a week should a senior play padel", "padel achilles over 50", "can you play padel two days in a row over 60".
+- New: weekly padel planner (#swp in app.js; saved on device): age band, padel days, game length, effort, under/over 3 months -> 7-day plan (padel, strength + balance, balance + walk, walk, rest), moderate-minute estimate vs WHO 150, strength days vs 2, balance days vs 3 for 65+, back-to-back day warning (calves/Achilles).
+- New H2 #safe "Is padel safe for older players? Look after your calves and Achilles": 3 evidence cards + "what helps" table (10% rule, rest day between games, calf strength, warm-up, shoes, medicines).
+- 4 new FAQs (19 total), quick answer + date, title "Padel for Seniors and Over 50s: Is It Safe? + Weekly Planner", meta, jump links.
+- Links in (RELATED): /padel-injuries, /warm-up, /padel-shoes, /padel-ankle-sprain.
+- Sources (read 19 Dec 2026): WHO Europe physical activity fact sheet; Svedman et al., BMJ Open Sport & Exercise Medicine 2024;10(3):e001960 (53,688 Swedish Achilles ruptures 2002-2021, +45%, median age 44->50, padel bookers 33,990->540,000 2017-2021, padel named as a possible cause); Karolinska Institutet news 27 May 2025; Mayo Clinic "Achilles tendon rupture" (symptoms, risk factors, prevention, 10% rule); Cambridge University Hospitals NHS patient information (kicked-in-the-calf feeling). Padel's exact share of ruptures is not measured: stated as such.
+- IndexNow pending https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-injuries https://padelglassbox.com/warm-up https://padelglassbox.com/padel-shoes https://padelglassbox.com/padel-ankle-sprain
+
