@@ -4277,6 +4277,32 @@
     sprender();
   }
 
+  /* ---------- double fault calculator: big vs safe first serve (19 Dec 2026) ---------- */
+  var sdf = $("#sdf");
+  if (sdf) {
+    var sdfv = function (id) { var el = $("#" + id); return el ? +el.value : 0; };
+    var sdfplan = function (p1, w1, p2, w2) {
+      p1 /= 100; w1 /= 100; p2 /= 100; w2 /= 100;
+      return { won: (p1 * w1 + (1 - p1) * p2 * w2) * 100, df: (1 - p1) * (1 - p2) * 100, sec: (1 - p1) * 100 };
+    };
+    var sdfr = function () {
+      $$("input[type=range]", sdf).forEach(function (r) { var o = $("#" + r.id + "-v"); if (o) o.textContent = r.value + (r.dataset.u || ""); });
+      var s2 = sdfv("sdf-s2"), sw = sdfv("sdf-sw"), n = sdfv("sdf-n");
+      var a = sdfplan(sdfv("sdf-a1"), sdfv("sdf-aw"), s2, sw), b = sdfplan(sdfv("sdf-b1"), sdfv("sdf-bw"), s2, sw);
+      var line = function (x) { return x.won.toFixed(1) + " serve points won per 100. " + x.df.toFixed(1) + " double faults per 100 (about " + (x.df * n / 100).toFixed(1) + " a match). " + Math.round(x.sec) + "% of points on a second serve."; };
+      $("#sdf-ra").textContent = line(a);
+      $("#sdf-rb").textContent = line(b);
+      var d = b.won - a.won, pm = Math.abs(d) * n / 100;
+      var h = $("#sdf-h"), v = $("#sdf-v"), t = $("#sdf-t");
+      if (Math.abs(d) < 0.5) { h.textContent = "About the same"; v.textContent = "The two plans win almost the same number of serve points (" + Math.abs(d).toFixed(1) + " per 100). Pick the safer one: fewer double faults and less pressure on big points."; }
+      else if (d > 0) { h.textContent = "Plan B: the bigger first serve"; v.textContent = "It wins " + d.toFixed(1) + " more serve points per 100, about " + pm.toFixed(1) + " a match, even with " + (b.df - a.df).toFixed(1) + " more double faults per 100. Only true if it really wins that many more points when it lands in."; }
+      else { h.textContent = "Plan A: the safe first serve"; v.textContent = "It wins " + (-d).toFixed(1) + " more serve points per 100, about " + pm.toFixed(1) + " a match. The extra points of the big serve do not pay for the extra second serves."; }
+      t.textContent = s2 < 85 ? "Tip: your second serve lands under 85% of the time. Make it slower and deeper before you change your first serve." : "Tip: on big points (40-40, set point), the safer plan usually makes more sense even if the numbers are close.";
+    };
+    $$("input[type=range]", sdf).forEach(function (r) { r.addEventListener("input", sdfr); });
+    sdfr();
+  }
+
   /* ---------- who serves now finder (13 Dec 2026; FIP 5.1, 6.5, 6.8, 8.2, rule 1 options 2-3) ---------- */
   var ssb = $("#sso");
   if (ssb) {

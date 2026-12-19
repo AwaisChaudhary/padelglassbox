@@ -292,6 +292,14 @@ for _f, _row in [
     ("padel-etiquette.html", ("how-to-serve-padel.html", "Wrong server? Wrong side?", "What the rules say when it happens in a friendly: {a}.", "padel serve rules and order")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 19 Dec 2026 striking distance 3rd pass: /how-to-serve-padel ("padel serve" pos ~56) double fault calculator, links in
+for _f, _row in [
+    ("padel-match-tracker.html", ("how-to-serve-padel.html", "Too many double faults?", "Big first serve or safe first serve? Compare both with your own numbers: {a}.", "padel serve double fault calculator")),
+    ("padel-mental-game.html", ("how-to-serve-padel.html", "Serving on a big point", "Why the safe first serve usually wins at 40-40, plus where to aim: {a}.", "padel serve")),
+    ("drills.html", ("how-to-serve-padel.html", "Serve drills with a tracker", "Ten serves per target, your serve percentage and double faults per match: {a}.", "padel serve practice")),
+    ("padel-statistics.html", ("how-to-serve-padel.html", "Your own serve numbers", "First-serve %, second-serve % and double faults per 100 points: {a}.", "padel serve statistics")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 13 Dec 2026 striking distance 2nd pass: /padel-volley more links in
 for _f, _row in [
     ("padel-smash.html", ("padel-volley.html", "Ball not high enough to smash?", "Can you still hit down? Check it with the volley height checker: {a}.", "padel volley")),
