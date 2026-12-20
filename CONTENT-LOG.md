@@ -1114,3 +1114,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources (read 20 Dec 2026): Rivilla-García et al., "Influence of the opposition on overhead smash velocity in padel players", Kinesiology 51(2) 2019 (radar gun: amateurs 124.6 -> 104.5 km/h, semi-pros 133.1 -> 120.7 km/h with opposition; hrcak.srce.hr and portalcientifico.upm.es agree); Hülsdünker, Ostermann, Mierau, Frontiers in Behavioral Neuroscience 2019 (visuomotor reaction 232-258 ms, young elite table tennis players). Times are our own straight-line calculation; button speeds other than the smash are labelled examples.
 - New pages: none.
 - IndexNow pending https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-footwork https://padelglassbox.com/drills https://padelglassbox.com/padel-statistics https://padelglassbox.com/padel-fitness-test
+
+## 2026-12-21 AUDIT (daily technical SEO pass + Monday weekly CWV, 04:15 PKT)
+- Found (135 files / 132 indexable, sitemap 132 URLs): 3 issues: descriptions over 160 on /padel-for-seniors (189), /padel-volley (174), /padel-rankings (164). Everything else clean. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal .html links.
+- Fixed at source: /padel-for-seniors desc 159 (demand23.py), /padel-volley 157 (demand6.py), /padel-rankings 157 (build.py).
+- Weekly 10 heaviest HTML incl. inline (KB): /padel-rankings 68, /how-to-serve-padel 64, /wall-rules 63, /padel-volley 61, /padel-world-cup 61, /padel-injuries 61, /rules 60, /padel-for-seniors 57, /padel-racket-database 57, /padel-grip 55. None over 300 KB.
+- Checks: build OK (132 URLs, +0 -0), re-audit clean, Playwright 390px /padel-volley and /padel-for-seniors: no page errors, no overflow.
+- IndexNow pending https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-rankings

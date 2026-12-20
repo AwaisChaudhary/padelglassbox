@@ -233,7 +233,7 @@ vo_faq = [
     ("How can I practise volleys alone?", "Stand two to three metres from a wall and volley without letting the ball bounce, switching between forehand and backhand. Count your best streak and try to beat it each session."),
 ]
 page("padel-volley.html", "Padel Volley: How to Volley in Padel (Types, Drills, Tools)",
-     "How to volley in padel: technique, types of volley, drop and half volley, where to stand and aim, volley rules, a net reaction timer, a height checker and a practice counter.",
+     "How to volley in padel: technique, drop and half volley, where to stand and aim, volley rules, a net reaction timer, a height checker and a practice counter.",
      vo, vo_faq, "Padel volley")
 
 # ---------- 2. RETURN OF SERVE ----------

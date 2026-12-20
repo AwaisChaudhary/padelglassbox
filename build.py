@@ -5238,7 +5238,7 @@ rk_faq = [
     ("When is the first pro padel event of 2027?", "The Hexagon Cup Madrid, 21 to 24 January 2027 at the Caja Mágica, opens the 2027 Hexagon World Series. The full Premier Padel 2027 calendar had not been published as of 17 December 2026; the first event with announced dates is the Gijón P2, 1 to 7 March 2027."),
 ]
 page("padel-rankings.html", "Padel Ranking 2026: FIP World Ranking Top 20 Men and Women",
-     "FIP padel ranking after the 2026 Finals (14 Dec): men's and women's top 20 with points and moves, who gained and lost points, year-end No.1 and a points calculator.",
+     "FIP padel ranking after the 2026 Finals (14 Dec): men's and women's top 20 with points and moves, who gained and lost, year-end No.1 and a points calculator.",
      rk, rk_faq, "Padel rankings")
 
 # ---------------- PADEL RACKET MATERIALS + LABEL DECODER (25 Nov 2026, competitor watch item 5) ----------------
