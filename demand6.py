@@ -35,10 +35,16 @@ def _vhd_cell(h, d, net=0.88):
     return f"{ang:.0f}°, lands {x:.1f} m" if x <= 10 else f"{ang:.0f}°, past the glass"
 def _vhd_row(h):
     return f"<tr><td>{h:.1f} m</td>" + "".join(f"<td>{_vhd_cell(h, d)}</td>" for d in (1.5, 2.5, 4)) + "</tr>"
+def _vrt_cell(d, kmh, hit=9.0, rt=0.25):
+    t = (hit + d) / (kmh / 3.6)
+    left = t - rt
+    return f"{t:.2f} s ({left:.2f} s left)" if left > 0 else f"{t:.2f} s (none left)"
+def _vrt_row(d):
+    return f"<tr><td>{d:g} m</td>" + "".join(f"<td>{_vrt_cell(d, v)}</td>" for v in (50, 80, 110)) + "</tr>"
 vo = f'''<header class="hero"><div class="wrap"><h1>Padel volley: how to volley in padel, which volley to play, and how to fix it.</h1>
 <p class="lead">Most points in padel are won at the net, and the volley is how you stay there. Learn the six basics, pick the right volley for the ball coming at you, fix the volley that keeps going wrong, then count your deep volleys in practice.</p>
-<p class="muted" style="margin:10px 0 0"><a href="#vop">Volley picker</a> · <a href="#vo-drop">Drop volley and half volley</a> · <a href="#vhd">Can I hit down?</a> · <a href="#vo-fb">Forehand vs backhand</a> · <a href="#vo-map">Where to stand and aim</a> · <a href="#vo-tn">Padel vs tennis volley</a> · <a href="#vo-rules">Volley rules</a> · <a href="#vot">Practice counter</a></p>
-{quick("A padel volley is a shot you hit before the ball bounces, usually at the net. Keep the racket up and in front with a continental grip, turn your shoulders and play a short, firm punch in front of your body while stepping in with the opposite foot; do not swing. Send most volleys deep, past the service line and through the middle: a block on fast balls, a deep push on easy balls, a slice on slow balls you can attack. You can only hit down on a volley you meet above net height, so move in and take the ball early.", "2026-12-13")}</div></header>
+<p class="muted" style="margin:10px 0 0"><a href="#vop">Volley picker</a> · <a href="#vo-drop">Drop volley and half volley</a> · <a href="#vhd">Can I hit down?</a> · <a href="#vrt-s">How much time do I have?</a> · <a href="#vo-fb">Forehand vs backhand</a> · <a href="#vo-map">Where to stand and aim</a> · <a href="#vo-tn">Padel vs tennis volley</a> · <a href="#vo-rules">Volley rules</a> · <a href="#vot">Practice counter</a></p>
+{quick("A padel volley is a shot you hit before the ball bounces, usually at the net. Keep the racket up and in front with a continental grip, turn your shoulders and play a short, firm punch in front of your body while stepping in with the opposite foot; do not swing. Send most volleys deep, past the service line and through the middle: a block on fast balls, a deep push on easy balls, a slice on slow balls you can attack. You can only hit down on a volley you meet above net height, so move in and take the ball early. From 2 to 3 m, a firm drive reaches you in about half a second, so hold the racket up before they hit.", "2026-12-20")}</div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="vop">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Which volley should I play?</h2><p class="muted" style="margin-top:0">Three questions about the ball coming at you.</p>
 {_bq2("vop", "spd", "How fast is the ball?", [("fast", "Fast"), ("med", "Medium"), ("slow", "Slow, floating")], "med")}
@@ -92,6 +98,27 @@ vo = f'''<header class="hero"><div class="wrap"><h1>Padel volley: how to volley 
 <div class="card"><h3>Hard and flat is risky from far back</h3><p>From the service line, even a chest-high ball only allows a flat line that lands near or past the back glass. Use a controlled push, not a hit.</p></div>
 </div>
 <p class="muted" style="margin-top:14px;font-size:.9rem">How we work this out: a straight line from the ball at contact to the top of the net (plus half a ball, about 3 cm), using the FIP 2026 net heights and the 20 x 10 m court. This is the line of a very hard, flat ball. A slower ball curves down and lands shorter, and topspin or slice change it again, so treat the numbers as a guide, not a rule. Our own maths.</p>
+</div></section>
+<section style="padding-top:0" id="vrt-s"><div class="wrap"><div class="sh"><h2>How much time do you have to volley? The net reaction timer</h2><p class="muted">Standing closer to the net lets you hit down more steeply (see the checker above), but it also gives you less time. Set where you stand, where they hit from and how fast the ball is. The timer shows how long the ball takes to reach you, and how much of that is left after you react.</p></div>
+<div class="gen" id="vrt">
+<div class="gen-main"><div class="card">
+<div class="q"><h3><label for="vrt-d">I stand this far from the net: <b id="vrt-dv">2.5 m</b></label></h3><input id="vrt-d" type="range" min="1" max="7" step="0.5" value="2.5" style="width:100%;accent-color:#1d55e6"><p class="muted" style="margin:6px 0 0">The service line is 6.95 m from the net.</p></div>
+<div class="q"><h3>They hit the ball from</h3><div class="opts" id="vrt-h" role="group" aria-label="Where the other player hits from"><button class="opt" type="button" data-v="9" aria-pressed="true">Near their back glass (9 m from the net)</button><button class="opt" type="button" data-v="6" aria-pressed="false">Around their service line (6 m)</button><button class="opt" type="button" data-v="3" aria-pressed="false">The net, volley to volley (3 m)</button></div></div>
+<div class="q"><h3><label for="vrt-v">Ball speed: <b id="vrt-vv">70 km/h</b></label></h3><input id="vrt-v" type="range" min="30" max="130" step="5" value="70" style="width:100%;accent-color:#1d55e6">
+<div class="opts" id="vrt-p" role="group" aria-label="Example speeds" style="margin-top:8px"><button class="opt" type="button" data-v="40" aria-pressed="false">Soft ball (40)</button><button class="opt" type="button" data-v="70" aria-pressed="true">Firm drive (70)</button><button class="opt" type="button" data-v="100" aria-pressed="false">Hard hit (100)</button><button class="opt" type="button" data-v="120" aria-pressed="false">Smash (120)</button></div></div>
+<div class="q"><h3>My reaction time</h3><div class="opts" id="vrt-r" role="group" aria-label="Reaction time"><button class="opt" type="button" data-v="0.2" aria-pressed="false">Quick (0.20 s)</button><button class="opt" type="button" data-v="0.25" aria-pressed="true">Typical (0.25 s)</button><button class="opt" type="button" data-v="0.3" aria-pressed="false">Tired or slow (0.30 s)</button></div></div>
+</div></div>
+<aside class="gen-side"><div class="result" id="vrt-out" aria-live="polite"><h2 id="vrt-t"></h2><p id="vrt-a"></p><p id="vrt-x" class="wr-src"></p></div></aside>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption style="text-align:left;padding:10px 0;font-weight:700">Time for a ball hit from 9 m behind the net to reach you, and the time left after a 0.25 s reaction</caption><thead><tr><th scope="col">You stand</th><th scope="col">50 km/h</th><th scope="col">80 km/h</th><th scope="col">110 km/h</th></tr></thead><tbody>
+{"".join(_vrt_row(d) for d in (1.5, 2.5, 4, 6.95))}
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Racket up before they hit</h3><p>At 2.5 m from the net, a firm 80 km/h drive reaches you in about half a second, and half of that is gone before you even start to move. There is no time to lift the racket from your knees. Hold it up and in front, then only push.</p></div>
+<div class="card"><h3>2 to 3 m is the balance</h3><p>Every metre further back gives you more time, but a flatter line over the net. Two to three metres is close enough to hit down on a chest-high ball and far enough to react. Move in for a slow ball, step back when they are about to hit hard.</p></div>
+<div class="card"><h3>Volley to volley is the fastest exchange</h3><p>With all four players at the net, even a 70 km/h ball reaches you in about 0.3 s. Play a block, aim at the feet or the middle, and do not try to swing.</p></div>
+</div>
+<p class="muted" style="margin-top:14px;font-size:.9rem">How we calculate: straight-line distance divided by speed, before the ball bounces. A real ball slows a little in the air, so your real time is slightly longer. The speeds on the buttons are examples, not measurements, except the smash: one study measured padel smashes with a radar gun at about 105 km/h (amateurs) to 121 km/h (semi-professionals) when an opponent was on court (Rivilla-García et al., <i>Kinesiology</i>, 2019). The reaction times are rounded from a 2019 study of young elite table tennis players, who pressed a button about 0.23 to 0.26 s after seeing a moving target (Hülsdünker et al., <i>Frontiers in Behavioral Neuroscience</i>). Your split step, covered in our <a href="{href("padel-footwork.html")}">footwork guide</a>, is what gets you ready inside that time.</p>
 </div></section>
 <section style="padding-top:0" id="vo-fb"><div class="wrap"><div class="sh"><h2>Forehand vs backhand volley in padel</h2><p class="muted">Same grip, same short punch. What changes is the turn and the step (for a right-hander; left-handers swap the feet).</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col"></th><th scope="col">Forehand volley</th><th scope="col">Backhand volley</th></tr></thead><tbody>
@@ -199,10 +226,14 @@ vo_faq = [
     ("What is a half volley in padel?", "A half volley is a ball you hit just after it bounces, right at your feet. It usually happens when the other pair hit low at your feet as you move in. Use a short swing, bend your knees and push it back low and deep."),
     ("Can you hit down on a low volley in padel?", "No. If you meet the ball below the top of the net (88 cm in the middle), the ball has to go up to clear the net. Play a slow, deep volley with slice instead, and attack the next higher ball."),
     ("Why should I volley closer to the net?", "The closer you are, the steeper you can hit down over the net from the same contact height. A chest-high ball from 1.5 m allows a much steeper line than from the service line. Stay about 2 to 3 m away so you can still cover the lob, and step in to volley."),
+    ("How much time do you have to volley in padel?", "Not much. If you stand 2.5 m from the net and the other player hits an 80 km/h drive from near their back glass, the ball reaches you in about half a second. After a typical reaction of about a quarter of a second, you have roughly 0.25 s left to move the racket. That is why the racket must already be up and in front."),
+    ("How fast is a padel smash?", "One study measured padel smashes with a radar gun. With an opponent on court, amateurs averaged about 105 km/h and semi-professional players about 121 km/h; without an opponent they hit harder (about 125 and 133 km/h). Pro smashes are likely faster, but we have no official measurement."),
+    ("How can I react faster at the net in padel?", "Hold the racket up and in front so you only need to push, make a small split step just as the other player hits, and watch their racket, not only the ball. Standing half a metre further back also buys time against a hard hitter, at the cost of a flatter volley."),
+    ("Should I stand closer to the net against a hard hitter?", "Usually a little further back. Each extra metre gives you more time to react; against an 80 km/h ball it is about 0.05 s per metre. Move closer again when the ball is slow and high, because then the steeper line over the net matters more than time."),
     ("How can I practise volleys alone?", "Stand two to three metres from a wall and volley without letting the ball bounce, switching between forehand and backhand. Count your best streak and try to beat it each session."),
 ]
 page("padel-volley.html", "Padel Volley: How to Volley in Padel (Types, Drills, Tools)",
-     "How to volley in padel: technique, forehand vs backhand, drop and half volley, where to aim, volley rules, a height checker and a volley practice counter.",
+     "How to volley in padel: technique, types of volley, drop and half volley, where to stand and aim, volley rules, a net reaction timer, a height checker and a practice counter.",
      vo, vo_faq, "Padel volley")
 
 # ---------- 2. RETURN OF SERVE ----------

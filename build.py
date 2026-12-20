@@ -300,6 +300,14 @@ for _f, _row in [
     ("padel-statistics.html", ("how-to-serve-padel.html", "Your own serve numbers", "First-serve %, second-serve % and double faults per 100 points: {a}.", "padel serve statistics")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 20 Dec 2026 striking distance 3rd pass: /padel-volley net reaction timer links in
+for _f, _row in [
+    ("padel-footwork.html", ("padel-volley.html#vrt-s", "How much time at the net?", "A firm drive reaches you in about half a second. Work out your own time with the net reaction timer: {a}.", "padel volley reaction timer")),
+    ("drills.html", ("padel-volley.html#vrt-s", "Volley drills that feel too fast?", "See how much time each position gives you, then pick your volley: {a}.", "how much time to volley in padel")),
+    ("padel-statistics.html", ("padel-volley.html#vrt-s", "How fast is a padel smash?", "Measured smash speeds and what they mean for your reaction time at the net: {a}.", "padel volley timer")),
+    ("padel-fitness-test.html", ("padel-volley.html#vrt-s", "Reaction speed at the net", "Why the racket must be up before they hit, in numbers: {a}.", "padel volley")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 13 Dec 2026 striking distance 2nd pass: /padel-volley more links in
 for _f, _row in [
     ("padel-smash.html", ("padel-volley.html", "Ball not high enough to smash?", "Can you still hit down? Check it with the volley height checker: {a}.", "padel volley")),

@@ -7436,3 +7436,38 @@
   box.querySelectorAll("#wp-pre .opt").forEach(function (b) { b.addEventListener("click", function () { var a = b.dataset.p.split(":"); kind = a[0]; path = a[1].split(",").map(function (x) { return kind === "serve" && x === "tg" ? "two" : x; }); render(); }); });
   render();
 })();
+
+/* ---------- net reaction timer (padel-volley, 20 Dec 2026) ---------- */
+(function () {
+  var box = document.getElementById("vrt"), out = document.getElementById("vrt-out");
+  if (!box || !out) return;
+  var dI = document.getElementById("vrt-d"), vI = document.getElementById("vrt-v"), hit = 9, rt = 0.25;
+  function f(n, k) { return (+n).toFixed(k); }
+  function pick(id, cb) {
+    var all = Array.prototype.slice.call(document.querySelectorAll("#" + id + " button"));
+    all.forEach(function (b) {
+      b.addEventListener("click", function () { all.forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); cb(+b.dataset.v); run(); });
+    });
+    return all;
+  }
+  var presets = pick("vrt-p", function (v) { vI.value = v; });
+  pick("vrt-h", function (v) { hit = v; });
+  pick("vrt-r", function (v) { rt = v; });
+  function run() {
+    var d = +dI.value || 2.5, kmh = +vI.value || 70, ms = kmh / 3.6, t = (hit + d) / ms, left = t - rt, a, x;
+    document.getElementById("vrt-dv").textContent = f(d, 1) + " m";
+    document.getElementById("vrt-vv").textContent = kmh + " km/h";
+    presets.forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.v === kmh ? "true" : "false"); });
+    document.getElementById("vrt-t").textContent = "The ball reaches you in " + f(t, 2) + " s";
+    if (left <= 0.1) a = "After a " + f(rt, 2) + " s reaction you have " + (left > 0 ? "only " + f(left, 2) + " s" : "no time") + " left. Only a block works: the racket must already be up and in front, and you just hold it firm. Against balls like this, step back a little before they hit.";
+    else if (left <= 0.35) a = "After a " + f(rt, 2) + " s reaction you have about " + f(left, 2) + " s left. Enough for a short, firm punch with a small step, but not for a backswing. Keep the racket up between shots.";
+    else a = "After a " + f(rt, 2) + " s reaction you have about " + f(left, 2) + " s left. Time to step in, turn and pick your volley: deep, at the feet or a slice.";
+    var more = 1 / ms;
+    x = "Each metre further back gives you about " + f(more, 2) + " s more. ";
+    x += d >= 5 ? "But from here you mostly hit up or flat: move in when you can." : (d <= 1.5 ? "This close, a lob goes over you easily." : "2 to 3 m is the usual balance between time and a steep volley.");
+    document.getElementById("vrt-a").textContent = a;
+    document.getElementById("vrt-x").textContent = x;
+  }
+  [dI, vI].forEach(function (i) { i.addEventListener("input", run); });
+  run();
+})();
