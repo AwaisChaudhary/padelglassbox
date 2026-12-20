@@ -568,6 +568,14 @@ for _f, _row in [
     ("premier-padel-mexico-major.html", ("padel-rankings.html", "After Acapulco", "How the Major moved the top 20 and who won the season Finals: {a}.", "FIP ranking after the Finals")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 20 Dec 2026 striking distance: /padel-rankings 3rd pass (14 Dec post-Finals ranking, points change chart) links in with query wording
+for _f, _row in [
+    ("padel-statistics.html", ("padel-rankings.html", "Who leads the world ranking?", "The FIP top 20 after the Finals, with points won and lost: {a}.", "FIP padel ranking")),
+    ("padel-coach.html", ("padel-rankings.html", "Study the best", "See who sits at the top of the men's and women's game right now: {a}.", "padel world ranking")),
+    ("padel-league.html", ("padel-rankings.html", "How the pros are ranked", "Best 22 results, 52 weeks and points per round, with the current top 20: {a}.", "padel ranking explained")),
+    ("ladder.html", ("padel-rankings.html", "From club ladder to world ranking", "How FIP points work, and who is number 1 after the 2026 Finals: {a}.", "FIP ranking")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 17 Dec 2026 striking distance: /score 2nd pass ("padel scoring", "how does padel scoring work", "how to read a padel score") links in with query wording
 for _f, _row in [
     ("premier-padel-finals.html", ("score.html", "Make sense of the final score", "Type any result and see who won each set, tie-breaks included: {a}.", "how to read a padel score")),
@@ -5017,21 +5025,24 @@ page("thanks.html", f"Check your inbox | {SITE}", "Confirm your email to get the
 page("welcome.html", f"Your padel cheat sheet | {SITE}", "Download your free padel rules cheat sheet.", NL_WELCOME)
 
 # ---------------- PADEL RANKINGS (25 Nov 2026, RADAR P1 "best padel player in the world" / "padel rankings") ----------------
-RK_DATE = "30 Nov 2026"
-RK_PREV = "23 Nov 2026"
-# FIP ranking of 30 Nov 2026 (after the Mexico Major). Men: Padel Addict "Ranking FIP y RACE" (updated 1 Dec 2026) + Actu Padel FIP ranking (dated 30 Nov 2026): same names and points.
-# Women: Padel Addict only (Actu women's tab unreadable); top 10 movement matches our 23 Nov two-source table. Movement = places vs 23 Nov (Padel Addict).
-# Country: Actu Padel (men); women's top 10 from our 23 Nov sources; others left blank rather than guessed.
-RK_MEN = [("1", "Arturo Coello", "Spain", 20320, 0), ("1", "Agustín Tapia", "Argentina", 20320, 0), ("3", "Alejandro Galán", "Spain", 12880, 0), ("3", "Federico Chingotto", "Argentina", 12880, 0),
-          ("5", "Juan Lebrón", "Spain", 8200, 0), ("5", "Leandro Augsburger", "Argentina", 8200, 1), ("7", "Franco Stupaczuk", "Argentina", 6000, 0), ("8", "Paquito Navarro", "Spain", 4900, 1),
-          ("9", "Miguel Yanguas", "Spain", 4860, 2), ("10", "Martín Di Nenno", "Argentina", 4850, 0), ("11", "Jon Sanz", "Spain", 4780, -3), ("12", "Fran Guerrero", "Spain", 4430, 0),
-          ("13", "Gonzalo Alfonso", "Argentina", 4000, 4), ("14", "Tino Libaak", "Argentina", 3910, 5), ("15", "Javier Leal", "Spain", 3800, 3), ("16", "Juan Tello", "Argentina", 3760, -2),
-          ("17", "Lucas Bergamini", "Brazil", 3750, 5), ("18", "Coki Nieto", "Spain", 3690, -3), ("19", "Momo González", "Spain", 3670, -6), ("20", "Maxi Arce", "Argentina", 3600, -4)]
-RK_WOMEN = [("1", "Gemma Triay", "Spain", 15460, 0), ("1", "Delfina Brea", "Argentina", 15460, 0), ("3", "Bea González", "Spain", 14080, 0), ("4", "Paula Josemaría", "Spain", 13180, 3),
-            ("5", "Ariana Sánchez", "Spain", 12920, -1), ("6", "Andrea Ustero", "Spain", 12720, 0), ("7", "Claudia Fernández", "Spain", 11570, -2), ("8", "Martina Calvo", "Spain", 9740, 0),
-            ("9", "Sofía Araújo", "Portugal", 5680, 1), ("10", "Claudia Jensen", "Argentina", 5265, -1), ("11", "Marta Ortega", "", 4950, 0), ("12", "Tamara Icardo", "", 4785, 0),
-            ("13", "Marina Guinart", "", 4020, 1), ("14", "Alejandra Alonso", "", 3690, -1), ("15", "Alejandra Salazar", "", 3330, 2), ("16", "Verónica Virseda", "", 3180, -1),
-            ("17", "Aranzazu Osoro", "", 3135, -1), ("18", "Núria Rodríguez", "", 2965, 3), ("19", "Giulia Dal Pozzo", "", 2910, 3), ("20", "Beatriz Caldera", "", 2905, -2)]
+RK_DATE = "14 Dec 2026"
+RK_PREV = "30 Nov 2026"
+# FIP ranking of 14 Dec 2026 (first ranking after the Premier Padel Finals, Barcelona 10-13 Dec). Checked 20 Dec 2026.
+# Men: Padel Addict "Ranking FIP y Race 2026 tras las Premier Padel Finals" (16 Dec), Tennis Tonic (16 Dec) and StudyPadel "Official FIP World Ranking" (updated 14 Dec): same names and points in all three.
+# Women: top 10 in Padel Addict + Tennis Tonic (same); 11-20 Padel Addict only (labelled on the page).
+# Moves = OUR comparison with the 30 Nov 2026 table we published (sources use different baselines). None = new in the top 20.
+# Country: men from StudyPadel + Actu Padel (30 Nov); Esbrí single-source, left blank. Women: top 10 from our earlier two-source tables.
+RK_MEN = [("1", "Arturo Coello", "Spain", 19720, 0), ("1", "Agustín Tapia", "Argentina", 19720, 0), ("3", "Alejandro Galán", "Spain", 12580, 0), ("3", "Federico Chingotto", "Argentina", 12580, 0),
+          ("5", "Juan Lebrón", "Spain", 9430, 0), ("5", "Leandro Augsburger", "Argentina", 9430, 0), ("7", "Franco Stupaczuk", "Argentina", 5800, 0), ("8", "Miguel Yanguas", "Spain", 4860, 1),
+          ("9", "Jon Sanz", "Spain", 4780, 2), ("10", "Paquito Navarro", "Spain", 4770, -2), ("11", "Martín Di Nenno", "Argentina", 4520, -1), ("12", "Fran Guerrero", "Spain", 4430, 0),
+          ("13", "Gonzalo Alfonso", "Argentina", 4225, 0), ("14", "Tino Libaak", "Argentina", 4135, 0), ("15", "Juan Tello", "Argentina", 3980, 1), ("16", "Maxi Arce", "Argentina", 3820, 4),
+          ("17", "Lucas Bergamini", "Brazil", 3615, 0), ("18", "Javier Leal", "Spain", 3575, -3), ("19", "Juanlu Esbrí", "", 3490, None), ("20", "Momo González", "Spain", 3470, -1)]
+RK_WOMEN = [("1", "Gemma Triay", "Spain", 14830, 0), ("2", "Delfina Brea", "Argentina", 14740, -1), ("3", "Bea González", "Spain", 14080, 0), ("3", "Paula Josemaría", "Spain", 14080, 1),
+            ("5", "Ariana Sánchez", "Spain", 12590, 0), ("5", "Andrea Ustero", "Spain", 12590, 1), ("7", "Claudia Fernández", "Spain", 10970, 0), ("8", "Martina Calvo", "Spain", 10370, 0),
+            ("9", "Sofía Araújo", "Portugal", 5680, 0), ("10", "Claudia Jensen", "Argentina", 5460, 0), ("11", "Tamara Icardo", "", 5115, 1), ("12", "Marta Ortega", "", 5080, -1),
+            ("13", "Marina Guinart", "", 4020, 0), ("14", "Alejandra Alonso", "", 3690, 0), ("15", "Alejandra Salazar", "", 3330, 0), ("16", "Aranzazu Osoro", "", 3180, 1),
+            ("16", "Verónica Virseda", "", 3180, 0), ("18", "Beatriz Caldera", "", 2995, 2), ("19", "Raquel Eugenio", "", 2960, None), ("20", "Núria Rodríguez", "", 2940, -2)]
+RK_PREV_PTS = {'Arturo Coello': 20320, 'Agustín Tapia': 20320, 'Alejandro Galán': 12880, 'Federico Chingotto': 12880, 'Juan Lebrón': 8200, 'Leandro Augsburger': 8200, 'Franco Stupaczuk': 6000, 'Paquito Navarro': 4900, 'Miguel Yanguas': 4860, 'Martín Di Nenno': 4850, 'Jon Sanz': 4780, 'Fran Guerrero': 4430, 'Gonzalo Alfonso': 4000, 'Tino Libaak': 3910, 'Javier Leal': 3800, 'Juan Tello': 3760, 'Lucas Bergamini': 3750, 'Coki Nieto': 3690, 'Momo González': 3670, 'Maxi Arce': 3600, 'Gemma Triay': 15460, 'Delfina Brea': 15460, 'Bea González': 14080, 'Paula Josemaría': 13180, 'Ariana Sánchez': 12920, 'Andrea Ustero': 12720, 'Claudia Fernández': 11570, 'Martina Calvo': 9740, 'Sofía Araújo': 5680, 'Claudia Jensen': 5265, 'Marta Ortega': 4950, 'Tamara Icardo': 4785, 'Marina Guinart': 4020, 'Alejandra Alonso': 3690, 'Alejandra Salazar': 3330, 'Verónica Virseda': 3180, 'Aranzazu Osoro': 3135, 'Núria Rodríguez': 2965, 'Giulia Dal Pozzo': 2910, 'Beatriz Caldera': 2905}  # FIP ranking of 30 Nov 2026 (our earlier table)
 # Points per round. 2026: LTA Padel guide (17 Apr 2026) + "old" values on Premier Padel's 2027 table + Wikipedia copy of FIP table. 2027: Premier Padel (10 Jun 2026).
 RK_PTS = {
     "2026": {"major": {"w": 2000, "f": 1200, "sf": 720, "qf": 360, "r16": 180, "r32": 90, "r64": 35},
@@ -5043,6 +5054,7 @@ RK_PTS = {
 }
 RK_RN = [("w", "Winner"), ("f", "Runner-up (lost the final)"), ("sf", "Semi-final"), ("qf", "Quarter-final"), ("r16", "Last 16"), ("r32", "Last 32"), ("r64", "Last 64 (first round)")]
 def _rk_mv(m):
+    if m is None: return f'<span class="rk-up" title="Not in the top 20 on {RK_PREV}">New</span>'
     if m > 0: return f'<span class="rk-up" title="Up {m} since {RK_PREV}">&#9650; {m}</span>'
     if m < 0: return f'<span class="rk-dn" title="Down {-m} since {RK_PREV}">&#9660; {-m}</span>'
     return f'<span class="muted" title="Same place as {RK_PREV}">=</span>'
@@ -5057,24 +5069,43 @@ def _rk_pts(y):
 def rkq(name, title, opts, on):
     b = "".join(f'<button type="button" class="opt" data-v="{val}" aria-pressed="{"true" if val == on else "false"}">{e(lab)}</button>' for val, lab in opts)
     return f'<div class="q"><h3>{e(title)}</h3><div class="opts" data-rk="{name}" role="group" aria-label="{e(title)}">{b}</div></div>'
-RK_JS = {"pts": RK_PTS, "men": [[r, n, p] for r, n, c, p, m in RK_MEN], "women": [[r, n, p] for r, n, c, p, m in RK_WOMEN], "date": RK_DATE}
+def _rk_chg_tbl(n=8):
+    def rows(L):
+        return "".join(f'<tr><td>{e(nm)}</td><td>{RK_PREV_PTS[nm]:,}</td><td>{p:,}</td><td>{"+" if p - RK_PREV_PTS[nm] > 0 else ""}{p - RK_PREV_PTS[nm]:,}</td></tr>' for r, nm, c, p, m in L[:n] if nm in RK_PREV_PTS)
+    head = f'<thead><tr><th scope="col">Player</th><th scope="col">{RK_PREV}</th><th scope="col">{RK_DATE}</th><th scope="col">Change</th></tr></thead>'
+    return ('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:16px">'
+            f'<div class="card" style="padding:8px 16px;overflow-x:auto"><h3 style="margin:10px 0 4px">Men\'s top 8: points before and after</h3><table class="mt">{head}<tbody>{rows(RK_MEN)}</tbody></table></div>'
+            f'<div class="card" style="padding:8px 16px;overflow-x:auto"><h3 style="margin:10px 0 4px">Women\'s top 8: points before and after</h3><table class="mt">{head}<tbody>{rows(RK_WOMEN)}</tbody></table></div></div>')
+RK_JS = {"pts": RK_PTS, "men": [[r, n, p] for r, n, c, p, m in RK_MEN], "women": [[r, n, p] for r, n, c, p, m in RK_WOMEN], "date": RK_DATE, "prevDate": RK_PREV, "prev": RK_PREV_PTS}
 rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP world ranking top 20</h1>
 <p class="lead">The men's and women's FIP padel world ranking, with points, places moved this week and the gap to number 1. Then learn how FIP ranking points work and test a season in the points calculator.</p>
-{quick(f"Arturo Coello and Agustín Tapia finish 2026 as the men's world number 1 (20,320 points in the FIP ranking of {RK_DATE}, 7,440 ahead of Galán and Chingotto), and Gemma Triay and Delfina Brea finish as the women's number 1 for the second year running. At the Premier Padel Finals in Barcelona (13 December), Juan Lebrón and Leo Augsburger beat Coello and Tapia 7-5, 6-7, 7-6, and Paula Josemaría and Bea González beat Martina Calvo and Claudia Fernández 6-4, 6-2. The FIP ranking adds each player's best 22 results from the last 52 weeks: a Major win is worth 2,000 points, the Finals 1,500, a P1 1,000 and a P2 600.", "2026-12-14")}
-<p class="muted" style="margin:10px 0 0">Jump to: <a href="#finals-2026">Finals 2026 results</a> · <a href="#year-end">year-end number 1</a> · <a href="#rk-gap">compare two players</a> · <a href="#rk">points calculator</a>. The tables below are the latest FIP ranking we could check in two sources ({RK_DATE}); we will add the first ranking after the Finals as soon as it is published.</p></div></header>
+{quick(f"In the first FIP ranking after the Premier Padel Finals ({RK_DATE}), Arturo Coello and Agustín Tapia are joint men's world number 1 with 19,720 points, 7,140 ahead of Galán and Chingotto, and Gemma Triay is the women's number 1 with 14,830 points, only 90 ahead of Delfina Brea. Juan Lebrón and Leo Augsburger won the Finals in Barcelona (7-5, 6-7, 7-6 over Coello and Tapia) and gained 1,230 points; Paula Josemaría and Bea González won the women's title. The FIP ranking adds each player's best 22 results from the last 52 weeks: a Major win is worth 2,000 points, the Finals 1,500, a P1 1,000 and a P2 600.", "2026-12-20")}
+<p class="muted" style="margin:10px 0 0">Jump to: <a href="#after-finals">points won and lost after the Finals</a> · <a href="#finals-2026">Finals 2026 results</a> · <a href="#year-end">year-end number 1</a> · <a href="#rk-gap">compare two players</a> · <a href="#rk">points calculator</a>. The tables below are the FIP ranking of {RK_DATE}, the first after the Finals, checked in three sources on 20 Dec 2026.</p></div></header>
 <script>window.RK={json.dumps(RK_JS, ensure_ascii=False)};</script>
-<section style="padding-top:10px"><div class="wrap"><div class="sh"><h2>Who is number 1 in padel right now?</h2><p class="muted">FIP world ranking of {RK_DATE}, the first ranking after the Mexico Major. "Move" shows places gained or lost since the ranking of {RK_PREV}.</p></div>
+<section style="padding-top:10px"><div class="wrap"><div class="sh"><h2>Who is number 1 in padel right now?</h2><p class="muted">FIP world ranking of {RK_DATE}, the first ranking after the Premier Padel Finals. "Move" shows places gained or lost since the ranking of {RK_PREV} (before the Finals); "New" means not in that top 20.</p></div>
 <div class="card rk-find"><label for="rk-q"><strong>Find a player</strong></label> <input id="rk-q" class="ag-q" type="search" placeholder="Type a name, e.g. Galán or Brea" autocomplete="off"> <span id="rk-qn" class="muted" aria-live="polite"></span></div>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));margin-top:14px">
 <div><h3 style="margin:0 0 10px">Men's FIP ranking top 20</h3>{_rk_table(RK_MEN, "rk-men")}</div>
 <div><h3 style="margin:0 0 10px">Women's FIP ranking top 20</h3>{_rk_table(RK_WOMEN, "rk-women")}</div>
 </div>
-<p class="muted" style="margin-top:12px">"=" before a rank means players share that place on the same points. Partners who play the same events together usually end up level, which is why both number 1 spots are shared. Countries are shown where two sources agree.</p></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What changed in the padel ranking this week?</h2></div><div class="grid">
-<div class="card"><span class="pill i">Men</span><h3 style="margin-top:10px">Coello and Tapia pull away</h3><p>Winning the Mexico Major took them to 20,320 points. The gap to Galán and Chingotto grew from about 6,200 to 7,440 points, so they will finish 2026 as number 1.</p></div>
-<div class="card"><span class="pill i">Men</span><h3 style="margin-top:10px">Big jumps from 11 to 20</h3><p>Libaak (+5), Bergamini (+5) and Alfonso (+4) climbed after deep runs in Acapulco. Momo González dropped six places and Jon Sanz fell out of the top 10.</p></div>
-<div class="card"><span class="pill i">Women</span><h3 style="margin-top:10px">Josemaría up to 4</h3><p>Paula Josemaría won the Mexico Major with Bea González and climbed three places. Triay and Brea stay level at number 1.</p></div>
-</div></div></section>
+<p class="muted" style="margin-top:12px">"=" before a rank means players share that place on the same points. Partners who play the same events together usually end up level, which is why the men's number 1 spot is shared. Countries are shown where two sources agree. Women's places 11 to 20 come from one source (Padel Addict); the men's top 20 and women's top 10 match in two or three.</p></div></section>
+<section style="padding-top:0" id="after-finals"><div class="wrap"><div class="sh"><h2>Who gained and lost ranking points after the Finals?</h2><p class="muted">Points in the FIP ranking of {RK_DATE} compared with {RK_PREV}, the last ranking before Barcelona. Points from the same weeks a year ago drop off as new ones are added, so a title is not always a straight +1,500.</p></div>
+<div class="grid">
+<div class="card"><span class="pill i">Men</span><h3 style="margin-top:10px">Lebrón and Augsburger +1,230</h3><p>The Finals champions went from 8,200 to 9,430 points. They stay joint 5th, but the gap to Galán and Chingotto shrank from 4,680 to 3,150 points.</p></div>
+<div class="card"><span class="pill i">Men</span><h3 style="margin-top:10px">Coello and Tapia still far ahead</h3><p>They lost the final and dropped 600 points to 19,720, but they still lead by 7,140 points, more than three Major titles.</p></div>
+<div class="card"><span class="pill i">Women</span><h3 style="margin-top:10px">Triay alone at number 1</h3><p>Gemma Triay (14,830) now leads Delfina Brea (14,740) by just 90 points. Finals champions Josemaría and González are level on 14,080, 750 behind.</p></div>
+<div class="card"><span class="pill i">Top 20</span><h3 style="margin-top:10px">Who moved in and out</h3><p>Jon Sanz is back in the men's top 10 (9th) and Paquito Navarro drops to 10th. Maxi Arce climbs four places to 16th. New in the top 20: Juanlu Esbrí (19th) and Raquel Eugenio (19th).</p></div>
+</div>
+<div class="card" id="rk-chg" style="margin-top:16px">
+<h3 style="margin:0 0 4px">Points change chart: the whole top 20</h3>
+<p class="muted" style="margin:0 0 12px;font-size:.92rem">Pick a list and an order. Green bars gained points, red bars lost points.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px"><div class="seg" id="rkc-g" role="group" aria-label="Which ranking"><button type="button" data-v="men" aria-pressed="true">Men</button><button type="button" data-v="women" aria-pressed="false">Women</button></div>
+<div class="seg" id="rkc-o" role="group" aria-label="Order"><button type="button" data-v="rank" aria-pressed="true">By rank</button><button type="button" data-v="up" aria-pressed="false">Biggest gains</button><button type="button" data-v="dn" aria-pressed="false">Biggest drops</button></div></div>
+<div id="rkc-out" aria-live="polite"></div>
+<p id="rkc-sum" class="muted" style="margin:10px 0 0;font-size:.92rem"></p>
+</div>
+{_rk_chg_tbl()}
+<p class="muted" style="margin-top:12px;font-size:.9rem">Change = points on {RK_DATE} minus points on {RK_PREV}, worked out by us from the two rankings on this page. It covers both weeks (7 and 14 Dec), not only the Finals.</p></div></section>
 <section style="padding-top:0" id="finals-2026"><div class="wrap" style="max-width:860px"><div class="sh"><h2>Premier Padel Finals 2026 results: who won in Barcelona?</h2><p class="muted">The last event of the season, Palau Sant Jordi, Barcelona, 10 to 13 December 2026. Finals played on Sunday 13 December.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Draw</th><th scope="col">Champions</th><th scope="col">Runners-up</th><th scope="col">Score</th></tr></thead><tbody>
 <tr><td>Men</td><td><strong>Juan Lebrón / Leo Augsburger</strong></td><td>Agustín Tapia / Arturo Coello</td><td>7-5, 6-7, 7-6</td></tr>
@@ -5089,12 +5120,13 @@ rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP
 <section style="padding-top:0" id="year-end"><div class="wrap" style="max-width:860px"><div class="sh"><h2>Who finished 2026 as the padel world number 1?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col"></th><th scope="col">Men</th><th scope="col">Women</th></tr></thead><tbody>
 <tr><td>Year-end number 1</td><td>Arturo Coello (Spain) and Agustín Tapia (Argentina)</td><td>Gemma Triay (Spain) and Delfina Brea (Argentina)</td></tr>
-<tr><td>Points before the Finals</td><td>20,320 each ({RK_DATE})</td><td>15,460 each ({RK_DATE})</td></tr>
+<tr><td>Points before the Finals</td><td>20,320 each ({RK_PREV})</td><td>15,460 each ({RK_PREV})</td></tr>
 <tr><td>Lead before the Finals</td><td>7,440 over Galán and Chingotto</td><td>1,380 over Bea González</td></tr>
+<tr><td>Points after the Finals ({RK_DATE})</td><td>19,720 each, 7,140 ahead</td><td>Triay 14,830, Brea 14,740: Triay alone at number 1 by 90 points</td></tr>
 <tr><td>Why it was safe</td><td>The lead was almost five times the 1,500 points for winning the Finals</td><td>FIP confirmed it on 30 Nov 2026, before the Finals</td></tr>
 <tr><td>Season in short</td><td>All four 2026 Majors won</td><td>7 titles and 15 finals in 23 tour events; number 1 for the second year in a row</td></tr>
 </tbody></table></div>
-<p class="muted" style="margin-top:12px;font-size:.9rem">Women: FIP news "Triay and Brea end 2026 on the throne" (30 Nov 2026). Men: Padel Addict (14 Dec 2026) says Coello and Tapia end the year as number 1s; our own check is the maths above using the {RK_DATE} ranking (Padel Addict + Actu Padel). Every past men's number 1: <a href="{href("best-padel-players.html")}">best padel players of all time</a>.</p></div></section>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Women: FIP news "Triay and Brea end 2026 on the throne" (30 Nov 2026). Men: Padel Addict (14 Dec 2026) says Coello and Tapia end the year as number 1s; our own check is the maths above using the {RK_PREV} ranking (Padel Addict + Actu Padel), and the {RK_DATE} ranking keeps them on top. Every past men's number 1: <a href="{href("best-padel-players.html")}">best padel players of all time</a>.</p></div></section>
 <section style="padding-top:0" id="rk-gap"><div class="wrap" style="max-width:860px"><div class="sh"><h2>How far apart are two players in the ranking?</h2><p class="muted">Pick any two players from the same top 20. See the points gap and how many titles it equals.</p></div>
 <div class="card" id="rkg"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px">
 <div><label for="rkg-a"><strong>Player 1</strong></label><select class="search" id="rkg-a" style="margin-top:6px"></select></div>
@@ -5160,7 +5192,7 @@ rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP
 <p class="muted" style="margin:10px 0 0;font-size:.9rem">Sources: FIP news (12 Aug 2026 and 21 Oct 2026 Hexagon World Series releases) and SportCal (Madrid dates). We will add Premier Padel 2027 dates when FIP and Premier Padel publish them.</p></div>
 <div class="sh" style="margin-top:28px"><h2>When were the Premier Padel Finals 2026?</h2></div>
 <div class="card"><p>The 2026 Premier Padel Finals were played on <strong>10 to 13 December 2026</strong> at the <strong>Palau Sant Jordi in Barcelona</strong>. The top 16 men and women in the FIP Race qualified, and the winners get 1,500 ranking points. Lebrón and Augsburger won the men's title and Josemaría and González the women's: <a href="#finals-2026">full results above</a>. The draw and who qualified: <a href="{href("premier-padel-finals.html")}">Premier Padel Finals 2026</a>.</p>
-<p>Missed it? See <a href="{href("how-to-watch-premier-padel.html")}">how to watch Premier Padel</a> for replays and next season. We will update the top 20 above when the first ranking after the Finals is published.</p>
+<p>Missed it? See <a href="{href("how-to-watch-premier-padel.html")}">how to watch Premier Padel</a> for replays and next season. The top 20 above is the first ranking after the Finals ({RK_DATE}).</p>
 <p class="muted" style="margin:0;font-size:.9rem">Dates and venue: Premier Padel "Tour Finals" page and the Palau Sant Jordi event page, both checked 26 Nov 2026.</p></div>
 <div class="sh" style="margin-top:28px" id="lta"><h2>How do LTA Padel rankings work in the UK?</h2></div>
 <div class="card"><p>Club and amateur players in Great Britain are ranked by the LTA, not by FIP. The rules are simpler than the pro ranking:</p>
@@ -5173,11 +5205,15 @@ rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP
 </tbody></table></div>
 <p>You get one set of points per event: if you play qualifying and then the main draw, only one set counts. You can appear on more than one list if you play on more than one circuit. All GB Seniors Tour events count as grade 2 seniors tournaments. The exact points per round are in the LTA's points tables (PDFs on the LTA Padel rankings page). New to competitions? See <a href="{href("level-calculator.html")}">padel levels</a> and the <a href="{href("padel-for-seniors.html")}">over 50s guide</a> for age-group events.</p>
 <p class="muted" style="margin:0;font-size:.9rem">Sources, checked 29 Nov 2026: LTA support centre "How are padel rankings awarded and calculated?" and LTA Padel "LTA Padel rankings" page (best 6 results in 52 weeks, one set of points per event, Open and Senior lists, GB Seniors Tour as grade 2).</p></div>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, top 20 tables checked 6 Dec 2026: FIP ranking of 30 Nov 2026 as published by Padel Addict ("Así está el ranking FIP y la RACE tras el Mexico Major", updated 1 Dec 2026) and Actu Padel ("FIP padel ranking", dated 30 Nov 2026). Men: both list the same names and points; countries from Actu Padel. Women: Padel Addict (the second source was not readable this week); the top 10 moves match the 23 Nov table we had from Padel Addict and Padel Speak. Moves are places since 23 Nov 2026. FIP Race: Padel Addict, same article. The official padelfip.com ranking page did not load for us; we will re-check it after the Finals. Ranking rules: FIP "Ranking System and Points Breakdown" (best 22 results, 52-week point defence, FIP Race), LTA Padel "Your guide to Premier Padel" (17 Apr 2026: points per round, Finals 1,500, best 22 in a rolling 52 weeks), Padel Addict and Padel Magazine (10 Nov 2026) for the Race and the top 16 going to the Finals in Barcelona. 2026 points table also matches the old values shown on Premier Padel's 2027 table. Platinum and Gold title points: FIP announcement of the 2025 ranking points (17 Jan 2025). 2027 changes: Premier Padel and FIP "2027 changes to support player welfare" (10 Jun 2026). We have no link with FIP or Premier Padel. Player names only; no photos.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources, top 20 tables checked 20 Dec 2026: FIP ranking of 14 Dec 2026 as published by Padel Addict ("Ranking FIP y Race 2026 tras las Premier Padel Finals", 16 Dec 2026), Tennis Tonic ("FIP ranking and 2026 Race confirm final standings after Premier Padel Finals in Barcelona", 16 Dec 2026) and StudyPadel ("Official FIP World Ranking", updated 14 Dec 2026). Men: all three give the same names and points. Women: top 10 the same in Padel Addict and Tennis Tonic; places 11 to 20 from Padel Addict only. Moves and points changes are our own comparison with the 30 Nov 2026 table (Padel Addict + Actu Padel), because the sources compare with different weeks. Ranking rules: FIP "Ranking System and Points Breakdown" (best 22 results, 52-week point defence, FIP Race), LTA Padel "Your guide to Premier Padel" (17 Apr 2026: points per round, Finals 1,500, best 22 in a rolling 52 weeks), Padel Addict and Padel Magazine (10 Nov 2026) for the Race and the top 16 going to the Finals in Barcelona. 2026 points table also matches the old values shown on Premier Padel's 2027 table. Platinum and Gold title points: FIP announcement of the 2025 ranking points (17 Jan 2025). 2027 changes: Premier Padel and FIP "2027 changes to support player welfare" (10 Jun 2026). We have no link with FIP or Premier Padel. Player names only; no photos.</p></div></section>'''
 rk_faq = [
-    ("Who is number 1 in the padel world ranking?", f"In the latest FIP ranking we could check ({RK_DATE}), Arturo Coello (Spain) and Agustín Tapia (Argentina) are joint men's number 1 with 20,320 points, and Gemma Triay (Spain) and Delfina Brea (Argentina) are joint women's number 1 with 15,460 points."),
+    ("Who is number 1 in the padel world ranking?", f"In the FIP ranking of {RK_DATE}, the first after the Premier Padel Finals, Arturo Coello (Spain) and Agustín Tapia (Argentina) are joint men's number 1 with 19,720 points, and Gemma Triay (Spain) is the women's number 1 with 14,830 points, 90 ahead of Delfina Brea (Argentina)."),
+    ("Who is the women's number 1 in padel?", f"Gemma Triay is the women's world number 1 in the FIP ranking of {RK_DATE} with 14,830 points. Her partner Delfina Brea is second with 14,740, and Bea González and Paula Josemaría share third on 14,080."),
+    ("How many points did Lebrón and Augsburger gain by winning the Finals?", "Their total went from 8,200 (30 Nov 2026) to 9,430 (14 Dec 2026), a net gain of 1,230 points each. A Finals title is worth 1,500, but points from the same weeks a year earlier drop off at the same time, so the net gain is smaller. They stay joint 5th."),
+    ("Why did Coello and Tapia lose ranking points after the Finals?", "Points won a year earlier drop off each week and the new result replaces them. Losing the 2026 final earned them fewer points than dropped off, so their total fell by 600 from 20,320 to 19,720. They still lead by 7,140 points."),
+    ("When was the padel world ranking last updated?", "The latest FIP ranking on this page is from 14 December 2026, the first one after the Premier Padel Finals in Barcelona. We checked it in three sources on 20 December 2026 and update the page when a new ranking changes the top 20."),
     ("What is the FIP ranking?", "The FIP ranking is the official world ranking of professional padel, run by the International Padel Federation (FIP). It covers Premier Padel and CUPRA FIP Tour events and adds up each player's best 22 results over a rolling 52 weeks."),
-    ("Who is in the padel top 10 right now?", "Men (30 Nov 2026): Coello, Tapia, Galán, Chingotto, Lebrón, Augsburger, Stupaczuk, Navarro, Yanguas and Di Nenno. Women: Triay, Brea, Bea González, Josemaría, Sánchez, Ustero, Fernández, Calvo, Araújo and Jensen."),
+    ("Who is in the padel top 10 right now?", "Men (14 Dec 2026): Coello, Tapia, Galán, Chingotto, Lebrón, Augsburger, Stupaczuk, Yanguas, Sanz and Navarro. Women: Triay, Brea, Bea González, Josemaría, Sánchez, Ustero, Fernández, Calvo, Araújo and Jensen."),
     ("How does the padel ranking work?", "The FIP ranking adds up each player's best 22 results in Premier Padel and CUPRA FIP Tour events over a rolling 52 weeks. Points from a year ago drop off and are replaced by the result from the same week this year."),
     ("What is the difference between the FIP ranking and the FIP Race?", "The FIP ranking uses results from the last 52 weeks. The Race uses only results from the current year and starts again each January. The top 16 in the Race qualify for the Premier Padel Finals."),
     ("How many points is a padel Major worth?", "Winning a Major is worth 2,000 FIP points. The runner-up gets 1,200, semi-finalists 720 and quarter-finalists 360 in 2026."),
@@ -5186,7 +5222,7 @@ rk_faq = [
     ("Is the FIP ranking the same as a Playtomic level?", "No. The FIP ranking is for players in professional tour events. Playtomic and club levels are separate rating systems for everyday players."),
     ("When were the Premier Padel Finals 2026?", "The 2026 Premier Padel Finals were played on 10 to 13 December 2026 at the Palau Sant Jordi in Barcelona, with the top 16 in the FIP Race playing. The winners get 1,500 ranking points."),
     ("Who won the Premier Padel Finals 2026?", "Juan Lebrón and Leo Augsburger won the men's title, beating Agustín Tapia and Arturo Coello 7-5, 6-7, 7-6. Paula Josemaría and Bea González won the women's title, beating Martina Calvo and Claudia Fernández 6-4, 6-2."),
-    ("Who is the padel world number 1 at the end of 2026?", "Arturo Coello and Agustín Tapia finish 2026 as the men's number 1 after winning all four Majors. Gemma Triay and Delfina Brea finish as the women's number 1 for the second year in a row."),
+    ("Who is the padel world number 1 at the end of 2026?", "Arturo Coello and Agustín Tapia finish 2026 as the men's number 1 after winning all four Majors. Gemma Triay and Delfina Brea finish as the women's number 1 pair for the second year in a row; in the 14 Dec ranking Triay is number 1 on her own by 90 points."),
     ("Can losing at the Finals cost a player the number 1 spot?", "Only if the lead is smaller than the points at stake. Before the 2026 Finals, Coello and Tapia led by 7,440 points and the winners get 1,500, so they stayed number 1 even after losing the final."),
     ("How many points is the Premier Padel Finals worth?", "The Premier Padel Finals winners get 1,500 FIP ranking points each. Those points replace the points the player won at the previous year's Finals."),
     ("What changes in the padel ranking in 2027?", "From 2027 the ranking counts the best 21 results instead of 22, and quarter-finals and earlier rounds give more points. Titles and finals keep the same points."),
@@ -5194,7 +5230,7 @@ rk_faq = [
     ("When is the first pro padel event of 2027?", "The Hexagon Cup Madrid, 21 to 24 January 2027 at the Caja Mágica, opens the 2027 Hexagon World Series. The full Premier Padel 2027 calendar had not been published as of 17 December 2026; the first event with announced dates is the Gijón P2, 1 to 7 March 2027."),
 ]
 page("padel-rankings.html", "Padel Ranking 2026: FIP World Ranking Top 20 Men and Women",
-     "FIP padel world ranking 2026: men's and women's top 20 with points, year-end No.1, Premier Padel Finals results, a player gap tool and a points calculator.",
+     "FIP padel ranking after the 2026 Finals (14 Dec): men's and women's top 20 with points and moves, who gained and lost points, year-end No.1 and a points calculator.",
      rk, rk_faq, "Padel rankings")
 
 # ---------------- PADEL RACKET MATERIALS + LABEL DECODER (25 Nov 2026, competitor watch item 5) ----------------

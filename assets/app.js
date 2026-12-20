@@ -2915,6 +2915,49 @@
     rrender();
   }
 
+  /* ---------- padel rankings: points change chart after the Finals (20 Dec 2026) ---------- */
+  var rkc = document.getElementById("rk-chg");
+  if (rkc && window.RK && window.RK.prev) {
+    var rcs = { g: "men", o: "rank" };
+    var rcf = function (n) { return Math.abs(n).toLocaleString("en-GB"); };
+    var rcDraw = function () {
+      var rows = window.RK[rcs.g].map(function (r, i) {
+        var p = window.RK.prev[r[1]];
+        return { i: i, rank: r[0], name: r[1], pts: r[2], d: typeof p === "number" ? r[2] - p : null };
+      });
+      if (rcs.o === "up") rows.sort(function (a, b) { return (b.d === null ? -1e9 : b.d) - (a.d === null ? -1e9 : a.d); });
+      if (rcs.o === "dn") rows.sort(function (a, b) { return (a.d === null ? 1e9 : a.d) - (b.d === null ? 1e9 : b.d); });
+      var max = 1;
+      rows.forEach(function (r) { if (r.d !== null) max = Math.max(max, Math.abs(r.d)); });
+      var out = document.getElementById("rkc-out"), h = "";
+      rows.forEach(function (r) {
+        var bar, lab;
+        if (r.d === null) { bar = '<span class="rkc-new">New in top 20</span>'; lab = ""; }
+        else {
+          var w = Math.max(r.d === 0 ? 0 : 2, Math.round(Math.abs(r.d) / max * 100));
+          bar = '<span class="rkc-bar ' + (r.d > 0 ? "up" : r.d < 0 ? "dn" : "eq") + '" style="width:' + w + '%"></span>';
+          lab = r.d === 0 ? "0" : (r.d > 0 ? "+" : "-") + rcf(r.d);
+        }
+        h += '<div class="rkc-row"><span class="rkc-n">' + r.rank + ". " + r.name + '</span><span class="rkc-t">' + bar + '</span><span class="rkc-v">' + lab + "</span></div>";
+      });
+      out.innerHTML = h;
+      var up = rows.filter(function (r) { return r.d > 0; }).length, dn = rows.filter(function (r) { return r.d < 0; }).length;
+      document.getElementById("rkc-sum").textContent = (rcs.g === "men" ? "Men" : "Women") + ": " + up + " of the top 20 gained points and " + dn + " lost points between " + window.RK.prevDate + " and " + window.RK.date + ".";
+    };
+    [["rkc-g", "g"], ["rkc-o", "o"]].forEach(function (p) {
+      var box = document.getElementById(p[0]);
+      if (!box) return;
+      box.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button");
+        if (!b) return;
+        rcs[p[1]] = b.getAttribute("data-v");
+        box.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        rcDraw();
+      });
+    });
+    rcDraw();
+  }
+
   /* ---------- padel rankings: gap between two players (14 Dec 2026) ---------- */
   var rkgA = document.getElementById("rkg-a"), rkgB = document.getElementById("rkg-b");
   if (rkgA && rkgB && window.RK) {

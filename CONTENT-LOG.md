@@ -1094,3 +1094,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no horizontal overflow; calculator tested (defaults -> "About the same", Plan B 75% won -> Plan B +8.6 per 100).
 - New pages: 0.
 - IndexNow pending https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/padel-match-tracker https://padelglassbox.com/padel-mental-game https://padelglassbox.com/drills https://padelglassbox.com/padel-statistics
+
+## 2026-12-20 Striking distance: /padel-rankings (3rd pass, first ranking after the Premier Padel Finals)
+- Page improved: https://padelglassbox.com/padel-rankings (list item 2; "fip ranking" pos ~27, "padel ranking" ~67, "padel world ranking" ~60 in the 5 Dec GSC data).
+- Top 20 men + women updated from the 30 Nov to the 14 Dec 2026 FIP ranking. Men: Coello/Tapia 19,720, Galán/Chingotto 12,580, Lebrón/Augsburger 9,430; Esbrí new at 19. Women: Triay 14,830 sole No.1, Brea 14,740, González/Josemaría 14,080; Raquel Eugenio new at 19.
+- New #after-finals H2 (who gained and lost points), points change chart tool (#rk-chg), before/after tables, 4 cards; quick answer, meta and year-end table updated; 4 new FAQs (21 total).
+- Links in: /padel-statistics, /padel-coach, /padel-league, /ladder.
+- Target searches: fip ranking, padel ranking, padel world ranking, women's number 1 padel, padel ranking after the finals.
+- Sources (checked 20 Dec 2026): Padel Addict "Ranking FIP y Race 2026 tras las Premier Padel Finals" (16 Dec), Tennis Tonic "FIP ranking and 2026 Race confirm final standings after Premier Padel Finals in Barcelona" (16 Dec), StudyPadel "Official FIP World Ranking" (updated 14 Dec). Men: three sources agree; women top 10 two sources, 11-20 one source (labelled). Moves and point changes are our own comparison with our 30 Nov table; StudyPadel's own point changes match ours for the top 7.
+- New pages: none (one improvement is the run's job; no new demand evidence that beats improving).
+- IndexNow pending https://padelglassbox.com/padel-rankings https://padelglassbox.com/padel-statistics https://padelglassbox.com/padel-coach https://padelglassbox.com/padel-league https://padelglassbox.com/ladder

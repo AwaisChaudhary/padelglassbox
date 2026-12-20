@@ -962,7 +962,7 @@ table { font-variant-numeric: tabular-nums; }
 .wz-z { cursor: pointer; transition: opacity .15s; }
 .wz-z:hover, .wz-z:focus { outline: none; stroke: #e8f84a; stroke-width: 2; }
 .wz-z.on { stroke: #e8f84a; stroke-width: 3; }
-#wz .seg, #wp .seg, #rch .seg { background: var(--deep); }
+#wz .seg, #wp .seg, #rch .seg, #rk-chg .seg { background: var(--deep); }
 .wp-path { margin: 14px 0; line-height: 1.6; }
 /* court sizes: measure by measure (14 Dec 2026) */
 .cmm-bars { display: grid; gap: 8px; }
@@ -974,3 +974,12 @@ table { font-variant-numeric: tabular-nums; }
 .cmm-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .cmm-row em { display: block; font-style: normal; font-weight: 400; font-size: .8rem; color: #5a6b8f; }
 @media (max-width: 560px) { .cmm-row { grid-template-columns: 6em 1fr; } .cmm-row b { grid-column: 1 / -1; padding-left: 6.6em; margin-top: -4px; } }
+
+.rkc-row{display:grid;grid-template-columns:minmax(0,11rem) 1fr 4.2rem;gap:10px;align-items:center;padding:4px 0;border-bottom:1px solid rgba(14,36,104,.08);font-size:.92rem}
+.rkc-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkc-t{display:block;height:12px;background:rgba(14,36,104,.06);border-radius:6px;overflow:hidden}
+.rkc-bar{display:block;height:100%;border-radius:6px}
+.rkc-bar.up{background:#1f9d55}.rkc-bar.dn{background:#d64545}.rkc-bar.eq{background:transparent}
+.rkc-new{display:block;font-size:.8rem;line-height:12px;color:#1f9d55;font-weight:600}
+.rkc-v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+@media (max-width:480px){.rkc-row{grid-template-columns:minmax(0,8.5rem) 1fr 3.8rem;font-size:.85rem}}
