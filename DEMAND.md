@@ -1,3 +1,11 @@
+## COMPETITOR WATCH 21 Dec 2026 (daily; actu-padel.com Premier Padel 2027 calendar (upd. 18 Dec), Wikipedia Premier Padel 2026 (nothing on 2027); racketguide.com could NOT be read this run, last known count 2,512 rackets on 14 Dec)
+We have 135 html pages (132 in the sitemap). /padel-racket-database is still 29 rackets: the 60-by-21-Dec target was MISSED, no growth for two weeks.
+1. GAP: racket database 29 vs 2,512. Plan: we cannot win on size, so stop aiming at a count for its own sake. Add the 10 most-searched 2026/2027 models per run (maker spec page + 1 retailer) on the existing page until about 60, then stop.
+2. LEVEL: Premier Padel 2027 calendar. The full list is still not published; actu-padel has the same eight dated events as our page. They add ticket-sale status (Gijon, Miami and Brussels on sale) and name Doha, Buenos Aires, London and Acapulco as 2027 stops without dates. Plan: add an 'On sale?' column and the undated stops to /premier-padel-2027 (2 sources each); last two calendars came out on 23 Dec 2024 and 18 Dec 2025, so check daily this week.
+3. GAP (open since 14 Dec): spec-based spin score, clearly labelled as our estimate.
+4. BETTER-THAN-THEM (new): 'Plan my padel trip' on /premier-padel-2027: pick your country and months, get the events you could travel to, with an add-to-calendar button and a clear 'dates may move' flag on provisional ones. actu-padel has a plain table only.
+5. OPEN from 14 Dec: 'racket upgrade path' on /racket-finder.
+
 ## WEEKLY FOCUS 2026-12-21 (Monday scorecard) - READ FIRST
 Week 14-20 Dec: 27 sessions (7-13 Dec: 31). Google rankings collapsed 13 Dec (impressions ~1/day; 124 pages still indexed). ONE change this week: quality pass on the pages that used to rank (/court-dimensions, /padel-world-cup, /shots, /fix-my-padel, /out-of-court-play): answer-first, first-hand style detail, fix thin or duplicated sections, check titles do not over-promise. No new pages.
 
