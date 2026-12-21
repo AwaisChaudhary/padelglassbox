@@ -1614,7 +1614,7 @@ CD_PTS = [("nc", "Net, middle", 10, 5), ("nl", "Net post, left side", 10, 0), ("
 _cdp = {k: (x, y) for k, _, x, y in CD_PTS}
 def _cdd(a, b): return ((_cdp[a][0] - _cdp[b][0]) ** 2 + (_cdp[a][1] - _cdp[b][1]) ** 2) ** .5
 _cdopt = lambda sel: "".join(f'<option value="{k}" data-x="{x}" data-y="{y}"{" selected" if k == sel else ""}>{n}</option>' for k, n, x, y in CD_PTS)
-_cdrows = "".join(f"<tr><td>{n}</td><td style="white-space:nowrap">{_cdd(a, b):.2f} m</td><td style="white-space:nowrap">{_ftin(_cdd(a, b))}</td><td>{w}</td></tr>" for n, w, a, b in [
+_cdrows = "".join(f"<tr><td>{n}</td><td style='white-space:nowrap'>{_cdd(a, b):.2f} m</td><td style='white-space:nowrap'>{_ftin(_cdd(a, b))}</td><td>{w}</td></tr>" for n, w, a, b in [
     ("Net to back wall", "The full depth of your half", "nc", "bc"),
     ("Volley spot (2.5 m from the net) to back wall", "How far you turn and run for a deep lob", "v", "bc"),
     ("Middle of the service line to a back corner", "Chasing a ball into the corner glass", "t", "br"),
