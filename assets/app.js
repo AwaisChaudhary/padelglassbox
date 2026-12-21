@@ -623,6 +623,34 @@
     });
     sqRun();
   }
+  /* ---------- court distance tool + racket check (/court-dimensions) ---------- */
+  var cdd = $("#cdd");
+  if (cdd) {
+    var cdA = $("#cdd-a"), cdB = $("#cdd-b"), cdNext = "a";
+    var cdFt = function (m) { var i = Math.round(m / 0.0254); return Math.floor(i / 12) + " ft" + (i % 12 ? " " + (i % 12) + " in" : ""); };
+    var cdRun = function () {
+      var a = cdA.options[cdA.selectedIndex], b = cdB.options[cdB.selectedIndex];
+      var ax = +a.dataset.x, ay = +a.dataset.y, bx = +b.dataset.x, by = +b.dataset.y, d = Math.sqrt((ax - bx) * (ax - bx) + (ay - by) * (ay - by));
+      $("#cdd-line").setAttribute("d", "M" + (40 + ax * 40) + " " + (40 + ay * 40) + "L" + (40 + bx * 40) + " " + (40 + by * 40));
+      $$("#cdd-dots g").forEach(function (g) { g.querySelector(".pt").setAttribute("fill", g.dataset.k === cdA.value || g.dataset.k === cdB.value ? "#e8f84a" : "#0b1a4a"); });
+      $("#cdd-out").innerHTML = d < 0.01 ? '<p class="muted">Pick two different spots.</p>' :
+        '<h3 style="margin-top:0">' + d.toFixed(2) + " m (" + cdFt(d) + ")</h3><p>" + a.textContent + " to " + b.textContent.charAt(0).toLowerCase() + b.textContent.slice(1) + ", in a straight line.</p><p class=\"muted\">About " + Math.round(d / 0.75) + " walking steps, if one step is 75 cm." + ((ax - 10) * (bx - 10) < 0 ? " This line crosses the net." : "") + "</p>";
+    };
+    [cdA, cdB].forEach(function (s) { s.addEventListener("change", cdRun); });
+    $$("#cdd-dots g").forEach(function (g) { g.addEventListener("click", function () { (cdNext === "a" ? cdA : cdB).value = g.dataset.k; cdNext = cdNext === "a" ? "b" : "a"; cdRun(); }); });
+    cdRun();
+  }
+  var cdr = $("#cdr-l");
+  if (cdr) {
+    var crGap = function (net, two) { var g = Math.round((two - net) * 10) / 10; return Math.abs(g) < 0.05 ? "level with the top of the rackets" : Math.abs(g).toFixed(1) + " cm " + (g > 0 ? "below" : "above") + " the top of the rackets"; };
+    var crRun = function () {
+      var r = parseFloat(cdr.value), out = $("#cdr-out");
+      if (!(r >= 30 && r <= 45.5)) { out.innerHTML = '<p class="muted">Enter a length from 30 to 45.5 cm. The FIP limit is 45.5 cm.</p>'; return; }
+      var n = Math.floor(305 / r), left = Math.round(305 - n * r);
+      out.innerHTML = '<h3 style="margin-top:0">Two rackets end to end: ' + (2 * r).toFixed(1) + " cm</h3><ul><li><strong>Middle of the net (88 cm):</strong> the tape should be " + crGap(88, 2 * r) + ".</li><li><strong>At the posts (92 cm):</strong> the tape should be " + crGap(92, 2 * r) + ".</li><li><strong>Back wall to service line (3.05 m):</strong> " + n + " racket lengths" + (left ? " plus " + left + " cm" : "") + ".</li></ul>";
+    };
+    cdr.addEventListener("input", crRun); crRun();
+  }
   /* ---------- level calculator ---------- */
   var lq = $("#lvquiz");
   if (lq) {

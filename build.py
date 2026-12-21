@@ -526,6 +526,14 @@ for _f, _row in [
     ("padel-court-revenue-calculator.html", ("court-dimensions.html", "How much space per court?", "Footprint for 1 to 6 courts and the height you need: {a}.", "padel court dimensions and space")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 21 Dec 2026 striking distance (2nd pass): /court-dimensions distance tool links in with query wording
+for _f, _row in [
+    ("padel-footwork.html", ("court-dimensions.html", "How far do you really run?", "Net to back wall is 10 m; get the distance between any two spots: {a}.", "padel court dimensions and distances")),
+    ("drills.html", ("court-dimensions.html", "Setting out cones?", "Service line, corners and net distances in metres and feet: {a}.", "padel court size and distances")),
+    ("padel-statistics.html", ("court-dimensions.html", "The court in numbers", "20 x 10 m, a 0.88 m net and every line measured: {a}.", "padel court dimensions")),
+    ("padel-rules-quiz.html", ("court-dimensions.html", "Missed a court question?", "Net height, line width and wall heights from the FIP rules: {a}.", "official padel court dimensions")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 11 Dec 2026 striking distance (run 3): /padel-footwork ("padel footwork", "split step padel", "padel footwork drills") links in with query wording
 for _f, _row in [
     ("padel-volley.html", ("padel-footwork.html", "Late to the volley?", "Split step as they hit, then shuffle: a step picker for every ball: {a}.", "padel footwork")),
@@ -1595,10 +1603,55 @@ NETSVG = f'''<svg viewBox="0 0 1000 230" role="img" aria-label="The net seen fro
 DIMS = [("len", "Length"), ("wid", "Width"), ("svc", "Net to service line"), ("back", "Service line to back wall"), ("box", "Service box width"), ("ext", "Centre line extension"),
         ("glassl", "Side glass length"), ("glass3", "Glass height"), ("step2", "Side step height"), ("back4", "Back wall total"), ("neth", "Net height"), ("netl", "Net length")]
 dbtn = "".join(f'<button class="opt" type="button" data-k="{k}" aria-pressed="false">{n}</button>' for k, n in DIMS)
+# 21 Dec 2026 striking distance (weekly quality pass): distance tool + no-tape checks
+def _ftin(m):
+    inch = round(m / 0.0254); return f"{inch // 12} ft {inch % 12} in" if inch % 12 else f"{inch // 12} ft"
+CD_PTS = [("nc", "Net, middle", 10, 5), ("nl", "Net post, left side", 10, 0), ("nr", "Net post, right side", 10, 10),
+    ("v", "Volley spot, 2.5 m from the net", 7.5, 5), ("t", "Your service line, middle", 3.05, 5), ("sl", "Your service line, left wall", 3.05, 0), ("sr", "Your service line, right wall", 3.05, 10),
+    ("bc", "Your back wall, middle", 0, 5), ("bl", "Your back corner, left", 0, 0), ("br", "Your back corner, right", 0, 10),
+    ("ot", "Their service line, middle", 16.95, 5), ("osl", "Their service line, left wall", 16.95, 0), ("osr", "Their service line, right wall", 16.95, 10),
+    ("obc", "Their back wall, middle", 20, 5), ("obl", "Their back corner, left", 20, 0), ("obr", "Their back corner, right", 20, 10)]
+_cdp = {k: (x, y) for k, _, x, y in CD_PTS}
+def _cdd(a, b): return ((_cdp[a][0] - _cdp[b][0]) ** 2 + (_cdp[a][1] - _cdp[b][1]) ** 2) ** .5
+_cdopt = lambda sel: "".join(f'<option value="{k}" data-x="{x}" data-y="{y}"{" selected" if k == sel else ""}>{n}</option>' for k, n, x, y in CD_PTS)
+_cdrows = "".join(f"<tr><td>{n}</td><td style="white-space:nowrap">{_cdd(a, b):.2f} m</td><td style="white-space:nowrap">{_ftin(_cdd(a, b))}</td><td>{w}</td></tr>" for n, w, a, b in [
+    ("Net to back wall", "The full depth of your half", "nc", "bc"),
+    ("Volley spot (2.5 m from the net) to back wall", "How far you turn and run for a deep lob", "v", "bc"),
+    ("Middle of the service line to a back corner", "Chasing a ball into the corner glass", "t", "br"),
+    ("Middle of the net to a back corner", "The longest run inside your own half from the middle of the net", "nc", "br"),
+    ("Service line to service line", "Straight down the middle", "t", "ot"),
+    ("Middle of your service line to the far corner of the service box", "A wide serve hit from next to the centre line", "t", "osr"),
+    ("Side wall to side wall", "The full width two partners share", "nl", "nr"),
+    ("Back wall to back wall", "Down the line", "bl", "obl"),
+    ("Back corner to opposite back corner", "Cross-court, the longest line on the court", "bl", "obr")])
+DIST = f'''<section style="padding-top:0" id="distance"><div class="wrap"><div class="sh"><h2>How far is it from one spot on a padel court to another?</h2><p class="muted">Net to back wall is 10 m, and corner to corner is 22.36 m. Pick two spots, or tap them on the court, to get any other distance. Left and right are as you face the net from your side.</p></div>
+<div class="tool card" id="cdd">
+<div class="grid"><div class="q"><h3><label for="cdd-a">From</label></h3><select class="search" id="cdd-a">{_cdopt("v")}</select></div>
+<div class="q"><h3><label for="cdd-b">To</label></h3><select class="search" id="cdd-b">{_cdopt("bc")}</select></div></div>
+<div class="court-art dims" style="margin-top:14px"><svg viewBox="0 0 880 480" role="img" aria-label="Padel court from above with a line between the two spots you picked">
+<rect x="40" y="40" width="800" height="400" fill="#1e46c8" stroke="#9cc4ea" stroke-width="6"/><path d="M162 40v400M718 40v400M154 240h572" stroke="#fff" stroke-width="3" fill="none"/><path d="M440 32v416" stroke="#e4eef6" stroke-width="7"/>
+<text x="101" y="462" text-anchor="middle" class="lab">you</text><text x="779" y="462" text-anchor="middle" class="lab">them</text>
+<path id="cdd-line" class="da" d="M340 240L40 240"/>
+<g id="cdd-dots">{"".join(f'<g data-k="{k}" style="cursor:pointer"><circle cx="{40 + x * 40:g}" cy="{40 + y * 40:g}" r="30" fill="transparent"/><circle class="pt" cx="{40 + x * 40:g}" cy="{40 + y * 40:g}" r="9" fill="#0b1a4a" stroke="#fff" stroke-width="3"/></g>' for k, _, x, y in CD_PTS)}</g></svg></div>
+<div class="result" id="cdd-out" aria-live="polite"></div></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><table class="mt mt-plain"><thead><tr><th scope="col">Distance</th><th scope="col">Metres</th><th scope="col">Feet</th><th scope="col">When it matters</th></tr></thead><tbody>{_cdrows}</tbody></table></div>
+<p class="muted" style="margin-top:14px;font-size:.9rem">Our own maths from the FIP court sizes: straight lines along the floor, inside the walls. The 2.5 m volley spot is a coaching guide, not a rule.</p>
+</div></section>'''
+NOTAPE = f'''<section style="padding-top:0" id="no-tape"><div class="wrap"><div class="sh"><h2>How do you check a padel court without a tape measure?</h2><p class="muted">Use your racket. The FIP allows a racket up to 45.5 cm long, so two of them end to end are almost the height of the net.</p></div>
+<div class="tool card" id="cdr"><div class="q" style="max-width:340px"><h3><label for="cdr-l">Length of your racket (cm)</label></h3><input id="cdr-l" class="search" type="number" step="0.1" min="30" max="45.5" value="45.5"></div>
+<div class="result" id="cdr-out" aria-live="polite"></div></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Net sagging?</h3><p>The middle should be 0.88 m and the posts 0.92 m, and the FIP allows 5 mm either way. If your two rackets show a bigger gap, ask the club to tighten the net before a match.</p></div>
+<div class="card"><h3>A ball and the lines</h3><p>Lines are 5 cm wide. A padel ball is 6.35 to 6.77 cm across, so a ball sitting on a line should stick out a little on both sides.</p></div>
+<div class="card"><h3>A ball and the mesh</h3><p>The largest mesh hole allowed is 7.08 cm from corner to corner, which is a square of about 5 cm. A ball should not fit through. If it does, the fence is damaged or not to size.</p></div>
+<div class="card"><h3>Square corners</h3><p>Stretch one long piece of string from corner to corner and mark it. Do the other diagonal. Same length means square corners.</p></div>
+</div>
+<p class="muted" style="margin-top:14px;font-size:.9rem">Quick checks, not a survey. Racket, ball, line, net and mesh sizes are from the FIP Rules of Padel (in force from 1 January 2026).</p>
+</div></section>'''
 court = f'''<header class="hero"><div class="wrap"><h1>Padel court dimensions: size in metres and feet</h1>
-<p class="lead">Every official measurement from the FIP rules (in force from 1 January 2026) on one court you can explore, a full table in metres and feet, the space you need to build one, and a tool to check a court is the right size and square.</p>
-{quick("A padel court is 20 m long and 10 m wide inside the walls (65 ft 7 in × 32 ft 10 in), with the service lines 6.95 m from the net. The net is 0.88 m high in the middle and 0.92 m at the posts, the back walls are 4 m high (3 m glass + 1 m mesh), and indoor courts need at least 6 m of clear height.")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#dim-table">full table (m + ft)</a> · <a href="#square">check a court</a> · <a href="#space">space to build</a> · <a href="#walls">wall types</a> · <a href="#singles">singles court</a></p></div></header>
+<p class="lead">Every official measurement from the FIP rules (in force from 1 January 2026) on one court you can explore, a full table in metres and feet, the distance between any two spots, the space you need to build one, and simple ways to check a court is right.</p>
+{quick("A padel court is 20 m long and 10 m wide inside the walls (65 ft 7 in × 32 ft 10 in), with the service lines 6.95 m from the net. The net is 0.88 m high in the middle and 0.92 m at the posts, the back walls are 4 m high (3 m glass + 1 m mesh), and indoor courts need at least 6 m of clear height.", "21 December 2026")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#dim-table">full table (m + ft)</a> · <a href="#distance">distance between two spots</a> · <a href="#no-tape">check with your racket</a> · <a href="#square">check a court</a> · <a href="#space">space to build</a> · <a href="#walls">wall types</a> · <a href="#singles">singles court</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap">
 <div class="dim-bar"><div class="seg" id="unit" role="group" aria-label="Units"><button type="button" data-v="m" aria-pressed="true">Metres</button><button type="button" data-v="ft" aria-pressed="false">Feet</button></div></div>
 <div class="dims-layout">
@@ -1608,10 +1661,11 @@ court = f'''<header class="hero"><div class="wrap"><h1>Padel court dimensions: s
 {AD.format("court-mid")}
 <section id="all"><div class="wrap"><div class="sh"><h2>Padel court dimensions in metres and feet</h2><p class="muted">All inside measurements, from the court section of the FIP Rules of Padel (in force from 1 January 2026). Feet are rounded to the nearest inch.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt" id="dim-table"><thead><tr><th scope="col">Part of the court</th><th scope="col">Metres</th><th scope="col">Feet and inches</th></tr></thead><tbody>
-<tr><td>Playing area (doubles), inside the walls</td><td>20 × 10 m</td><td>65 ft 7 in × 32 ft 10 in</td></tr><tr><td>Allowed building tolerance</td><td>± 0.5%</td><td>about ± 4 in on the length</td></tr><tr><td>Area</td><td>200 m²</td><td>about 2,153 sq ft</td></tr><tr><td>Each half (one team's side)</td><td>10 × 10 m</td><td>32 ft 10 in × 32 ft 10 in</td></tr><tr><td>Net to service line</td><td>6.95 m</td><td>22 ft 10 in</td></tr><tr><td>Service line to back wall</td><td>3.05 m</td><td>10 ft</td></tr><tr><td>Each service box</td><td>6.95 × 5 m</td><td>22 ft 10 in × 16 ft 5 in</td></tr><tr><td>Centre service line past the service line</td><td>at least 20 cm</td><td>at least 7.9 in</td></tr><tr><td>Line width</td><td>5 cm</td><td>2 in</td></tr><tr><td>Line colour</td><td>white or black preferred</td><td>-</td></tr><tr><td>Net length</td><td>10 m</td><td>32 ft 10 in</td></tr><tr><td>Net height in the middle</td><td>0.88 m</td><td>34.6 in (2 ft 10.6 in)</td></tr><tr><td>Net height at the posts</td><td>0.92 m</td><td>36.2 in (3 ft 0.2 in)</td></tr><tr><td>Net posts (maximum height)</td><td>1.05 m</td><td>3 ft 5 in</td></tr><tr><td>Back wall, total height</td><td>4 m</td><td>13 ft 1 in</td></tr><tr><td>Back wall: glass (or solid wall), then mesh</td><td>3 m + 1 m</td><td>9 ft 10 in + 3 ft 3 in</td></tr><tr><td>Side glass, stepped court</td><td>3 m high × 2 m, then 2 m high × 2 m</td><td>9 ft 10 in × 6 ft 7 in, then 6 ft 7 in × 6 ft 7 in</td></tr><tr><td>Side glass, crystal court</td><td>3 m high × 4 m long</td><td>9 ft 10 in × 13 ft 1 in</td></tr><tr><td>Mesh opening (diagonal)</td><td>5 to 7.08 cm</td><td>2 to 2.8 in</td></tr><tr><td>Clear height above the court</td><td>6 m minimum (8 m suggested for new venues)</td><td>19 ft 8 in (26 ft 3 in)</td></tr><tr><td>Door, one per side</td><td>1.05 × 2 m to 2.2 × 2.2 m</td><td>3 ft 5 in × 6 ft 7 in to 7 ft 3 in × 7 ft 3 in</td></tr><tr><td>Doors, two per side (each)</td><td>0.72 × 2 m to 1.1 × 2.2 m</td><td>28.3 in × 6 ft 7 in to 3 ft 7 in × 7 ft 3 in</td></tr><tr><td>Clear area outside each door (out-of-court play)</td><td>at least 3 m wide (4 m better) × 4 m</td><td>9 ft 10 in (13 ft 1 in) × 13 ft 1 in</td></tr><tr><td>Diagonal, corner to corner (checks the court is square)</td><td>22.36 m</td><td>73 ft 4 in</td></tr>
+<tr><td>Playing area (doubles), inside the walls</td><td>20 × 10 m</td><td>65 ft 7 in × 32 ft 10 in</td></tr><tr><td>Allowed building tolerance</td><td>± 0.5%</td><td>about ± 4 in on the length</td></tr><tr><td>Area</td><td>200 m²</td><td>about 2,153 sq ft</td></tr><tr><td>Each half (one team's side)</td><td>10 × 10 m</td><td>32 ft 10 in × 32 ft 10 in</td></tr><tr><td>Net to service line</td><td>6.95 m</td><td>22 ft 10 in</td></tr><tr><td>Service line to back wall</td><td>3.05 m</td><td>10 ft</td></tr><tr><td>Each service box</td><td>6.95 × 5 m</td><td>22 ft 10 in × 16 ft 5 in</td></tr><tr><td>Centre service line past the service line</td><td>at least 20 cm</td><td>at least 7.9 in</td></tr><tr><td>Line width</td><td>5 cm</td><td>2 in</td></tr><tr><td>Line colour</td><td>white or black preferred</td><td>-</td></tr><tr><td>Net length</td><td>10 m</td><td>32 ft 10 in</td></tr><tr><td>Net height in the middle</td><td>0.88 m</td><td>34.6 in (2 ft 10.6 in)</td></tr><tr><td>Net height at the posts</td><td>0.92 m</td><td>36.2 in (3 ft 0.2 in)</td></tr><tr><td>Allowed error on net height</td><td>± 5 mm</td><td>± 0.2 in</td></tr><tr><td>Net posts (maximum height)</td><td>1.05 m</td><td>3 ft 5 in</td></tr><tr><td>Back wall, total height</td><td>4 m</td><td>13 ft 1 in</td></tr><tr><td>Back wall: glass (or solid wall), then mesh</td><td>3 m + 1 m</td><td>9 ft 10 in + 3 ft 3 in</td></tr><tr><td>Side glass, stepped court</td><td>3 m high × 2 m, then 2 m high × 2 m</td><td>9 ft 10 in × 6 ft 7 in, then 6 ft 7 in × 6 ft 7 in</td></tr><tr><td>Side glass, crystal court</td><td>3 m high × 4 m long</td><td>9 ft 10 in × 13 ft 1 in</td></tr><tr><td>Mesh opening (diagonal)</td><td>5 to 7.08 cm</td><td>2 to 2.8 in</td></tr><tr><td>Clear height above the court</td><td>6 m minimum (8 m suggested for new venues)</td><td>19 ft 8 in (26 ft 3 in)</td></tr><tr><td>Door, one per side</td><td>1.05 × 2 m to 2.2 × 2.2 m</td><td>3 ft 5 in × 6 ft 7 in to 7 ft 3 in × 7 ft 3 in</td></tr><tr><td>Doors, two per side (each)</td><td>0.72 × 2 m to 1.1 × 2.2 m</td><td>28.3 in × 6 ft 7 in to 3 ft 7 in × 7 ft 3 in</td></tr><tr><td>Clear area outside each door (out-of-court play)</td><td>at least 3 m wide (4 m better) × 4 m</td><td>9 ft 10 in (13 ft 1 in) × 13 ft 1 in</td></tr><tr><td>Clear height outside the doors (out-of-court play)</td><td>at least 3 m</td><td>9 ft 10 in</td></tr><tr><td>Padding around the door openings</td><td>at least 2 cm thick</td><td>0.8 in</td></tr><tr><td>Floor flatness</td><td>under 3 mm of difference along a 3 m straight edge</td><td>under 0.12 in along 9 ft 10 in</td></tr><tr><td>Diagonal, corner to corner (checks the court is square)</td><td>22.36 m</td><td>73 ft 4 in</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">FIP figures except the diagonal, which is simple maths (√(20² + 10²)). The LTA's 2025 build guidance shows the centre line crossing the service line by 10 cm, where the FIP rules ask for at least 20 cm: if you build a court, check with your national federation. For the walls in play, see the <a href="{href("wall-rules.html")}">padel wall and glass rules</a>; for the net, the <a href="{href("net-rules.html")}">net rules</a>.</p>
 </div></section>
+{DIST}
 <section style="padding-top:0" id="square"><div class="wrap"><div class="sh"><h2>Is this padel court the right size? Check it</h2><p class="muted">Measured a court, a hall or lines you painted yourself? Enter the inside length, width and both diagonals. The tool checks them against the FIP size and its 0.5% tolerance, and tells you if the corners are square.</p></div>
 <div class="tool card" id="sqc-tool">
 <div class="seg" id="sqc-unit" role="group" aria-label="Units"><button type="button" data-v="m" aria-pressed="true">Metres</button><button type="button" data-v="ft" aria-pressed="false">Feet</button></div>
@@ -1631,6 +1685,7 @@ court = f'''<header class="hero"><div class="wrap"><h1>Padel court dimensions: s
 <tr><td>Diagonal of one service box</td><td>8.56 m</td><td>28 ft 1 in</td></tr>
 </tbody></table><p class="muted">Diagonals are maths from the FIP sizes. If both diagonals of a rectangle match, its corners are square. Lines are 5 cm wide, so mark which edge you measure to and keep it the same for every line.</p></div>
 </div></section>
+{NOTAPE}
 <section style="padding-top:0" id="space"><div class="wrap"><div class="sh"><h2>How much space do you need for a padel court?</h2><p class="muted">The court is 20 × 10 m, but the frame, the gaps between courts and the room above it add up. Figures from the LTA Padel Court Construction Guidance Note (2025) and the FIP rules.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Courts side by side</th><th scope="col">Enclosure footprint (m)</th><th scope="col">Footprint (ft)</th></tr></thead><tbody>
 <tr><td>1</td><td>20.8 × 10.8</td><td>68 ft 3 in × 35 ft 5 in</td></tr>
@@ -1655,13 +1710,13 @@ court = f'''<header class="hero"><div class="wrap"><h1>Padel court dimensions: s
 </div></section>
 <section style="padding-top:0" id="singles"><div class="wrap"><div class="sh"><h2>Singles padel court dimensions</h2></div><div class="grid">
 <div class="card"><h3>20 × 6 m</h3><p>Singles courts keep the 20 m length but are only 6 m wide (65 ft 7 in × 19 ft 8 in, 120 m²). The FIP rules don't set singles sizes, so treat this as the common club size reported by padel outlets, not an official rule.</p></div>
-<div class="card"><h3>Singles on a doubles court</h3><p>Most clubs have no singles courts. On a 10 m wide court, one player can't cover the width, so many people play singles on one diagonal half or cross-court only.</p></div>
+<div class="card"><h3>Singles on a doubles court</h3><p>Most clubs have no singles courts. If you play one against one on a full court, each player has 10 m of width to cover instead of 5 m. A simple fix is to agree to play cross-court only, so each of you covers one half: that is a practice game, not an official format.</p></div>
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What the measurements mean for your game</h2></div><div class="grid">
-<div class="card"><h3>Smaller than a tennis court</h3><p>At 20 m by 10 m, the court is about three quarters the area of a tennis doubles court (23.77 m by 10.97 m), and there is no run-off space behind the walls. You rarely sprint far, which is a big reason padel feels easy to start. See all three sports to scale on our <a href="{href("padel-vs-tennis-vs-pickleball.html")}">padel vs tennis vs pickleball</a> page, or check how many courts fit in your space with the <a href="{href("court-sizes-compared.html")}">court space planner</a>.</p></div>
+<div class="card"><h3>Cross-court gives you more room</h3><p>Back wall to back wall is 20 m down the line, but 22.36 m from corner to corner. That is 2.36 m (12%) more court to hit into, and the ball also crosses the net away from the higher posts. Compare it with other sports on <a href="{href("court-sizes-compared.html")}">court sizes compared</a>.</p></div>
 <div class="card"><h3>A short back area</h3><p>Only about 3 m sits behind the service line. Balls reach the back glass quickly, so learning to let the ball come off the wall matters early. Tennis has 5.49 m there: see the <a href="{href("court-sizes-compared.html")}#padel-vs-tennis">padel vs tennis court table</a>.</p></div>
-<div class="card"><h3>A low net</h3><p>The net is lower than in tennis, and dips a little in the middle. Low, flat balls over the centre are the safest way to keep the ball in play.</p></div>
-<div class="card"><h3>Where the glass steps down</h3><p>The side glass is tallest near the back walls. Balls that hit the mesh act differently from glass, which you can read about on our <a href="{href("wall-rules.html")}">wall and fence rules</a> page.</p></div>
+<div class="card"><h3>A low net</h3><p>The middle is 4 cm lower than the posts (0.88 m against 0.92 m), and the FIP allows only 5 mm of error. If you have a choice, aim over the middle.</p></div>
+<div class="card"><h3>Five metres each</h3><p>Your team's half is a 10 × 10 m square, so each player looks after a strip about 5 m wide. See where to stand in it on the <a href="{href("positioning.html")}">padel positioning court</a>.</p></div>
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>The net</h3><p>Can you touch it or reach over it? Check the <a href="{href("net-rules.html")}">net rules checker</a>.</p></div>
@@ -1673,7 +1728,7 @@ court_faq = [
     ("How big is a padel court?", "A doubles padel court is 20 m long and 10 m wide inside the walls. That is about 65 ft 7 in by 32 ft 10 in."),
     ("How far is the service line from the net?", "6.95 m on each side. That leaves 3.05 m between the service line and the back wall."),
     ("How high is a padel net?", "0.88 m in the middle and 0.92 m at the posts, which is roughly 2 ft 11 in and 3 ft."),
-    ("How high are the walls of a padel court?", "The back wall is 4 m in total: 3 m of glass with 1 m of metal mesh on top. The side glass is 3 m high near the back walls, then steps down to 2 m."),
+    ("How high are the walls of a padel court?", "The back wall is 4 m in total: 3 m of glass with 1 m of metal mesh on top. On a stepped court the side glass is 3 m high for 2 m, then 2 m high for 2 m; on a crystal court it is 3 m high for the full 4 m."),
     ("How much ceiling height does indoor padel need?", "The official rules ask for at least 6 m of clear height above the court. Higher is better for lobs."),
     ("How big is a singles padel court?", "Singles courts are usually 20 m long like doubles, but only 6 m wide (65 ft 7 in x 19 ft 8 in). The FIP rules don't set a singles size, so this is the common club format."),
     ("What are padel court dimensions in feet?", "20 x 10 m is 65 ft 7 in x 32 ft 10 in (often rounded to 66 x 33 ft). The service line is 22 ft 10 in from the net, the net is 34.6 in high in the middle and 36.2 in at the posts, and the back wall is 13 ft 1 in high."),
@@ -1683,9 +1738,14 @@ court_faq = [
     ("What is the difference between a stepped and a crystal padel court?", "The playing area is the same 20 x 10 m. On a stepped court the side glass is 3 m high for 2 m, then 2 m high for 2 m; a crystal court keeps 3 m of glass for the full 4 m from each back wall. Both are allowed by the FIP rules."),
     ("Is a padel court smaller than a tennis court?", "Yes. A padel court is 20 x 10 m (200 square metres). A tennis doubles court is 23.77 x 10.97 m (about 261 square metres), so padel is about three quarters of the area, before counting the space tennis needs around the lines."),
     ("How much space do you need to build a padel court?", "LTA Padel's 2025 guidance asks for an enclosure of at least 20.8 x 10.8 m for one court (the 20 x 10 m court plus its frame), and about 11.5 m of extra width for each court built side by side. Add room for access paths and, indoors, at least 6 m of clear height."),  # 3 Dec run 40 (PS1)
+    # 21 Dec 2026 striking distance 2nd pass
+    ("How far is it from the net to the back wall in padel?", "10 m (32 ft 10 in): 6.95 m from the net to the service line, then 3.05 m from the service line to the back wall. From the middle of the net to a back corner it is 11.18 m (36 ft 8 in)."),
+    ("How can you check the net height without a tape measure?", "Stand two padel rackets end to end at the middle of the net. The FIP allows a racket up to 45.5 cm long, so two full-length rackets reach 91 cm and the top of the net should be about 3 cm below that (0.88 m). At the posts it should be about 1 cm above (0.92 m). Measure your own racket first, as some are shorter."),
+    ("How long is a padel court from corner to corner?", "22.36 m (73 ft 4 in) inside the walls. That is 2.36 m longer than the 20 m straight down the court, so a cross-court ball has about 12% more room."),
+    ("How thick is the glass on a padel court?", "In the UK, the LTA's 2025 guidance gives 10 mm toughened glass for indoor courts and 12 mm for outdoor courts. The FIP rulebook gives no thickness: it sends builders to its separate court approval document, so check with your own federation."),
 ]
 page("court-dimensions.html", "Padel Court Dimensions: Size in Metres and Feet (FIP 2026)",
-     "Padel court dimensions: 20 x 10 m (65 ft 7 in x 32 ft 10 in), 6.95 m service line, 0.88 m net, 4 m walls. Full m + ft table, space to build and a size checker.", court, court_faq, "Court dimensions")
+     "Padel court dimensions: 20 x 10 m (65 ft 7 in x 32 ft 10 in), 6.95 m service line, 0.88 m net, 4 m walls. Full m + ft table, distance tool and size checker.", court, court_faq, "Court dimensions")
 
 # ---------------- LEVEL CALCULATOR ----------------
 LVQ = [

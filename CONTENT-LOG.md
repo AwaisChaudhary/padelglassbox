@@ -1133,3 +1133,15 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources (read 21 Dec 2026): Ramon-Llin et al., IJERPH 2020 17(21):7838 (PMC7662292; 8,441 shots, 1,055 points, 9 men's national-level matches; overall shares summed from table 2); Sanchez-Alcaraz et al., IJERPH 2020 17(19):7027 (PMC7579567; 1,015 overheads, 8 World Padel Tour finals 2019).
 - New pages: none. Search Console refresh (Monday) skipped: Claude in Chrome not available.
 - IndexNow pending https://padelglassbox.com/shots https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-tactics https://padelglassbox.com/level-calculator https://padelglassbox.com/padel-statistics https://padelglassbox.com/which-side-padel
+
+## 2026-12-21 (evening run) Striking distance: /court-dimensions (2nd pass, weekly quality focus)
+- Page improved: https://padelglassbox.com/court-dimensions (first page named in the 21 Dec WEEKLY FOCUS; last improved 9 Dec; no GSC position on file).
+- New: "How far is it from one spot on a padel court to another?" (#distance: 16 spots, tap the court or use the menus, metres + feet + steps; 9-row table). "How do you check a padel court without a tape measure?" (#no-tape: racket length -> where the net tape should be; ball vs line and mesh; string for diagonals).
+- Main table: net tolerance 5 mm, 3 m clear height outside the doors, 2 cm door padding, floor flatness.
+- Fixed: two cards that repeated other sections replaced; unsourced line on how "many people" play singles removed; wall-height FAQ now covers crystal courts. 4 new FAQs (17 total), quick answer dated, meta updated.
+- Links in: /padel-footwork, /drills, /padel-statistics, /padel-rules-quiz.
+- Target searches: padel court dimensions, padel court size, padel court dimensions in feet, how far is the net from the back wall, how to check padel net height.
+- Sources (read 21 Dec 2026): FIP Rules of Padel PDF (in force 1 Jan 2026; court, racket and ball sections); LTA Padel Court Construction Guidance Note 2025 (glass 10 mm indoor / 12 mm outdoor). Distances are our own maths; 75 cm step is our assumption. LTA/SAPCA Code of Practice (Sept 2025) wording on out-of-court area differs from the FIP text, so not used.
+- Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no overflow; both tools tested.
+- New pages: none. Search Console refresh (Monday) skipped: Claude in Chrome not available. Premier Padel 2027 full calendar: one search, still no full official list found.
+- IndexNow pending https://padelglassbox.com/court-dimensions https://padelglassbox.com/padel-footwork https://padelglassbox.com/drills https://padelglassbox.com/padel-statistics https://padelglassbox.com/padel-rules-quiz
