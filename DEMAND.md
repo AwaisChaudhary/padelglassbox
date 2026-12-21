@@ -1,3 +1,6 @@
+## WEEKLY FOCUS 2026-12-21 (Monday scorecard) - READ FIRST
+Week 14-20 Dec: 27 sessions (7-13 Dec: 31). Google rankings collapsed 13 Dec (impressions ~1/day; 124 pages still indexed). ONE change this week: quality pass on the pages that used to rank (/court-dimensions, /padel-world-cup, /shots, /fix-my-padel, /out-of-court-play): answer-first, first-hand style detail, fix thin or duplicated sections, check titles do not over-promise. No new pages.
+
 ## COMPETITOR WATCH 14 Dec 2026 (daily; racketguide.com (2,512 rackets), Central Sports + Padel USA racket finders, PadelReference PalaMatch, MATCHi levels, padel.fyi level guide, Tennis Warehouse University padel spin comparison; Premier Padel 2027 calendar search: still not published)
 We have 135 html pages; /padel-racket-database still 29 rackets (no growth since 7 Dec). Finals 2026 results are already on /premier-padel-finals and /padel-rankings (shipped 13-14 Dec).
 1. GAP: racket database 29 vs racketguide 2,512 (stalled a week). Plan: +10 most-searched 2026/2027 models per run (maker spec page + 1 retailer), feeding /racket-finder and /compare-padel-rackets; target 60 by 21 Dec.
