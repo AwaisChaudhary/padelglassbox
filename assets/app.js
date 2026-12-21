@@ -7471,3 +7471,49 @@
   [dI, vI].forEach(function (i) { i.addEventListener("input", run); });
   run();
 })();
+
+/* ---------- shot check: what to practise next (shots, 21 Dec 2026) ---------- */
+(function () {
+  var box = document.getElementById("msh"), list = document.getElementById("msh-l");
+  if (!box || !list) return;
+  var rows = Array.prototype.slice.call(box.querySelectorAll(".msh-row")), KEY = "pgb-shotcheck", st = {}, txt = "";
+  try { st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { st = {}; }
+  function val(r) { var v = st[r.dataset.k]; return v === 0 || v === 1 || v === 2 ? v : 1; }
+  function run() {
+    var got = 0, all = 0, gaps = [];
+    rows.forEach(function (r) {
+      var v = val(r), w = +r.dataset.w;
+      r.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.v === v ? "true" : "false"); });
+      got += w * v / 2; all += w;
+      if (v < 2) gaps.push({ n: r.dataset.n, u: r.dataset.u, w: w, g: w * (2 - v) / 2, v: v });
+    });
+    gaps.sort(function (a, b) { return b.g - a.g; });
+    var pc = Math.round(100 * got / all), top = gaps.slice(0, 3);
+    document.getElementById("msh-t").textContent = "Your shots cover about " + pc + "% of a match";
+    document.getElementById("msh-a").textContent = !Object.keys(st).length ? "Every shot starts at \"Sometimes\". Change each one to match your game. For now, the order is:" : top.length ? "Practise these next, in this order:" : "All nine shots are reliable. Now work on where you place them and on your tactics.";
+    list.textContent = "";
+    if (top.length) {
+      var ol = document.createElement("ol"); ol.style.paddingLeft = "20px";
+      top.forEach(function (g) {
+        var li = document.createElement("li"), a = document.createElement("a"); li.style.marginBottom = "8px";
+        a.href = g.u; a.textContent = g.n; li.appendChild(a);
+        li.appendChild(document.createTextNode(": about " + Math.round(g.w) + "% of all shots, rated \"" + (g.v ? "sometimes" : "not yet") + "\"."));
+        ol.appendChild(li);
+      });
+      list.appendChild(ol);
+    }
+    document.getElementById("msh-x").textContent = top.length ? "Give the first one 10 minutes at the start of your next session, then rate yourself again in a few weeks." : "";
+    txt = "My padel shot check: " + pc + "% of a match covered." + (top.length ? " Practise next: " + top.map(function (g) { return g.n; }).join(", ") + "." : "") + " https://padelglassbox.com/shots";
+  }
+  rows.forEach(function (r) {
+    r.querySelectorAll("button").forEach(function (b) {
+      b.addEventListener("click", function () { st[r.dataset.k] = +b.dataset.v; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} run(); });
+    });
+  });
+  var c = document.getElementById("msh-c");
+  c.addEventListener("click", function () {
+    function done(ok) { c.textContent = ok ? "Copied" : "Copy blocked here"; setTimeout(function () { c.textContent = "Copy my result"; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(false); }); else done(false);
+  });
+  run();
+})();

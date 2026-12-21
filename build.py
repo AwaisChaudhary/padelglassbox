@@ -423,6 +423,15 @@ for _f, _row in [
     ("drills.html", ("shots.html", "Know what you are drilling", "All padel shots explained, plus a name-the-shot quiz: {a}.", "padel shots")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 21 Dec 2026 striking distance: /shots (3rd pass) links in
+for _f, _row in [
+    ("padel-smash.html", ("shots.html#shot-win", "How often does a smash win the point?", "Flat smash, topspin smash and bandeja compared, from 1,015 overheads in pro finals: {a}.", "padel shots that win points")),
+    ("padel-tactics.html", ("shots.html#shot-use", "Which shots matter most?", "How often each shot is really used in a match: {a}.", "most used padel shots")),
+    ("level-calculator.html", ("shots.html#shot-check", "What should you practise next?", "Rate nine shots and see which one to work on: {a}.", "padel shot check")),
+    ("padel-statistics.html", ("shots.html#shot-use", "Shot statistics", "The share of volleys, lobs, bandejas and smashes in a match: {a}.", "padel shots by numbers")),
+    ("which-side-padel.html", ("shots.html#shot-use", "Left and right side in numbers", "Which shots each side plays more often: {a}.", "padel shots by side")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 7 Dec 2026 striking distance: /how-to-serve-padel (pos ~56 for "padel serve") links in with query wording
 for _f, _row in [
     ("serve-rules.html", ("how-to-serve-padel.html", "Legal, now make it good", "Technique, where to aim and a serve picker: {a}.", "padel serve guide")),
@@ -1184,12 +1193,20 @@ _SPK_ROWS = [
     ("x3 and x4 smash", "Por tres / por cuatro", "A smash that bounces out over the side fence (x3) or back over the back wall (x4)", "Net", "Advanced", "padel-smash.html"),
     ("Rulo", "Rulo", "Topspin smash aimed across at the side fence for an awkward bounce", "Net", "Advanced", "padel-smash.html"),
 ]
+# 21 Dec 2026: shot use counts from Ramon-Llin et al. 2020 (IJERPH 17(21):7838), table 2: right-side player, left-side player
+_USE = [("vol", "Volley", 1078, 1111, "padel-volley.html"), ("grd", "Forehand or backhand, no glass", 634, 674, "padel-forehand.html"), ("bk", "Shot after the back glass", 524, 544, "padel-back-glass.html"),
+    ("srv", "Serve", 480, 536, "how-to-serve-padel.html"), ("sd", "Shot after the side glass or two walls", 359, 505, "wall-rules.html"), ("lob", "Lob (globo)", 380, 389, "padel-lob.html"),
+    ("ban", "Bandeja", 266, 357, "bandeja-vs-vibora.html"), ("sm", "Smash", 148, 282, "padel-smash.html"), ("bo", "Contrapared (into your own wall)", 65, 109, "padel-back-glass.html")]
+_uR, _uL = sum(x[2] for x in _USE), sum(x[3] for x in _USE)
+assert (_uR, _uL) == (3934, 4507)
+_use_tbl = "".join(f'<tr><th scope="row"><a href="{href(f)}">{e(n)}</a></th><td><b>{100*(a+b)/(_uR+_uL):.1f}%</b><span aria-hidden="true" style="display:block;height:7px;margin-top:5px;border-radius:9px;background:#1d55e6;width:{100*(a+b)/(_uR+_uL)/26*100:.0f}%"></span></td><td>{100*a/_uR:.1f}%</td><td>{100*b/_uL:.1f}%</td></tr>' for _k, n, a, b, f in _USE)
+_use_q = "".join(f'<div class="q msh-row" data-k="{k}" data-w="{100*(a+b)/(_uR+_uL):.1f}" data-n="{e(n)}" data-u="{href(f)}" style="margin-bottom:14px"><h3 style="font-size:1rem;margin-bottom:6px">{e(n)}</h3><div class="opts" role="group" aria-label="{e(n)}" style="gap:6px">' + "".join(f'<button class="opt" type="button" data-v="{v}" aria-pressed="{"true" if v == 1 else "false"}" style="padding:8px 10px;font-size:.92rem">{t}</button>' for v, t in ((0, "Not yet"), (1, "Sometimes"), (2, "Reliable"))) + '</div></div>' for k, n, a, b, f in _USE)
 _spk_tbl = "".join(f'<tr><th scope="row"><a href="{href(f)}">{e(n)}</a></th><td>{e(sp)}</td><td>{e(w)}</td><td>{wh}</td><td>{lv}</td></tr>' for n, sp, w, wh, lv, f in _SPK_ROWS)
 shots = f'''<header class="hero"><div class="wrap"><h1>Padel shots: every type and name, explained.</h1>
 <p class="lead">What each padel shot is for, when to play it, and one tip to get it right. Each card shows the ball's path, with the net in the middle and the glass at the ends. Not sure which shot to hit? Use the shot picker below.</p>
-{quick("Padel has about 15 shot types. The basics are the serve, return, forehand, backhand, volley and lob (globo); the overheads are the bandeja, víbora, smash (remate, x3, x4) and rulo; the touch and wall shots are the chiquita, drop shot (dejada), contrapared and bajada. Learn the volley and lob first: most points are won with safe volleys, lobs and bandejas, not big smashes.", "2026-12-13")}
+{quick("Padel has about 15 shot types. The basics are the serve, return, forehand, backhand, volley and lob (globo); the overheads are the bandeja, víbora, smash (remate, x3, x4) and rulo; the touch and wall shots are the chiquita, drop shot (dejada), contrapared and bajada. Learn the volley and lob first. In a study of 8,441 shots from nine national-level matches, the volley was the most used shot (26%), while the smash was only 5%.", "2026-12-21")}
 <div class="btns"><a class="btn lime" href="#shot-picker">Which shot should I play?</a><a class="btn ghost" href="#shot-names">All padel shot names</a><a class="btn ghost" href="#shot-quiz">Name-the-shot quiz</a></div>
-<p class="muted" style="margin-top:10px;color:#c9d6f5">Jump to: <a href="#shot-picker">shot picker</a> · <a href="#shot-names">shot names</a> · <a href="#shot-spin">spin and timing</a> · <a href="#shot-rules">shot rules</a> · <a href="#shot-quiz">quiz</a></p></div></header>
+<p class="muted" style="margin-top:10px;color:#c9d6f5">Jump to: <a href="#shot-picker">shot picker</a> · <a href="#shot-names">shot names</a> · <a href="#shot-spin">spin and timing</a> · <a href="#shot-use">most used shots</a> · <a href="#shot-win">which overhead wins</a> · <a href="#shot-rules">shot rules</a> · <a href="#shot-quiz">quiz</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap">
 <div class="filters seg" id="shot-filter" role="group" aria-label="Filter shots by level" style="background:#fff;border:1px solid var(--line)"><button type="button" data-v="all" aria-pressed="true" style="color:var(--ink)">All</button><button type="button" data-v="Beginner" aria-pressed="false" style="color:var(--ink)">Beginner</button><button type="button" data-v="Intermediate" aria-pressed="false" style="color:var(--ink)">Intermediate</button><button type="button" data-v="Advanced" aria-pressed="false" style="color:var(--ink)">Advanced</button></div>
 <div class="grid">{shot_cards}</div></div></section>
@@ -1222,6 +1239,30 @@ shots = f'''<header class="hero"><div class="wrap"><h1>Padel shots: every type a
 <tr><th scope="row">Bajada</th><td>After a high ball comes off your back glass</td><td>Varies</td><td>Turn defence into attack</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Our summary of the HEAD, Babolat and bet365 News padel shot guides (read 13 Dec 2026) and the guides on this site. "Varies" means coaches use more than one spin for it.</p></div></section>
+<section id="shot-use" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which padel shots are used most in a match?</h2><p class="muted">The volley, by a long way. Researchers counted every shot in nine men's matches at Spanish national level: 8,441 shots in 1,055 points, or about eight shots per point.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Shot</th><th scope="col" style="min-width:110px">Share of all shots</th><th scope="col">Right-side player</th><th scope="col">Left-side player</th></tr></thead><tbody>{_use_tbl}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Almost 1 shot in 4 comes off the glass</h3><p>Add the back glass, side glass and two-wall shots together and you get about 23%. If you avoid the glass, you are missing a big part of the game. Start with the <a href="{href("padel-back-glass.html")}">back glass guide</a>.</p></div>
+<div class="card"><h3>The left side hits more smashes</h3><p>The left-side player hit 6.3% smashes against 3.8% on the right, and more shots overall (53% of the total). Choosing a side? See <a href="{href("which-side-padel.html")}">which side to play</a>.</p></div>
+<div class="card"><h3>Winners play more overheads</h3><p>Winning pairs used the bandeja (8.7% against 6.0%) and the smash (5.8% against 4.4%) more than losing pairs. They also hit more of their shots from the net area.</p></div>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Source: Ramón-Llin et al., <i>International Journal of Environmental Research and Public Health</i>, 2020, 17(21), 7838 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7662292/" rel="noopener">read the study</a>). We added the groups and worked out the overall shares from its tables. The study does not count the return, chiquita, víbora or drop shot separately. These were strong male players, so club matches will differ.</p>
+</div></section>
+<section id="shot-check" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which padel shot should I practise next?</h2><p class="muted">Rate each shot honestly. The check compares your answers with how often each shot is used in the study above, and shows where practice should help most.</p></div>
+<div class="gen" id="msh"><div class="gen-main"><div class="card">{_use_q}</div></div>
+<aside class="gen-side"><div class="result" aria-live="polite"><h2 id="msh-t">Your shot check</h2><p id="msh-a">Rate the nine shots to see your result.</p><div id="msh-l"></div><p id="msh-x" class="wr-src"></p><div class="btns"><button type="button" class="btn lime" id="msh-c">Copy my result</button></div></div></aside></div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">How it works: "Reliable" counts in full, "Sometimes" counts half and "Not yet" counts zero, each multiplied by that shot's share of the match. It is our own simple guide, not a level rating. For that, use the <a href="{href("level-calculator.html")}">padel level calculator</a>. Your answers stay on this device.</p>
+</div></section>
+<section id="shot-win" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which overhead wins the most points: smash or bandeja?</h2><p class="muted">The flat smash wins far more points per hit, but the bandeja is hit far more often because its job is to keep the net. These numbers come from 1,015 overheads in eight professional finals in 2019.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Overhead</th><th scope="col">Share (men / women)</th><th scope="col">Wins at once</th><th scope="col">Loses the point</th><th scope="col">Rally goes on</th></tr></thead><tbody>
+<tr><th scope="row"><a href="{href("bandeja-vs-vibora.html")}">Bandeja</a></th><td style="white-space:nowrap">56% / 69%</td><td style="white-space:nowrap">7% / 7%</td><td style="white-space:nowrap">3% / 6%</td><td style="white-space:nowrap">90% / 87%</td></tr>
+<tr><th scope="row"><a href="{href("padel-smash.html")}">Flat smash</a></th><td style="white-space:nowrap">27% / 17%</td><td style="white-space:nowrap">52% / 33%</td><td style="white-space:nowrap">4% / 4%</td><td style="white-space:nowrap">44% / 63%</td></tr>
+<tr><th scope="row">Topspin smash</th><td style="white-space:nowrap">10% / 5%</td><td style="white-space:nowrap">41% / 29%</td><td style="white-space:nowrap">2% / 8%</td><td style="white-space:nowrap">57% / 63%</td></tr>
+<tr><th scope="row"><a href="{href("padel-back-glass.html")}">Overhead after the back glass</a> (bajada)</th><td style="white-space:nowrap">8% / 9%</td><td style="white-space:nowrap">17% / 15%</td><td style="white-space:nowrap">7% / 15%</td><td style="white-space:nowrap">76% / 70%</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">What it means for you: even professionals in a final do not win the point at once with about half of their flat smashes. So smash only the short, comfortable lobs, and play a bandeja on the rest. Each cell shows men first, then women.</p>
+<p class="muted" style="font-size:.9rem">Source: Sánchez-Alcaraz et al., <i>International Journal of Environmental Research and Public Health</i>, 2020, 17(19), 7027 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7579567/" rel="noopener">read the study</a>), rounded; shares of overheads worked out from its table. The study does not list the víbora on its own.</p>
+</div></section>
 <section id="shot-rules" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Padel shot rules: what is allowed?</h2><p class="muted">The rules that matter most when you choose a shot, with the official FIP rule numbers (Rules of Padel 2026).</p></div>
 <div class="tbl"><table><thead><tr><th scope="col">Shot or situation</th><th scope="col">The rule</th><th scope="col">FIP rule</th></tr></thead><tbody>
 <tr><td>Serve</td><td>Bounce the ball behind the service line, then hit it at or below the waist, into the diagonal box. Two tries.</td><td style="white-space:nowrap">6.2, 6.4, 13.1q</td></tr>
@@ -1264,7 +1305,7 @@ shots_faq = [
     ("What is a rulo?", "A topspin smash aimed across the court at the side fence, where the ball bounces unpredictably."),
     ("Which padel shot should a beginner learn first?", "The volley and the lob. The lob moves the other team back so you can take the net, and the volley is how you win points once you are there."),
     ("What is a contrapared in padel?", "A shot where you hit the ball into your own back or side glass so it travels over the net. It is an escape shot when the ball has got past you."),
-    ("Is the smash or the bandeja better in padel?", "Most of the time the bandeja. A smash that is not a clear winner often comes back off the glass, while a bandeja keeps your team at the net."),
+    ("Is the smash or the bandeja better in padel?", "It depends on the lob. On a short, easy lob, smash: in eight professional finals the flat smash won the point at once 52% of the time for men and 33% for women. On a deeper lob, play the bandeja: it wins at once only about 7% of the time, but it rarely misses and keeps your team at the net."),
     ("How many types of shots are there in padel?", "About 15 in common use: serve, return, forehand, backhand, volley, lob, chiquita, bandeja, drop shot (dejada), contrapared, víbora, bajada, smash, x3/x4 smash and rulo. Some coaches add names such as the gancho for small variations."),
     ("What is the most important shot in padel?", "Coaches name different ones, but the lob, the volley and the return of serve come up most. The lob wins back the net, the volley keeps it, and every point you receive starts with the return. Among overheads, the bandeja matters most."),
     ("What is a gancho in padel?", "A name some coaches use for the overhead you hit when a lob has gone slightly behind you: you reach back and hook across the ball to send it deep and stay near the net. It sits between a bandeja and a víbora."),
@@ -1274,9 +1315,13 @@ shots_faq = [
     ("Is a double hit allowed in padel?", "No. Touching the ball twice loses the point, unless it happened in one single swing and the ball's path did not really change (FIP rules 13.1i and 14.1h)."),
     ("What spin is used for padel shots?", "The bandeja uses slice (backspin) so the ball stays low off the back glass; the víbora adds sidespin; the rulo uses topspin; the chiquita and drop shot use a little slice. Volleys are mostly short blocks with little spin."),
     ("What is a globo in padel?", "Globo is the Spanish word for the lob: a high, deep ball over the net players. It is the main way to push the other pair back and take the net yourself."),
+    ("What is the most used shot in padel?", "The volley. In a study of 8,441 shots from nine Spanish national-level men's matches, the volley made up about 26% of all shots. Next came forehands and backhands without the glass (15.5%) and shots after the back glass (about 13%)."),
+    ("How often do you smash in padel?", "Less than most people think. In the same study only about 5% of all shots were smashes, or roughly one shot in 20, and about 7% were bandejas. The left-side player smashed more often than the right-side player (6.3% against 3.8%)."),
+    ("How many shots are in a padel point?", "About eight on average in that study: 8,441 shots in 1,055 points, counting both teams and the serve. Club rallies can be shorter or longer."),
+    ("Which padel shot should I practise first to win more?", "Start with the shot you use often but cannot trust yet. For most new players that is the volley, then the ball after the back glass, then the lob. Use the shot check on this page to find yours."),
 ]
 page("shots.html", "Padel Shots: All Types and Names Explained (Picker + Quiz)",
-     "Every padel shot type and name in plain English: volley, lob, bandeja, víbora, chiquita, bajada, x3/x4 smash, plus spin, shot rules, a picker and a quiz.", shots, shots_faq, "Shots")
+     "Every padel shot type and name in plain English: volley, lob, bandeja, víbora, chiquita, bajada, smash. Plus the most used shots, a shot picker and a quiz.", shots, shots_faq, "Shots")
 
 # ---------------- BEGINNERS ----------------
 kit = ["A padel racket (a round one is easiest to start with)", "Padel balls, not tennis balls (they have less pressure)", "Court shoes with good grip for artificial grass", "A wrist strap on your racket, and wear it", "Comfortable sports clothes and water", "A booked court and three other players"]

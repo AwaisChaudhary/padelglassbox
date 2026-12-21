@@ -1121,3 +1121,15 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Weekly 10 heaviest HTML incl. inline (KB): /padel-rankings 68, /how-to-serve-padel 64, /wall-rules 63, /padel-volley 61, /padel-world-cup 61, /padel-injuries 61, /rules 60, /padel-for-seniors 57, /padel-racket-database 57, /padel-grip 55. None over 300 KB.
 - Checks: build OK (132 URLs, +0 -0), re-audit clean, Playwright 390px /padel-volley and /padel-for-seniors: no page errors, no overflow.
 - IndexNow pending https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-rankings
+
+## 2026-12-21 Striking distance: /shots (3rd pass, shot use numbers + shot check)
+- Page improved: https://padelglassbox.com/shots (list item 5, pos ~36-56 in the 5 Dec GSC data). Items 1-4, /padel-volley and /how-to-serve-padel were improved in the last 5 days.
+- New H2 "Which padel shots are used most in a match?" (#shot-use): 9 rows, share of all shots plus right-side and left-side player, 3 takeaway cards.
+- New tool "Which padel shot should I practise next?" (#msh): rate 9 shots -> share of a match covered, top 3 to practise with guide links, copy button, saved on the device.
+- New H2 "Which overhead wins the most points: smash or bandeja?" (#shot-win): bandeja, flat smash, topspin smash, overhead after the back glass; win/lose/continue %, men and women.
+- Corrected: the quick answer claimed most points are won with volleys, lobs and bandejas; we had no source, so it now gives the measured share of shots. Smash vs bandeja FAQ rewritten with numbers. 4 new FAQs (20 total). Meta updated.
+- Links in: /padel-smash, /padel-tactics, /level-calculator, /padel-statistics, /which-side-padel.
+- Target searches: padel shots, types of padel shots, most used shot in padel, how often do you smash in padel, smash or bandeja, how many shots in a padel point.
+- Sources (read 21 Dec 2026): Ramon-Llin et al., IJERPH 2020 17(21):7838 (PMC7662292; 8,441 shots, 1,055 points, 9 men's national-level matches; overall shares summed from table 2); Sanchez-Alcaraz et al., IJERPH 2020 17(19):7027 (PMC7579567; 1,015 overheads, 8 World Padel Tour finals 2019).
+- New pages: none. Search Console refresh (Monday) skipped: Claude in Chrome not available.
+- IndexNow pending https://padelglassbox.com/shots https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-tactics https://padelglassbox.com/level-calculator https://padelglassbox.com/padel-statistics https://padelglassbox.com/which-side-padel
