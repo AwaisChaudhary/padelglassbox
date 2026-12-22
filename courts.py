@@ -355,7 +355,7 @@ cs_faq = [("How many padel courts fit on a tennis court?", "One, on a standard t
           ("How long is a cross-court shot in padel?", "Corner to corner a padel court is 22.36 m, against 20 m down the line, so the diagonal gives you about 12% more court to hit into. The same diagonal is 26.18 m on a tennis doubles court and 14.73 m on a pickleball court."),
           ("What is the smallest racket sport court?", "Of full courts, squash: a 9.75 × 6.4 m floor (about 62 m²). A table tennis table is smaller still at 2.74 × 1.525 m, but players need about 14 × 7 m around it in competition.")]
 page("court-sizes-compared.html", "Court Sizes Compared: Padel vs Tennis vs Pickleball (m + ft)",
-     "Court sizes compared: padel 20 x 10 m vs tennis 23.77 x 10.97 m vs pickleball 44 x 20 ft, in metres and feet, plus court per player, nets and space. Compare any two.", cs, cs_faq, "Court sizes compared")
+     "Court sizes compared: padel 20 x 10 m vs tennis 23.77 x 10.97 m vs pickleball 44 x 20 ft, in metres and feet, plus space per player and nets. Compare any two.", cs, cs_faq, "Court sizes compared")
 
 # ---- Pickleball score keeper (DEMAND K3) ----
 pbs = f"""<header class="hero"><div class="wrap"><h1>Pickleball score keeper</h1>

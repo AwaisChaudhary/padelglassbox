@@ -4347,7 +4347,7 @@ grip_faq = [
     ("Hoe houd je een padel racket vast?", "Met de continentale grip (hamergreep): zet het racket op de rand en geef het handvat een hand, alsof je een hamer vasthoudt. De V tussen duim en wijsvinger ligt op de bovenste rand. Gebruik deze grip voor bijna elke slag, doe eerst het polskoord om en houd het racket los vast tussen de slagen."),
 ]
 page("padel-grip.html", "How to Hold a Padel Racket: Padel Grip Guide + Grip Checker",
-     "How to hold a padel racket: the continental grip in 6 steps, a checker that names your grip, grip types, padel vs tennis grip, how tight to hold it and how many overgrips to use.",
+     "How to hold a padel racket: the continental grip in 6 steps, a grip checker, padel vs tennis grip, how tight to hold it and how many overgrips to use.",
      grip, grip_faq, "Padel grip")
 
 # ---------------- OVERHEADS: BANDEJA vs VIBORA vs SMASH ----------------

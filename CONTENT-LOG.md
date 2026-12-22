@@ -1168,3 +1168,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no overflow; planner tested in 4 states; /wall-rules checker re-tested.
 - New pages: none (quality focus week).
 - IndexNow pending https://padelglassbox.com/padel-grip https://padelglassbox.com/padel-overgrip https://padelglassbox.com/padel-wrist-pain https://padelglassbox.com/racket-care
+
+## 2026-12-23 AUDIT (daily technical SEO pass, 09:11 PKT)
+- Found (135 files / 132 indexable, sitemap 132 URLs): 2 issues: descriptions over 160 on /padel-grip (178) and /court-sizes-compared (165). Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal links.
+- Fixed: /padel-grip desc 150 (build.py), /court-sizes-compared desc 158 (courts.py); meta, og and JSON-LD follow.
+- Remaining / acceptable: none.
+- Checks: build OK (132 URLs, same URLs), re-audit clean, Playwright 390px /padel-grip and /court-sizes-compared: no page errors, no overflow.
+- IndexNow pending https://padelglassbox.com/padel-grip https://padelglassbox.com/court-sizes-compared
