@@ -1156,3 +1156,15 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 4 changed pages: no page errors, no overflow; both new chart measures tested.
 - New pages: none (quality focus week).
 - IndexNow pending https://padelglassbox.com/court-sizes-compared https://padelglassbox.com/padel-footwork https://padelglassbox.com/positioning https://padelglassbox.com/padel-racket-for-tennis-players
+
+## 2026-12-22 (evening run) Striking distance: /padel-grip (3rd pass, handle fit + quality pass)
+- Page improved: https://padelglassbox.com/padel-grip (STRIKING DISTANCE item 7; items 1-6 all improved in the last 5 days; last improved 14 Dec; no GSC position on file).
+- New: "How many overgrips should you put on a padel racket? Handle fit planner" (#fit): finger-gap test, overgrips now, worn grip / squeezing / sore arm / hard to turn -> add one, keep, take one off, more or less overlap, or a thicker base grip; plus a 4-row fit table.
+- Quality pass (weekly focus): repeated "How tight should you hold" cards merged into the grip pressure meter (H2 now uses that query wording); "L1 to L5" corrected to L0 to L5 to match the tennis table; two near-duplicate FAQs merged; 3 new FAQs (how many overgrips, how much thicker an overgrip makes the handle, remove the old one first?) = 18 total; quick answer dated 22 Dec 2026; meta updated.
+- Bug fix: /padel-wrist-pain threw a JS error because the wall-rules checker also uses id #wp; the checker now exits when its own buttons are missing.
+- Links in: /padel-overgrip, /padel-wrist-pain, /racket-care (Related guides cards to /padel-grip#fit).
+- Target searches: how to hold a padel racket, padel grip, how many overgrips on a padel racket, padel grip size, how tight should you hold a padel racket.
+- Sources (read 22 Dec 2026): PadelUSA "Are there grip sizes for padel rackets?" (one standard handle size; start with one overgrip); PadelPoint guide to thin/medium/thick handles (1-3 overgrips most common; fingertip gap test); Padel Browser grip size guide (overgrip about 0.6 mm, adds about 2-4 mm round; no federation sizing); Decathlon (about 0.5 cm gap); FIP Rules of Padel 2026 (handle max 50 mm wide/thick). Two-handed backhand grip was researched but left out: no source described it well enough.
+- Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no overflow; planner tested in 4 states; /wall-rules checker re-tested.
+- New pages: none (quality focus week).
+- IndexNow pending https://padelglassbox.com/padel-grip https://padelglassbox.com/padel-overgrip https://padelglassbox.com/padel-wrist-pain https://padelglassbox.com/racket-care

@@ -2507,6 +2507,44 @@
     gpm.addEventListener("input", gpmR); gpmR();
   }
 
+  /* ---------- padel grip: handle fit planner (22 Dec 2026) ---------- */
+  var fitEl = $("#fit-out");
+  if (fitEl && $("#fit-gap")) {
+    var fgb = $$("button", $("#fit-gap")), fnb = $$("button", $("#fit-n")), fxb = $$("input", $("#fit-x"));
+    var fst = store.get("pp-fit", { g: "ok", n: 1, x: [] });
+    if (["none", "ok", "big"].indexOf(fst.g) < 0) fst.g = "ok";
+    if (!(fst.n >= 0 && fst.n <= 3)) fst.n = 1;
+    if (!Array.isArray(fst.x)) fst.x = [];
+    fxb.forEach(function (b) { b.checked = fst.x.indexOf(b.dataset.f) > -1; });
+    var frender = function () {
+      fst.x = fxb.filter(function (b) { return b.checked; }).map(function (b) { return b.dataset.f; });
+      store.set("pp-fit", fst);
+      fgb.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === fst.g ? "true" : "false"); });
+      fnb.forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.v === fst.n ? "true" : "false"); });
+      var has = function (k) { return fst.x.indexOf(k) > -1; };
+      var n = fst.n, h, p, after, extra = [];
+      if (fst.g === "none" || (fst.g === "ok" && has("sq") && !has("turn"))) {
+        if (n >= 3) { h = "Thicker base, not more layers"; p = "You already have three or more overgrips and the handle still feels thin. More layers get soft and lumpy. Try a thicker base (replacement) grip with one overgrip on top, or look at a racket with a thicker handle."; }
+        else if (fst.g === "none") { h = "Add one overgrip (" + (n + 1) + " in total)"; p = "Your fingers dig into your palm, so the handle is too thin for your hand. Add one layer, or first try wrapping the top overgrip with more overlap. Then do the finger test again: you want about one finger of gap."; }
+        else { h = "Try more overlap first"; p = "Your gap looks fine, but squeezing harder as you play can mean the handle is a touch thin. Rewrap the top overgrip with more overlap; add a layer only if that is not enough."; }
+      } else if (fst.g === "big" || has("turn")) {
+        if (n === 0) { h = "Wrap with little overlap"; p = "With only the base grip on, the handle is as thin as it gets. Add one thin overgrip with very little overlap for grip, and relax your hand. If it is still too big, a racket with a thinner handle (some brands make one for smaller hands, and junior rackets have thinner handles) is the answer."; }
+        else { after = n - 1; h = after === 0 ? "Take the overgrip off, or overlap less" : "Take one layer off (" + after + " left)"; p = "A handle that is too thick is hard to turn at the net and hard to hold relaxed. Remove one layer, or rewrap the top one with less overlap. Keep at least one fresh overgrip on top for grip if you can."; if (after === 0) p += " Many players keep one thin overgrip on and simply overlap it less."; }
+      } else {
+        h = "Keep your set-up (" + n + (n === 1 ? " overgrip)" : " overgrips)"); p = "About one finger of gap is the size most guides aim for. Leave the layers as they are and just replace the top overgrip when it wears.";
+      }
+      if (has("old")) extra.push("Replace the worn top overgrip before you change anything else. A slippery grip makes any handle feel wrong and makes you squeeze.");
+      if (has("arm")) extra.push("Sore forearm, wrist or elbow: check grip pressure on the meter above (about 5 out of 10 between shots) and see the padel elbow and wrist pain guides. Pain that lasts needs a physio or doctor.");
+      $("#fit-h").textContent = h;
+      $("#fit-p").textContent = p + (extra.length ? " " + extra.join(" ") : "");
+      $("#fit-s").textContent = "One standard overgrip is about 0.6 mm thick and adds roughly 2 to 4 mm round the handle. One to three overgrips is common. Redo the finger test after every change.";
+    };
+    fgb.forEach(function (b) { b.addEventListener("click", function () { fst.g = b.dataset.v; frender(); }); });
+    fnb.forEach(function (b) { b.addEventListener("click", function () { fst.n = +b.dataset.v; frender(); }); });
+    fxb.forEach(function (b) { b.addEventListener("change", frender); });
+    frender();
+  }
+
   /* ---------- padel grip: grip check ---------- */
   var gc = $("#gc");
   if (gc && window.GCFIX) {
@@ -7415,6 +7453,7 @@
   if (!box || !out) return;
   var kind = "rally", path = [];
   var btns = document.getElementById("wp-btns"), pathEl = document.getElementById("wp-path");
+  if (!btns || !pathEl) return; /* #wp is also the wrist pain checker's id */
   var NAME = { net: "The net", mw: "My own glass", mf: "My own fence or its frame", mg: "My own ground", tg: "Their ground", tw: "Their glass", tf: "Their fence or its frame", ceil: "Ceiling or a light", opp: "An opponent", side: "Out over the side or door", back: "Out over the back wall", stuck: "Stuck in the fence or on top of the wall", box: "The correct service box", miss: "Outside the box", two: "Their ground again" };
   function judge(k, p) {
     var b = false, net = false, own = false, r = { c: "let", h: "Tap the first touch", t: "Start with the first thing the ball touched after your racket.", s: "", end: false, next: k === "serve" ? ["box", "net", "miss", "tw", "tf"] : ["tg", "net", "mw", "mf", "mg", "tw", "tf", "ceil", "opp", "side", "back"] };
