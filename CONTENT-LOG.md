@@ -1145,3 +1145,14 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no overflow; both tools tested.
 - New pages: none. Search Console refresh (Monday) skipped: Claude in Chrome not available. Premier Padel 2027 full calendar: one search, still no full official list found.
 - IndexNow pending https://padelglassbox.com/court-dimensions https://padelglassbox.com/padel-footwork https://padelglassbox.com/drills https://padelglassbox.com/padel-statistics https://padelglassbox.com/padel-rules-quiz
+
+## 2026-12-22 Striking distance: /court-sizes-compared (3rd pass, court per player)
+- Page improved: https://padelglassbox.com/court-sizes-compared (STRIKING DISTANCE item 6, GSC pos ~37.5 on 5 Dec; items 1-5 were all improved in the last 5 days; last improved 14 Dec).
+- New: "How much court does each player cover?" (#per-player) table for 8 formats (tennis singles/doubles, padel, pickleball singles/doubles, badminton singles/doubles, squash): area per player in m² and sq ft, size against a padel player, corner-to-corner distance. 3 cards: padel (200 m²) is slightly bigger than a tennis singles court (196 m²); movement figures (Paulauskas et al. 2025, as on /padel-footwork); cross-court 22.36 m. The measure-by-measure chart (#cmm) gains "Court per player" and "Corner to corner".
+- Quality pass: lead now answers first; quick answer shorter and dated 22 Dec 2026; "Which court is the biggest?" cards removed (they repeated the sizes table); near-duplicate FAQ merged; 3 new FAQs (16 total); meta mentions court per player.
+- Links in: /padel-footwork (movement section), /positioning (What next card), /padel-racket-for-tennis-players (habits section), all to #per-player.
+- Target searches: court sizes compared, padel court vs tennis court, is a padel court bigger than a tennis singles court, how much court does each player cover in padel, padel court diagonal.
+- Sources: sizes as already verified on our court pages (FIP Rules of Padel 2026, ITF Rules of Tennis incl. 8.23 m singles width, USA Pickleball rulebook, BWF Laws incl. 5.18 m singles width, World Squash); movement: Paulauskas, Sakinis, Figueira 2025, Frontiers in Sports and Active Living 7:1540424. Per-player areas and diagonals are our own maths, labelled on the page.
+- Checks: node --check; Playwright 1280 + 390 px on the 4 changed pages: no page errors, no overflow; both new chart measures tested.
+- New pages: none (quality focus week).
+- IndexNow pending https://padelglassbox.com/court-sizes-compared https://padelglassbox.com/padel-footwork https://padelglassbox.com/positioning https://padelglassbox.com/padel-racket-for-tennis-players

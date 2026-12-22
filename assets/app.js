@@ -3195,11 +3195,15 @@
       svc: ["Net to service line", "m", "Padel's service line is the furthest from the net, but only 3.05 m of court is left behind it. Pickleball's 'line' is the kitchen line: the serve must land past it.",
         [["Padel", 6.95], ["Tennis", 6.4], ["Squash", 5.44, "short line, from the front wall"], ["Pickleball", 2.13, "kitchen line"], ["Badminton", 1.98, "short service line"]]],
       space: ["Space for one court", "m2", "Padel needs only about 0.4 m around the glass, so one court takes about a third of the land a tennis court with run-off needs.",
-        [["Tennis", 36.576 * 18.288, "36.6 × 18.3 m with run-off"], ["Padel", 20.8 * 10.8, "20.8 × 10.8 m (LTA Padel)"], ["Pickleball", 18.288 * 9.144, "60 × 30 ft"], ["Badminton", 17.4 * 9.1, "17.4 × 9.1 m"], ["Table tennis", 14 * 7, "14 × 7 m, competition"], ["Squash", 9.75 * 6.4, "the room itself"]]]
+        [["Tennis", 36.576 * 18.288, "36.6 × 18.3 m with run-off"], ["Padel", 20.8 * 10.8, "20.8 × 10.8 m (LTA Padel)"], ["Pickleball", 18.288 * 9.144, "60 × 30 ft"], ["Badminton", 17.4 * 9.1, "17.4 × 9.1 m"], ["Table tennis", 14 * 7, "14 × 7 m, competition"], ["Squash", 9.75 * 6.4, "the room itself"]]],
+      pp: ["Court per player", "m2", "Padel is a big court shared by four, so each player covers about 50 m², a 10 × 5 m patch. A tennis singles player covers about 98 m² alone.",
+        [["Tennis", 23.77 * 10.97 / 4, "doubles; singles: 98 m²"], ["Padel", 50, "doubles"], ["Squash", 9.75 * 6.4 / 2, "2 players share the floor"], ["Pickleball", 13.4112 * 6.096 / 4, "doubles"], ["Badminton", 13.4 * 6.1 / 4, "doubles"]]],
+      diag: ["Corner to corner", "m", "The cross-court diagonal is the longest straight shot inside the lines. In padel it is 2.36 m (12%) longer than down the line.",
+        [["Tennis", 26.18, "doubles"], ["Padel", 22.36], ["Pickleball", 14.73], ["Badminton", 14.72, "doubles"], ["Squash", 11.66], ["Table tennis", 3.14]]]
     };
     var FTm2 = 0.3048;
     function cmFt(m) { var t = m / FTm2; if (t < 3) return Math.round(t * 12) + " in"; var f = Math.floor(t), i = Math.round((t - f) * 12); if (i === 12) { f++; i = 0; } return f + " ft" + (i ? " " + i + " in" : ""); }
-    function cmVal(v, u) { return u === "m2" ? Math.round(v) + " m² · " + Math.round(v / FTm2 / FTm2).toLocaleString("en-GB") + " sq ft" : (Math.round(v * 1000) / 1000) + " m · " + cmFt(v); }
+    function cmVal(v, u) { return u === "m2" ? (v < 100 ? (Math.round(v * 10) / 10) : Math.round(v)) + " m² · " + Math.round(v / FTm2 / FTm2).toLocaleString("en-GB") + " sq ft" : (Math.round(v * 1000) / 1000) + " m · " + cmFt(v); }
     function cmRender(k) {
       var d = CM[k], rows = d[3], max = rows[0][1], pad = null, ten = null, h = "";
       rows.forEach(function (r) { if (r[0] === "Padel") pad = r[1]; if (r[0] === "Tennis") ten = r[1]; });

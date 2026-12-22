@@ -1971,6 +1971,7 @@ pos = f'''<header class="hero"><div class="wrap"><h1>Where to stand in padel.</h
 <p class="muted" style="margin-top:12px">Source: FIP Rules of Padel, applying from 1 January 2026 (padelfip.com). More detail: <a href="{href("serve-rules.html")}">serve rules checker</a> and <a href="{href("rules.html")}">all padel rules</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Partner calls</h3><p>Who takes the middle ball, and the eight calls good pairs use: <a href="{href("padel-communication.html")}">partner communication</a>.</p></div>
+<div class="card"><h3>How much court is yours?</h3><p>About 10 × 5 m each, half of what a tennis singles player covers, and the cross-court diagonal is 22.36 m: <a href="{href("court-sizes-compared.html")}#per-player">court per player compared</a>.</p></div>
 <div class="card"><h3>What shot should I play?</h3><p>Test your decisions in 10 drawn match situations with the <a href="{href("padel-tactics.html")}">padel tactics trainer</a>.</p></div>
 <div class="card"><h3>Practise it</h3><p>Build a session with net and glass work in the <a href="{href("drills.html")}">padel drills planner</a>.</p></div>
 <div class="card"><h3>Left or right?</h3><p>Not sure which side to play? Take the <a href="{href("which-side-padel.html")}">which side quiz</a>, or fix a habit with the <a href="{href("fix-my-padel.html")}">padel problem fixer</a>.</p></div>

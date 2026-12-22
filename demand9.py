@@ -123,7 +123,7 @@ fw = f'''<header class="hero"><div class="wrap"><h1>Padel footwork: the split st
 <tr><td>Body</td><td>Facing the net, leaning slightly forward</td><td>Facing the net, ready to turn your shoulders to the side wall</td></tr>
 <tr><td>Eyes</td><td>On the opponent's racket, not only the ball</td><td>On the ball and the opponent who will hit it</td></tr>
 </tbody></table></div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How much do you move in a padel match?</h2><p class="muted">Less distance than tennis, but lots of short starts and stops. That is why footwork matters more than speed.</p></div>
+<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How much do you move in a padel match?</h2><p class="muted">Less distance than tennis, but lots of short starts and stops. That is why footwork matters more than speed. Each padel player covers about 50 m² of court, half a tennis singles player's share: see <a href="{href("court-sizes-compared.html")}#per-player">court per player in every racket sport</a>.</p></div>
 <div class="tbl"><table><thead><tr><th>Measure (one 40-minute padel match)</th><th>Average</th><th>What it means for footwork</th></tr></thead><tbody>
 <tr><td>Total distance</td><td>About 1,390 m (0.9 miles)</td><td>Tennis doubles in the same study: about 1,710 m. Padel is less running, more short moves.</td></tr>
 <tr><td>Distance per minute</td><td>About 35 m</td><td>A few steps at a time, then a split step and recover.</td></tr>
