@@ -475,6 +475,14 @@ for _f, _row in [
     ("which-side-padel.html", ("rules.html", "Can partners swap sides?", "Only at the start of a new set when you receive. See {a}.", "padel rules for beginners")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 23 Dec 2026 striking distance 3rd pass: /net-rules odd calls links in
+for _f, _row in [
+    ("padel-rules-quiz.html", ("net-rules.html#odd-net", "Missed a net question?", "Through the net, a stray ball, a split ball and every touch: {a}.", "padel net rules")),
+    ("padel-etiquette.html", ("net-rules.html#odd-net", "Who calls a net touch?", "The fair way when there is no umpire, plus every net call: {a}.", "padel net rules")),
+    ("padel-defence.html", ("net-rules.html", "Ball spun back over the net?", "When you may reach over and when a touch loses the point: {a}.", "can your racket go over the net in padel")),
+    ("drills.html", ("net-rules.html", "Net drills without net faults", "Follow-through over the net is fine, touching it is not: {a}.", "padel net rules")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 15 Dec 2026 striking distance 2nd pass: /net-rules links in with query wording
 for _f, _row in [
     ("serve-rules.html", ("net-rules.html", "Serve hit the net?", "When it is replayed, when it is a fault, and every other net call: {a}.", "padel net rules")),
@@ -3165,9 +3173,13 @@ NET = {
     "ns": ("let", "Let: serve again", "On the serve it is different. A serve that touches the net or a post and then lands in the correct service box is a net serve, so you serve that serve again. Two exceptions: if it lands anywhere else, or if it then hits the metal fence before its second bounce, it is a fault.", "FIP rules 7.1(e), 9.1(a) and 9.2", [200, 96]),
     "nf": ("lose", "Fault", "A serve that clips the net, lands in the box and then hits the metal fence before its second bounce is not replayed. It is a fault. On a first serve you still have your second; on a second serve you lose the point. If it hits the glass instead, it is an ordinary net serve and you play it again.", "FIP rules 7.1(e) and 9.1(a)", [330, 96]),
     "nh": ("let", "Serve again", "If your serve touches the net or a post and then hits one of the receivers, or something they wear or carry, the serve is replayed.", "FIP rule 9.1(b)", [270, 100]),
-    "hb": ("lose", "You lose the point", "If the other team's shot hits you or your clothes before it bounces, your team loses the point. This is true even if the ball looked like it was going out.", "FIP rule 13.1", [176, 100]),
+    "hb": ("lose", "You lose the point", "If the other team's shot hits you or your clothes before it bounces, your team loses the point. This is true even if the ball looked like it was going out.", "FIP rule 13.1(k)", [176, 100]),
     "jp": ("lose", "You lose the point", "Jumping over the net while the point is being played loses the point. Stay on your side until the rally is over.", "FIP rule 13.1(n)", [200, 66]),
     "nw": ("lose", "You lose the point", "A rally shot that clips the net or a post is only good if it then bounces on their ground. If it clips the net and flies straight into their glass or fence without bouncing, you lose the point.", "FIP rules 13.1(h) and 14.1(e)", [246, 92]),
+    "th": ("let", "Replay the point", "The FIP rules say the net mesh must be fine enough that the ball cannot pass through it, and the net must fill the space down to the ground. They have no rule for a ball that still gets through a hole or under a loose net. The closest rule treats an interruption that the players did not cause as a let, so replay the point and fix the net before you go on.", "FIP net rules 6 and 7 and rule 10.1(c) (our reading: the FIP text has no rule for this exact case)", [200, 132]),
+    "ob": ("let", "Let: replay the point", "A ball or anything else from outside the game that comes onto the court is a let. Stop and call it straight away: if you play on, you lose the right to the let.", "FIP rules 10.1(b) and 10.1(e)", [250, 134]),
+    "ol": ("on", "Play on", "A ball lying on their side is not part of the court. If your shot hits it, your shot still counts. Only if that ball then moves in a way that could get in the way or hurt someone is the point replayed.", "FIP rules 14.1(f) and 10.1(d)", [300, 134]),
+    "sp": ("let", "Let: replay the point", "If the ball splits during the point, the point is replayed. Take a new ball.", "FIP rule 10.1(a)", [200, 60]),
 }
 def _nq(label, opts):
     return f'<div class="q nt-q"><h3>{label}</h3><div class="opts">' + "".join(f'<button class="opt" type="button" data-v="{v}" aria-pressed="false">{t}</button>' for v, t in opts) + '</div></div>'
@@ -3186,13 +3198,14 @@ NT_SVG = '''<svg viewBox="0 0 400 160" class="wr-court" role="img" aria-label="S
 </svg>'''
 net = f'''<header class="hero"><div class="wrap"><h1>Padel net rules: can your racket go over the net?</h1>
 <p class="lead">Racket over the net, touching the net, a ball that spins back, a net cord on the serve: tap what happened and get the call with the FIP rule number.</p>
-{quick("Yes, your racket may go over the net in padel, as long as you hit the ball on your own side first and touch nothing. You lose the point if you hit the ball before it has crossed the net, or if your racket, body or clothes touch the net, the posts or the other team's court while the ball is in play (FIP rules 13.1(a) and 13.1(f)). The one time you may reach over to hit the ball is when it bounced on your side and spun back over the net (14.1(g)).", "2026-12-15")}
-<p class="muted" style="margin-top:10px">Jump to: <a href="#reach">reach-over checker</a> · <a href="#over-the-net">racket over the net</a> · <a href="#at-a-glance">all net rules in one table</a> · <a href="#net-serve">serve hits the net</a> · <a href="#vs-tennis">vs tennis and pickleball</a> · <a href="#net-height">net height</a> · <a href="#dansk">på dansk</a></p></div></header>
+{quick("Yes, your racket may go over the net in padel, as long as you hit the ball on your own side first and touch nothing. You lose the point if you hit the ball before it has crossed the net, or if your racket, body or clothes touch the net, the posts or the other team's court while the ball is in play (FIP rules 13.1(a) and 13.1(f)). The one time you may reach over to hit the ball is when it bounced on your side and spun back over the net (14.1(g)).", "2026-12-23")}
+<p class="muted" style="margin-top:10px">Jump to: <a href="#reach">reach-over checker</a> · <a href="#over-the-net">racket over the net</a> · <a href="#at-a-glance">all net rules in one table</a> · <a href="#net-serve">serve hits the net</a> · <a href="#vs-tennis">vs tennis and pickleball</a> · <a href="#net-height">net height</a> · <a href="#odd-net">ball through the net and other odd calls</a> · <a href="#dansk">på dansk</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="nt">
 <div>
 {_nq("Touching the net", [("rk", "My racket touched the net"), ("bd", "My body or clothes touched the net or a post"), ("cr", "My foot went under the net onto their side"), ("af", "I touched the net after the point was over"), ("jp", "I jumped over the net during the rally")])}
 {_nq("Hitting over the net", [("ov", "I hit the ball before it crossed to my side"), ("ft", "I hit it on my side and my swing went over the net"), ("sb", "My shot bounced on their side and spun back over")])}
 {_nq("The ball and the net", [("nc", "My rally shot clipped the net and landed over"), ("np", "My shot hit the net post and landed in their court"), ("ns", "My serve clipped the net and landed in the box"), ("nf", "My serve clipped the net, landed in, then hit the fence"), ("nh", "My serve clipped the net and hit the receiver"), ("nw", "My shot clipped the net, then hit their glass first"), ("hb", "Their shot hit me at the net before it bounced")])}
+{_nq("Odd situations", [("th", "The ball went through a hole or under the net"), ("ob", "Another ball rolled onto our court"), ("ol", "My shot hit a ball lying on their side"), ("sp", "The ball split during the point")])}
 <button class="btn sm" type="button" id="nt-reset">Start again</button>
 </div>
 <aside class="result" id="nt-out" aria-live="polite"><div class="wr-svg">{NT_SVG}</div><div id="nt-txt"><h2>Make the call</h2><p>Tap a situation and the verdict appears here.</p></div></aside>
@@ -3207,7 +3220,7 @@ net = f'''<header class="hero"><div class="wrap"><h1>Padel net rules: can your r
 </div>
 <aside class="result" id="ro-out" aria-live="polite"><div class="wr-svg"><svg viewBox="0 0 400 150" class="wr-court" role="img" aria-label="Side view of the net showing where you hit the ball. Not to scale."><rect width="400" height="150" rx="14" fill="#0e2468"/><rect x="20" y="130" width="360" height="5" fill="#1e46c8"/><rect x="198" y="88" width="4" height="42" fill="#e4eef6" opacity=".6"/><path d="M195 86h10" stroke="#fff" stroke-width="4"/><path d="M200 84V22" stroke="#9fb0e0" stroke-width="1.5" stroke-dasharray="4 4"/><g font-family="Onest, sans-serif" font-size="11" fill="#9fb0e0" text-anchor="middle"><text x="70" y="146">Your side</text><text x="330" y="146">Their side</text></g><path id="ro-arm" d="M95 88L170 62" stroke="#e8f84a" stroke-width="3"/><circle cx="90" cy="70" r="6" fill="#e8f84a"/><path d="M90 77v26M90 103l-8 27M90 103l8 27" stroke="#e8f84a" stroke-width="3" fill="none"/><circle id="ro-ball" cx="170" cy="62" r="7" fill="#e8f84a" stroke="#fff" stroke-width="2"/></svg></div><div id="ro-txt"><h2>Legal shot</h2><p>You hit the ball on your own side, so your swing may carry on over the net.</p></div></aside>
 </div></div></section>
-<section style="padding-top:0" id="over-the-net"><div class="wrap"><div class="sh"><h2>Can your racket go over the net in padel?</h2><p class="muted">Last checked 15 Dec 2026 against the FIP Rules of Padel in force from 1 January 2026.</p></div>
+<section style="padding-top:0" id="over-the-net"><div class="wrap"><div class="sh"><h2>Can your racket go over the net in padel?</h2><p class="muted">Last checked 23 Dec 2026 against the FIP Rules of Padel in force from 1 January 2026.</p></div>
 <div class="card" style="padding:14px;overflow-x:auto"><svg viewBox="0 0 900 230" role="img" aria-label="Three side views of the net. Left: ball hit on your side, racket follows through over the net: allowed. Middle: ball hit while it is still over their court: point lost. Right: ball bounced on their side and spun back, they reach over to play it without touching the net: allowed." style="width:100%;min-width:640px;height:auto;display:block">
 <rect width="900" height="230" rx="16" fill="#0e2468"/>
 <g font-family="Onest, sans-serif" font-size="13" fill="#e4eef6">
@@ -3281,16 +3294,33 @@ net = f'''<header class="hero"><div class="wrap"><h1>Padel net rules: can your r
 </div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Other calls that happen near the net</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">What happened</th><th scope="col">The call</th></tr></thead><tbody>
-<tr><td>You hit the ball twice in one swing</td><td>You lose the point (13.1)</td></tr>
-<tr><td>You and your partner both hit the ball</td><td>You lose the point (13.1)</td></tr>
-<tr><td>The ball bounces twice on your side</td><td>You lose the point (13.1)</td></tr>
-<tr><td>You throw your racket at the ball</td><td>You lose the point (13.1)</td></tr>
-<tr><td>You drop your racket or break the safety cord</td><td>You lose the point (13.1)</td></tr>
-<tr><td>Their shot touches your racket and goes over</td><td>Good return: play on (14.1)</td></tr>
-<tr><td>Your shot hits an opponent before bouncing</td><td>You win the point (13.1)</td></tr>
-<tr><td>Their volley at the net hits you before bouncing</td><td>You lose the point (13.1)</td></tr>
+<tr><td>You hit the ball twice</td><td>You lose the point (13.1(i))</td></tr>
+<tr><td>You and your partner both hit the ball, at the same time or one after the other</td><td>You lose the point (13.1(o))</td></tr>
+<tr><td>The ball bounces twice on your side</td><td>You lose the point (13.1(c))</td></tr>
+<tr><td>You throw your racket at the ball</td><td>You lose the point (13.1(m))</td></tr>
+<tr><td>You drop your racket or break the safety cord</td><td>You lose the point (13.1(r))</td></tr>
+<tr><td>Your own shot touches you, your partner or your clothes</td><td>You lose the point (13.1(j))</td></tr>
+<tr><td>Their shot touches your racket and goes over</td><td>Good return: play on (14.1(a))</td></tr>
+<tr><td>Your shot hits an opponent before bouncing</td><td>You win the point (13.1(k))</td></tr>
+<tr><td>Their volley at the net hits you before bouncing</td><td>You lose the point (13.1(k))</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">These calls follow the International Padel Federation (FIP) rules in force from January 2026. Rule numbers are from the FIP Rules of Padel. Local leagues can add their own rules.</p></div></section>
+<section style="padding-top:0" id="odd-net"><div class="wrap"><div class="sh"><h2>What if the ball goes through or under the net?</h2><p class="muted">Rare calls that start arguments. Where the FIP rules say nothing, we tell you so and give a fair way to settle it.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt" style="min-width:0"><thead><tr><th scope="col">What happened</th><th scope="col">What the FIP rules say</th><th scope="col">Fair call</th></tr></thead><tbody>
+<tr><td>The ball goes through a hole in the net</td><td>The mesh must stop the ball (net rule 7). No rule for a ball that still gets through.</td><td>Replay the point, then fix or report the net</td></tr>
+<tr><td>The ball goes under a loose net</td><td>The net must fill the space down to the ground and be fully extended (net rule 6). No rule for a ball under it.</td><td>Replay the point and tighten the net</td></tr>
+<tr><td>The ball gets stuck in the net</td><td>Not covered for the net. A ball stuck in the net has not reached their court, and only a ball that lands in their court is a good return (14.1(e)).</td><td>Point to the other team</td></tr>
+<tr><td>Another ball rolls onto your court</td><td>Let (10.1(b)), but call it at once or you lose the right to it (10.1(e))</td><td>Stop and replay</td></tr>
+<tr><td>Your shot hits a ball lying on their side</td><td>Your shot still counts (14.1(f)); replay only if that ball moves in a way that gets in the way (10.1(d))</td><td>Usually play on</td></tr>
+<tr><td>The ball splits during the point</td><td>Let (10.1(a))</td><td>Replay with a new ball</td></tr>
+<tr><td>The net is too low or too tight</td><td>0.88 m in the middle, 0.92 m at the ends; the net should not be tense (net rules 1 and 6)</td><td>Fix it between games, not mid-point</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Who calls a net touch?</h3><p>The FIP rules give the calls to the umpire and say nothing about friendly games. The fair habit in social padel is simple: the player who touched the net says so straight away. If nobody saw it clearly, replay the point.</p></div>
+<div class="card"><h3>Stop and call lets early</h3><p>A let for a ball rolling onto court only counts if you stop at once (10.1(e)). Playing on and asking for a let after you lose the rally is too late.</p></div>
+<div class="card"><h3>Check the net before you play</h3><p>A padel racket is at most 45.5 cm long, so two rackets end to end (about 91 cm) come close to the 0.88 m net height in the middle. Step by step: <a href="{href("court-dimensions.html")}#no-tape">check a court without a tape measure</a>.</p></div>
+</div>
+<p class="muted" style="margin-top:14px">"Fair call" is our own suggestion where the FIP text has no rule. In a tournament, the umpire or referee decides.</p></div></section>
 <section style="padding-top:0" id="dansk" lang="da"><div class="wrap"><div class="sh"><h2>Padel regler: må battet komme over nettet? (Dansk)</h2><p class="muted" lang="en">A short summary in Danish for our readers in Denmark.</p></div>
 <div class="grid">
 <div class="card"><h3>Ja, efter du har ramt bolden</h3><p>Rammer du bolden på din egen side af nettet, må battet gerne fortsætte over nettet i slaget. Battet, kroppen og tøjet må bare ikke røre nettet, stolperne eller modstandernes bane (FIP regel 13.1 a).</p></div>
@@ -3323,11 +3353,14 @@ net_faq = [
     ("What happens if the serve hits the net and then the fence in padel?", "It is a fault. A net serve is only replayed if it lands in the correct box and does not touch the metal fence before the second bounce (FIP rules 7.1(e) and 9.1(a)). If it hits the glass, it is replayed."),
     ("Can you touch the net after a smash in padel?", "Only once the point is over, for example after the ball has bounced twice. If you touch the net while the ball is still in play, you lose the point, even if your smash was a clear winner."),
     ("Are padel net rules the same as tennis?", "Almost. In both sports you may follow through over the net, you may not touch it, and you may reach over for a ball that bounced on your side and spun back. The main difference is the serve: in padel, a net serve that lands in and then hits the metal fence is a fault."),
+    ("What happens if the ball goes through the net in padel?", "The FIP rules say the net mesh must be fine enough to stop the ball, and they have no rule for a ball that gets through a hole or under a loose net. The fair call is to replay the point and fix the net first."),
+    ("What if another ball rolls onto the court during a padel point?", "It is a let and the point is replayed (FIP rule 10.1(b)). You must stop and call it straight away; if you play on, you lose the right to the let (10.1(e))."),
+    ("Who calls a net touch in padel without an umpire?", "The FIP rules do not say. In friendly games the fair habit is that the player who touched the net calls it at once. If nobody is sure, replay the point."),
     ("Hvad sker der, hvis serven rammer nettet i padel?", "Lander bolden i det rigtige servefelt, skal serven tages om. Rammer den hegnet før andet hop, eller lander den uden for feltet, er det en servefejl."),
     ("Må battet komme over nettet i padel?", "Ja, hvis du har ramt bolden på din egen side og ikke rører nettet, stolperne eller modstandernes bane. Du må ikke ramme bolden, før den er kommet over nettet til din side."),
 ]
 page("net-rules.html", "Padel Net Rules: Can Your Racket Go Over the Net? (FIP 2026)",
-     "Can your racket go over the net in padel? Yes, after you hit the ball on your side, if you touch nothing. Rules table, serve net calls and a shot checker.",
+     "Can your racket go over the net in padel? Yes, after you hit the ball on your side, if you touch nothing. Every net call with FIP rule numbers, plus a checker.",
      net + f'<script>window.NT={json.dumps(NET)};</script>', net_faq, "Net rules")
 
 # ---------------- RACKET CARE ----------------

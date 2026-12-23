@@ -1190,3 +1190,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; seo_audit clean; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no overflow; flashcards tested (flip, I knew it, group filter, all done, start again).
 - New pages: none.
 - IndexNow pending https://padelglassbox.com/glossary https://padelglassbox.com/padel-lessons https://padelglassbox.com/padel-communication https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/padel-beginner-plan
+
+## 23 Dec 2026 (striking distance, evening run): /net-rules third pass
+- Improved https://padelglassbox.com/net-rules (STRIKING DISTANCE item 7; Danish "padel regler bat over nettet" pos ~52; also targets "padel net rules", "what happens if the ball goes through the net in padel", "who calls a net touch in padel", "another ball rolls onto the court padel"). Items 1-6, /padel-grip and /glossary were improved in the last 5 days; /net-rules last improved 15 Dec.
+- New: 4 cases in the net checker (#nt "Odd situations"), H2 #odd-net table (7 rows: FIP text vs fair call, with "no FIP rule for this" stated where true) + 3 cards (who calls a net touch, call lets at once, racket net-height check linking /court-dimensions#no-tape), 3 FAQs (18 in FAQPage JSON-LD), meta, quick answer dated 23 Dec.
+- CORRECTED/precise: "Other calls near the net" table and checker now cite the exact FIP letters: 13.1(c) double bounce, (i) double hit, (j) own shot touches you, (k) hit by their shot, (m) thrown racket, (o) both partners hit, (r) dropped racket/safety cord; 14.1(a) their shot off your racket.
+- Links in (RELATED): /padel-rules-quiz, /padel-etiquette, /padel-defence, /drills.
+- Sources (read 23 Dec 2026): FIP Rules of Padel PDF (in force 1 Jan 2026, padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf): net rules 1, 4, 6, 7; rules 9.1, 9.2, 10.1(a)-(f), 12.3-12.4, 13.1(a)-(r), 14.1(a)-(j). The FIP text has no rule for a ball through/under/stuck in the net or for self-calling; the page says so and labels our "fair call" as a suggestion.
+- Checks: node --check; Playwright 1280 + 390 px on 5 changed pages: no page errors, no horizontal overflow; 4 new checker cases tested.
+- New pages: 0 (WEEKLY FOCUS 21 Dec: no new pages this week).
+- IndexNow pending https://padelglassbox.com/net-rules https://padelglassbox.com/padel-rules-quiz https://padelglassbox.com/padel-etiquette https://padelglassbox.com/padel-defence https://padelglassbox.com/drills
