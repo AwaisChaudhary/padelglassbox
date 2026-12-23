@@ -194,6 +194,41 @@
     run();
   })();
 
+  /* ---------- glossary flashcards (23 Dec 2026) ---------- */
+  var gfc = $("#gfc");
+  if (gfc && $("#glist")) (function () {
+    var all = $$("#glist > div").map(function (d) {
+      var sp = $$(":scope > span", d), mean = sp.length ? sp[sp.length - 1].textContent.replace(/\s*More$/, "") : "";
+      var say = d.querySelector(".gl-say"), lit = d.querySelector(".gl-lit");
+      return { t: d.querySelector("b").textContent, c: d.dataset.cat, m: mean, say: say ? say.textContent.replace("Say it: ", "") : "", lit: lit ? lit.textContent : "" };
+    });
+    var known = store.get("pgb-gfc", []), cat = "", deck = [], cur = null;
+    if (!Array.isArray(known)) known = [];
+    var el = function (id) { return $("#gfc-" + id); };
+    var pool = function () { return all.filter(function (x) { return !cat || x.c === cat; }); };
+    var shuffle = function (a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
+    var build = function () { deck = shuffle(pool().filter(function (x) { return known.indexOf(x.t) === -1; })); next(); };
+    var prog = function () { var p = pool(), k = p.filter(function (x) { return known.indexOf(x.t) !== -1; }).length; el("prog").textContent = "You know " + k + " of " + p.length + " terms" + (cat ? " in " + cat : "") + "."; };
+    var show = function (flipped) { el("mean").hidden = !flipped; el("flip").hidden = flipped; el("yes").hidden = el("no").hidden = !flipped; };
+    var next = function () {
+      cur = deck.shift() || null; prog();
+      if (!cur) { el("term").textContent = "All done!"; el("say").textContent = "You know every term in this group. Pick another group or start again."; el("mean").hidden = true; el("flip").hidden = el("yes").hidden = el("no").hidden = true; el("hear").hidden = true; return; }
+      el("term").textContent = cur.t; el("say").textContent = cur.say ? "Say it: " + cur.say : (cur.c + " term");
+      el("mean").textContent = cur.m + (cur.lit ? " (" + cur.lit + ")" : ""); el("hear").hidden = false; show(false);
+    };
+    el("flip").addEventListener("click", function () { show(true); el("yes").focus(); });
+    el("yes").addEventListener("click", function () { if (cur && known.indexOf(cur.t) === -1) known.push(cur.t); store.set("pgb-gfc", known); next(); });
+    el("no").addEventListener("click", function () { if (cur) deck.splice(Math.min(3, deck.length), 0, cur); next(); });
+    el("reset").addEventListener("click", function () { var p = pool().map(function (x) { return x.t; }); known = known.filter(function (t) { return p.indexOf(t) === -1; }); store.set("pgb-gfc", known); build(); });
+    el("hear").addEventListener("click", function () {
+      if (!cur) return;
+      try { var u = new SpeechSynthesisUtterance(cur.t); u.lang = cur.say ? "es-ES" : "en-GB"; u.rate = 0.8; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); }
+      catch (e) { el("say").textContent = "Your browser can't play speech." + (cur.say ? " Say it: " + cur.say : ""); }
+    });
+    choose(el("cat"), function (v) { cat = v; build(); });
+    build();
+  })();
+
   /* ---------- home: live 3D court (canvas). Court in metres: x -5..5, y 0..20 (near to far), z up. ---------- */
   var cv3 = document.getElementById("court3d");
   if (cv3 && cv3.getContext) (function () {

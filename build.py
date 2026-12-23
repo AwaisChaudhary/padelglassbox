@@ -406,6 +406,14 @@ for _f, _row in [
     ("court-dimensions.html", ("out-of-court-play.html", "Space around the court", "Door sizes and the clear area for out-of-court play: {a}.", "out-of-court play court specs")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 23 Dec 2026 striking distance: /glossary ("padel terms", Dutch "padel termen") links in with query wording
+for _f, _row in [
+    ("padel-lessons.html", ("glossary.html", "Words your coach will use", "Bandeja, globo, salida de pared and more, with flashcards: {a}.", "padel terms glossary")),
+    ("padel-communication.html", ("glossary.html", "Calls in Spanish too", "Mía, tuya, fuera and other court words in English and Spanish: {a}.", "English to Spanish padel terms")),
+    ("first-padel-tournament.html", ("glossary.html", "Know the scoring words", "Deuce, golden point, break, super tie-break: {a}.", "padel terms explained")),
+    ("padel-beginner-plan.html", ("glossary.html", "Learn the words in week one", "Ten minutes with the padel terms flashcards: {a}.", "padel terms flashcards")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 7 Dec 2026 striking distance: /shots ("padel shots" pos ~36-56) links in with query wording
 for _f, _row in [
     ("glossary.html", ("shots.html", "See the shots in action", "Every padel shot type with its Spanish name and ball path: {a}.", "padel shots explained")),
@@ -1420,7 +1428,10 @@ page("beginners.html", "Padel for Beginners: First Match Checklist | Padel Glass
 # ---------------- GLOSSARY ----------------
 GL_LINK = {"Bandeja": "shots.html", "Víbora": "shots.html", "Chiquita": "shots.html", "Bajada": "shots.html", "Golden point": "golden-point-star-point.html", "Star Point": "golden-point-star-point.html",
            "Saque": "serve-rules.html", "Let": "serve-rules.html", "Salida de pista": "out-of-court-play.html", "Contrapared": "wall-rules.html", "Malla": "wall-rules.html", "Americano": "americano.html",
-           "Mexicano": "americano.html", "Round robin": "round-robin.html", "Overgrip": "racket-finder.html", "Herringbone sole": "padel-shoes.html", "Drive": "positioning.html", "Revés": "positioning.html"}
+           "Mexicano": "americano.html", "Round robin": "round-robin.html", "Overgrip": "racket-finder.html", "Herringbone sole": "padel-shoes.html", "Drive": "positioning.html", "Revés": "positioning.html",
+           "Por 3": "padel-smash.html", "Por 4": "padel-smash.html", "Remate": "padel-smash.html", "Globo": "padel-lob.html", "Volea": "padel-volley.html", "Half volley": "padel-volley.html", "Resto": "padel-return-of-serve.html",
+           "Deuce": "golden-point-star-point.html", "Iguales": "golden-point-star-point.html", "Ventaja": "golden-point-star-point.html", "Tie-break": "tie-break.html", "Super tie-break": "tie-break.html",
+           "Fault": "serve-rules.html", "Break": "score.html", "Service box": "court-dimensions.html", "Red": "net-rules.html", "King of the Court": "king-of-the-court.html", "Pala": "padel-racket-materials.html", "EVA": "padel-racket-materials.html"}
 GL_CATS = ["Shots", "Court", "Scoring", "Players", "Formats", "Gear"]
 def _gl(r):
     t, d, say, lit, cat = r
@@ -1429,13 +1440,30 @@ def _gl(r):
     return f'<div data-cat="{cat}"><b>{e(t)}</b><span class="pill">{cat}</span>{extra}<span>{e(d)}{more}</span></div>'
 gl = "".join(_gl(r) for r in D["glossary"])
 gl_spanish = sum(1 for r in D["glossary"] if r[2])
-glos = f'''<header class="hero"><div class="wrap"><h1>Padel words, decoded.</h1>
-<p class="lead">Padel borrows lots of Spanish. Search any word you've heard on court, see how to say it, and what it means in English.</p>
-{quick(f"The padel words you'll hear most are bandeja (a controlled overhead, said ban-DEH-ha), víbora (a spin smash, VEE-bo-ra), chiquita (a soft low ball, chee-KEE-ta), globo (a lob), pared (wall) and malla (the metal fence, MAH-ya). This glossary has {len(D['glossary'])} terms, {gl_spanish} of them Spanish with a simple way to say each one.")}</div></header>
+glos = f'''<header class="hero"><div class="wrap"><h1>Padel terms glossary: every word, decoded.</h1>
+<p class="lead">Padel borrows lots of Spanish. Search any padel term you've heard on court, see how to say it and what it means in English, then test yourself with the flashcards.</p>
+{quick(f"Padel terms are the words players use for shots, the court, scoring and formats, and many of them are Spanish. The ones you'll hear most are bandeja (a controlled overhead, said ban-DEH-ha), víbora (a spin smash, VEE-bo-ra), chiquita (a soft low ball, chee-KEE-ta), globo (a lob), pared (wall), malla (the metal fence, MAH-ya) and golden point (one deciding point at 40-40). This glossary has {len(D['glossary'])} terms, {gl_spanish} of them Spanish with a simple way to say each one.", "23 Dec 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><label class="sr-only" for="gsearch">Search the glossary</label><input class="search" id="gsearch" type="search" placeholder="Search: bandeja, golden point, malla...">
 <div class="seg gl-seg" id="gcat" role="group" aria-label="Filter by type"><button type="button" data-v="" aria-pressed="true">All</button>{"".join(f'<button type="button" data-v="{c}" aria-pressed="false">{c}</button>' for c in GL_CATS)}</div>
 <p class="muted" id="gcount" aria-live="polite"></p><div class="gl" id="glist">{gl}</div>
-<p class="muted" style="margin-top:16px">How to read the sounds: the part in capitals is stressed. In Spanish a "v" sounds close to a soft "b", "j" and "g" before e or i sound like the "h" in "hat", and "ll" sounds like the "y" in "yes" in most of Spain. Accents vary between countries, so you will hear small differences on court.</p></div></section>
+<p class="muted" style="margin-top:16px">How to read the sounds: the part in capitals is stressed. In Spanish a "v" sounds close to a soft "b", "j" and "g" before e or i sound like the "h" in "hat", and "ll" sounds like the "y" in "yes" in most of Spain. Accents vary between countries, so you will hear small differences on court.</p>
+<p class="muted" style="margin-top:8px">Coaches and clubs don't all use the same meanings. The LTA calls a rulo a topspin smash aimed cross-court at the fence, while other guides use it for a kick smash off the back glass; some call any shot after the back glass a bajada. If your coach uses a word differently, go with your coach.</p></div></section>
+<section style="padding-top:0" id="flashcards"><div class="wrap"><div class="sh"><h2>Padel terms flashcards: test yourself</h2><p class="muted">Pick a group, read the word, try to say what it means, then flip the card. Words you know are saved on this device, so you can come back and finish the rest.</p></div>
+<div class="card fc" id="gfc">
+<div class="seg gl-seg" id="gfc-cat" role="group" aria-label="Flashcard group"><button type="button" data-v="" aria-pressed="true">All</button>{"".join(f'<button type="button" data-v="{c}" aria-pressed="false">{c}</button>' for c in GL_CATS)}</div>
+<div class="fc-card" id="gfc-card" aria-live="polite"><p class="fc-term" id="gfc-term">Loading...</p><p class="fc-say muted" id="gfc-say"></p><p class="fc-mean" id="gfc-mean" hidden></p></div>
+<div class="btns" style="margin-top:12px"><button class="btn sm ghost" type="button" id="gfc-hear">Hear it</button><button class="btn sm lime" type="button" id="gfc-flip">Show meaning</button><button class="btn sm ghost" type="button" id="gfc-no" hidden>Not yet</button><button class="btn sm lime" type="button" id="gfc-yes" hidden>I knew it</button></div>
+<p class="muted" id="gfc-prog" style="margin-top:10px"></p><button class="btn sm ghost" type="button" id="gfc-reset" style="margin-top:6px">Start again</button>
+</div></div></section>
+<section style="padding-top:0" id="english-spanish"><div class="wrap"><div class="sh"><h2>English to Spanish padel terms</h2><p class="muted">The same thing, two names. Useful at clubs in Spain, on Spanish coaching videos and when a coach mixes both.</p></div>
+<div class="tbl"><table><thead><tr><th>English</th><th>Spanish</th><th>Say it</th></tr></thead><tbody>
+<tr><td>Racket</td><td>Pala</td><td>PAH-la</td></tr><tr><td>Court</td><td>Pista</td><td>PEES-ta</td></tr><tr><td>Net</td><td>Red</td><td>RED</td></tr>
+<tr><td>Glass wall</td><td>Cristal / pared</td><td>kriss-TAL / pa-RED</td></tr><tr><td>Metal fence</td><td>Malla</td><td>MAH-ya</td></tr>
+<tr><td>Serve</td><td>Saque</td><td>SAH-keh</td></tr><tr><td>Return of serve</td><td>Resto</td><td>RESS-toh</td></tr><tr><td>Volley</td><td>Volea</td><td>bo-LEH-a</td></tr>
+<tr><td>Lob</td><td>Globo</td><td>GLOH-boh</td></tr><tr><td>Smash</td><td>Remate</td><td>reh-MAH-teh</td></tr><tr><td>Drop shot</td><td>Dejada</td><td>deh-HA-da</td></tr>
+<tr><td>Deuce (40-40)</td><td>Iguales</td><td>ee-GWAH-less</td></tr><tr><td>Advantage</td><td>Ventaja</td><td>ben-TAH-ha</td></tr><tr><td>Golden point</td><td>Punto de oro</td><td>POON-toh deh OH-roh</td></tr>
+<tr><td>Partner</td><td>Pareja</td><td>pa-REH-ha</td></tr><tr><td>Mine / yours</td><td>Mía / tuya</td><td>MEE-a / TOO-ya</td></tr><tr><td>Out</td><td>Fuera</td><td>FWEH-ra</td></tr>
+</tbody></table></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which Spanish padel words should beginners learn first?</h2></div><div class="grid">
 <div class="card"><h3>Calls on court</h3><p><b>Mía</b> (MEE-a, "mine") and <b>tuya</b> (TOO-ya, "yours") tell your partner who takes the ball. <b>Fuera</b> (FWEH-ra) means out. Short, clear calls stop both of you going for the same ball.</p></div>
 <div class="card"><h3>The shots you'll hear</h3><p>Bandeja, víbora, globo, chiquita and bajada. See each one move in the <a href="{href("shots.html")}">shot library</a>.</p></div>
@@ -1451,6 +1479,20 @@ glos = f'''<header class="hero"><div class="wrap"><h1>Padel words, decoded.</h1>
 <tr><td>Paddle tennis</td><td>PAD-uhl TEN-is</td><td>A different US sport. Padel is not spelled "paddle".</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px;font-size:.9rem">Why the spelling: Merriam-Webster and Wiktionary say the English word "padel" was borrowed from Spanish pádel, which itself came from the English "paddle" (as in paddle tennis). Checked 27 Nov 2026: Merriam-Webster "padel", Dictionary.com "padel", Wiktionary "padel". More on where the game began: <a href="{href("history-of-padel.html")}">history of padel</a>.</p></div></section>
+<section style="padding-top:0" id="nederlands" lang="nl"><div class="wrap"><div class="sh"><h2>Padel termen uitgelegd (Nederlands)</h2><p class="muted" lang="en">A short summary in Dutch for our readers in the Netherlands and Belgium.</p></div>
+<p>In padel hoor je veel Spaanse woorden, ook op Nederlandse en Belgische banen. De belangrijkste padel termen in het kort:</p>
+<div class="tbl" style="margin-top:12px"><table><thead><tr><th>Term</th><th>Betekenis</th><th>Uitspraak</th></tr></thead><tbody>
+<tr><td>Bandeja</td><td>Rustige smash met slice, zodat je bij het net blijft</td><td>ban-DEH-ha</td></tr>
+<tr><td>Víbora</td><td>Aanvallende smash met zijspin</td><td>VIE-bo-ra</td></tr>
+<tr><td>Chiquita</td><td>Zachte, lage bal naar de voeten van de netspelers</td><td>tsjie-KIE-ta</td></tr>
+<tr><td>Globo</td><td>Lob: hoge bal over de tegenstanders heen</td><td>GLO-bo</td></tr>
+<tr><td>Bajada</td><td>Aanvallende slag na een bal die hoog van de achterwand komt</td><td>ba-HA-da</td></tr>
+<tr><td>Por 3 / por 4</td><td>Smash die over de zijwand (x3) of achterwand (x4) de baan uit stuitert</td><td>por TRES / por KWA-tro</td></tr>
+<tr><td>Malla</td><td>Het metalen hek rond de baan</td><td>MA-ja</td></tr>
+<tr><td>Golden point</td><td>Bij 40-40 beslist één punt de game; de ontvangers kiezen de kant</td><td>-</td></tr>
+<tr><td>Drive / revés</td><td>Speler aan de rechterkant / linkerkant van de baan</td><td>-</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:10px">Wil je weten hoe je het racket vasthoudt? Lees <a href="{href("padel-grip.html")}#nederlands">hoe houd je een padel racket vast</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Learn the rules</h3><p>Tap any part of the <a href="{href("rules.html")}">interactive rules court</a>.</p></div>
 <div class="card"><h3>Find your side</h3><p>Drive or revés? Take the <a href="{href("which-side-padel.html")}">left or right side quiz</a> and read <a href="{href("positioning.html")}">where to stand</a>.</p></div>
@@ -1466,9 +1508,14 @@ glos_faq = [
     ("What is the difference between a bandeja and a víbora?", "Both are overheads played from near the net. A bandeja is flatter and controlled to keep your place at the net; a víbora has more sidespin and speed and is more attacking."),
     ("What does malla mean in padel?", "Malla is the metal mesh fence around the sides of the court. Balls that hit it bounce unpredictably, and you can't play off your own fence."),
     ("What are drive and revés in padel?", "Drive is the player on the right side of the court and revés is the player on the left. In Spanish the words also mean forehand and backhand."),
+    ("What are the most common padel terms?", "Bandeja, víbora, chiquita, globo (lob), remate (smash), bajada, pared and cristal (the glass), malla (the fence), golden point, drive and revés. Learn these first and you will follow most talk on court."),
+    ("What do x3 and x4 mean in padel?", "An x3 (por tres) is a smash that bounces out of the court over the 3 m side wall. An x4 (por cuatro) bounces out over the 4 m back wall. Both are winners unless the other pair may chase the ball outside."),
+    ("What does nevera mean in padel?", "Nevera means fridge. It is the tactic of sending almost every ball to one opponent, so their partner stands cold and out of rhythm."),
+    ("What is the Spanish word for a padel racket?", "Pala, said PAH-la. Raqueta is also understood, but most Spanish players and shops say pala."),
+    ("Wat betekent bandeja bij padel?", "Bandeja betekent dienblad. Het is een rustige smash met slice die je slaat om bij het net te blijven, niet om het punt meteen te winnen."),
 ]
-page("glossary.html", "Padel Glossary: Terms, Spanish Pronunciation and Meanings | Padel Glass Box",
-     "Padel terms in plain English, how to pronounce padel and the Spanish words: bandeja, víbora, chiquita, bajada, malla, golden point and more. Searchable.", glos, glos_faq, "Glossary")
+page("glossary.html", f"Padel Terms Glossary: {len(D['glossary'])} Words + How to Say Them | Padel Glass Box",
+     f"{len(D['glossary'])} padel terms in plain English: bandeja, víbora, chiquita, x3, golden point and more, with Spanish pronunciation, flashcards and a Dutch list.", glos, glos_faq, "Glossary")
 
 # ---------------- AMERICANO / MEXICANO GENERATOR ----------------
 def pts_opts():

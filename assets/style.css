@@ -983,3 +983,11 @@ table { font-variant-numeric: tabular-nums; }
 .rkc-new{display:block;font-size:.8rem;line-height:12px;color:#1f9d55;font-weight:600}
 .rkc-v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 @media (max-width:480px){.rkc-row{grid-template-columns:minmax(0,8.5rem) 1fr 3.8rem;font-size:.85rem}}
+
+/* glossary flashcards (23 Dec 2026) */
+.fc .seg { margin: 0 0 12px; flex-wrap: wrap; }
+.fc-card { background: var(--glass-2); border-radius: 14px; padding: 22px 18px; min-height: 150px; box-shadow: 0 1px 0 var(--line); text-align: center; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+.fc-term { font-family: var(--display); font-weight: 600; font-size: 1.6rem; margin: 0; overflow-wrap: anywhere; }
+.fc-card p { margin-left: auto; margin-right: auto; }
+.fc-say { margin-top: 0; margin-bottom: 0; }
+.fc-mean { margin: 6px auto 0; max-width: 520px; }

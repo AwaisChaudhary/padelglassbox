@@ -1175,3 +1175,18 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Remaining / acceptable: none.
 - Checks: build OK (132 URLs, same URLs), re-audit clean, Playwright 390px /padel-grip and /court-sizes-compared: no page errors, no overflow.
 - IndexNow pending https://padelglassbox.com/padel-grip https://padelglassbox.com/court-sizes-compared
+
+## 2026-12-23 Striking distance: /glossary ("padel terms", Dutch "padel termen")
+- Page improved: https://padelglassbox.com/glossary (STRIKING DISTANCE item 7, the still-open "padel termen" part, pos ~87; all earlier list pages improved in the last 5 days except /net-rules, which had its 2nd pass on 15 Dec).
+- Title/meta "Padel Terms Glossary: 49 Words + How to Say Them"; H1 and 2-sentence quick answer use the query wording (dated 23 Dec 2026).
+- 19 new terms (30 -> 49): Por 4, boast, half volley, deuce, iguales, ventaja, tie-break, super tie-break, fault, break, pista, red, service box, nevera, pareja, pala, EVA, sweet spot, King of the Court. 21 more terms now link to the matching guide.
+- Fix: Por 3 said "over the back wall"; it is the 3 m side wall (x3). The back wall is Por 4 (x4), matching /padel-smash.
+- New tool: padel terms flashcards (#flashcards): pick a group, read, hear it (device voice), flip, "I knew it" / "Not yet"; known words saved on the device.
+- New: English to Spanish padel terms table (#english-spanish, 17 rows); Dutch section "Padel termen uitgelegd" (#nederlands, lang=nl, 9 rows); a note that rulo and bajada meanings differ between sources.
+- 5 new FAQs (13 total): most common padel terms, x3 and x4, nevera, Spanish word for racket, Dutch "Wat betekent bandeja bij padel?".
+- Links in: /padel-lessons, /padel-communication, /first-padel-tournament, /padel-beginner-plan (Related guides cards).
+- Target searches: padel terms, padel terms glossary, padel terminology, padel termen, what does x3 mean in padel, spanish word for padel racket.
+- Sources (read 23 Dec 2026): LTA Padel "Padel glossary: what do bandeja, víbora and chiquita mean" (rulo, por tres, boast, nevera, golden point, Americano, Mexicano, King of the Court); Padel Warehouse / Tennis Warehouse "Padel terminology" (por 3, por 4, cuchilla, dejada, punto de oro); Padel Browser "Padel glossary terms" (iguales, ventaja, tie-break, super tie-break, pala, pista, pareja, EVA core); scoring and serve terms as on our FIP-based /score, /tie-break, /serve-rules pages. Terms found in only one non-official source (dormilona, moco, cadete, tapar) were left out.
+- Checks: node --check; seo_audit clean; Playwright 1280 + 390 px on the 5 changed pages: no page errors, no overflow; flashcards tested (flip, I knew it, group filter, all done, start again).
+- New pages: none.
+- IndexNow pending https://padelglassbox.com/glossary https://padelglassbox.com/padel-lessons https://padelglassbox.com/padel-communication https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/padel-beginner-plan

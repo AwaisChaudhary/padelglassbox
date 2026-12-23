@@ -152,6 +152,20 @@
    "Shots"
   ],
   [
+   "Boast",
+   "Shot you play into your own side glass so it angles over the net. The name comes from squash. Usually a defensive shot.",
+   "",
+   "",
+   "Shots"
+  ],
+  [
+   "Break",
+   "Winning a game when the other pair is serving. A break point is a point that would give you that game.",
+   "",
+   "",
+   "Scoring"
+  ],
+  [
    "Chiquita",
    "Soft, low ball aimed at the net players' feet.",
    "chee-KEE-ta",
@@ -187,11 +201,32 @@
    "Shots"
   ],
   [
+   "Deuce",
+   "The score 40-40. What happens next depends on the deuce rule: advantage, golden point or Star Point.",
+   "",
+   "",
+   "Scoring"
+  ],
+  [
    "Drive",
    "The player on the right side of the court (deuce side).",
    "",
    "",
    "Players"
+  ],
+  [
+   "EVA",
+   "Foam used in the core of most padel rackets. Softer foam feels more comfortable, harder foam gives more power on big swings.",
+   "",
+   "",
+   "Gear"
+  ],
+  [
+   "Fault",
+   "A serve that breaks a serve rule, for example it lands outside the box. Two in a row is a double fault and you lose the point.",
+   "",
+   "",
+   "Scoring"
   ],
   [
    "Globo",
@@ -208,11 +243,32 @@
    "Scoring"
   ],
   [
+   "Half volley",
+   "Hitting the ball just after it bounces, before it rises. Common at the feet after a chiquita.",
+   "",
+   "",
+   "Shots"
+  ],
+  [
    "Herringbone sole",
    "Zig-zag shoe sole that grips on sandy artificial grass courts.",
    "",
    "",
    "Gear"
+  ],
+  [
+   "Iguales",
+   "Spanish for deuce (40-40).",
+   "ee-GWAH-less",
+   "equal",
+   "Scoring"
+  ],
+  [
+   "King of the Court",
+   "Social format on several courts: winning pairs move up a court, losing pairs move down.",
+   "",
+   "",
+   "Formats"
   ],
   [
    "Let",
@@ -236,10 +292,24 @@
    "Formats"
   ],
   [
+   "Nevera",
+   "Tactic of sending almost every ball to one opponent so their partner gets cold and out of rhythm.",
+   "neh-BEH-ra",
+   "fridge",
+   "Players"
+  ],
+  [
    "Overgrip",
    "Thin, soft tape wrapped over the handle for grip and to absorb sweat.",
    "",
    "",
+   "Gear"
+  ],
+  [
+   "Pala",
+   "The padel racket. Many Spanish players say pala, not raqueta.",
+   "PAH-la",
+   "paddle, spade",
    "Gear"
   ],
   [
@@ -250,11 +320,39 @@
    "Court"
   ],
   [
+   "Pareja",
+   "Your partner, or the pair you play with.",
+   "pa-REH-ha",
+   "pair, couple",
+   "Players"
+  ],
+  [
+   "Pista",
+   "The court.",
+   "PEES-ta",
+   "court, track",
+   "Court"
+  ],
+  [
    "Por 3",
-   "Smash hit hard enough to bounce out over the back wall.",
+   "Smash that bounces and leaves the court over the 3 m side wall (x3). The other pair may chase it outside only where the court allows it.",
    "por TRESS",
    "by three",
    "Shots"
+  ],
+  [
+   "Por 4",
+   "Smash that bounces and leaves the court over the 4 m back wall (x4). Harder than an x3 and only for very strong players.",
+   "por KWA-troh",
+   "by four",
+   "Shots"
+  ],
+  [
+   "Red",
+   "The net across the middle of the court.",
+   "RED",
+   "net",
+   "Court"
   ],
   [
    "Remate",
@@ -313,6 +411,13 @@
    "Scoring"
   ],
   [
+   "Service box",
+   "The area between the net and the service line where the serve must land, diagonally across from the server.",
+   "",
+   "",
+   "Court"
+  ],
+  [
    "Star Point",
    "A newer deuce format in the 2026 rules where play goes through advantages before a final deciding point.",
    "",
@@ -320,17 +425,45 @@
    "Scoring"
   ],
   [
-   "Volea",
-   "Volley: hitting the ball before it bounces.",
-   "bo-LEH-a",
-   "volley",
-   "Shots"
+   "Super tie-break",
+   "A longer tie-break played instead of a third set: first to 10 points, 2 points clear.",
+   "",
+   "",
+   "Scoring"
+  ],
+  [
+   "Sweet spot",
+   "The part of the racket face where the ball feels best and goes where you aim.",
+   "",
+   "",
+   "Gear"
+  ],
+  [
+   "Tie-break",
+   "Played at 6-6 in a set: first to 7 points, 2 points clear, wins the set 7-6.",
+   "",
+   "",
+   "Scoring"
+  ],
+  [
+   "Ventaja",
+   "Advantage: the point after deuce. Win it and you win the game.",
+   "ben-TAH-ha",
+   "advantage",
+   "Scoring"
   ],
   [
    "Víbora",
    "Attacking overhead with sidespin; 'viper' in Spanish.",
    "VEE-bo-ra",
    "viper",
+   "Shots"
+  ],
+  [
+   "Volea",
+   "Volley: hitting the ball before it bounces.",
+   "bo-LEH-a",
+   "volley",
    "Shots"
   ],
   [
