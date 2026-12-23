@@ -1,3 +1,12 @@
+## SAFETY RULES 24 Dec - 31 Dec 2026 (Christmas boost; Awais: "bring me traffic but I dont want adsense delay or another demotion")
+More runs this week does NOT mean more pages. Every run, whatever its brief says:
+1. NO new pages, no new sitemap URLs, no doorway or near-duplicate pages (blog runs: max 1 post per run, only if it is genuinely the best answer).
+2. Max 2 page improvements per run; never rework a page another run changed in the last 3 days (check git log for its file).
+3. Pruning stays capped at 5 noindex per run and only for pages with zero clicks; never noindex a page with clicks, a hub, a tool or the home page.
+4. Don't change the title/meta of a page that had Google clicks in the last 28 days unless its content changed a lot.
+5. Never touch AdSense code, ads.txt, consent or verification tags; never add or move ad slots; keep About, Contact and Privacy pages working (AdSense reviewers check them).
+6. Every change must leave the page more useful to a reader: verified facts (2+ trusted sources), own words, no filler, no keyword stuffing, no AI-sounding padding.
+
 ## COMPETITOR WATCH 21 Dec 2026 (daily; actu-padel.com Premier Padel 2027 calendar (upd. 18 Dec), Wikipedia Premier Padel 2026 (nothing on 2027); racketguide.com could NOT be read this run, last known count 2,512 rackets on 14 Dec)
 We have 135 html pages (132 in the sitemap). /padel-racket-database is still 29 rackets: the 60-by-21-Dec target was MISSED, no growth for two weeks.
 1. GAP: racket database 29 vs 2,512. Plan: we cannot win on size, so stop aiming at a count for its own sake. Add the 10 most-searched 2026/2027 models per run (maker spec page + 1 retailer) on the existing page until about 60, then stop.
