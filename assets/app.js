@@ -2292,6 +2292,30 @@
     $("#tbc-a").addEventListener("input", tbcRun); $("#tbc-b").addEventListener("input", tbcRun);
     tbcRun();
   }
+  /* ---------- super tie-break: who serves first? (24 Dec 2026) ---------- */
+  var stb = $("#stb"), stbOut = $("#stb-out");
+  if (stb && stbOut) {
+    var ST = { end: "game", who: "us", pts: 10 };
+    var stbRun = function () {
+      $$("#stb-end button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.v === ST.end)); });
+      $$("#stb-who button").forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.v === ST.who)); });
+      $$("#stb-pts button").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.dataset.v === ST.pts)); });
+      $("#stb-q2").textContent = ST.end === "tb" ? "Who served first in that tie-break?" : "Who served the last game of set 2?";
+      var first = ST.who === "us" ? "They" : "You";
+      var why = ST.end === "tb" ? (ST.who === "us" ? "You served first in the set 2 tie-break, so the other pair starts next." : "They served first in the set 2 tie-break, so your pair starts next.") : (ST.who === "us" ? "You served the last game of set 2, so it is their turn." : "They served the last game of set 2, so it is your turn.");
+      stbOut.innerHTML = "<h2>" + first + " serve first</h2><p>" + why + "</p><ul class=\"tb-steps\" style=\"margin:8px 0 0;padding-left:18px\">" +
+        "<li>Rest first: up to 120 seconds.</li>" +
+        "<li>Point 1: a single point, served from the right. If you agreed to change orders, each pair first picks who serves and who receives first.</li>" +
+        "<li>Then 2 points each, first from the left, then the right.</li>" +
+        "<li>Change ends at 6, 12 and 18 points played.</li>" +
+        "<li>First to " + ST.pts + " with a 2-point lead. No golden point or Star Point.</li></ul>" +
+        "<p class=\"muted\" style=\"margin-top:8px\">Who serves first is not written for the match tie-break in the 2026 FIP rules: this is the usual way. Agree it before the first point.</p>";
+    };
+    $$("#stb-end button").forEach(function (x) { x.addEventListener("click", function () { ST.end = x.dataset.v; stbRun(); }); });
+    $$("#stb-who button").forEach(function (x) { x.addEventListener("click", function () { ST.who = x.dataset.v; stbRun(); }); });
+    $$("#stb-pts button").forEach(function (x) { x.addEventListener("click", function () { ST.pts = +x.dataset.v; stbRun(); }); });
+    stbRun();
+  }
   /* ---------- tie-break: win chance calculator (simple point model) ---------- */
   var tbw = $("#tbw"), tbwOut = $("#tbw-out");
   if (tbw && tbwOut) {

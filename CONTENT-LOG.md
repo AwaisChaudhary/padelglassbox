@@ -1207,3 +1207,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Remaining / acceptable: none.
 - Checks: Playwright 390px /glossary: 0 page errors, no overflow.
 - IndexNow pending: none (no page changed).
+
+## 24 Dec 2026 - Striking distance: /tie-break 4th pass (super tie-break rules)
+- Improved https://padelglassbox.com/tie-break (target "padel tie break rules" pos ~31, plus "padel super tie break rules", "who serves first in a super tie-break", "break before super tie-break"): new #super-tie-break H2 with a who-serves-first finder (#stb), a 10-row rules-at-a-glance table separating written rules from common practice, 3 cards; unsourced result-format claim replaced; quick answer dated 24 Dec; 3 new FAQs + golden point/Star Point FAQ widened (21 FAQs). Title and meta unchanged (page has Google clicks).
+- Links in to /tie-break#super-tie-break from /round-robin, /ladder, /which-side-padel.
+- Sources (read 24 Dec 2026): FIP Rules of Padel in force 1 Jan 2026 (padelfip.com PDF: rule 1 options 1(b), 1(c), tie-break points 3 + 5, 2.5, 2.6, 5.2, 6.8, 8.3); USPA Rules and Regulations 1 June 2026 (3.6.2.2, 3.6.2.3); FIP Promises Tour Rulebook Oct 2026 (11.1.9, 12.7(e)); padel-rules.com tie-break page cross-check (super tie-break serve order not in 2026 text).
+- Christmas safety rules respected: no new pages, 1 improvement, no ad/consent changes.
+- IndexNow pending https://padelglassbox.com/tie-break https://padelglassbox.com/round-robin https://padelglassbox.com/ladder https://padelglassbox.com/which-side-padel

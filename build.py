@@ -582,6 +582,9 @@ for _f, _row in [
     RELATED.setdefault(_f, []).append(_row)
 # 12 Dec 2026 striking distance: /tie-break 2nd pass ("padel tie break rules" pos ~31) links in with query wording
 for _f, _row in [
+    ("round-robin.html", ("tie-break.html#super-tie-break", "Short on court time?", "Use a 10-point super tie-break instead of a third set. Who serves first, ends and rest: {a}.", "padel super tie-break rules")),
+    ("ladder.html", ("tie-break.html#super-tie-break", "Ladder match at one set all?", "Settle it with a super tie-break to 10, 2 clear: {a}.", "super tie-break rules")),
+    ("which-side-padel.html", ("tie-break.html#super-tie-break", "Swap sides for the super tie-break?", "When pairs may change who serves and receives first: {a}.", "padel super tie-break rules")),
     ("premier-padel-finals.html", ("tie-break.html", "How tie-breaks work at the Finals", "Every Premier Padel set is settled by a tie-break at 6-6. Who serves each point: {a}.", "padel tie break rules")),
     ("padel-match-tracker.html", ("tie-break.html", "Lost a close tie-break?", "Who serves each point, and your win chance from any tie-break score: {a}.", "padel tie break rules and calculator")),
     ("padel-mental-game.html", ("tie-break.html", "Down 3-5 in a tie-break?", "See your real chance of a comeback from any score: {a}.", "padel tie break win chance")),
@@ -3657,7 +3660,7 @@ TB_COURT = '''<svg viewBox="0 0 440 240" id="tb-court" role="img" aria-label="To
 </svg>'''
 tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules: how a tie-break works, point by point.</h1>
 <p class="lead">Not sure who serves next in a tie-break, or when to change ends? Enter the four players, tap who wins each point, and the tracker shows the next server, the side to serve from and when to swap ends.</p>
-{quick("At 6-6 padel plays a tie-break: first to 7 points with a 2-point lead wins, and the set ends 7-6. The next server in the set's order serves point 1 from the right. After that each player serves two points in turn (first from the left, then the right), keeping the same order. Change ends after every 6 points. A match tie-break (super tie-break) at one set all is the same, but first to 10. Served out of turn or forgot to swap ends? Fix it as soon as you notice: the points already played count.", "18 December 2026")}</div></header>
+{quick("At 6-6 padel plays a tie-break: first to 7 points with a 2-point lead wins, and the set ends 7-6. The next server in the set's order serves point 1 from the right. After that each player serves two points in turn (first from the left, then the right), keeping the same order. Change ends after every 6 points. A match tie-break (super tie-break) at one set all is the same, but first to 10 with 2 clear; it follows the normal end-of-set rest of up to 120 seconds, and there is no golden point or Star Point in it. Served out of turn or forgot to swap ends? Fix it as soon as you notice: the points already played count.", "24 December 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="score" id="tb">
 <div class="score-top"><div class="seg" id="tb-type" role="group" aria-label="Tie-break type"><button type="button" data-v="7" aria-pressed="true">Set tie-break (to 7)</button><button type="button" data-v="10" aria-pressed="false">Match tie-break (to 10)</button></div>
 <div class="btns" style="margin:0"><button class="btn sm" type="button" id="tb-undo">Undo</button><button class="btn sm" type="button" id="tb-reset">Start again</button></div></div>
@@ -3723,7 +3726,7 @@ tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules: how a
 <tr><td>At 6, 12, 18 points in the tie-break</td><td>Change ends. Rule 2.5 says play is continuous with no rest; rule 2.10 allows 20 seconds for the change. Keep it quick.</td><td>5.2, 2.5, 2.10</td></tr>
 <tr><td>Right after a set won 7-6</td><td>Not stated. Rule 5.1 only covers odd games inside a set. There is a rest of up to 120 seconds at the end of every set.</td><td>5.1, 2.6</td></tr>
 <tr><td>First serve of the next set</td><td>A player from the pair that did not serve first in the tie-break</td><td>1 (tie-break, point 5)</td></tr>
-<tr><td>Match tie-break or super tie-break</td><td>It replaces the last set. The rules list it as an option but don't restate who serves first or when to change ends, so most players use the normal tie-break order.</td><td>1(b), 1(c)</td></tr>
+<tr><td>Match tie-break or super tie-break</td><td>It replaces the last set. The rules list it as an option but don't restate who serves first or when to change ends, so most players use the normal tie-break order. See <a href="#super-tie-break">super tie-break rules</a>.</td><td>1(b), 1(c)</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Because the rules are silent on ends after a 7-6 set, agree it with the other pair during the set break, or ask the organiser.</p></div></section>
 <section style="padding-top:0" id="win-chance"><div class="wrap"><div class="sh"><h2>Tie-break win chance calculator</h2><p>How safe is a 5-3 lead? How likely is a comeback from 2-5? Enter the score and how often you win points against this pair. The calculator works out your chance of taking the tie-break.</p></div>
@@ -3750,7 +3753,7 @@ tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules: how a
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Format</th><th scope="col">Tie-break starts</th><th scope="col">Points to win</th><th scope="col">Result written as</th></tr></thead><tbody>
 <tr><td>Normal set</td><td>6-6 in games</td><td>7, 2 clear</td><td>7-6 to the winners</td></tr>
 <tr><td>Mini set (short set to 4 games)</td><td>4-4 in games</td><td>A tie-break, 2 clear (check the event rules)</td><td>5-4 to the winners</td></tr>
-<tr><td>Match tie-break instead of a third set</td><td>One set all</td><td>7 or 10, 2 clear, as the organiser chooses</td><td>Often listed as the third set, for example 10-8</td></tr>
+<tr><td>Match tie-break instead of a third set</td><td>One set all</td><td>7 or 10, 2 clear, as the organiser chooses</td><td>The FIP sets no format. Write the points as the last score, for example 6-4 3-6 10-8</td></tr>
 <tr><td>Final set with no tie-break</td><td>Never: play on until one pair leads by 2 games</td><td>-</td><td>For example 8-6</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Based on the FIP Rules of Padel (2026), rule 1 and its listed options (mini set, match tie-break, third set without a tie-break). Booking apps such as Playtomic record a set won on a tie-break as 7-6.</p></div></section>
@@ -3762,7 +3765,34 @@ tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules: how a
 <tr><td>Serve order</td><td>1 point, then 2 each</td><td>1 point, then 2 each</td></tr>
 <tr><td>Is it always used?</td><td>Yes, unless the event plays a final set with no tie-break</td><td>Only if the organiser chooses it</td></tr>
 </tbody></table></div>
-<p class="muted" style="margin-top:12px">The FIP lists the 10-point match tie-break, and a 7-point one, as other ways to settle a match at one set all. The rules give "every 6 points" for changing ends in a tie-break; this tracker uses the same for the 10-point version. Check with your organiser.</p></div></section>
+<p class="muted" style="margin-top:12px">The FIP lists the 10-point match tie-break, and a 7-point one, as other ways to settle a match at one set all. The rules give "every 6 points" for changing ends in a tie-break; this tracker uses the same for the 10-point version. Check with your organiser. The full list of super tie-break rules is below.</p></div></section>
+<section style="padding-top:0" id="super-tie-break"><div class="wrap"><div class="sh"><h2>Super tie-break rules: who serves, ends, rest and Star Point</h2><p>The super tie-break (the FIP calls it a match tie-break) is played at one set all instead of a third set. It is first to 10 points with a 2-point lead, and the winners take the match. The 2026 FIP rules give the points and the margin but leave a few details out, so the table shows what is written and what most players do.</p></div>
+<div class="gen">
+<div class="gen-main"><div class="card" id="stb">
+<div class="q"><h3>How did set 2 end?</h3><div class="opts" id="stb-end" role="group" aria-label="How set 2 ended"><button class="opt" type="button" data-v="game" aria-pressed="true">In a normal game (6-4, 7-5...)</button><button class="opt" type="button" data-v="tb" aria-pressed="false">In a tie-break (7-6)</button></div></div>
+<div class="q"><h3 id="stb-q2">Who served the last game of set 2?</h3><div class="opts" id="stb-who" role="group" aria-labelledby="stb-q2"><button class="opt" type="button" data-v="us" aria-pressed="true">We did</button><button class="opt" type="button" data-v="them" aria-pressed="false">They did</button></div></div>
+<div class="q"><h3>Points to win</h3><div class="opts" id="stb-pts" role="group" aria-label="Points to win"><button class="opt" type="button" data-v="10" aria-pressed="true">10 (super tie-break)</button><button class="opt" type="button" data-v="7" aria-pressed="false">7</button></div></div>
+</div></div>
+<div class="gen-side"><div class="result" id="stb-out" aria-live="polite"><h2>They serve first</h2><p>Choose how set 2 ended.</p></div></div>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption style="text-align:left;padding:10px 0;font-weight:700">Super tie-break rules at a glance</caption><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Where it is written</th></tr></thead><tbody>
+<tr><td>When is it played?</td><td>At one set all, only if the organiser chose this format before the match. It replaces the third set and decides the match.</td><td>FIP rule 1, other scoring methods 1(c)</td></tr>
+<tr><td>How many points?</td><td>First to 10 with a 2-point lead: 10-8, 11-9, 12-10 and so on. There is no sudden-death point.</td><td>FIP 1(c); USPA 3.6.2.2 and 3.6.2.3; FIP Promises Tour 11.1.9</td></tr>
+<tr><td>Is there a 7-point version?</td><td>Yes. The FIP also lists a 7-point match tie-break, 2 clear. Check which one your event uses.</td><td>FIP 1(b)</td></tr>
+<tr><td>Rest before it</td><td>Up to 120 seconds, the normal rest at the end of a set. The FIP Promises Tour rulebook says there is no extra break before the match tie-break.</td><td>FIP 2.6; Promises Tour 12.7(e)</td></tr>
+<tr><td>Golden point or Star Point?</td><td>No. You count points 1, 2, 3 and need 2 clear. Golden point and Star Point are only for 40-40 in a game. On the FIP Promises Tour, Star Point is used in sets 1 and 2 and the final set is a 10-point match tie-break.</td><td>FIP rule 1; Promises Tour 11.1.9</td></tr>
+<tr><td>Who serves first?</td><td>Not written for the match tie-break. Most players follow the set order: the pair whose turn it is next. If set 2 ended 7-6, that is the pair that did not serve first in that tie-break.</td><td>Common practice; FIP rule 1, tie-break point 5</td></tr>
+<tr><td>Can we change who serves or receives first?</td><td>Each pair may choose a new serving and receiving order at the start of every set. The match tie-break replaces the last set, so most organisers allow a new choice. Agree it before the first point.</td><td>FIP 6.8 and 8.3 (not stated for the match tie-break)</td></tr>
+<tr><td>Serve pattern</td><td>Same as a set tie-break: 1 point from the right, then 2 each (left, then right).</td><td>FIP rule 1, tie-break point 3 (used the same way)</td></tr>
+<tr><td>Change ends</td><td>After every 6 points: at 6, 12 and 18 points played. Play is continuous, with no rest at the change.</td><td>FIP 5.2 and 2.5 (written for tie-breaks)</td></tr>
+<tr><td>How do we write the result?</td><td>The FIP sets no format. Write the points as the last score so it is clear, for example 6-4 3-6 10-8.</td><td>Not in the rules</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Agree it before the match</h3><p>Third set or super tie-break, 7 or 10 points, and who serves first if it comes: settle it at the warm-up. Most arguments come from rules nobody agreed.</p></div>
+<div class="card"><h3>Track it point by point</h3><p>Choose "Match tie-break (to 10)" in the <a href="#tb">tie-break tracker</a> at the top of this page. It shows the next server, the side and when to change ends.</p></div>
+<div class="card"><h3>Ten points feels long</h3><p>A 10-point tie-break gives the better pair more time to show it. From 5-7 down it is far from over: try the score in the <a href="#win-chance">win chance calculator</a>.</p></div>
+</div>
+<p class="muted" style="margin-top:12px">Sources (read 24 December 2026): FIP Rules of Padel, in force 1 January 2026 (rule 1 other scoring methods 1(b) and 1(c), tie-break points 3 and 5, rules 2.5, 2.6, 5.2, 6.8, 8.3); USPA Rules and Regulations, 1 June 2026 (3.6.2.2, 3.6.2.3); FIP Promises Tour Rulebook, October 2026 (11.1.9, 12.7(e)).</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>When do you change ends in padel?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Moment</th><th scope="col">What happens</th><th scope="col">Time allowed (FIP)</th></tr></thead><tbody>
 <tr><td>Between points</td><td>No change</td><td>Up to 20 seconds</td></tr>
@@ -3809,7 +3839,10 @@ tb_faq = [
     ("When do you change ends in a padel tie-break?", "After every 6 points: when the total score reaches 6, 12, 18 and so on. The change should be quick; the FIP rules allow 20 seconds."),
     ("What is a super tie-break in padel?", "A tie-break to 10 points, 2 clear, played at one set all instead of a full third set. It is an option the organiser can choose, often used in club leagues and some events."),
     ("Who serves first in the set after a tie-break?", "The pair that did not serve first in the tie-break starts the next set."),
-    ("Is there a golden point in a padel tie-break?", "No. Golden point and Star Point are ways to settle 40-40 in a normal game. In a tie-break you need to win by 2 points."),
+    ("Is there a golden point or Star Point in a padel tie-break or super tie-break?", "No. Golden point and Star Point are ways to settle 40-40 in a normal game. In a tie-break and in a 10-point super tie-break you count single points and need to win by 2."),
+    ("Who serves first in a padel super tie-break?", "The 2026 FIP rules don't say for the match tie-break, so most players keep the set order: the pair whose turn it is to serve next serves point 1 from the right. If set 2 ended 7-6, that is the pair that did not serve first in that tie-break. Then it goes 2 points each, as in a normal tie-break."),
+    ("Can you change the serving order before a super tie-break?", "The FIP rules let each pair choose a new serving and receiving order at the start of every set (rules 6.8 and 8.3). The super tie-break replaces the third set, so most organisers allow it, but the rules don't say so directly. Agree it with the other pair before the first point."),
+    ("Is there a break before the super tie-break in padel?", "Yes, the normal end-of-set rest of up to 120 seconds (FIP rule 2.6). The FIP Promises Tour rulebook adds that there is no extra break beyond that before the match tie-break."),
     ("What is the score of a set won on a tie-break?", "7-6. The tie-break counts as the deciding game of the set."),
     ("Is there a tie-break in the third set in padel?", "In most official events, yes. Premier Padel plays best of three and decides every set, including the third, with a tie-break at 6-6. Many club, league and lower-level events replace the third set with a 10-point super tie-break instead."),
     ("Does Premier Padel use a super tie-break?", "Not in normal matches. The Premier Padel rulebook says matches are best of three sets and all sets are decided by a tie-break, with Star Point at 40-40."),
