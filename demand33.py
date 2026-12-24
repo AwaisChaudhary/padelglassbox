@@ -99,12 +99,47 @@ _wc_after = {
         "Indonesia": ["Places 9-16: played Germany (result not in our sources)"], "Germany": ["Places 9-16: played Indonesia (result not in our sources)"],
     },
 }
+# 24 Dec 2026 striking distance 4th pass: how each team reached Doha (FIP 13 Jul, 22 Sep, 26 Sep, 29-30 Oct 2026; Tennis Tonic; LTA Padel)
+_WC_TOP9 = "Automatic place: top nine at the 2024 World Cup"
+_wc_q = {
+    "m": {**{c: _WC_TOP9 for c in ["Argentina", "Spain", "Portugal", "Italy", "UAE", "Brazil", "France", "Chile", "Sweden"]},
+          "Qatar": "Automatic place: host nation",
+          "USA": "Qualifier in Toronto (31 Jul-2 Aug): one of the two men's places",
+          "Mexico": "Qualifier in Toronto (31 Jul-2 Aug): one of the two men's places",
+          "Paraguay": "Qualifier in Asunción (20-22 Aug): won the one men's place, beating Uruguay 3-0",
+          "Germany": "Qualifier in Madrid (22-26 Sep): beat Great Britain 2-1 in the deciding tie",
+          "Netherlands": "Qualifier in Madrid (22-26 Sep): beat Belgium in the deciding tie",
+          "Australia": "Qualifier in Kuwait City (26-30 Oct): beat Egypt 2-1 in the final, winning the last match 7-6 7-5"},
+    "w": {**{c: _WC_TOP9 for c in ["Spain", "Argentina", "Italy", "Portugal", "Netherlands", "Sweden", "France", "Brazil", "Belgium"]},
+          "USA": "Qualifier in Toronto (31 Jul-2 Aug): won the one women's place",
+          "Paraguay": "Qualifier in Asunción (20-22 Aug): topped the group, beating Venezuela 3-0",
+          "Chile": "Qualifier in Asunción (20-22 Aug): second place, ahead of Uruguay and Venezuela on matches won",
+          "Germany": "Qualifier in Madrid (22-26 Sep): beat Denmark 2-1 in the deciding tie",
+          "Great Britain": "Qualifier in Madrid (22-26 Sep): beat Poland 2-0 and did not lose a tie",
+          "Indonesia": "Qualifier in Kuwait City (26-30 Oct): beat Japan 2-1",
+          "Egypt": "Qualifier in Kuwait City (26-30 Oct): beat Tunisia 2-0"},
+}
+# Teams that played a qualifier but missed Doha (deciding ties only, as reported by the FIP)
+_wc_miss = {
+    "Great Britain": {"m": "Missed out: lost the deciding tie to Germany 1-2 in the Madrid qualifier (two matches went to a third set)."},
+    "Belgium": {"m": "Missed out: lost the deciding tie to the Netherlands in the Madrid qualifier."},
+    "Egypt": {"m": "Missed out: lost the Kuwait qualifier final to Australia 1-2 after winning the first match."},
+    "Qatar": {"w": "Listed by the FIP as host in July 2026, but not in the women's groups in Doha. The two women's places from the Kuwait qualifier went to Indonesia and Egypt. The FIP reports we read do not explain the change."},
+    "Denmark": {"w": "Missed out: lost the deciding tie to Germany 1-2 in the Madrid qualifier."},
+    "Poland": {"w": "Missed out: lost the deciding tie to Great Britain 0-2 in the Madrid qualifier."},
+    "Japan": {"w": "Missed out: lost to Indonesia 1-2 in the Kuwait qualifier."},
+    "Tunisia": {"w": "Missed out: lost to Egypt 0-2 in the Kuwait qualifier."},
+    "Uruguay": {"m": "Missed out: lost to Paraguay 0-3 in the Asunción qualifier.", "w": "Missed out: level on points with Chile in Asunción, but behind on matches won."},
+    "Venezuela": {"w": "Missed out: lost to Paraguay 0-3 in Asunción and finished behind Chile on matches won."},
+}
 def _wc_path_data():
     d = {}
     for ev in ("m", "w"):
         for g, teams in _wc_groups[ev]:
             for i, t in enumerate(teams):
-                d.setdefault(t, {})[ev] = {"g": g, "p": i + 1, "mates": [x for x in teams if x != t], "after": _wc_after[ev].get(t, [])}
+                d.setdefault(t, {})[ev] = {"g": g, "p": i + 1, "mates": [x for x in teams if x != t], "after": _wc_after[ev].get(t, []), "q": _wc_q[ev].get(t, "")}
+    for t, mm in _wc_miss.items():
+        d.setdefault(t, {})["miss"] = mm
     return d
 def _wc_group_rows(ev):
     return "".join(f'<tr><th scope="row">{g}</th>' + "".join(f'<td>{e(t)}</td>' for t in teams) + '</tr>' for g, teams in _wc_groups[ev])
@@ -128,9 +163,9 @@ def _wc_bars():
     return f'<svg viewBox="0 0 530 120" role="img" aria-label="World titles: Argentina men 12, Spain women 10, Argentina women 8, Spain men 5" style="width:100%;height:auto;max-width:640px;color:inherit">{out}</svg>'
 
 wc = f'''<header class="hero"><div class="wrap"><h1>Padel World Cup 2026: results, winners and the next edition.</h1>
-<p class="lead">Spain won both titles at the 2026 FIP Padel World Cup in Doha. Here are the final scores pair by pair, every group and quarter-final, a tool to follow any country through Doha, the medal places, how the 16-team event works, the full winners list since 1992 with a country record finder, the 2028 edition and a tie scorer for your own club team matches.</p>
-{quick("Spain won the men's and women's FIP Padel World Cup 2026 in Doha (2-7 November 2026): the men beat Argentina 2-1 and the women beat Argentina 2-0. The next Padel World Cup is in Doha again in 2028, with a €1.35 million prize fund. Argentina has the most men's titles (12 of the 17 finals played since 1992, Spain the other 5); Spain's women have won 10, the last 7 in a row. Spain beat Portugal (men) and France (women) in the semi-finals.", "2026-12-18")}
-<p class="muted" style="margin-top:10px">Jump to: <a href="#results">2026 results</a> · <a href="#road">groups, quarter-finals, semis</a> · <a href="#how-it-works">format</a> · <a href="#records">titles by country</a> · <a href="#past-winners">winners list since 1992</a> · <a href="#next">2028</a> · <a href="#tie-scorer">tie scorer</a></p></div></header>
+<p class="lead">Spain won both titles at the 2026 FIP Padel World Cup in Doha. Here are the final scores pair by pair, every group and quarter-final, a tool to follow any country through Doha, the medal places, how the 16-team event works, how every team qualified, the full winners list since 1992 with a country record finder, the 2028 edition and a tie scorer for your own club team matches.</p>
+{quick("Spain won the men's and women's FIP Padel World Cup 2026 in Doha (2-7 November 2026): the men beat Argentina 2-1 and the women beat Argentina 2-0. The next Padel World Cup is in Doha again in 2028, with a €1.35 million prize fund. Argentina has the most men's titles (12 of the 17 finals played since 1992, Spain the other 5); Spain's women have won 10, the last 7 in a row. Spain beat Portugal (men) and France (women) in the semi-finals. Each event had 16 teams: the top nine from 2024 got in automatically, plus host Qatar's men, and the rest came through four regional qualifiers (Toronto, Asunción, Madrid, Kuwait City).", "2026-12-24")}
+<p class="muted" style="margin-top:10px">Jump to: <a href="#results">2026 results</a> · <a href="#road">groups, quarter-finals, semis</a> · <a href="#how-it-works">format</a> · <a href="#qualify">how teams qualify</a> · <a href="#records">titles by country</a> · <a href="#past-winners">winners list since 1992</a> · <a href="#next">2028</a> · <a href="#tie-scorer">tie scorer</a></p></div></header>
 <section style="padding-top:10px" id="results"><div class="wrap"><div class="sh"><h2>Who won the Padel World Cup 2026?</h2><p class="muted">Finals on Saturday 7 November 2026 at the Khalifa International Tennis and Squash Complex, Doha, Qatar. The men's final went past midnight.</p></div>
 <h3>Men's final: Spain 2-1 Argentina</h3>
 <div class="tbl"><table><thead><tr><th>Match</th><th>Spain</th><th>Argentina</th><th>Score (Spain first)</th><th>Point to</th></tr></thead><tbody>{_wc_rows(_wc_m)}</tbody></table></div>
@@ -150,8 +185,8 @@ wc = f'''<header class="hero"><div class="wrap"><h1>Padel World Cup 2026: result
 <p class="muted" style="margin-top:12px">Places 3 to 9 come from one source, The Peninsula (9 Nov 2026); we did not find a second report of them, and no source we read listed the women's places below 4th.</p></div></section>
 <section style="padding-top:0" id="road"><div class="wrap"><div class="sh"><h2>Padel World Cup 2026: groups, quarter-finals and semi-finals</h2><p class="muted">How every team got on in Doha, from the four groups to the medal ties. Group places and quarter-final scores are from the FIP's own day reports (4 and 5 November 2026).</p></div>
 <div id="wcp" class="card" style="padding:16px 18px;margin-bottom:14px" data-wcp='{_WCP_JSON}'>
-<h3 style="margin-bottom:8px"><label for="wcp-c">Follow a country through Doha 2026</label></h3>
-<p class="muted" style="margin:0 0 10px">Pick any of the 20 countries that played. You get its group, where it finished, every knockout tie we could confirm and its final place, for the men's and women's events.</p>
+<h3 style="margin-bottom:8px"><label for="wcp-c">Follow a country from the qualifiers to the final</label></h3>
+<p class="muted" style="margin:0 0 10px">Pick any of the 20 countries that played, or one of 6 more that just missed out. You get how it qualified, its group, where it finished, every knockout tie we could confirm and its final place, for the men's and women's events.</p>
 <select class="search" id="wcp-c" style="max-width:320px"><option value="">Choose a country</option>{_wc_country_opts()}</select>
 <div id="wcp-out" aria-live="polite" style="margin-top:12px"><p class="muted" style="margin:0">Choose a country to see its 2026 World Cup.</p></div></div>
 <h3>Group stage: final order in each group</h3>
@@ -182,9 +217,25 @@ wc = f'''<header class="hero"><div class="wrap"><h1>Padel World Cup 2026: result
 <tr><td>Semi-finals</td><td>Last four in each event</td><td>6 Nov</td></tr>
 <tr><td>Finals</td><td>Third-place ties and the two finals on the Central Court</td><td>7 Nov</td></tr>
 <tr><td>Each tie</td><td>Three pairs matches, best of three sets each; win two matches to win the tie</td><td>Every round</td></tr>
+<tr><td>Places for everyone</td><td>Teams that lose keep playing classification ties, so every country gets a final place, from 1st to 16th</td><td>5-7 Nov</td></tr>
 <tr><td>Prize fund</td><td>€1.2 million, split equally between the men's and women's events</td><td>-</td></tr>
 </tbody></table></div>
-<p class="muted" style="margin-top:12px">Squad sizes and how each country qualified were not in the sources we read, so we leave them out.</p></div></section>
+<p class="muted" style="margin-top:12px">Squad sizes were not in the sources we read, so we leave them out. How each country got its place is in the next section.</p></div></section>
+<section style="padding-top:0" id="qualify"><div class="wrap"><div class="sh"><h2>How do teams qualify for the Padel World Cup?</h2><p class="muted">Short answer: the best teams of the last World Cup and the host get in automatically; everyone else plays a regional qualifier. For 2026 that meant 10 automatic places per event and 6 from qualifiers on four continents.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Route to Doha 2026</th><th scope="col">Where and when</th><th scope="col">Places (men / women)</th><th scope="col">Who got in</th></tr></thead><tbody>
+<tr><th scope="row">Top nine at the 2024 World Cup</th><td>Automatic</td><td>9 / 9</td><td>Men: Argentina, Spain, Portugal, Italy, UAE, Brazil, France, Chile, Sweden. Women: Spain, Argentina, Italy, Portugal, Netherlands, Sweden, France, Brazil, Belgium</td></tr>
+<tr><th scope="row">Host nation</th><td>Automatic</td><td>1 / 1</td><td>Qatar men. Qatar women were listed as hosts in July but did not appear in the women's groups in Doha</td></tr>
+<tr><th scope="row">North and Central America</th><td>Toronto, Canada, 31 Jul-2 Aug</td><td>2 / 1</td><td>Men: Mexico, USA. Women: USA</td></tr>
+<tr><th scope="row">South America</th><td>Asunción, Paraguay, 20-22 Aug</td><td>1 / 2</td><td>Men: Paraguay (3-0 v Uruguay). Women: Paraguay, Chile</td></tr>
+<tr><th scope="row">Europe</th><td>Madrid, Spain, 22-26 Sep</td><td>2 / 2</td><td>Men: Germany (2-1 v Great Britain), Netherlands (beat Belgium). Women: Germany (2-1 v Denmark), Great Britain (2-0 v Poland)</td></tr>
+<tr><th scope="row">Asia and Africa</th><td>Kuwait City, Kuwait, 26-30 Oct</td><td>1 / 2</td><td>Men: Australia (2-1 v Egypt). Women: Indonesia (2-1 v Japan), Egypt (2-0 v Tunisia)</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:14px">{_cards([
+    ("Ten automatic places", "Nine for the best-placed teams of the 2024 World Cup and one for the host. Holders get no extra place: Argentina's men and Spain's women got in as part of the top nine."),
+    ("Six places from qualifiers", "Europe and Asia-Africa gave the most places. Europe was the biggest qualifier: the FIP's entry list named 55 teams from 29 countries."),
+    ("Two qualifiers reached the last eight", "Germany's and the Netherlands' men came through Madrid and then reached their first World Cup quarter-finals. All eight women's quarter-finalists had automatic places."),
+], pill="Qualifying")}</div>
+<p class="muted" style="margin-top:12px">Sources, read 24 Dec 2026: FIP "FIP World Cup: North, Central and South American Qualifiers in Toronto and Asunción" (13 Jul 2026), FIP Asia-Africa qualifier preview (22 Sep 2026), FIP "Germany secure double qualification" (26 Sep 2026), FIP Kuwait reports (29 and 30 Oct 2026), FIP "What a celebration in Asunción!" (Aug 2026), Tennis Tonic (Sep 2026) and LTA Padel "Qualification marks new era for GB women's padel". The count of women's places from Kuwait differs between FIP previews (one) and the results (two, Indonesia and Egypt); we follow the results and the Doha groups. The FIP has not yet said how teams qualify for 2028.</p></div></section>
 {AD.format("wc-mid")}
 <section style="padding-top:0" id="tie-scorer"><div class="wrap"><div class="sh"><h2>Team tie scorer: who wins a three-match padel tie?</h2><p class="muted">The World Cup uses the same format as many club and inter-club team matches: three pairs play one match each, and the team that wins two matches wins the tie. Type set scores like 6-4 (your team first). Leave match 3 empty if it was not played.</p></div>
 <div class="quiz" id="wt"><div>
@@ -242,13 +293,6 @@ wc = f'''<header class="hero"><div class="wrap"><h1>Padel World Cup 2026: result
 <tr><td>Women</td><td>Ariana Sánchez / Paula Josemaría (Spain)</td><td>Beat Brea / Triay 6-3 6-3</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Sources: Wikipedia "Padel World Championship" and Red Bull "Best padel players of all time" (updated 12 Nov 2026).</p></div></section>
-<section style="padding-top:0" id="format"><div class="wrap"><div class="sh"><h2>How does the Padel World Cup work?</h2></div>
-<div class="grid">{_cards([
-    ("National teams", "Countries send a squad of players. Men's and women's events run side by side in the same week."),
-    ("Three matches per tie", "Each tie is three pairs matches, best of three sets each. Win two and the tie is yours; the third match is then usually not played."),
-    ("Places for everyone", "Teams that lose play classification matches, so every country finishes with a final place (Spain 1st down to the play-offs for 11th and 14th in 2026)."),
-], pill="Format")}</div>
-<p class="muted" style="margin-top:12px">From the FIP preview and the 2026 match reports. See the <a href="#how-it-works">stage-by-stage table</a> above.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">{_cards([
     ("The greatest players", f'Belasteguín, Lebrón, Navarro, Triay and the world No.1 timeline: <a href="{href("best-padel-players.html")}">best padel players of all time</a>.'),
     ("World rankings now", f'Men\'s and women\'s top 20 and how ranking points work: <a href="{href("padel-rankings.html")}">padel rankings</a>.'),
@@ -271,11 +315,15 @@ wc_faq = [
     ("Who did Spain beat in the 2026 Padel World Cup semi-finals?", "Spain's men beat Portugal and Spain's women beat France in the semi-finals on 6 November 2026. In the other semi-finals Argentina beat Italy in both events."),
     ("What were the 2026 Padel World Cup quarter-final results?", "Men: Argentina 3-0 Germany, Italy 2-0 Sweden, Spain 2-0 Brazil, Portugal 2-0 Netherlands. Women: Spain 3-0 Sweden, France 2-0 Netherlands, Argentina 3-0 Portugal, Italy 2-0 Brazil (FIP, 5 Nov 2026)."),
     ("Which teams played in the 2026 Padel World Cup?", "Men: Argentina, Netherlands, France, Australia, Spain, Sweden, Paraguay, UAE, Portugal, Germany, Chile, Qatar, Italy, Brazil, Mexico and the USA. Women: Spain, Brazil, Great Britain, Germany, Argentina, France, Belgium, Chile, Italy, Sweden, Indonesia, Egypt, Netherlands, Portugal, the USA and Paraguay."),
-    ("How did Great Britain do at the 2026 Padel World Cup?", "Great Britain played in the women's event only. They finished third in Group A behind Spain and Brazil, missing the quarter-finals on matches won, and played Egypt in the 9-16 places draw. Great Britain was not among the 16 men's teams."),
+    ("How did Great Britain do at the 2026 Padel World Cup?", "Great Britain played in the women's event only. The women qualified in Madrid in September (2-0 against Poland in the deciding tie), then finished third in Group A behind Spain and Brazil, missing the quarter-finals on matches won, and played Egypt in the 9-16 places draw. The men lost their deciding qualifier tie to Germany 1-2, so they did not play in Doha."),
+    ("How do teams qualify for the Padel World Cup?", "Two ways. The top nine teams from the previous World Cup and the host nation get automatic places. The other places go to the winners of regional qualifiers. For 2026 these were Toronto (North and Central America), Asunción (South America), Madrid (Europe) and Kuwait City (Asia and Africa)."),
+    ("How many teams qualify automatically for the Padel World Cup?", "In 2026, ten per event: the nine best-placed teams from the 2024 World Cup plus host Qatar. The remaining six places in each 16-team event came from the four regional qualifiers."),
+    ("Which countries came through the qualifiers for the 2026 Padel World Cup?", "Men: USA and Mexico (Toronto), Paraguay (Asunción), Germany and the Netherlands (Madrid) and Australia (Kuwait City). Women: USA (Toronto), Paraguay and Chile (Asunción), Germany and Great Britain (Madrid), and Indonesia and Egypt (Kuwait City)."),
+    ("Did the USA qualify for the Padel World Cup 2026?", "Yes, in both events. The USA won places at the North and Central America qualifier in Toronto (31 July to 2 August 2026), alongside Mexico's men. In Doha the US men played in Group D with Italy, Brazil and Mexico, and the US women in Group D with the Netherlands, Portugal and Paraguay."),
     ("What is the difference between the World Cup and the World Cup Pairs?", "The World Cup is for national teams. The World Cup Pairs, first played in Kuwait in 2025, is for pairs, who can come from different countries."),
 ]
 page("padel-world-cup.html", "Padel World Cup 2026: Results, Winners List and Next Edition",
-     "Padel World Cup 2026 results: Spain won both finals in Doha. Groups, quarter-finals, semi-finals, every winner since 1992, medal table and the 2028 edition.",
+     "Padel World Cup 2026 results: Spain won both finals in Doha. Groups, knockouts, how every team qualified, all winners since 1992 and the 2028 edition.",
      wc, wc_faq, "Padel World Cup 2026")
 DEMAND_PAGES += ["padel-world-cup.html"]
 

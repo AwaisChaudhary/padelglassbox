@@ -6467,11 +6467,12 @@
     var data; try { data = JSON.parse(root.getAttribute("data-wcp")); } catch (err) { return; }
     var ORD = ["", "1st", "2nd", "3rd", "4th"];
     function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
-    function block(name, ev, d) {
-      if (!d) return "<div class=\"card\" style=\"padding:12px 14px\"><h3 style=\"margin:0 0 4px\">" + name + "</h3><p class=\"muted\" style=\"margin:0\">Did not play this event in 2026.</p></div>";
+    function block(name, ev, d, miss) {
+      if (!d) return "<div class=\"card\" style=\"padding:12px 14px\"><h3 style=\"margin:0 0 4px\">" + name + "</h3><p class=\"muted\" style=\"margin:0\">" + (miss && miss[ev] ? esc(miss[ev]) : "Did not play this event in 2026.") + "</p></div>";
       var through = d.p <= 2 ? "went through to the quarter-finals (places 1-8)" : "went into the draw for places 9-16";
       var steps = d.after.length ? "<ol style=\"margin:8px 0 0;padding-left:20px\">" + d.after.map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("") + "</ol>" : "";
       return "<div class=\"card\" style=\"padding:12px 14px\"><h3 style=\"margin:0 0 4px\">" + name + "</h3>" +
+        (d.q ? "<p style=\"margin:0 0 6px\"><span class=\"pill\">How it got in</span> " + esc(d.q) + "</p>" : "") +
         "<p style=\"margin:0\">Group " + d.g + ": finished <strong>" + ORD[d.p] + "</strong> and " + through + ".</p>" +
         "<p class=\"muted\" style=\"margin:4px 0 0;font-size:.9rem\">Group rivals: " + d.mates.map(esc).join(", ") + "</p>" + steps + "</div>";
     }
@@ -6479,8 +6480,9 @@
       var c = sel.value;
       if (!c || !data[c]) { out.innerHTML = "<p class=\"muted\" style=\"margin:0\">Choose a country to see its 2026 World Cup.</p>"; return; }
       var d = data[c], both = d.m && d.w;
-      out.innerHTML = "<p style=\"margin:0 0 10px\"><strong>" + esc(c) + "</strong> played " + (both ? "both the men's and women's events" : (d.m ? "the men's event only" : "the women's event only")) + ".</p>" +
-        "<div class=\"grid\" style=\"gap:10px\">" + block("Men", "m", d.m) + block("Women", "w", d.w) + "</div>" +
+      var intro = both ? "played both the men's and women's events" : (d.m ? "played the men's event only" : (d.w ? "played the women's event only" : "tried to qualify but did not reach Doha"));
+      out.innerHTML = "<p style=\"margin:0 0 10px\"><strong>" + esc(c) + "</strong> " + intro + ".</p>" +
+        "<div class=\"grid\" style=\"gap:10px\">" + block("Men", "m", d.m, d.miss) + block("Women", "w", d.w, d.miss) + "</div>" +
         "<p class=\"muted\" style=\"margin:10px 0 0;font-size:.9rem\">All-time men's medals: use the <a href=\"#wcf\">country record finder</a> below.</p>";
       try { localStorage.setItem("pgb-wcp", c); } catch (err) {}
     }

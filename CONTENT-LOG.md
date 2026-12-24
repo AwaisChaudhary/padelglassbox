@@ -1214,3 +1214,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources (read 24 Dec 2026): FIP Rules of Padel in force 1 Jan 2026 (padelfip.com PDF: rule 1 options 1(b), 1(c), tie-break points 3 + 5, 2.5, 2.6, 5.2, 6.8, 8.3); USPA Rules and Regulations 1 June 2026 (3.6.2.2, 3.6.2.3); FIP Promises Tour Rulebook Oct 2026 (11.1.9, 12.7(e)); padel-rules.com tie-break page cross-check (super tie-break serve order not in 2026 text).
 - Christmas safety rules respected: no new pages, 1 improvement, no ad/consent changes.
 - IndexNow pending https://padelglassbox.com/tie-break https://padelglassbox.com/round-robin https://padelglassbox.com/ladder https://padelglassbox.com/which-side-padel
+
+## 2026-12-24 striking distance: /padel-world-cup 4th pass (how teams qualify)
+- Page improved: https://padelglassbox.com/padel-world-cup (target: "padel world cup" pos ~24 in 5 Dec GSC; "how do teams qualify for the padel world cup", "padel world cup qualifiers 2026", "did great britain / the usa qualify for the padel world cup").
+- New H2 #qualify with route table (automatic top nine of 2024 + host; Toronto 31 Jul-2 Aug, Asunción 20-22 Aug, Madrid 22-26 Sep, Kuwait City 26-30 Oct; places and who got in) + 3 cards; #wcp tool now shows how each team got in and covers near-miss countries; duplicate format cards merged into the #how-it-works table; quick answer + meta (title kept, safety rule 4); 4 new FAQs, GB FAQ updated (22 total).
+- Links in: /first-padel-tournament, /padel-group-stage-generator (#qualify), /padel-tournament-bracket (#road).
+- Sources (read 24 Dec 2026): padelfip.com qualifier pages (13 Jul, 7 Aug, 22 Sep, 26 Sep, 26/29/30 Oct 2026, Asunción Aug 2026), FIP "Women's Day4" (5 Nov 2026, semi-final pairing check), Tennis Tonic (Sep 2026), LTA Padel "What is the FIP World Cup" + "Qualification marks new era for GB women's padel".
+- No new pages (Christmas safety rules). 1 page improved.
+- IndexNow pending https://padelglassbox.com/padel-world-cup https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/padel-group-stage-generator https://padelglassbox.com/padel-tournament-bracket

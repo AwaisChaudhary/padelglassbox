@@ -591,6 +591,13 @@ for _f, _row in [
     ("padel-tournament-bracket.html", ("tie-break.html", "Deciding matches with a tie-break?", "Set tie-break, super tie-break or 4-4 in a short set: {a}.", "padel tie break rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 24 Dec 2026 striking distance: /padel-world-cup 4th pass (how teams qualify, route-to-Doha tool) links in with query wording
+for _f, _row in [
+    ("first-padel-tournament.html", ("padel-world-cup.html#qualify", "Dream of playing for your country?", "How national teams win a World Cup place through regional qualifiers: {a}.", "how teams qualify for the Padel World Cup")),
+    ("padel-group-stage-generator.html", ("padel-world-cup.html#qualify", "Groups, then knockouts", "The 2026 World Cup qualifiers in Madrid, Kuwait and Asunción used the same shape: {a}.", "Padel World Cup qualifiers 2026")),
+    ("padel-tournament-bracket.html", ("padel-world-cup.html#road", "A real bracket to study", "Follow any country from its qualifier to the 2026 final in Doha: {a}.", "Padel World Cup 2026 results")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 18 Dec 2026 striking distance: /padel-world-cup 3rd pass (groups, quarter-finals, country path tool) links in with query wording
 for _f, _row in [
     ("padel-league.html", ("padel-world-cup.html", "Team format, world stage", "How 16 nations played groups of four, then knockout ties of three matches: {a}.", "Padel World Cup 2026 groups and results")),
