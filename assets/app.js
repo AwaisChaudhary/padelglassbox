@@ -7663,3 +7663,37 @@
   });
   run();
 })();
+
+/* ---------- rules page: one-page printable cheat sheet (24 Dec 2026) ---------- */
+(function () {
+  var sheet = document.getElementById("cs-sheet");
+  if (!sheet) return;
+  var tick = document.getElementById("cs-mr"), our = document.getElementById("cs-our"), ourL = document.getElementById("cs-our-l"), msg = document.getElementById("cs-msg");
+  var src = document.getElementById("mr-out");
+  function sync() {
+    var on = tick && tick.checked && src && src.children.length;
+    our.hidden = !on;
+    ourL.innerHTML = on ? src.innerHTML : "";
+  }
+  if (src && window.MutationObserver) new MutationObserver(sync).observe(src, { childList: true, subtree: true });
+  if (tick) tick.addEventListener("change", sync);
+  sync();
+  document.getElementById("cs-print").addEventListener("click", function () {
+    sync();
+    document.body.classList.add("print-cs");
+    window.print();
+    setTimeout(function () { document.body.classList.remove("print-cs"); }, 500);
+  });
+  document.getElementById("cs-copy").addEventListener("click", function () {
+    var out = [];
+    sheet.querySelectorAll("h3, h4, li").forEach(function (n) {
+      if (n.closest("[hidden]")) return;
+      var t = n.textContent.trim();
+      out.push(n.tagName === "LI" ? "- " + t : (n.tagName === "H3" ? t : "\n" + t));
+    });
+    var text = out.join("\n").trim() + "\nAll the rules: https://padelglassbox.com/rules";
+    var no = function () { msg.textContent = "Copying is blocked here. Select the sheet instead."; };
+    if (!navigator.clipboard) { no(); return; }
+    navigator.clipboard.writeText(text).then(function () { msg.textContent = "Copied. Paste it in your notes or group chat."; }, no);
+  });
+})();

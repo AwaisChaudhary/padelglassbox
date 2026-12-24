@@ -991,3 +991,26 @@ table { font-variant-numeric: tabular-nums; }
 .fc-card p { margin-left: auto; margin-right: auto; }
 .fc-say { margin-top: 0; margin-bottom: 0; }
 .fc-mean { margin: 6px auto 0; max-width: 520px; }
+/* rules page: one-page printable cheat sheet (24 Dec 2026) */
+.cs-sheet { background: #fff; color: #0b1530; border: 2px solid var(--turf); border-radius: 18px; padding: 22px; margin-top: 14px; }
+.cs-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; border-bottom: 2px solid var(--turf); padding-bottom: 10px; margin-bottom: 12px; }
+.cs-head h3 { margin: 0; font-size: 1.3rem; color: #0b1530; }
+.cs-head p { margin: 0; font-size: .85rem; color: #4a5468; }
+.cs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px 18px; }
+.cs-b h4 { margin: 0 0 4px; font-size: .95rem; color: #1747c9; }
+.cs-b ul { margin: 0; padding-left: 1.1em; font-size: .9rem; line-height: 1.45; }
+.cs-b li { margin: 2px 0; }
+.cs-our { margin-top: 12px; padding: 10px 14px; background: #f4f8e0; border-radius: 12px; }
+.cs-our[hidden] { display: none; }
+.cs-foot { margin: 12px 0 0; font-size: .8rem; color: #4a5468; text-align: right; }
+@media print {
+  body.print-cs { background: #fff !important; }
+  body.print-cs > *:not(main):not(#cs-print-root) { display: none !important; }
+  body.print-cs main > *:not(#cheat-sheet) { display: none !important; }
+  body.print-cs #cheat-sheet > .wrap > *:not(#cs-sheet) { display: none !important; }
+  body.print-cs #cheat-sheet { padding: 0 !important; }
+  body.print-cs .cs-sheet { border: 0; padding: 0; margin: 0; }
+  body.print-cs .cs-grid { grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  body.print-cs .cs-b ul { font-size: 10pt; }
+  @page { size: A4; margin: 12mm; }
+}

@@ -440,6 +440,14 @@ for _f, _row in [
     ("which-side-padel.html", ("shots.html#shot-use", "Left and right side in numbers", "Which shots each side plays more often: {a}.", "padel shots by side")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 24 Dec 2026 striking distance: /rules 3rd pass (one-page printable cheat sheet) links in
+for _f, _row in [
+    ("padel-lessons.html", ("rules.html#cheat-sheet", "Bring the rules to your lesson", "Every rule a beginner needs on one printable page: {a}.", "padel rules cheat sheet")),
+    ("padel-league.html", ("rules.html#cheat-sheet", "Same rules for every team", "Print the one-page sheet with your league's deuce and third-set choice: {a}.", "printable padel rules")),
+    ("americano.html", ("rules.html#cheat-sheet", "New players at your Americano?", "Pin up the rules on one page: {a}.", "padel rules on one page")),
+    ("padel-beginner-plan.html", ("rules.html#cheat-sheet", "Keep the rules on your phone", "Save the one-page sheet as a PDF before week one: {a}.", "padel rules for beginners")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 7 Dec 2026 striking distance: /how-to-serve-padel (pos ~56 for "padel serve") links in with query wording
 for _f, _row in [
     ("serve-rules.html", ("how-to-serve-padel.html", "Legal, now make it good", "Technique, where to aim and a serve picker: {a}.", "padel serve guide")),
@@ -1056,7 +1064,7 @@ court_svg = '''<svg viewBox="0 0 360 640" role="group" aria-label="Top-down pade
 <text x="180" y="590" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="800" font-size="14" pointer-events="none">20 m long</text>
 </svg>'''
 rules = f'''<header class="hero"><div class="wrap"><h1>Padel rules: how to play padel, explained simply</h1>
-<p class="lead">Padel is doubles tennis in a glass box: serve underhand, let the ball bounce before it touches a wall, and score like tennis. Below: the rules in 8 steps, what changed in 2026, a rule finder with the official FIP rule numbers, and a card to agree the rules before you play.</p>
+<p class="lead">Padel is doubles tennis in a glass box: serve underhand, let the ball bounce before it touches a wall, and score like tennis. Below: the rules in 8 steps, what changed in 2026, a rule finder with the official FIP rule numbers, a card to agree the rules before you play, and <a href="#cheat-sheet">all the rules on one printable page</a>.</p>
 {quick("Padel is played two against two on a 20 x 10 m court with walls. You serve underhand, after one bounce, at or below waist height, diagonally into the box across the net, with two tries. The ball must bounce on the ground before it touches a wall on the other side; after that bounce it may hit the glass and stay in play. Scoring is like tennis: 15, 30, 40, game, sets to six, tie-break at 6-6.", "15 December 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap rules-layout">
 <div class="court-art" style="max-width:440px;margin-inline:auto;width:100%">{court_svg}</div>
@@ -1130,6 +1138,26 @@ rules = f'''<header class="hero"><div class="wrap"><h1>Padel rules: how to play 
 </div>
 <aside class="result good" aria-live="polite" style="margin-top:14px;position:static"><h3>Your match rules</h3><ul id="mr-out" style="margin:8px 0 12px;padding-left:1.2em;line-height:1.6"><li>At 40-40: golden point. One point decides the game and the receivers choose the side.</li><li>Sets: first to 6 games, 2 clear, tie-break at 6-6.</li><li>At one set all: a super tie-break to 10 points, 2 clear.</li><li>Outside the court: not allowed.</li><li>Warm-up: 3 minutes.</li></ul><div class="btns"><button type="button" class="btn sm" id="mr-copy" style="background:var(--ball);color:var(--deep)">Copy the card</button><a class="btn ghost sm" id="mr-wa" style="border-color:var(--ball);color:var(--ball)" href="https://wa.me/" target="_blank" rel="noopener">Send on WhatsApp</a></div><p class="wr-src" id="mr-msg" role="status"></p></aside>
 <p class="muted" style="margin-top:10px">Only allow play outside the court if the doors and the space around it are made for it: see the <a href="{href("out-of-court-play.html")}">out-of-court rules</a>. The 5-minute warm-up is a club habit; FIP says 3.</p></div></section>
+<section style="padding-top:0" id="cheat-sheet"><div class="wrap"><div class="sh"><h2>Padel rules on one page: printable cheat sheet</h2></div>
+<p>All the rules a beginner needs, short enough for one A4 page. Print it for the club noticeboard, save it as a PDF on your phone, or copy it into your group chat. Tick the box to add the match rules you chose above.</p>
+<div class="card cs-tools"><label style="display:flex;gap:10px;align-items:center;font-weight:600;cursor:pointer"><input type="checkbox" id="cs-mr" checked style="width:20px;height:20px;accent-color:var(--turf)"> <span>Add our match rules from the card above</span></label>
+<div class="btns" style="margin-top:12px"><button type="button" class="btn sm" id="cs-print">Print or save as PDF</button><button type="button" class="btn ghost sm" id="cs-copy">Copy as text</button></div><p class="muted" id="cs-msg" aria-live="polite" style="margin:8px 0 0"></p></div>
+<div class="cs-sheet" id="cs-sheet">
+<div class="cs-head"><h3>Padel rules on one page</h3><p>FIP Rules of Padel, 2026 edition. Rule numbers in brackets.</p></div>
+<div class="cs-grid">
+<div class="cs-b"><h4>1. Start</h4><ul><li>Two against two on a 20 x 10 m court with walls.</li><li>Toss a coin: the winners choose to serve, receive or pick a side (4.1).</li></ul></div>
+<div class="cs-b"><h4>2. Serve</h4><ul><li>Behind the service line, feet off the lines.</li><li>Bounce the ball, hit it underhand at or below the waist (6.4).</li><li>Diagonally into the opposite box. Two tries.</li><li>First point of each game from the right.</li></ul></div>
+<div class="cs-b"><h4>3. Serve faults and lets</h4><ul><li>Fault: lands outside the box, hits the metal fence after the bounce (7.1e), foot on the line, or a miss.</li><li>The line counts as in (7.1c).</li><li>Let: touches the net, then lands in the box without touching the fence. Replay that serve (9.1).</li></ul></div>
+<div class="cs-b"><h4>4. Return and rally</h4><ul><li>The serve must bounce before you return it (8.1).</li><li>After that, volley or let it bounce once.</li><li>Two bounces on your side: point lost (13.1c).</li></ul></div>
+<div class="cs-b"><h4>5. Walls</h4><ul><li>After it bounces on your side, the ball may hit your glass or fence and stay in play (12.3).</li><li>Your shot must bounce on their ground before it touches their wall (13.1g).</li><li>You may hit into your own glass, never your own fence (14.1b, 13.1l).</li></ul></div>
+<div class="cs-b"><h4>6. You lose the point if</h4><ul><li>you or your racket touch the net or posts (13.1a);</li><li>the ball touches you or your partner, not just a racket (13.1j);</li><li>you drop the racket or break the wrist cord (13.1r);</li><li>you hit the ball before it crosses the net (13.1f).</li></ul></div>
+<div class="cs-b"><h4>7. Score</h4><ul><li>15, 30, 40, game. Sets to 6 games, 2 clear.</li><li>40-40: advantage, golden point or Star Point, as agreed.</li><li>6-6: tie-break to 7, 2 clear. One serve, then two each.</li></ul></div>
+<div class="cs-b"><h4>8. Ends and time</h4><ul><li>Change ends after games 1, 3, 5 and every odd game; every 6 points in a tie-break.</li><li>20 seconds between points, 90 at a change of ends, 2 minutes between sets.</li><li>Warm-up: 3 minutes.</li></ul></div>
+</div>
+<div class="cs-b cs-our" id="cs-our"><h4>Our match rules</h4><ul id="cs-our-l"></ul></div>
+<p class="cs-foot">Free padel tools and every rule explained: padelglassbox.com/rules</p>
+</div>
+<p class="muted" style="margin-top:10px;font-size:.9rem">The full official text is the FIP Rules of Padel on padelfip.com. National federations such as LTA Padel use the same rules. Need the rest? The <a href="{href("wall-rules.html")}">wall rules</a>, <a href="{href("net-rules.html")}">net rules</a> and <a href="{href("serve-rules.html")}">serve rules</a> pages have every call.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Padel rules vs tennis rules: what is different?</h2></div>
 <p>If you play tennis, most of the scoring is the same. These are the rule changes that catch tennis players out.</p>
 <div class="tbl"><table><thead><tr><th scope="col"></th><th scope="col">Padel</th><th scope="col">Tennis</th></tr></thead><tbody>
@@ -1197,6 +1225,9 @@ rules_faq = [
     ("What are the new padel rules for 2026?", "The FIP rules in force from 1 January 2026 add the Star Point as a third way to play deuce, cut the warm-up from 5 to 3 minutes, ban food and drink between points, and state that dropping your racket or breaking the cord loses the point. The serve height did not change."),
     ("Can you play padel singles, one against one?", "You can for fun or practice, but the FIP rules only describe padel for two pairs, so there are no official singles rules. Some clubs have narrower singles courts, usually 20 x 6 m. On a full court, agree first which area is in."),
     ("What happens if you serve from the wrong side in padel?", "The points already played count. Correct the side as soon as someone notices (FIP rule 6.7). The same goes if the wrong player served: the right player takes over and the score stays (rule 6.9)."),
+    ("Is there a printable padel rules sheet?", "Yes. The cheat sheet on this page puts the rules a beginner needs on one A4 page, with FIP rule numbers. Tap Print or save as PDF, and add the deuce, set and warm-up options you agreed. The full official text is the FIP Rules of Padel, a much longer document on padelfip.com."),
+    ("Which padel rules do beginners get wrong most often?", "Four come up all the time: serving above the waist, volleying the serve instead of letting it bounce, hitting the ball into your own metal fence (only your own glass is allowed), and hitting a shot that touches the opponents' wall before it bounces on their ground. All four lose the point or the serve."),
+    ("What should you agree before a friendly padel match?", "Five things: how to play 40-40 (advantage, golden point or Star Point), normal sets or mini sets, what happens at one set all (a third set or a super tie-break), whether play outside the court is allowed, and how long the warm-up is. The match rules card on this page lets you pick each one and share it."),
     ("Can you change sides with your partner during a padel set?", "Not for receiving. Each player receives on the same side for the whole set, and you can only change that at the start of a new set (FIP rules 8.2 and 8.3). Once the receiver has hit the return, you can both move anywhere on your side."),
 ]
 page("rules.html", "Padel Rules: How to Play Padel, Explained Simply (2026)",

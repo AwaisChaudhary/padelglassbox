@@ -1231,3 +1231,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; Playwright 1280 + 390 px on 4 changed pages: no page errors, no horizontal overflow; swap tool tested (90 kg, gym filter).
 - New pages: 0 (Christmas safety rules). 1 page improved this run.
 - IndexNow pending https://padelglassbox.com/padel-calories https://padelglassbox.com/padel-cost https://padelglassbox.com/padel-cool-down https://padelglassbox.com/padel-weather
+
+## 24 Dec 2026 - Striking distance: /rules 3rd pass (one-page printable cheat sheet)
+- Improved https://padelglassbox.com/rules: new H2 "Padel rules on one page: printable cheat sheet" (#cheat-sheet). 8 short blocks with FIP 2026 rule numbers (4.1, 6.4, 7.1c, 7.1e, 9.1, 8.1, 12.3, 13.1a/c/f/g/j/l/r, 14.1b), adds the match rules chosen in the match rules card, "Print or save as PDF" prints only the sheet on one A4 page, "Copy as text" for chats. Lead links to it. 3 new FAQs (printable sheet, beginner mistakes, what to agree before a friendly): 25 total. No new page, no sitemap change; title/meta kept.
+- Target searches: "padel rules", "padel rules for beginners", "padel rules printable", "padel rules pdf", "what to agree before a padel match". A 24 Dec search showed only long rulebook PDFs (FIP, LTA, clubs) for "padel rules printable one page".
+- Links in: /padel-lessons, /padel-league, /americano, /padel-beginner-plan (Related guides cards to /rules#cheat-sheet).
+- Sources: every fact reuses the FIP Rules of Padel (in force 1 Jan 2026) facts already verified on /rules (15 Dec) and the FIP officials' timing document (28 Nov check).
+- IndexNow pending https://padelglassbox.com/rules https://padelglassbox.com/padel-lessons https://padelglassbox.com/padel-league https://padelglassbox.com/americano https://padelglassbox.com/padel-beginner-plan
