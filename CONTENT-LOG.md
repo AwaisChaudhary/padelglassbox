@@ -1238,3 +1238,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /padel-lessons, /padel-league, /americano, /padel-beginner-plan (Related guides cards to /rules#cheat-sheet).
 - Sources: every fact reuses the FIP Rules of Padel (in force 1 Jan 2026) facts already verified on /rules (15 Dec) and the FIP officials' timing document (28 Nov check).
 - IndexNow pending https://padelglassbox.com/rules https://padelglassbox.com/padel-lessons https://padelglassbox.com/padel-league https://padelglassbox.com/americano https://padelglassbox.com/padel-beginner-plan
+
+## 2026-12-25 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (135 files / 132 indexable, sitemap 132 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal links. Rebuild matched committed source (only date/countdown/?v= token churn, reverted).
+- Fixed: nothing needed. No page changed.
+- Remaining / acceptable: none (home page has no BreadcrumbList by design).
+- Checks: Playwright 390px / (served over local HTTP): 0 page errors, no overflow.
+- IndexNow pending: none (no page changed).
