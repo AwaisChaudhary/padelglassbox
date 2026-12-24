@@ -1245,3 +1245,12 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Remaining / acceptable: none (home page has no BreadcrumbList by design).
 - Checks: Playwright 390px / (served over local HTTP): 0 page errors, no overflow.
 - IndexNow pending: none (no page changed).
+
+## 25 Dec 2026 - Striking distance: /padel-for-seniors 4th pass (after a hip or knee replacement)
+- Improved https://padelglassbox.com/padel-for-seniors: new H2 "Can you play padel after a hip or knee replacement?" (#joint) with a back-to-padel checker (#jrp: hip/knee, time since operation, surgeon/physio/lunges/walking/played-before ticks -> recovery first / rebuild / ask your surgeon / finish groundwork / ready for gentle doubles, with next steps), a "what the sources say" table, and a clearly labelled "our view" paragraph on padel-specific moves (lunges near the glass, turning off the back wall, no running outside or diving). Quick answer adds the 3-6 month line (date 25 Dec), jump link added, 3 new FAQs (22 total). Title/meta kept (safety rule 4). No new page, no sitemap change.
+- Target searches: "padel after hip replacement", "padel after knee replacement", "how long after joint replacement can I play padel", plus "padel for seniors" (pos ~26).
+- Links in: /padel-knee-pain, /padel-injuries, /padel-back-pain, /padel-vs-tennis-vs-pickleball (Related guides cards to /padel-for-seniors#joint).
+- Sources (read 25 Dec): HSS "Pickleball after knee or hip replacement" (8 Apr 2024) and "Sports after knee or hip replacement" (20 May 2024); Baptist Health "Returning to pickleball after joint replacement surgery" (12 Jun 2025) and "Is pickleball safe after orthopedic surgeries?" (22 Oct 2025); WA Health Fiona Stanley Fremantle Hospitals "Resuming activity after joint replacement" (13 May 2025); Vu-Han et al., Arch Orthop Trauma Surg 2021 (abstract). No padel-specific study or guideline found; the page says so.
+- Checks: node --check; preview build; Playwright 1280 + 390 px on 5 changed pages: no page errors, no horizontal overflow; checker clicked through all stages.
+- New pages: 0 (Christmas safety rules). 1 page improved this run.
+- IndexNow pending https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-knee-pain https://padelglassbox.com/padel-injuries https://padelglassbox.com/padel-back-pain https://padelglassbox.com/padel-vs-tennis-vs-pickleball

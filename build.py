@@ -282,6 +282,11 @@ for _f, _row in [
     ("padel-shoes.html", ("padel-for-seniors.html", "Shoes for older players", "Grip, calves and a safe build-up for over 50s: {a}.", "padel for seniors")),
     ("padel-ankle-sprain.html", ("padel-for-seniors.html", "Coming back over 50?", "How many days a week to play, with rest and balance days built in: {a}.", "padel for over 50s planner")),
     ("padel-workout.html", ("padel-for-seniors.html", "Training in your 50s, 60s or 70s?", "Strength and balance alongside a gentle padel build-up: {a}.", "padel for seniors")),
+    # 25 Dec 2026 fourth pass: padel after a hip or knee replacement (#joint)
+    ("padel-knee-pain.html", ("padel-for-seniors.html#joint", "Had a knee replacement?", "When people usually return to doubles racket sports, and a step-by-step checker: {a}.", "padel after a knee replacement")),
+    ("padel-injuries.html", ("padel-for-seniors.html#joint", "Back after a hip or knee replacement?", "What hospitals advise for racket sports and how to start padel gently: {a}.", "padel after a hip or knee replacement")),
+    ("padel-back-pain.html", ("padel-for-seniors.html#joint", "New hip?", "Typical timing and the groundwork before your first game: {a}.", "padel after a hip replacement")),
+    ("padel-vs-tennis-vs-pickleball.html", ("padel-for-seniors.html#joint", "Choosing a sport after a joint replacement?", "What hospitals say about doubles pickleball and tennis, and how padel compares: {a}.", "padel after joint replacement")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
 # 13 Dec 2026 striking distance 2nd pass: /how-to-serve-padel ("padel serve" pos ~56) more links in

@@ -6593,6 +6593,40 @@
     sync(); run();
   })();
 
+  /* ---------- back to padel after a hip or knee replacement (#jrp) ---------- */
+  (function () {
+    var root = $("#jrp"), out = $("#jrp-out"), box = $("#jrp-c"); if (!root || !out || !box) return;
+    var v = { joint: "knee", time: "6m" };
+    function has(k) { var i = $("input[value='" + k + "']", box); return !!(i && i.checked); }
+    function run() {
+      var J = v.joint === "hip" ? "hip" : "knee", t = v.time, h, steps = [];
+      var early = t === "6w" || t === "3m";
+      if (t === "6w") {
+        h = "<h2>Recovery first: no padel yet</h2><p>The first weeks are for healing and your physio plan. Hospitals put a typical " + J + " recovery at about " + (J === "hip" ? "4 to 6" : "6 to 10") + " weeks before most everyday activity feels normal.</p>";
+        steps = ["Do your physio exercises every day", "Short, regular walks, building up slowly", "Ask your surgeon when racket sports could be possible for you"];
+      } else if (t === "3m") {
+        h = "<h2>Rebuild: get fit for padel off court</h2><p>Hospitals often allow golf and exercise bikes from about 6 weeks and tennis from about 3 months. Use this time to get your legs ready.</p>";
+        steps = ["Exercise bike, walking and your rehab strength work", "Practise lunges, split squats and side steps until they feel easy", "Book a check with your surgeon around 3 months"];
+      } else if (!has("ok")) {
+        h = "<h2>Ask your surgeon first</h2><p>Many people return to doubles racket sports 3 to 6 months after a " + J + " replacement, but your surgeon knows your operation and your joint. Ask: \"Can I play padel, a doubles racket sport like pickleball, with quick stops and lunges?\"</p>";
+        steps = ["Ask your surgeon about padel at your next visit", "Keep up strength and balance work", "Come back to this checker once you have an answer"];
+      } else if (!has("lunge") || !has("walk")) {
+        h = "<h2>Almost there: finish the groundwork</h2><p>Your surgeon is happy, but padel needs " + (!has("walk") ? "pain-free walking" : "") + (!has("walk") && !has("lunge") ? " and " : "") + (!has("lunge") ? "easy lunges and side steps" : "") + " first. HSS physios say racket-style lunges and split squats should feel easy before you return.</p>";
+        steps = ["Lunges, split squats and side steps 2 to 3 times a week", "Walk 30 minutes most days", "Start court time once both feel easy"];
+      } else {
+        h = "<h2>Ready for gentle doubles</h2><p>You have the clearances and the groundwork. Start slowly: sources say full strength can take up to a year.</p>";
+        steps = [(has("before") ? "First session: 30 to 45 minutes of rallies with friends, no match" : "Book a beginner lesson first, so you learn to move well from the start"), "Then easy doubles, about 60 minutes, with a rest day between games", "Small steps instead of long stretches; let your partner take lobs over your head", "Stop if the " + J + " swells, hurts or feels unstable"];
+      }
+      h += "<ol style=\"margin:8px 0 10px 1.1em;padding:0\">" + steps.map(function (s) { return "<li>" + s + "</li>"; }).join("") + "</ol>";
+      if (!early && !has("pt")) h += "<p><strong>Tip:</strong> ask your physio to add padel moves (lunges, turns, side steps) to your last rehab sessions.</p>";
+      h += "<p class=\"muted\" style=\"margin:0\">A general guide, not medical advice. Next: " + pgbLk("warm-up", "warm-up timer") + " &middot; " + pgbLk("padel-shoes", "padel shoes") + "</p>";
+      out.innerHTML = h;
+    }
+    $$("[data-jrp]", root).forEach(function (g) { var k = g.getAttribute("data-jrp"); choose(g, function (x) { v[k] = x; run(); }); });
+    box.addEventListener("change", run);
+    run();
+  })();
+
   /* ---------- best players filter ---------- */
   (function () {
     var root = $("#bpl"), t = $("#bpl-t"); if (!root || !t) return;
