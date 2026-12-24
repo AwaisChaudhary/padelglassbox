@@ -492,6 +492,13 @@ for _f, _row in [
     ("padel-back-glass.html", ("net-rules.html", "Ball spinning back over the net?", "When you may reach over to play it: {a}.", "can your racket go over the net in padel")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 24 Dec 2026 striking distance 3rd pass: /padel-calories#vs-everyday links in
+for _f, _row in [
+    ("padel-cost.html", ("padel-calories.html#vs-everyday", "Padel or the gym?", "Calories in padel vs running, walking, cycling and gym sessions: {a}.", "padel vs running calories")),
+    ("padel-cool-down.html", ("padel-calories.html#vs-everyday", "How hard was your game?", "See what an hour of padel equals in running, walking or cycling: {a}.", "padel vs other exercise")),
+    ("padel-weather.html", ("padel-calories.html#vs-everyday", "Rained off?", "How long a run, walk or gym session matches your padel game: {a}.", "swap padel for another workout")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 15 Dec 2026 striking distance 2nd pass: /padel-calories links in with query wording
 for _f, _row in [
     ("padel-match-length.html", ("padel-calories.html", "How many calories does a match burn?", "Total and active calories for your weight and match length: {a}.", "padel calories calculator")),
@@ -2910,6 +2917,18 @@ CAL_VS = [("Padel, relaxed social game", "None (our estimate)", 5.0, True), ("Pa
           ("Padel, hard competitive match", "None (our estimate)", 8.0, True), ("Tennis doubles", "15680", 6.0, False),
           ("Tennis singles", "15690", 8.0, False), ("Badminton, social", "15030", 5.5, False), ("Badminton, competitive", "15020", 7.0, False),
           ("Squash, general", "15652", 7.3, False), ("Racquetball, general", "15530", 7.0, False), ("Table tennis", "15660", 4.0, False)]
+# 24 Dec 2026 striking distance 3rd pass: padel vs everyday exercise, 2024 Adult Compendium (pacompendium.com PDF, codes + METs verbatim)
+CAL_EV = [("Yoga (hatha)", "02150", 2.3, "gym"), ("Weight training, 8-15 reps", "02054", 3.5, "gym"),
+          ("Golf, walking and carrying clubs", "15265", 4.3, "sport"), ("Brisk walking, 3.5-3.9 mph (5.6-6.3 km/h)", "17200", 4.8, "cardio"),
+          ("Elliptical trainer, moderate", "02048", 5.0, "gym"), ("Very brisk walking, 4.0-4.4 mph (6.4-7.0 km/h)", "17220", 5.5, "cardio"),
+          ("Swimming laps, freestyle, slow", "18240", 5.8, "cardio"), ("Cycling, general", "01014", 7.0, "cardio"),
+          ("Football (soccer), casual", "15610", 7.0, "sport"), ("Basketball, general", "15055", 7.5, "sport"),
+          ("Jogging, own pace", "12020", 7.5, "cardio"), ("Circuit training, vigorous", "02040", 7.5, "gym"),
+          ("Running, 6 mph (about 10 km/h)", "12050", 9.3, "cardio"), ("HIIT, vigorous (burpees, Tabata)", "02214", 11.0, "gym")]
+def _ev_mins(met, pmet=6.8): return round(pmet / met * 60 / 5) * 5
+def _fm(m): return (f"{m // 60} h" + (f" {m % 60} min" if m % 60 else "")) if m >= 60 else f"{m} min"
+def _ev_row(name, code, met, _g):
+    return f"<tr><td>{name}</td><td>{met:g}</td><td>{code}</td><td>{_kcal(met, 75, 60)}</td><td>{_fm(_ev_mins(met))}</td></tr>"
 def _vs_row(name, code, met, ours):
     nm = f"<strong>{name}</strong>" if ours else name
     return f"<tr><td>{nm}</td><td>{met:g}</td><td>{code}</td>" + "".join(f"<td>{_kcal(met, kg, 60)}</td>" for kg in (60, 75, 90)) + "</tr>"
@@ -2917,8 +2936,8 @@ def _cal_row(kg):
     return f"<tr><td>{kg} kg ({round(kg * 2.20462)} lb)</td>" + "".join(f"<td>{_kcal(m, kg, 60)}</td>" for _, _, m, _ in CAL_LV) + f"<td>{_kcal(6.8, kg, 90)}</td><td>{_kcal(6.8, kg, 120)}</td></tr>"
 cal = f'''<header class="hero"><div class="wrap"><h1>How many calories does padel burn?</h1>
 <p class="lead">Use the padel calories calculator: enter your weight, how long you play and how hard, and get an estimate per session, per hour and per week, how it compares with tennis, squash and badminton, and how much of the weekly activity target it covers.</p>
-{quick("An hour of padel burns roughly 390 to 630 kcal for a 75 kg (165 lb) adult: about 390 kcal for a relaxed social game, 535 kcal for a normal club match and 630 kcal for a hard, competitive match. A fitness watch's \"active calories\" leave out what your body burns at rest, so it shows about 75 kcal an hour less at 75 kg. Heavier players burn more, lighter players less. These are estimates, not measurements (checked 15 Dec 2026).")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#cal">calculator</a> · <a href="#cal-goal-tool">time to reach a goal</a> · <a href="#active-total">active vs total calories</a> · <a href="#vs-sports">padel vs tennis and squash</a> · <a href="#heart-rate">heart rate</a></p></div></header>
+{quick("An hour of padel burns roughly 390 to 630 kcal for a 75 kg (165 lb) adult: about 390 kcal for a relaxed social game, 535 kcal for a normal club match and 630 kcal for a hard, competitive match. A fitness watch's \"active calories\" leave out what your body burns at rest, so it shows about 75 kcal an hour less at 75 kg. A club match burns more than brisk walking and about the same as cycling, but less than running at 10 km/h. Heavier players burn more, lighter players less. These are estimates, not measurements (checked 24 Dec 2026).")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#cal">calculator</a> · <a href="#cal-goal-tool">time to reach a goal</a> · <a href="#active-total">active vs total calories</a> · <a href="#vs-sports">padel vs tennis and squash</a> · <a href="#vs-everyday">padel vs running, walking and the gym</a> · <a href="#heart-rate">heart rate</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="cal">
 <div class="card">
 <h2 style="font-size:1.6rem">Your game</h2>
@@ -2940,7 +2959,7 @@ cal = f'''<header class="hero"><div class="wrap"><h1>How many calories does pade
 <div class="opts" id="cal-goal-q" role="group" aria-label="Common goals"><button class="opt" type="button" data-v="300">300</button><button class="opt" type="button" data-v="500">500</button><button class="opt" type="button" data-v="1000">1,000</button></div></div>
 <div class="result" id="cal-goal-out" aria-live="polite"></div></div>
 <p class="muted" style="margin-top:12px">Total calories, the same kind as the tables on this page. Your watch's active calories reach the same number later (see below). Long sessions include more rest between games, so add a little time.</p></div></section>
-<script>window.CAL={json.dumps({k: [t, m, s] for k, t, m, s in CAL_LV})};window.CAL_VS=[["Tennis doubles",6.0],["Social badminton",5.5],["Squash",7.3]];</script>
+<script>window.CAL={json.dumps({k: [t, m, s] for k, t, m, s in CAL_LV})};window.CAL_VS=[["Tennis doubles",6.0],["Social badminton",5.5],["Squash",7.3]];window.CAL_EV={json.dumps([[n, m, g] for n, _, m, g in CAL_EV])};</script>
 {AD.format("cal-mid")}
 <section><div class="wrap"><div class="sh"><h2>How many calories does padel burn per hour?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Body weight</th><th scope="col">Relaxed, 60 min</th><th scope="col">Club match, 60 min</th><th scope="col">Competitive, 60 min</th><th scope="col">Club match, 90 min</th><th scope="col">Club match, 2 hours</th></tr></thead><tbody>
@@ -2974,6 +2993,21 @@ cal = f'''<header class="hero"><div class="wrap"><h1>How many calories does pade
 <div class="card"><h3>Padel vs tennis</h3><p>A 2025 study (Frontiers in Sports and Active Living) had 8 national-level men play both padel and tennis doubles. In padel they covered less ground (about 35 m a minute vs 44 m) and had a slightly lower average heart rate (124 vs 129 bpm). Rallies were longer in padel but rests were shorter. So padel at that level is a little easier on the body than tennis doubles, not harder.</p></div>
 <div class="card"><h3>Padel vs squash</h3><p>Squash has the highest value in the list (7.3 METs for general play). You cover every ball alone and rallies rarely stop. Padel is doubles, so you share the court and get more short breaks. More on the two games: <a href="{href("padel-vs-squash.html")}">padel vs squash</a>.</p></div>
 <div class="card"><h3>Padel vs pickleball</h3><p>Neither game has an official MET value. Both are mostly played as doubles on a small court. Padel rallies often last longer because the ball stays in play off the walls, but no study we trust has measured both side by side. See all the differences in <a href="{href("padel-vs-tennis-vs-pickleball.html")}">padel vs tennis vs pickleball</a>.</p></div>
+</div></div></section>
+<section style="padding-top:0" id="vs-everyday"><div class="wrap"><div class="sh"><h2>Is padel a better workout than running, walking or the gym?</h2><p class="muted">Last checked 24 Dec 2026.</p></div>
+<div class="card"><p style="margin:0"><strong>Short answer:</strong> for calories, a normal club match (about 6.8 METs) beats brisk walking, an elliptical session or a weights workout, matches casual football or general cycling, and burns less than running at about 10 km/h or a hard HIIT class. To burn what one hour of club padel burns, you would need about <strong>{_fm(_ev_mins(4.8))} of brisk walking</strong>, <strong>{_fm(_ev_mins(9.3))} of running</strong> at 10 km/h or <strong>{_fm(_ev_mins(3.5))} of weight training</strong>.</p></div>
+<div class="tool card" style="margin-top:14px" id="cal-swap-tool"><h3 style="margin-top:0">Swap your padel game: how long would other exercise take?</h3><p class="muted">Uses your weight, time and effort from the <a href="#cal">calculator</a> above. Pick a group to narrow the list.</p>
+<div class="opts" id="cal-swap-g" role="group" aria-label="Exercise group"><button class="opt" type="button" data-v="all" aria-pressed="true">All</button><button class="opt" type="button" data-v="cardio" aria-pressed="false">Walking, running, cycling, swimming</button><button class="opt" type="button" data-v="gym" aria-pressed="false">Gym and classes</button><button class="opt" type="button" data-v="sport" aria-pressed="false">Other sports</button></div>
+<div class="result" id="cal-swap-out" aria-live="polite" style="margin-top:14px"></div></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><table class="mt"><thead><tr><th scope="col">Activity</th><th scope="col">METs</th><th scope="col">Compendium code</th><th scope="col">kcal in 60 min at 75 kg</th><th scope="col">Time to match 1 hour of club padel</th></tr></thead><tbody>
+<tr><td><strong>Padel, normal club match</strong></td><td>6.8</td><td>None (our estimate)</td><td>{_kcal(6.8, 75, 60)}</td><td>1 h</td></tr>
+{"".join(_ev_row(*r) for r in CAL_EV)}
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">kcal are total calories, rounded; times rounded to 5 minutes. The time column does not depend on your weight: it is the padel MET divided by the other activity's MET. Activity values: 2024 Adult Compendium of Physical Activities (pacompendium.com). The padel value is our estimate from the Compendium's tennis values, because the Compendium has no padel entry.</p>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Calories are not the whole story</h3><p>Running and cycling are steady work. Padel is stop-start: short sprints, quick changes of direction and many short rests. Studies found the ball is in play for well under half of a match (see <a href="#heart-rate">heart rate</a>).</p></div>
+<div class="card"><h3>Padel does not replace strength work</h3><p>The NHS and WHO advise strength exercises on at least 2 days a week as well as aerobic activity. Padel counts toward the aerobic minutes, not the strength days. Build a short routine with the <a href="{href("padel-workout.html")}">padel workout builder</a>.</p></div>
+<div class="card"><h3>The best one is the one you keep doing</h3><p>An hour a week you actually play is worth more than a running plan you drop. Padel is social and easy to book, which helps many people keep going. Find a game with the <a href="{href("padel-booking-apps.html")}">padel booking apps</a>.</p></div>
 </div></div></section>
 <section style="padding-top:0" id="heart-rate"><div class="wrap"><div class="sh"><h2>How hard is padel on your heart? What studies measured</h2></div>
 <div class="card"><p style="margin:0"><strong>Short answer:</strong> in published studies, average heart rate during padel matches was roughly <strong>125 to 160 bpm</strong>, about <strong>70 to 77% of maximum</strong>, with short peaks near maximum. That is moderate to vigorous exercise, done in bursts: the ball is in play for well under half the match.</p></div>
@@ -3018,6 +3052,9 @@ cal_faq = [
     ("How long do you need to play padel to burn 500 calories?", "For a 75 kg (165 lb) player, about 56 minutes of a normal club match, about 48 minutes of a hard match or about 76 minutes of a relaxed game (total calories). Lighter players need longer, heavier players less."),
     ("Why does my watch say I burned fewer calories playing padel?", "Most watches show active calories, which leave out your resting burn of roughly 1 kcal per kg of body weight per hour. Wrist heart-rate sensors can also miss beats during fast racket swings, so numbers vary."),
     ("Is padel harder work for older players or women?", "Calories per hour mainly depend on body weight and effort. But the standard MET assumes the same resting rate for everyone, and the Compendium of Physical Activities notes it gets intensity wrong more often for women, older, heavier and less fit people, so the same game can count as harder exercise for them. The calculator shows your corrected MET if you add sex, age and height."),
+    ("Is padel better than running for burning calories?", f"Not per minute. Running at about 6 mph (10 km/h) is 9.3 METs in the 2024 Compendium of Physical Activities, against our estimate of about 6.8 for a normal padel club match. A 75 kg runner burns about {_kcal(9.3, 75, 60)} kcal an hour, a padel player about {_kcal(6.8, 75, 60)}. But a padel match usually lasts longer than a run, so a session can burn as much or more."),
+    ("How long do you need to walk to burn the same calories as an hour of padel?", f"About {_fm(_ev_mins(4.8))} of brisk walking (3.5 to 3.9 mph, 4.8 METs) or about {_fm(_ev_mins(5.5))} of very brisk walking (4.0 to 4.4 mph, 5.5 METs) matches one hour of a normal club match. The time is the same at any body weight."),
+    ("Is padel a better workout than the gym?", f"For calories, a club match beats a typical weights session (3.5 METs) or a moderate elliptical session (5.0 METs) and burns less than vigorous circuit training (7.5) or HIIT (11.0). Padel does not count as strength training, so the NHS and WHO still advise strength exercises on 2 days a week."),
     ("How accurate is this padel calorie calculator?", "It gives a fair estimate, not a measurement. It uses published METs for tennis because padel has no entry in the Compendium of Physical Activities. Your real number can be 20 to 30% higher or lower."),
 ]
 page("padel-calories.html", "Padel Calories Calculator: How Many Calories Does It Burn?",

@@ -1736,10 +1736,24 @@
       goal.addEventListener("input", function () { S.goal = goal.value; store.set("pp-cal", S); goalR(); });
       $$("#cal-goal-q button").forEach(function (b) { b.addEventListener("click", function () { goal.value = b.dataset.v; S.goal = goal.value; store.set("pp-cal", S); goalR(); }); });
     }
+    var swOut = $("#cal-swap-out"), swG = "all";
+    var swapR = function () {
+      if (!swOut || !window.CAL_EV) return;
+      var w = +S.w, kg = S.unit === "lb" ? w / 2.20462 : w, met = C[S.lv][1];
+      $$("#cal-swap-g button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.v === swG)); });
+      if (!(kg >= 25 && kg <= 200)) { swOut.innerHTML = "<p>Enter your weight in the calculator above.</p>"; return; }
+      var fm = function (m) { m = Math.round(m / 5) * 5; return m >= 60 ? Math.floor(m / 60) + " h" + (m % 60 ? " " + (m % 60) + " min" : "") : m + " min"; };
+      var one = kcal(met, kg, S.t), list = window.CAL_EV.filter(function (x) { return swG === "all" || x[2] === swG; });
+      var mx = Math.max.apply(null, list.map(function (x) { return met / x[1] * S.t; }));
+      swOut.innerHTML = "<h2>" + S.t + " min of padel (" + C[S.lv][0].toLowerCase() + ") = about " + r10(one) + " kcal</h2><p class=\"muted\">To burn the same at " + Math.round(kg) + " kg you would need:</p><dl class=\"spec\">" +
+        list.map(function (x) { var m = met / x[1] * S.t; return "<dt>" + x[0] + "</dt><dd>" + fm(m) + (m < S.t ? " (shorter)" : m > S.t ? " (longer)" : "") + '<div class="meter"><i style="width:' + Math.round(m / mx * 100) + '%"></i></div></dd>'; }).join("") + "</dl>" +
+        '<p class="wr-src">Total calories, 2024 Compendium of Physical Activities METs; padel uses our tennis-based estimate. Rounded to 5 minutes.</p>';
+    };
+    $$("#cal-swap-g button").forEach(function (b) { b.addEventListener("click", function () { swG = b.dataset.v; swapR(); }); });
     var ageEl = $("#cal-age"), hEl = $("#cal-h");
     if (ageEl) { if (S.age) ageEl.value = S.age; ageEl.addEventListener("input", function () { S.age = ageEl.value; save(); }); }
     if (hEl) { if (S.h) hEl.value = S.h; hEl.addEventListener("input", function () { S.h = hEl.value; save(); }); }
-    var save = function () { store.set("pp-cal", S); render(); goalR(); };
+    var save = function () { store.set("pp-cal", S); render(); goalR(); swapR(); };
     $$("[data-cal]", cal).forEach(function (g) { $$("button", g).forEach(function (b) { b.addEventListener("click", function () {
       var k = g.dataset.cal, v = b.dataset.v;
       if (k === "unit" && v !== S.unit && +S.w) { S.w = Math.round(v === "lb" ? S.w * 2.20462 : S.w / 2.20462); wEl.value = S.w; }
@@ -1748,7 +1762,7 @@
     tEl.addEventListener("input", function () { S.t = +tEl.value; save(); });
     sEl.addEventListener("input", function () { S.s = +sEl.value; save(); });
     if (S.sex === undefined) S.sex = "";
-    render(); goalR();
+    render(); goalR(); swapR();
   })();
 
   /* ---------- padel ladder tracker ---------- */

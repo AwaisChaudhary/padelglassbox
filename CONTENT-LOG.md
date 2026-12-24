@@ -1222,3 +1222,12 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources (read 24 Dec 2026): padelfip.com qualifier pages (13 Jul, 7 Aug, 22 Sep, 26 Sep, 26/29/30 Oct 2026, Asunción Aug 2026), FIP "Women's Day4" (5 Nov 2026, semi-final pairing check), Tennis Tonic (Sep 2026), LTA Padel "What is the FIP World Cup" + "Qualification marks new era for GB women's padel".
 - No new pages (Christmas safety rules). 1 page improved.
 - IndexNow pending https://padelglassbox.com/padel-world-cup https://padelglassbox.com/first-padel-tournament https://padelglassbox.com/padel-group-stage-generator https://padelglassbox.com/padel-tournament-bracket
+
+## 24 Dec 2026 (striking distance, afternoon run): /padel-calories third pass
+- Improved https://padelglassbox.com/padel-calories (STRIKING DISTANCE item 8, GSC pos ~7; targets "how many calories does padel burn", "padel vs running calories", "is padel better than running", "is padel better than the gym", "how long to walk to burn the same as padel"). Items 1-7 were all improved in the last 5 days.
+- New: H2 #vs-everyday "Is padel a better workout than running, walking or the gym?" with a short answer; swap tool #cal-swap (reads weight, time and effort from the calculator; time needed in 14 activities with a group filter); 15-row table (METs, Compendium code, kcal/h at 75 kg, time to match 1 h of club padel); 3 cards (stop-start effort, NHS/WHO strength days, keep doing it); quick answer adds the comparison, dated 24 Dec; 3 new FAQs (18 in FAQPage JSON-LD). Title and meta kept (page has clicks, safety rule 4).
+- Links in (RELATED, to #vs-everyday): /padel-cost, /padel-cool-down, /padel-weather.
+- Sources (read 24 Dec 2026): 2024 Adult Compendium of Physical Activities PDF (pacompendium.com/wp-content/uploads/2025/02/1_2024-adult-compendium_1_2024.pdf) plus its Conditioning Exercise, Water Activities and Bicycling pages: codes and METs verbatim (17200 4.8, 17220 5.5, 12020 7.5, 12050 9.3, 01014 7.0, 18240 5.8, 02048 5.0, 02054 3.5, 02040 7.5, 02214 11.0, 02150 2.3, 15610 7.0, 15055 7.5, 15265 4.3); confirmed no padel or pickleball entry. NHS/WHO strength-days guidance as already cited on the page.
+- Checks: node --check; Playwright 1280 + 390 px on 4 changed pages: no page errors, no horizontal overflow; swap tool tested (90 kg, gym filter).
+- New pages: 0 (Christmas safety rules). 1 page improved this run.
+- IndexNow pending https://padelglassbox.com/padel-calories https://padelglassbox.com/padel-cost https://padelglassbox.com/padel-cool-down https://padelglassbox.com/padel-weather
