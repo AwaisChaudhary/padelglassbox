@@ -1271,3 +1271,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources: FIP Rules of Padel 2026 (rules 1, 2, 5, 6, 13; facts already verified on /score, /tie-break, /net-rules); LTA "Tennis rules: scoring" (deuce, two serves, let, no-ad/match tie-break exist); WTA "Tennis explained" (tie-break to 7, ATP doubles 10-point match tie-break, Grand Slam 10-point final-set tie-break, 90 s / 2 min changeovers); Red Bull tennis scoring guide (no-ad, tie-break); Sportradar tennis scoring types (no-ad, Grand Slam formats). ITF 2026 rules PDF could not be read this run, so tennis no-ad side choice and tie-break end changes were left out.
 - Pages changed today: 3 of 8 cap. No new pages.
 - IndexNow pending https://padelglassbox.com/score https://padelglassbox.com/padel-vs-tennis-vs-pickleball https://padelglassbox.com/padel-racket-for-tennis-players https://padelglassbox.com/tennis-court-dimensions https://padelglassbox.com/net-rules
+
+## 2026-12-25 (scheduled run, ~18:45 PKT) - Striking distance: /wall-rules 3rd pass
+- Page improved: https://padelglassbox.com/wall-rules (list item 11; items 1-10 all improved in the last 5 days). Day count: 4th page change on 25 Dec (cap 8). No new pages.
+- Target searches: "padel wall rules", "what happens if the ball hits a player in padel", "ball going out hits me padel", "can you volley a ball that is going out", "serve hits receiver before bounce padel".
+- Added: H2 #hits-player with a leave-it-or-play-it checker (#lp in app.js, 9 calls), an 8-row "who wins the point" table with FIP rule numbers, 3 explainer cards, jump link, 4 FAQs (22 total). Title and meta unchanged (rule 4). Quick-answer date 25 Dec.
+- Links in (RELATED cards to #hits-player): /padel-volley, /padel-return-of-serve, /net-rules, /padel-communication.
+- Sources: FIP Rules of Padel, in force 1 Jan 2026 (padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf): 7.1(d), 8.1, 8.5, 12.2, 12.3, 13.1(c)(g)(i)(j)(k)(m)(o), 14.1(a)(h). Cross-check LTA-hosted rules PDF (IPF 2017 text) rule 8(c) matches 8.5. FIP text is silent on a ball clipping an unswung racket in a rally: said so on the page.
+- IndexNow pending https://padelglassbox.com/wall-rules https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/net-rules https://padelglassbox.com/padel-communication

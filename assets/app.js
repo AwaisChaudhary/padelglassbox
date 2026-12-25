@@ -7850,3 +7850,35 @@
   });
   show("deuce");
 })();
+
+/* Wall rules: leave it or play it? (ball hits a player), #lp */
+(function () {
+  var box = document.getElementById("lp"), out = document.getElementById("lp-out");
+  if (!box || !out) return;
+  var st = { go: "out", "do": "leave" };
+  var C = {
+    "out:leave": ["Point to you", "Their shot touched your glass or fence before it bounced on your ground, so they lose the point (FIP 13.1g)."],
+    "out:body": ["Point to them", "The ball touched you before it reached the glass. It was still in play, so the player it hits loses the point (FIP 13.1k). Next time, duck or step aside."],
+    "out:racket": ["Play on: it is now your shot", "The ball is in play and you chose to hit it. Your return must cross the net and bounce in their court first. If it doesn't, you lose the point. Had you left it, the point was yours (13.1g)."],
+    "in:leave": ["Play on", "Let it bounce, then play it before it bounces a second time. It may hit your glass or fence after the bounce (12.3). If it bounces twice, you lose the point (13.1c)."],
+    "in:body": ["Point to them", "Their shot touched your body or clothes, so you lose the point (FIP 13.1k). This also applies after the bounce and if it hits your partner."],
+    "in:racket": ["Play on", "A normal volley or groundstroke. Hit it once, in one movement, and get it back into their court before it touches their walls (13.1g, 14.1h)."],
+    "serve:leave": ["Wait for the bounce", "The receiver must let the serve bounce in the service box first (FIP 8.1). If it hits your glass or fence without bouncing in the box, it is a fault."],
+    "serve:body": ["Point to the server", "A serve that hits either receiving player before it bounces is a point for the server (FIP 8.5)."],
+    "serve:racket": ["Point to the server", "You may not volley the serve. Touching it with a racket before the bounce gives the point to the server (FIP 8.5)."]
+  };
+  function render() {
+    var c = C[st.go + ":" + st["do"]];
+    out.innerHTML = "<h3>" + c[0] + "</h3><p>" + c[1] + "</p>";
+  }
+  ["go", "do"].forEach(function (k) {
+    var g = document.getElementById("lp-" + k); if (!g) return;
+    g.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-v]"); if (!b) return;
+      st[k] = b.getAttribute("data-v");
+      g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+  });
+  render();
+})();

@@ -693,6 +693,14 @@ for _f, _row in [
     ("net-rules.html", ("score.html#vs-tennis", "Let, fault and the rest of the score", "Every scoring difference between padel and tennis: {a}.", "padel scoring vs tennis scoring")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 25 Dec 2026 striking distance 3rd pass: /wall-rules ("padel wall rules") when the ball hits a player: leave it or play it (#hits-player)
+for _f, _row in [
+    ("padel-volley.html", ("wall-rules.html#hits-player", "Ball flying long at the net?", "If it would hit your glass on the full, leave it. If it touches you first, you lose: {a}.", "what happens if the ball hits a player in padel")),
+    ("padel-return-of-serve.html", ("wall-rules.html#hits-player", "Serve hit you before the bounce?", "That is the server's point. Every ball-hits-a-player call with its FIP rule: {a}.", "padel rules when the ball hits you")),
+    ("net-rules.html", ("wall-rules.html#hits-player", "Ball hit you, not the net?", "Body, clothes, racket and partner calls, with a leave-it-or-play-it checker: {a}.", "ball hits a player padel rules")),
+    ("padel-communication.html", ("wall-rules.html#hits-player", "Call it out early", "When to let a ball fly into your glass, and why it must not touch you first: {a}.", "padel wall rules: leave it or play it")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
@@ -2467,8 +2475,8 @@ WZ_SVG = """<svg viewBox="0 0 700 215" id="wz-svg" role="img" aria-label="Two fl
 </svg>"""
 wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass and fence calls explained</h1>
 <p class="lead">Can you hit the wall in padel? Yes, but only in the right order. Tap what your shot touched and see the call with the ball path, or tap any wall on the court diagram to see its rule for the rally and the serve.</p>
-{quick("In padel your shot must bounce on the other team's ground before it touches their glass or metal fence; after that bounce it may hit any wall and stays in play. On your own side you may hit the ball into your own glass to send it back, but never into your own metal fence (FIP rules 13.1 and 14.1). The metal frame around the mesh counts as fence, not glass (12.4).", "17 Dec 2026")}
-<p class="muted" style="margin-top:10px">Jump to: <a href="#tap-a-wall">tap a wall</a> · <a href="#wall-path">check a whole rally, touch by touch</a> · <a href="#glass-or-fence">frame, joints and edges</a> · <a href="#at-a-glance">all wall calls with FIP rule numbers</a> · <a href="#before-the-wall">hit it before the wall?</a> · <a href="#touch-the-glass">can you touch the glass?</a> · <a href="#serve-walls">walls on the serve</a> · <a href="#wall-height">wall heights</a></p></div></header>
+{quick("In padel your shot must bounce on the other team's ground before it touches their glass or metal fence; after that bounce it may hit any wall and stays in play. On your own side you may hit the ball into your own glass to send it back, but never into your own metal fence (FIP rules 13.1 and 14.1). The metal frame around the mesh counts as fence, not glass (12.4).", "25 Dec 2026")}
+<p class="muted" style="margin-top:10px">Jump to: <a href="#tap-a-wall">tap a wall</a> · <a href="#wall-path">check a whole rally, touch by touch</a> · <a href="#glass-or-fence">frame, joints and edges</a> · <a href="#at-a-glance">all wall calls with FIP rule numbers</a> · <a href="#before-the-wall">hit it before the wall?</a> · <a href="#touch-the-glass">can you touch the glass?</a> · <a href="#serve-walls">walls on the serve</a> · <a href="#hits-player">ball hits a player: leave it or play it?</a> · <a href="#wall-height">wall heights</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="wr">
 <div>
 {_wq("first", "1. After you hit it, what did the ball touch first?", [("a", "Their ground (it bounced on their side)"), ("b", "Their glass or fence"), ("c", "My own glass"), ("d", "My own metal fence"), ("e", "The net"), ("f", "The ceiling or a light"), ("h", "An opponent"), ("g", "Me or my partner")])}
@@ -2555,6 +2563,31 @@ wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass an
 <p>A hard smash can bounce once, hit the back glass and fly back to the hitter's side. The shot was good, and the point is still alive for one moment:</p>
 <ol class="b-why"><li><b>The team it was hit to</b> must still play it before it bounces a second time, on either side of the net.</li><li><b>They may reach over the net</b> to do it. It is a good return only if no body, clothes or racket touch the net, the posts or the other court (FIP 14.1g).</li><li><b>If nobody reaches it</b>, the second bounce ends the rally and the hitter wins the point (13.1c).</li><li><b>The hitters should leave it alone.</b> It is not their turn: the two pairs must hit the ball alternately (12.1).</li></ol>
 <p class="muted" style="margin-top:12px">Every reach-over call is on the <a href="{href("net-rules.html")}">padel net rules checker</a>, and the shot itself is in our <a href="{href("padel-smash.html")}">padel smash guide</a>.</p></div></section>
+<section id="hits-player" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Leave it or play it? When the ball hits a player in padel</h2><p class="muted">Their shot is flying at you without a bounce. If it would hit your glass or fence first, it is their mistake. If it touches you first, it is yours.</p></div>
+<div class="card" id="lp">
+<h3>1. Where is their shot going?</h3>
+<div class="opts" id="lp-go"><button class="opt" type="button" data-v="out" aria-pressed="true">Straight into my glass or fence, no bounce</button><button class="opt" type="button" data-v="in" aria-pressed="false">It will bounce on my side first</button><button class="opt" type="button" data-v="serve" aria-pressed="false">It is a serve, not bounced yet</button></div>
+<h3 style="margin-top:16px">2. What happens next?</h3>
+<div class="opts" id="lp-do"><button class="opt" type="button" data-v="leave" aria-pressed="true">I leave it or move out of the way</button><button class="opt" type="button" data-v="body" aria-pressed="false">It hits my body or clothes (or my partner's)</button><button class="opt" type="button" data-v="racket" aria-pressed="false">I play it with my racket</button></div>
+<div id="lp-out" class="result" aria-live="polite" style="margin-top:14px"><h3>Point to you</h3><p>Their shot touched your glass or fence before it bounced on your ground, so they lose the point (FIP 13.1g).</p></div>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><thead><tr><th scope="col">What happened</th><th scope="col">Who wins the point</th><th scope="col">FIP rule</th></tr></thead><tbody>
+<tr><td>Their shot hits you or your partner (body or clothes), before or after the bounce</td><td>They do, even if the ball was flying out</td><td>13.1k, 14.1a</td></tr>
+<tr><td>Their shot hits your glass or fence before bouncing on your ground</td><td>You do</td><td>13.1g</td></tr>
+<tr><td>Your own shot touches you or your partner</td><td>They do</td><td>13.1j</td></tr>
+<tr><td>Their serve hits the receiver or partner, or a racket, before it bounces</td><td>The server does</td><td>8.5</td></tr>
+<tr><td>Your serve hits you or your partner</td><td>Service fault</td><td>7.1d</td></tr>
+<tr><td>You and your partner both hit the ball, one after the other or together</td><td>They do</td><td>13.1o</td></tr>
+<tr><td>You hit the ball twice in two separate movements</td><td>They do (one movement is fine)</td><td>13.1i, 14.1h</td></tr>
+<tr><td>You throw your racket at the ball</td><td>They do</td><td>13.1m</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>The ball is live until it touches something</h3><p>A ball flying at your back glass is not "out" yet. It is in play until it hits a wall, the ground, a player or a racket (FIP 12.2). That is why a ball that hits your leg on its way to the glass is your point lost.</p></div>
+<div class="card"><h3>Touch it with the racket and it is your shot</h3><p>Once you play the ball, normal rules apply to your return: it must cross the net and bounce in their court first. The FIP text does not deal with a ball that just clips a racket you did not swing, so treat any racket touch as your shot.</p></div>
+<div class="card"><h3>What good players do</h3><p>At the net, a fast drive at chest height is often going long. If you can tell it will hit your glass on the full, duck or step aside and call "out" to your partner early. If you are not sure, play it: <a href="{href("padel-volley.html")}">how to volley</a> and <a href="{href("padel-communication.html")}">partner calls</a>.</p></div>
+</div>
+<p class="muted" style="margin-top:12px">Rules from the FIP Rules of Padel in force from 1 Jan 2026 (padelfip.com), checked 25 Dec 2026. Our table and tool are our own summary of rules 7, 8, 12, 13 and 14; at a tournament the referee's call stands.</p>
+</div></section>
 <section id="wall-height" style="padding-top:0"><div class="wrap"><div class="sh"><h2>How high are the walls on a padel court?</h2><p class="muted">From the FIP court rules. All sizes are measured from inside the court.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Part of the court</th><th scope="col">Size</th></tr></thead><tbody>
 <tr><td>Back wall</td><td>4 m high in total: 3 m of glass (or solid wall) with 1 m of metal fence on top</td></tr>
@@ -2600,6 +2633,10 @@ wall_faq = [
     ("Is the metal frame part of the glass or the fence in padel?", "The fence. FIP rule 12.4 says the mesh and its whole frame are part of the fence. After a bounce on the ground the ball is still in play off the frame, but your own shot into your own frame loses the point, and a serve that bounces in and then hits the frame is a fault."),
     ("Can you touch the glass with your racket or body in padel?", "Yes, on your own side. FIP rule 13.1 takes the point away for touching the net, the net posts or any part of the opponents' court, not your own walls. Hitting the glass on purpose with your racket is racket abuse and can be punished."),
     ("What happens if the ball hits the glass and goes back over the net in padel?", "The shot was good. The team it was hit to may still play it before the second bounce, even by reaching over the net, as long as they touch nothing (FIP rule 14.1(g)). If they can't, the team that hit it wins the point."),
+    ("What happens if the ball hits a player in padel?", "The player it hits loses the point. If the other team's shot touches your body or clothes, or your partner's, before or after it bounces, the point goes to them (FIP rule 13.1(k)). If your own shot touches you or your partner, you lose it too (13.1(j))."),
+    ("The ball was going straight into my back glass but hit me first. Whose point is it?", "Theirs. The ball stays in play until it touches something, and it touched you before the glass, so rule 13.1(k) applies. If you had stepped out of the way, it would have hit your glass without bouncing and you would have won the point (13.1(g))."),
+    ("Can you volley a ball that is going out in padel?", "Yes. You do not have to wait to see if it hits your glass. But once your racket touches it, it is your shot: it has to go over the net and bounce in their court, or you lose the point. If you can clearly see it will hit your glass on the full, leaving it is the safer choice."),
+    ("What if the serve hits the receiver before it bounces in padel?", "The point goes to the server. FIP rule 8.5 says a serve that hits either receiving player or their rackets before it bounces is a point for the server. The receiver must let the serve bounce in the box first."),
     ("Can a serve hit the glass and then the fence in padel?", "No, that is a fault. A serve may bounce in the box and hit the glass, but if it touches the metal fence at any time before its second bounce it is a fault (FIP rule 7.1(e))."),
 ]
 page("wall-rules.html", "Padel Wall Rules: Glass and Fence Rules Explained (FIP 2026)",
