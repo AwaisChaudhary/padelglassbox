@@ -1287,3 +1287,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources: FIP Rules of Padel in force from 1 Jan 2026 (padelfip.com PDF: court section safety area + light poles, rules 13.1(b)(d)(e)(p), 14.1(j), 16); Premier Padel Rulebook men's 15 Mar 2025 (padelfip.com PDF: 11.6(A)(ii)(b)(c)(g)(i), 11.8(C)(D)(I), 11.9(B)). The tour's 2 m width vs FIP's 3 m is flagged on the page as an older-edition difference.
 - No new pages (safety rules 24-31 Dec). Page changes today: 5 of 8.
 - IndexNow pending https://padelglassbox.com/out-of-court-play https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/padel-etiquette https://padelglassbox.com/padel-court-cost
+
+## 2026-12-25 (evening run) Striking distance: /padel-smash 2nd pass
+- Page improved: https://padelglassbox.com/padel-smash (item 14 of the STRIKING DISTANCE list; items 1-13 all improved within 5 days). 6th page change today (cap 8). No new pages (safety rules 24-31 Dec).
+- Target searches: "padel smash", "how to smash in padel", "padel smash drills", "why does my padel smash go into the net", "why does my x3 not go out", "padel smash grip".
+- Added: H2 #fix "Why does my padel smash fail? Five causes and the fix" (table + slow-court note); smash tracker #smt (flat/kick/x3/x4, 5 outcomes, success % per smash, best run, tip, saved on device); H2 #drills "Padel smash drills: five ways to practise" (set sizes, what each trains); 4 new FAQs (17 total, FAQPage JSON-LD); jump links; quick answer date 25 Dec. Title/meta kept (safety rule 4).
+- Links in: /drills, /bandeja-vs-vibora, /padel-grip, /padel-shoulder-pain (RELATED rows with query wording).
+- Sources (read 25 Dec 2026): TennisTonic "How to fix your failing padel smash" (25 Aug 2026); PadelPoint smash accuracy, three-metre smash and controlled smash guides; Padel Browser "Best padel drills" (8 Jun 2026); existing Nox/Bounce sources for the x3 bounce point. Drill set-ups, tracker and fix table in our own words.
+- IndexNow pending https://padelglassbox.com/padel-smash https://padelglassbox.com/drills https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/padel-grip https://padelglassbox.com/padel-shoulder-pain

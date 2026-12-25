@@ -4646,6 +4646,45 @@
     render();
   })();
 
+  /* ---------- smash tracker (padel-smash, 25 Dec 2026) ---------- */
+  (function () {
+    var tSeg = $("#smt-type"), hh = $("#smt-h"), rows = $("#smt-rows"), tip = $("#smt-tip");
+    if (!tSeg || !hh || !rows || !tip) return;
+    var KEY = "pgb-smash-tracker", st = { t: "flat", r: [] };
+    try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && sv.r && sv.r.length !== undefined) st = sv; } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    function pct(a, n) { return n ? Math.round(a * 100 / n) + "%" : "-"; }
+    var NAMES = { flat: "Flat", kick: "Kick", x3: "x3 (por tres)", x4: "x4 (por cuatro)" };
+    function render() {
+      $$("button", tSeg).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.t ? "true" : "false"); });
+      var n = st.r.length, c = { win: 0, back: 0, net: 0, wall: 0, low: 0 }, by = {}, run = 0, best = 0;
+      st.r.forEach(function (x) {
+        c[x.k] = (c[x.k] || 0) + 1;
+        by[x.t] = by[x.t] || { n: 0, g: 0 }; by[x.t].n++;
+        if (x.k === "win") { by[x.t].g++; run++; if (run > best) best = run; } else run = 0;
+      });
+      if (!n) { hh.textContent = "Log your first smash"; rows.innerHTML = ""; tip.textContent = "Pick the smash you tried, then tap what happened after each one."; return; }
+      hh.textContent = pct(c.win, n) + " of your smashes were good";
+      var list = [["Smashes logged", n], ["Won it or weak reply", c.win + " (" + pct(c.win, n) + ")"], ["Came back off the glass", c.back + " (" + pct(c.back, n) + ")"], ["Into the net", c.net + " (" + pct(c.net, n) + ")"], ["Glass or fence first, or out", c.wall + " (" + pct(c.wall, n) + ")"], ["Should have been a bandeja", c.low + " (" + pct(c.low, n) + ")"], ["Best run in a row", best], ["Current run", run]];
+      ["flat", "kick", "x3", "x4"].forEach(function (a) { if (by[a]) list.push([NAMES[a], by[a].g + " of " + by[a].n + " good (" + pct(by[a].g, by[a].n) + ")"]); });
+      rows.innerHTML = list.map(function (r) { return '<tr><th scope="row">' + r[0] + "</th><td>" + r[1] + "</td></tr>"; }).join("");
+      var t;
+      if (n < 5) t = "Log at least 10 for a fair picture.";
+      else if (c.low / n >= 0.25) t = "You are smashing balls that are too low or too deep. Smash only short lobs you can hit above your head moving forward; play a bandeja on the rest.";
+      else if (c.net / n >= 0.25) t = "Too many in the net: you meet the ball too low or too far to the side. Move back earlier with side steps and hit above and in front of your head.";
+      else if (c.wall / n >= 0.2) t = "Too many hit their glass or fence before the ground. Aim to bounce it in the middle of their service box and use more topspin, not more speed.";
+      else if (c.back / n >= 0.3) t = "Your smashes stay in and come back. Aim at the feet or an angle instead of straight into the glass, or bounce x3s about 1 m before their service line.";
+      else if (c.win / n < 0.7) t = "Getting there. Keep to flat and kick smashes until 7 in 10 are good, then add x3s.";
+      else t = "Strong smashing. Next: practise the x3 cross-court with new balls, and run back to the net after every smash.";
+      tip.textContent = t;
+    }
+    $$("button", tSeg).forEach(function (b) { b.addEventListener("click", function () { st.t = b.dataset.v; save(); render(); }); });
+    $$("[data-smt]").forEach(function (b) { b.addEventListener("click", function () { st.r.push({ k: b.dataset.smt, t: st.t }); save(); render(); }); });
+    var u = $("#smt-undo"); if (u) u.addEventListener("click", function () { st.r.pop(); save(); render(); });
+    var rs = $("#smt-reset"); if (rs) rs.addEventListener("click", function () { st.r = []; save(); render(); });
+    render();
+  })();
+
   /* ---------- position trainer (positioning, 11 Dec 2026) ---------- */
   (function () {
     var svg = $("#pt-court"), q = $("#pt-q"), fb = $("#pt-fb"), nx = $("#pt-next"), ag = $("#pt-again"), sc = $("#pt-score"), stp = $("#pt-step");

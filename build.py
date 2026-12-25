@@ -709,6 +709,14 @@ for _f, _row in [
     ("padel-communication.html", ("wall-rules.html#hits-player", "Call it out early", "When to let a ball fly into your glass, and why it must not touch you first: {a}.", "padel wall rules: leave it or play it")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 25 Dec 2026 striking distance 2nd pass: /padel-smash ("padel smash", "how to smash in padel") why smashes fail (#fix), smash tracker (#smt), smash drills (#drills)
+for _f, _row in [
+    ("drills.html", ("padel-smash.html#drills", "Padel smash drills", "Five smash drills with set sizes, plus a tracker for each smash: {a}.", "padel smash drills")),
+    ("bandeja-vs-vibora.html", ("padel-smash.html#fix", "Why does your smash fail?", "Five common causes, from grip to contact point, and the fix for each: {a}.", "why my padel smash fails")),
+    ("padel-grip.html", ("padel-smash.html#fix", "Smash going flat into the net?", "A forehand grip is a common cause. Check the smash fixes: {a}.", "how to smash in padel")),
+    ("padel-shoulder-pain.html", ("padel-smash.html#fix", "Smash with less strain", "Turn side-on and stay relaxed: the smash fix table: {a}.", "padel smash technique")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
