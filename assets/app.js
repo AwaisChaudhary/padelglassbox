@@ -4407,6 +4407,21 @@
     $$("[data-vop]", vpb).forEach(function (g) { choose(g, function (v) { vv[g.dataset.vop] = v; vrender(); }); });
     vrender();
   }
+  /* ---------- volley or let it go (26 Dec 2026) ---------- */
+  var vlgb = $("#vlg");
+  if (vlgb) {
+    var vlgm = {};
+    try { vlgm = JSON.parse(vlgb.getAttribute("data-m") || "{}"); } catch (err) { vlgm = {}; }
+    var vls = { pos: "mid", ht: "mid", dest: "glass" };
+    var vlgr = function () {
+      var m = vlgm[vls.dest] || {}, r = vls.dest === "full" ? m["*"] : m[vls.pos + "-" + vls.ht];
+      if (!r) return;
+      $("#vlg-h").textContent = r[0]; $("#vlg-p").textContent = r[1];
+      $("#vlg-t").textContent = vls.dest === "full" ? "FIP rules 13.1(g) and 13.1(k)." : vls.pos === "back" ? "Tip: get into your ready position early. It gives you time to decide whether to take the ball or leave it for the glass." : vls.pos === "net" ? "Tip: racket up and in front, so you only need a short punch." : "Tip: decide before the ball crosses the net. Half-decisions cause most mistakes here.";
+    };
+    $$("[data-vlg]", vlgb).forEach(function (g) { choose(g, function (v) { vls[g.dataset.vlg] = v; vlgr(); }); });
+    vlgr();
+  }
   var vfs = $("#vof-s");
   if (vfs) {
     var VF = {

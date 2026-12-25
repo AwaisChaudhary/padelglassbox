@@ -1320,3 +1320,12 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Remaining / acceptable: home page has no BreadcrumbList by design.
 - Checks: Playwright 390px /padel-rankings and / (local HTTP): 0 page errors, no overflow.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-26 (morning run) - Striking distance: /padel-volley 4th pass (volley or let it bounce)
+- Improved https://padelglassbox.com/padel-volley : new section #vlg-s "Volley it or let it go? Should you volley or let the ball bounce?" - 3-question decision helper (#vlg in app.js: where am I x ball height x where the ball goes if I leave it -> verdict, reason, tip), static decision table for all 21 cases (same data as the tool, VLG in demand6.py), 4 cards (net: volley; back: use the glass; middle: look at your feet; straight into your glass: do nothing), method note. Quick answer (dated 26 Dec) adds the rule of thumb; jump link added; 4 new FAQs (23 total, FAQPage JSON-LD). Title/meta unchanged (safety rule 4).
+- Target searches: "should you volley or let the ball bounce in padel", "volley or let it bounce padel", "do you have to let the ball bounce in padel", "what happens if the ball hits my back glass without bouncing", plus "padel volley" (pos ~55).
+- Sources (read 26 Dec 2026): FIP Rules of Padel (application 01.01.2026) rules 8.1 (return must bounce), 12.3, 14.1(a) (ball volleyed is a correct return), 13.1(g) (ball hits opponents' walls/fence before bouncing = point lost), 13.1(j)/(k) (ball touches player); LTA Padel "How to play off the back glass" (use the glass a lot while learning; ready position gives time to decide take or leave) and "Volley tips" (net cuts opponents' space and time); Padel Addict "When to play with walls" (some balls must be hit before the bounce so they do not die). Tactical verdicts are our own, labelled as such.
+- Links in: /padel-back-glass, /beginners, /padel-tactics, /fix-my-padel (RELATED rows, query wording).
+- No new pages (Christmas safety rules). Pages improved today: 2 (cap 8).
+- Checks: node --check; preview build; Playwright 1280 + 390 px on 5 changed pages: no page errors, no horizontal overflow; helper clicked through 3 cases.
+- IndexNow pending https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-back-glass https://padelglassbox.com/beginners https://padelglassbox.com/padel-tactics https://padelglassbox.com/fix-my-padel

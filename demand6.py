@@ -41,10 +41,46 @@ def _vrt_cell(d, kmh, hit=9.0, rt=0.25):
     return f"{t:.2f} s ({left:.2f} s left)" if left > 0 else f"{t:.2f} s (none left)"
 def _vrt_row(d):
     return f"<tr><td>{d:g} m</td>" + "".join(f"<td>{_vrt_cell(d, v)}</td>" for v in (50, 80, 110)) + "</tr>"
+
+# 26 Dec 2026 striking distance 4th pass: "volley it or let it go?" decision helper (shared by the static table and #vlg in app.js)
+VLG = {
+ "full": {"*": ("Leave it: the point is yours", "If the ball hits your back glass or the fence before it bounces on your side, the other team loses the point (FIP rule 13.1(g)). Step out of its way and keep your racket clear: if it touches you or your clothes first, you lose the point (13.1(k)). Only leave it when you are sure. If it might bounce first, play it.")},
+ "short": {
+  "net-low": ("Low volley, slow and deep", "The ball will not come back to you off the glass, so it must be played. You are below the net, so do not attack: bend your knees and push it slow and deep."),
+  "net-mid": ("Volley it", "This is the ball you came to the net for. Block it if it is fast, push it deep if not, and stay where you are."),
+  "net-high": ("Volley it firmly or smash", "A high ball that will die short is your chance to finish. Step in and hit down into the corner or at the feet."),
+  "mid-low": ("Half volley or low volley, then keep moving in", "If you wait, it lands at your feet or bounces twice. Bend your knees, play it short-swing, slow and deep, then take another step towards the net."),
+  "mid-mid": ("Volley it and move in", "Take it early before it drops. A deep push volley lets you reach a better spot at 2 to 3 m from the net."),
+  "mid-high": ("Bandeja", "Control first. A bandeja keeps the ball deep and gives you time to move forward."),
+  "back-low": ("Run in and hit after the bounce", "A short ball will not reach your glass. Move forward and hit it after it bounces, before the second bounce, low or as a lob."),
+  "back-mid": ("Run in and hit after the bounce", "Get your feet to the ball rather than reaching for a volley from the back. A low drive or a lob, then follow it in if it went deep."),
+  "back-high": ("Let it bounce, then attack it", "A high, short ball sits up after the bounce. Let it bounce and hit a firm drive, or step in for a bandeja if it is still above your head."),
+ },
+ "glass": {
+  "net-low": ("Volley it, low and deep", "Leaving it means running back and handing the net to the other pair. Play a slow, deep volley with a little slice instead."),
+  "net-mid": ("Volley it", "Stay at the net. A block on a fast ball, a deep push on a slower one. Do not let a ball at this height go past you."),
+  "net-high": ("Bandeja or víbora, or turn and run", "If you can reach it above and a little in front of you, play a bandeja and keep the net. If it is clearly over you, it is a good lob: turn, run back, let it bounce and play it off the glass."),
+  "mid-low": ("Let it go to the glass", "A ball below the net at the service line is one of the hardest volleys in padel and usually pops up. Step back, let it bounce and come off the glass, then play it."),
+  "mid-mid": ("Volley if you are moving forward; otherwise let it go", "Moving in with your racket ready? Push a deep volley and keep going. Standing still or going back? Let it bounce, take it off the glass and come in on the next ball."),
+  "mid-high": ("Bandeja, or let it go to the glass", "If you can hit it above and slightly in front of you, play a bandeja. If it is going over you, let it bounce and play it after the glass."),
+  "back-low": ("Let it bounce and play it off the glass", "From the back, the glass gives you time. Let it bounce, wait for it to come off the glass, and lift a lob or play a low ball to their feet."),
+  "back-mid": ("Let it bounce and play it off the glass", "A volley from the back is a gift for the pair at the net. Let the ball bounce, use the glass, and play your shot with more time."),
+  "back-high": ("Let it bounce, use the glass", "Let it bounce and come off the back glass. If it comes off high, you can hit down from there (a bajada); if not, play a lob."),
+ },
+}
+VLG_POS = [("net", "At the net (2 to 3 m)"), ("mid", "Around the service line"), ("back", "At the back, near my glass")]
+VLG_HT = [("low", "Below net height"), ("mid", "Waist to shoulder"), ("high", "Above my head")]
+VLG_DEST = [("glass", "Bounce on my side, then reach the glass"), ("short", "Bounce on my side and die before the glass"), ("full", "Hit my glass or fence without bouncing")]
+def _vlg_row(dest, lab):
+    if dest == "full":
+        return f"<tr><td>{e(lab)}</td>" + "".join(f"<td>{e(VLG['full']['*'][0])}</td>" for _ in VLG_POS) + "</tr>"
+    return "".join(f"<tr><td>{e(lab)}, ball {e(hl.lower())}</td>" + "".join(f"<td>{e(VLG[dest][p + '-' + h][0])}</td>" for p, _ in VLG_POS) + "</tr>" for h, hl in VLG_HT)
+import json as _json
+VLG_JSON = e(_json.dumps({d: {k: list(v) for k, v in m.items()} for d, m in VLG.items()}))
 vo = f'''<header class="hero"><div class="wrap"><h1>Padel volley: how to volley in padel, which volley to play, and how to fix it.</h1>
 <p class="lead">Most points in padel are won at the net, and the volley is how you stay there. Learn the six basics, pick the right volley for the ball coming at you, fix the volley that keeps going wrong, then count your deep volleys in practice.</p>
-<p class="muted" style="margin:10px 0 0"><a href="#vop">Volley picker</a> · <a href="#vo-drop">Drop volley and half volley</a> · <a href="#vhd">Can I hit down?</a> · <a href="#vrt-s">How much time do I have?</a> · <a href="#vo-fb">Forehand vs backhand</a> · <a href="#vo-map">Where to stand and aim</a> · <a href="#vo-tn">Padel vs tennis volley</a> · <a href="#vo-rules">Volley rules</a> · <a href="#vot">Practice counter</a></p>
-{quick("A padel volley is a shot you hit before the ball bounces, usually at the net. Keep the racket up and in front with a continental grip, turn your shoulders and play a short, firm punch in front of your body while stepping in with the opposite foot; do not swing. Send most volleys deep, past the service line and through the middle: a block on fast balls, a deep push on easy balls, a slice on slow balls you can attack. You can only hit down on a volley you meet above net height, so move in and take the ball early. From 2 to 3 m, a firm drive reaches you in about half a second, so hold the racket up before they hit.", "2026-12-20")}</div></header>
+<p class="muted" style="margin:10px 0 0"><a href="#vop">Volley picker</a> · <a href="#vo-drop">Drop volley and half volley</a> · <a href="#vlg-s">Volley or let it bounce?</a> · <a href="#vhd">Can I hit down?</a> · <a href="#vrt-s">How much time do I have?</a> · <a href="#vo-fb">Forehand vs backhand</a> · <a href="#vo-map">Where to stand and aim</a> · <a href="#vo-tn">Padel vs tennis volley</a> · <a href="#vo-rules">Volley rules</a> · <a href="#vot">Practice counter</a></p>
+{quick("A padel volley is a shot you hit before the ball bounces, usually at the net. Keep the racket up and in front with a continental grip, turn your shoulders and play a short, firm punch in front of your body while stepping in with the opposite foot; do not swing. Send most volleys deep, past the service line and through the middle: a block on fast balls, a deep push on easy balls, a slice on slow balls you can attack. You can only hit down on a volley you meet above net height, so move in and take the ball early. From 2 to 3 m, a firm drive reaches you in about half a second, so hold the racket up before they hit. Not sure whether to volley or let it bounce? At the net, volley; at the back, let it bounce and use the glass; and never touch a ball that will hit your glass without bouncing, because that point is yours.", "2026-12-26")}</div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="vop">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Which volley should I play?</h2><p class="muted" style="margin-top:0">Three questions about the ball coming at you.</p>
 {_bq2("vop", "spd", "How fast is the ball?", [("fast", "Fast"), ("med", "Medium"), ("slow", "Slow, floating")], "med")}
@@ -98,6 +134,25 @@ vo = f'''<header class="hero"><div class="wrap"><h1>Padel volley: how to volley 
 <div class="card"><h3>Hard and flat is risky from far back</h3><p>From the service line, even a chest-high ball only allows a flat line that lands near or past the back glass. Use a controlled push, not a hit.</p></div>
 </div>
 <p class="muted" style="margin-top:14px;font-size:.9rem">How we work this out: a straight line from the ball at contact to the top of the net (plus half a ball, about 3 cm), using the FIP 2026 net heights and the 20 x 10 m court. This is the line of a very hard, flat ball. A slower ball curves down and lands shorter, and topspin or slice change it again, so treat the numbers as a guide, not a rule. Our own maths.</p>
+</div></section>
+<section style="padding-top:0" id="vlg-s"><div class="wrap"><div class="sh"><h2>Volley it or let it go? Should you volley or let the ball bounce?</h2><p class="muted">The most common doubt for new players: take the ball in the air, or let it bounce and play it off the glass? It depends on three things: where you are, how high the ball is, and where it will go if you leave it. Answer three questions.</p></div>
+<div class="wrap quiz" id="vlg" data-m="{VLG_JSON}" style="padding:0">
+<div class="card">
+{_bq2("vlg", "pos", "Where am I?", VLG_POS, "mid")}
+{_bq2("vlg", "ht", "How high is the ball when it reaches me?", VLG_HT, "mid")}
+{_bq2("vlg", "dest", "If I leave it, will it...", VLG_DEST, "glass")}</div>
+<aside class="result" id="vlg-out" aria-live="polite"><h2 id="vlg-h"></h2><p id="vlg-p"></p><p id="vlg-t" class="wr-src"></p></aside>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption style="text-align:left;padding:10px 0;font-weight:700">Volley or let it bounce: the quick answer for every case</caption><thead><tr><th scope="col">If you leave it, the ball will...</th><th scope="col">At the net</th><th scope="col">Service line</th><th scope="col">At the back</th></tr></thead><tbody>
+{"".join(_vlg_row(d, l) for d, l in VLG_DEST)}
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>At the net, volley</h3><p>You went to the net to take the ball early. Letting a waist-high ball pass means running back and giving the net away. The one exception is a lob that is truly over you.</p></div>
+<div class="card"><h3>At the back, use the glass</h3><p>A volley from the back is slow to set up and lands where the net players want it. If the ball will bounce and reach your glass, let it: the glass gives you time and a better ball.</p></div>
+<div class="card"><h3>In the middle, look at your feet</h3><p>Around the service line, the answer depends on whether you are moving in. Going forward with the racket up: volley. Standing still or going back, with a low ball: let it go to the glass.</p></div>
+<div class="card"><h3>Straight into your glass? Do nothing</h3><p>A ball that will hit your back glass or fence on the full is the other team's mistake. Many beginners swing at it out of habit and lose a free point. Get out of the way.</p></div>
+</div>
+<p class="muted" style="margin-top:14px;font-size:.9rem">How we built this: the rules come from the FIP Rules of Padel (in force from 1 January 2026): you must let the return of serve bounce (rule 8.1), any other ball may be volleyed (14.1(a)), a ball that hits your walls or fence before bouncing on your side loses the point for the team that hit it (13.1(g)), and a ball that touches you loses you the point (13.1(k)). The tactical advice is our own, in line with LTA Padel's coaching notes (use the back glass a lot while you learn; your ready position gives you time to decide whether to take the ball or leave it for the glass) and Padel Addict (some balls must be hit before the bounce so they do not die). Practise the glass side in our <a href="{href("padel-back-glass.html")}">back glass guide</a>.</p>
 </div></section>
 <section style="padding-top:0" id="vrt-s"><div class="wrap"><div class="sh"><h2>How much time do you have to volley? The net reaction timer</h2><p class="muted">Standing closer to the net lets you hit down more steeply (see the checker above), but it also gives you less time. Set where you stand, where they hit from and how fast the ball is. The timer shows how long the ball takes to reach you, and how much of that is left after you react.</p></div>
 <div class="gen" id="vrt">
@@ -230,6 +285,10 @@ vo_faq = [
     ("How fast is a padel smash?", "One study measured padel smashes with a radar gun. With an opponent on court, amateurs averaged about 105 km/h and semi-professional players about 121 km/h; without an opponent they hit harder (about 125 and 133 km/h). Pro smashes are likely faster, but we have no official measurement."),
     ("How can I react faster at the net in padel?", "Hold the racket up and in front so you only need to push, make a small split step just as the other player hits, and watch their racket, not only the ball. Standing half a metre further back also buys time against a hard hitter, at the cost of a flatter volley."),
     ("Should I stand closer to the net against a hard hitter?", "Usually a little further back. Each extra metre gives you more time to react; against an 80 km/h ball it is about 0.05 s per metre. Move closer again when the ball is slow and high, because then the steeper line over the net matters more than time."),
+    ("Should I volley or let the ball bounce in padel?", "It depends on where you are. At the net (2 to 3 m away), volley almost every ball, except a lob that is clearly over your head. At the back, let the ball bounce and play it off the glass, because that gives you more time. Around the service line, volley if you are moving forward with your racket up; if the ball is low or you are going backwards, let it go to the glass."),
+    ("Do you have to let the ball bounce in padel?", "Only on the return of serve. The serve must bounce in the receiver's box before it is returned (FIP rule 8.1). In the rest of the rally you can volley any ball or let it bounce once, and you can let it come off your glass or fence after that bounce."),
+    ("What happens if the ball hits my back glass without bouncing?", "Then the other team loses the point: a ball that hits your walls or fence before bouncing on your side is their mistake (FIP rule 13.1(g)). Get out of the way, because if the ball touches you or your clothes first, you lose the point instead (13.1(k))."),
+    ("When should I let the ball go to the back glass in padel?", "When you are at the back of the court, when a ball near the service line is below net height, and when you are moving backwards. In all three cases, a volley is hard to control and lands where the net players want it. Let the ball bounce and come off the glass, then play your shot."),
     ("How can I practise volleys alone?", "Stand two to three metres from a wall and volley without letting the ball bounce, switching between forehand and backhand. Count your best streak and try to beat it each session."),
 ]
 page("padel-volley.html", "Padel Volley: How to Volley in Padel (Types, Drills, Tools)",

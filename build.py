@@ -305,6 +305,14 @@ for _f, _row in [
     ("padel-statistics.html", ("how-to-serve-padel.html", "Your own serve numbers", "First-serve %, second-serve % and double faults per 100 points: {a}.", "padel serve statistics")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 26 Dec 2026 striking distance 4th pass: /padel-volley "volley or let it bounce" links in
+for _f, _row in [
+    ("padel-back-glass.html", ("padel-volley.html#vlg-s", "Volley it or let it go to the glass?", "Three questions tell you whether to volley or let the ball bounce: {a}.", "volley or let it bounce padel")),
+    ("beginners.html", ("padel-volley.html#vlg-s", "Should I volley or let it bounce?", "At the net, at the back and in between, with the FIP rules: {a}.", "should you volley or let the ball bounce in padel")),
+    ("padel-tactics.html", ("padel-volley.html#vlg-s", "Take it early or use the glass?", "A quick decision table for every position on court: {a}.", "padel volley or let it bounce")),
+    ("fix-my-padel.html", ("padel-volley.html#vlg-s", "Swinging at balls that were going out?", "When to leave a ball that will hit your glass without bouncing: {a}.", "padel volley decision")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 20 Dec 2026 striking distance 3rd pass: /padel-volley net reaction timer links in
 for _f, _row in [
     ("padel-footwork.html", ("padel-volley.html#vrt-s", "How much time at the net?", "A firm drive reaches you in about half a second. Work out your own time with the net reaction timer: {a}.", "padel volley reaction timer")),
