@@ -7731,3 +7731,90 @@
     navigator.clipboard.writeText(text).then(function () { msg.textContent = "Copied. Paste it in your notes or group chat."; }, no);
   });
 })();
+
+/* ---------- serve page: spin viewer (25 Dec 2026) ---------- */
+(function () {
+  var box = document.getElementById("svs");
+  if (!box) return;
+  var side = document.getElementById("svs-side"), top = document.getElementById("svs-top"), out = document.getElementById("svs-out");
+  // side view: x metres from the server's back glass (0) to the far back glass (20); net at 10
+  var SX = function (m) { return 20 + m * 28; }, SY = function (h) { return 170 - h * 40; };
+  // top view: same x; y metres across (0 = left wall, 10 = right wall, from the server's view)
+  var TX = SX, TY = function (w) { return 10 + w * 28; };
+  var S = {
+    flat: { n: "Flat serve", b: 15.6, a: 1.1, g: 0.95, glass: 0.9, tw: 2.6, cv: 0, face: "Square to the target.",
+      how: "Drop the ball beside your front foot, let it fall to about knee or thigh height and push through it with a short, low-to-high swing. Finish with the racket pointing at the target.",
+      does: "Medium pace and a medium bounce. It is the easiest serve to repeat, but it sits up if you hit it soft.",
+      use: "Learn this first. Later it is a safe second serve: steady pace, deep, toward the middle of the box." },
+    slice: { n: "Slice serve (backspin)", b: 15.8, a: 1.05, g: 0.5, glass: 0.55, tw: 2.4, cv: 0, face: "Slightly open (tilted back).",
+      how: "Same set-up as the flat serve, but swing forward and a little down so the strings brush under the back of the ball. Keep the contact at or below the waist and finish toward the target.",
+      does: "The backspin keeps the ball low after the bounce and low off the back glass, so the receiver has to lift it.",
+      use: "The most common first serve at club level. Use it deep, wide into the side glass or at the body." },
+    side: { n: "Side-spin serve", b: 15.9, a: 1.05, g: 0.6, glass: 0.6, tw: 0.9, cv: 1, face: "Slightly open.",
+      how: "Brush across the back of the ball rather than just under it, so it spins sideways as well as back. Aim a little inside the side line and let the spin take it wide.",
+      does: "The ball curves toward the side, bounces, then kicks off the side glass at an awkward angle.",
+      use: "A wide first serve once your slice lands 8 in 10. Do not aim too wide: if it bounces and then hits the fence, it is a fault." },
+    top: { n: "Topspin serve", b: 15.4, a: 1.2, g: 1.45, glass: 1.4, tw: 2.6, cv: 0, face: "Slightly closed.",
+      how: "Brush up the back of the ball from low to high, still hitting it at or below the waist.",
+      does: "The ball jumps up after the bounce and comes off the glass high: right into the height where the receiver can attack it.",
+      use: "Only now and then, as a surprise. Most coaches prefer serves that stay low." },
+    body: { n: "Body serve", b: 15.2, a: 1.05, g: 0.7, glass: 0.7, tw: 3.4, cv: 0, body: 1, face: "Square or slightly open.",
+      how: "Use your normal flat or slice serve, but aim at the receiver's hip on their racket side.",
+      does: "The receiver has to step out of the way, so the return is often short or high.",
+      use: "Any level, now and then. It works best when the receiver is waiting for a wide serve." }
+  };
+  function el(t, a) { var n = '<' + t; for (var k in a) n += ' ' + k + '="' + a[k] + '"'; return n + '/>'; }
+  function txt(x, y, s, anchor) { return '<text x="' + x + '" y="' + y + '" font-size="13" fill="#e4eef6" text-anchor="' + (anchor || "middle") + '">' + s + '</text>'; }
+  function draw(k) {
+    var d = S[k];
+    // side view
+    var h = el("rect", { x: 0, y: 0, width: 600, height: 190, rx: 12, fill: "#132e80" });
+    h += el("line", { x1: SX(0), y1: SY(0), x2: SX(20), y2: SY(0), stroke: "#fff", "stroke-width": 2 });
+    h += el("line", { x1: SX(0), y1: SY(0), x2: SX(0), y2: SY(3), stroke: "#8fd3ff", "stroke-width": 4 });
+    h += el("line", { x1: SX(20), y1: SY(0), x2: SX(20), y2: SY(3), stroke: "#8fd3ff", "stroke-width": 4 });
+    h += el("line", { x1: SX(10), y1: SY(0), x2: SX(10), y2: SY(0.88), stroke: "#e4eef6", "stroke-width": 3 });
+    h += el("line", { x1: SX(16.95), y1: SY(0) - 5, x2: SX(16.95), y2: SY(0) + 5, stroke: "#fff", "stroke-width": 2 });
+    h += el("line", { x1: SX(3.05), y1: SY(0) - 5, x2: SX(3.05), y2: SY(0) + 5, stroke: "#fff", "stroke-width": 2 });
+    var cx = 2.6, ch = 0.8, bx = d.b;
+    var p = "M" + SX(cx) + " " + SY(ch) + " Q" + SX(8.6) + " " + SY(d.a * 2.1) + " " + SX(bx) + " " + SY(0);
+    h += '<path d="' + p + '" fill="none" stroke="#e8f84a" stroke-width="3"/>';
+    var rx = (bx + 20) / 2, ry = Math.max(d.g, d.glass) * 1.55;
+    h += '<path d="M' + SX(bx) + ' ' + SY(0) + ' Q' + SX(rx) + ' ' + SY(ry) + ' ' + SX(20) + ' ' + SY(d.glass) + '" fill="none" stroke="#e8f84a" stroke-width="3" stroke-dasharray="6 5"/>';
+    h += el("circle", { cx: SX(cx), cy: SY(ch), r: 6, fill: "#e8f84a" });
+    h += el("circle", { cx: SX(20), cy: SY(d.glass), r: 6, fill: "#e8f84a", stroke: "#0b1530", "stroke-width": 1.5 });
+    h += txt(SX(cx), SY(ch) + 26, "contact");
+    h += txt(SX(10), SY(0) + 16, "net");
+    h += txt(SX(bx), SY(0) + 16, "bounce");
+    h += txt(SX(20) - 8, SY(d.glass) - 10, "glass: about " + d.glass.toFixed(1).replace(".0", "") + " m", "end");
+    side.innerHTML = h;
+    // top view
+    var t = el("rect", { x: 0, y: 0, width: 600, height: 300, rx: 12, fill: "#132e80" });
+    t += el("rect", { x: SX(10), y: TY(0), width: 28 * 6.95, height: 28 * 5, fill: "#e8f84a", opacity: 0.18 });
+    t += el("rect", { x: SX(0), y: TY(0), width: 28 * 20, height: 28 * 10, fill: "none", stroke: "#8fd3ff", "stroke-width": 3 });
+    t += el("line", { x1: SX(10), y1: TY(0), x2: SX(10), y2: TY(10), stroke: "#e4eef6", "stroke-width": 3 });
+    t += el("line", { x1: SX(3.05), y1: TY(0), x2: SX(3.05), y2: TY(10), stroke: "#fff", "stroke-width": 1.5, opacity: 0.7 });
+    t += el("line", { x1: SX(16.95), y1: TY(0), x2: SX(16.95), y2: TY(10), stroke: "#fff", "stroke-width": 1.5, opacity: 0.7 });
+    t += el("line", { x1: SX(3.05), y1: TY(5), x2: SX(16.95), y2: TY(5), stroke: "#fff", "stroke-width": 1.5, opacity: 0.7 });
+    var sx = 2.6, sy = 7.5, tx = bx, ty = d.body ? 2.8 : (d.cv ? 0.9 : d.tw);
+    var mid = d.cv ? " Q" + SX(11) + " " + TY(4.8) + " " : " L";
+    t += '<path d="M' + SX(sx) + ' ' + TY(sy) + mid + SX(tx) + ' ' + TY(ty) + '" fill="none" stroke="#e8f84a" stroke-width="3"/>';
+    var ex, ey;
+    if (d.cv) { ex = 18.2; ey = 0; } else if (d.body) { ex = 18.2; ey = 2.8; } else { ex = 20; ey = ty - (sy - ty) * (20 - tx) / (tx - sx); }
+    t += '<path d="M' + SX(tx) + ' ' + TY(ty) + ' L' + SX(ex) + ' ' + TY(ey) + (d.cv ? ' L' + SX(19.6) + ' ' + TY(1.6) : '') + '" fill="none" stroke="#e8f84a" stroke-width="3" stroke-dasharray="6 5"/>';
+    t += el("circle", { cx: SX(sx), cy: TY(sy), r: 7, fill: "#e8f84a" });
+    t += el("circle", { cx: SX(18.2), cy: TY(2.8), r: 8, fill: "none", stroke: "#fff", "stroke-width": 2 });
+    t += txt(SX(sx), TY(sy) + 24, "server");
+    t += txt(SX(18.2), TY(2.8) + 26, "receiver");
+    t += txt(SX(tx), TY(ty) - 10 < 18 ? TY(ty) + 22 : TY(ty) - 10, "bounce");
+    top.innerHTML = t;
+    out.innerHTML = '<h3 style="margin:0 0 6px">' + d.n + '</h3><p style="margin:0 0 6px"><strong>Racket face:</strong> ' + d.face + '</p><p style="margin:0 0 6px"><strong>How to hit it:</strong> ' + d.how + '</p><p style="margin:0 0 6px"><strong>What the ball does:</strong> ' + d.does + '</p><p style="margin:0"><strong>When to use it:</strong> ' + d.use + '</p>';
+  }
+  var btns = document.querySelectorAll("#svs-t button");
+  Array.prototype.forEach.call(btns, function (b) {
+    b.addEventListener("click", function () {
+      Array.prototype.forEach.call(btns, function (x) { x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true"); draw(b.dataset.v);
+    });
+  });
+  draw("slice");
+})();

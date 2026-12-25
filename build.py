@@ -677,6 +677,14 @@ for _f, _row in [
     ("positioning.html", ("out-of-court-play.html", "Ready to chase the big smash", "Why a step forward makes the run to the door possible: {a}.", "can you play outside the court in padel")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 25 Dec 2026 striking distance 4th pass: /how-to-serve-padel ("padel serve" pos ~56) slice, side-spin and topspin serves (#sv-spin)
+for _f, _row in [
+    ("padel-racket-for-spin.html", ("how-to-serve-padel.html#sv-spin", "Spin on the serve", "How to hit a slice, side-spin or topspin serve, and what each does after the bounce: {a}.", "padel slice serve")),
+    ("serve-rules.html", ("how-to-serve-padel.html#sv-spin", "Is a spin serve legal?", "Yes. See how to hit slice, side-spin and topspin serves, with a side and top view: {a}.", "padel spin serves")),
+    ("padel-return-of-serve.html", ("how-to-serve-padel.html#sv-spin", "Facing a low slice serve?", "Know what each spin does after the bounce and off the glass: {a}.", "padel serve types")),
+    ("padel-backhand.html", ("how-to-serve-padel.html#sv-spin", "Backhand slice serve", "Some players control a backhand slice serve better. How each serve spin works: {a}.", "padel slice serve")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
