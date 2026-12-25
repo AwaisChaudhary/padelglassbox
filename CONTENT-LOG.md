@@ -1313,3 +1313,15 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /premier-padel-2027, /best-padel-players, /how-to-watch-premier-padel, /premier-padel-finals (RELATED rows, query wording).
 - No new pages (Christmas safety rules). Pages changed today: 1.
 - IndexNow pending https://padelglassbox.com/padel-rankings https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/best-padel-players https://padelglassbox.com/how-to-watch-premier-padel https://padelglassbox.com/premier-padel-finals
+
+## 2026-12-26 AUDIT (daily technical SEO pass, 04:15 PKT)
+
+- Found (135 files / 132 indexable, sitemap 132 URLs): 0 issues. Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, JSON-LD parse, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, internal links; plus html lang, viewport, og:title/description/image, missing local assets (css/js/img/pdf/ics) and og:image files. Rebuild matched committed source (only tools/__pycache__ churn, reverted).
+
+- Fixed: nothing needed. No page changed.
+
+- Remaining / acceptable: home page has no BreadcrumbList by design.
+
+- Checks: Playwright 390px /padel-rankings and / (local HTTP): 0 page errors, no overflow.
+
+- IndexNow pending: none (no page changed).
