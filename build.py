@@ -634,6 +634,14 @@ for _f, _row in [
     ("glossary.html", ("tie-break.html", "Tie-break, super tie-break, match tie-break", "How each one works, point by point: {a}.", "padel tie break rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 26 Dec 2026 striking distance 4th pass: /padel-rankings 2027 pairs (#pairs-2027) links in with query wording
+for _f, _row in [
+    ("premier-padel-2027.html", ("padel-rankings.html#pairs-2027", "Who plays with whom in 2027?", "Every new and continuing pair we could confirm, with their combined ranking points: {a}.", "Premier Padel pairs 2027")),
+    ("best-padel-players.html", ("padel-rankings.html#pairs-2027", "Partners for 2027", "Which top pairs stay together and which split for next season: {a}.", "padel new pairs 2027")),
+    ("how-to-watch-premier-padel.html", ("padel-rankings.html#pairs-2027", "New pairs to watch in 2027", "Sánchez and Josemaría, González and Ustero and the men's changes, with points: {a}.", "padel pairs 2027")),
+    ("premier-padel-finals.html", ("padel-rankings.html#pairs-2027", "After Barcelona: the 2027 pairs", "Who is splitting and who stays together after the Finals: {a}.", "padel partner changes 2027")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 14 Dec 2026 striking distance: /padel-rankings post-Finals refresh ("fip ranking" pos ~27, "padel ranking") links in with query wording
 for _f, _row in [
     ("premier-padel-finals.html", ("padel-rankings.html", "Finals results and the ranking", "Who won in Barcelona and who ends 2026 as number 1: {a}.", "padel ranking 2026 and Finals results")),
@@ -5520,11 +5528,37 @@ def _rk_chg_tbl(n=8):
     return ('<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));margin-top:16px">'
             f'<div class="card" style="padding:8px 16px;overflow-x:auto"><h3 style="margin:10px 0 4px">Men\'s top 8: points before and after</h3><table class="mt">{head}<tbody>{rows(RK_MEN)}</tbody></table></div>'
             f'<div class="card" style="padding:8px 16px;overflow-x:auto"><h3 style="margin:10px 0 4px">Women\'s top 8: points before and after</h3><table class="mt">{head}<tbody>{rows(RK_WOMEN)}</tbody></table></div></div>')
-RK_JS = {"pts": RK_PTS, "men": [[r, n, p] for r, n, c, p, m in RK_MEN], "women": [[r, n, p] for r, n, c, p, m in RK_WOMEN], "date": RK_DATE, "prevDate": RK_PREV, "prev": RK_PREV_PTS}
+# 26 Dec 2026 striking distance 4th pass: 2027 pairs ("padel new pairs 2027", "who will X play with in 2027").
+# Checked 26 Dec 2026 in: Tennis Tonic (15 Dec), Actu Padel men (14 Dec) + women (10 Dec), Analistas Padel EN (17 Dec, upd. 22 Dec),
+# Vibrando Padel (22 Dec), Padel Addict women (14 Dec), PadelStar (18 Dec, upd. 21 Dec). Status label = what 2+ of them agree on.
+# Points: our sum of the 14 Dec ranking above when both players are in our top 20; "*" = one player outside our top 20, total from Actu Padel (14 Dec ranking).
+RK_PAIRS_MEN = [
+    ("Arturo Coello / Agustín Tapia", "Same pair", "Expected to stay together", 39440, ""),
+    ("Alejandro Galán / Federico Chingotto", "Same pair", "Staying together", 25160, ""),
+    ("Juan Lebrón / Leo Augsburger", "Same pair", "Staying together", 18860, ""),
+    ("Franco Stupaczuk / Jon Sanz", "Same pair", "Expected to stay together", 10580, ""),
+    ("Paquito Navarro / Martín Di Nenno", "Same pair", "Staying together", 9290, ""),
+    ("Gonzalo Alfonso / Tino Libaak", "Same pair", "Expected to stay together", 8360, ""),
+    ("Miguel Yanguas / Aimar Goñi", "New", "Agreed (Goñi)", 7915, "*"),
+    ("Fran Guerrero / Coki Nieto", "New", "Reported, not announced", 7890, "*"),
+    ("Maxi Arce / Javier Leal", "New", "Announced (Arce)", 7395, ""),
+    ("Juan Tello / Lucas Campagnolo", "New", "Reported, not announced", 7370, "*"),
+    ("Momo González / Edu Alonso", "Together again", "Reported, not announced", 6855, "*"),
+]
+RK_PAIRS_WOMEN = [
+    ("Gemma Triay / Delfina Brea", "Open", "No decision: both injured", 29570, ""),
+    ("Ariana Sánchez / Paula Josemaría", "Together again", "Reported, not announced", 26670, ""),
+    ("Bea González / Andrea Ustero", "New", "Expected, not announced", 26670, ""),
+    ("Claudia Fernández / Martina Calvo", "Same pair", "Staying together", 21340, ""),
+]
+def _rk_pairs_tbl(rows, cap):
+    return (f'<div class="card" style="padding:8px 16px;overflow-x:auto"><h3 style="margin:10px 0 4px">{cap}</h3><table class="mt"><thead><tr><th scope="col">Pair for 2027</th><th scope="col">New?</th><th scope="col">Status (26 Dec)</th><th scope="col">Combined points</th></tr></thead><tbody>'
+            + "".join(f'<tr><td>{e(n)}</td><td>{e(k)}</td><td>{e(st)}</td><td>{p:,}{fl}</td></tr>' for n, k, st, p, fl in rows) + '</tbody></table></div>')
+RK_JS = {"pts": RK_PTS, "men": [[r, n, p] for r, n, c, p, m in RK_MEN], "women": [[r, n, p] for r, n, c, p, m in RK_WOMEN], "date": RK_DATE, "prevDate": RK_PREV, "prev": RK_PREV_PTS, "pairs": {"men": [[n, p] for n, k, st, p, fl in RK_PAIRS_MEN], "women": [[n, p] for n, k, st, p, fl in RK_PAIRS_WOMEN]}}
 rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP world ranking top 20</h1>
 <p class="lead">The men's and women's FIP padel world ranking, with points, places moved this week and the gap to number 1. Then learn how FIP ranking points work and test a season in the points calculator.</p>
-{quick(f"In the first FIP ranking after the Premier Padel Finals ({RK_DATE}), Arturo Coello and Agustín Tapia are joint men's world number 1 with 19,720 points, 7,140 ahead of Galán and Chingotto, and Gemma Triay is the women's number 1 with 14,830 points, only 90 ahead of Delfina Brea. Juan Lebrón and Leo Augsburger won the Finals in Barcelona (7-5, 6-7, 7-6 over Coello and Tapia) and gained 1,230 points; Paula Josemaría and Bea González won the women's title. The FIP ranking adds each player's best 22 results from the last 52 weeks: a Major win is worth 2,000 points, the Finals 1,500, a P1 1,000 and a P2 600.", "2026-12-20")}
-<p class="muted" style="margin:10px 0 0">Jump to: <a href="#after-finals">points won and lost after the Finals</a> · <a href="#finals-2026">Finals 2026 results</a> · <a href="#year-end">year-end number 1</a> · <a href="#rk-gap">compare two players</a> · <a href="#rk">points calculator</a>. The tables below are the FIP ranking of {RK_DATE}, the first after the Finals, checked in three sources on 20 Dec 2026.</p></div></header>
+{quick(f"In the first FIP ranking after the Premier Padel Finals ({RK_DATE}), Arturo Coello and Agustín Tapia are joint men's world number 1 with 19,720 points, 7,140 ahead of Galán and Chingotto, and Gemma Triay is the women's number 1 with 14,830 points, only 90 ahead of Delfina Brea. Juan Lebrón and Leo Augsburger won the Finals in Barcelona (7-5, 6-7, 7-6 over Coello and Tapia) and gained 1,230 points; Paula Josemaría and Bea González won the women's title. The FIP ranking adds each player's best 22 results from the last 52 weeks: a Major win is worth 2,000 points, the Finals 1,500, a P1 1,000 and a P2 600. For 2027, the top six men's pairs are set to stay together, while Ari Sánchez and Paula Josemaría (reported) and Bea González and Andrea Ustero (expected) lead the women's partner changes.", "2026-12-26")}
+<p class="muted" style="margin:10px 0 0">Jump to: <a href="#pairs-2027">new pairs for 2027</a> · <a href="#after-finals">points won and lost after the Finals</a> · <a href="#finals-2026">Finals 2026 results</a> · <a href="#year-end">year-end number 1</a> · <a href="#rk-gap">compare two players</a> · <a href="#rk">points calculator</a>. The tables below are the FIP ranking of {RK_DATE}, the first after the Finals, checked in three sources on 20 Dec 2026.</p></div></header>
 <script>window.RK={json.dumps(RK_JS, ensure_ascii=False)};</script>
 <section style="padding-top:10px"><div class="wrap"><div class="sh"><h2>Who is number 1 in padel right now?</h2><p class="muted">FIP world ranking of {RK_DATE}, the first ranking after the Premier Padel Finals. "Move" shows places gained or lost since the ranking of {RK_PREV} (before the Finals); "New" means not in that top 20.</p></div>
 <div class="card rk-find"><label for="rk-q"><strong>Find a player</strong></label> <input id="rk-q" class="ag-q" type="search" placeholder="Type a name, e.g. Galán or Brea" autocomplete="off"> <span id="rk-qn" class="muted" aria-live="polite"></span></div>
@@ -5571,6 +5605,26 @@ rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP
 <tr><td>Season in short</td><td>All four 2026 Majors won</td><td>7 titles and 15 finals in 23 tour events; number 1 for the second year in a row</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px;font-size:.9rem">Women: FIP news "Triay and Brea end 2026 on the throne" (30 Nov 2026). Men: Padel Addict (14 Dec 2026) says Coello and Tapia end the year as number 1s; our own check is the maths above using the {RK_PREV} ranking (Padel Addict + Actu Padel), and the {RK_DATE} ranking keeps them on top. Every past men's number 1: <a href="{href("best-padel-players.html")}">best padel players of all time</a>.</p></div></section>
+<section style="padding-top:0" id="pairs-2027"><div class="wrap"><div class="sh"><h2>Padel pairs 2027: who plays with whom, and where do they start?</h2><p class="muted">The off-season is when pros change partners. This is what was known on 26 December 2026, with each pair's combined points in the FIP ranking of {RK_DATE}.</p></div>
+<p><strong>Quick answer:</strong> the top six men's pairs, led by Coello and Tapia, are set to stay together for 2027. The big changes are in the women's game: Ari Sánchez and Paula Josemaría are reported to be reuniting and Bea González and Andrea Ustero to be teaming up, but neither pair had been announced by 26 December. Number 1s Triay and Brea have made no decision while both recover from injuries.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));margin-top:14px">
+{_rk_pairs_tbl(RK_PAIRS_MEN, "Men's pairs for 2027")}
+{_rk_pairs_tbl(RK_PAIRS_WOMEN, "Women's pairs for 2027")}
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><span class="pill i">Men</span><h3 style="margin-top:10px">The top six stay, the changes start at 7th</h3><p>No top-six men's pair has announced a split. Below them, Yanguas joins Aimar Goñi, Arce joins Javier Leal, and Guerrero, Tello and Momo González are reported with new partners. The pairs ranked 7th to 10th are only 545 points apart, so early 2027 results will sort them out.</p></div>
+<div class="card"><span class="pill i">Women</span><h3 style="margin-top:10px">Two new pairs on exactly the same points</h3><p>Sánchez and Josemaría add up to 26,670 points. So do González and Ustero (14,080 + 12,590 in both cases). Only Triay and Brea, if they stay together, would start higher, with 29,570.</p></div>
+<div class="card"><span class="pill b">Ranking</span><h3 style="margin-top:10px">Points stay with the player</h3><p>A player who changes partner keeps every point they have won. Entry lists and seeds go by the two players' ranking points, so the combined total is a good guide to where a new pair starts, and a split does not cost ranking points. They only fall when last year's results drop off.</p></div>
+</div>
+<div class="card" id="rkp" style="margin-top:16px">
+<h3 style="margin:0 0 4px">Make your own 2027 pair</h3>
+<p class="muted" style="margin:0 0 12px;font-size:.92rem">Pick any two players from the same top 20. See their combined points and where that pair would sit among the 2027 pairs above.</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px">
+<div><label for="rkp-a"><strong>Player 1</strong></label><select class="search" id="rkp-a" style="margin-top:6px"></select></div>
+<div><label for="rkp-b"><strong>Player 2</strong></label><select class="search" id="rkp-b" style="margin-top:6px"></select></div></div>
+<div id="rkp-out" aria-live="polite" style="margin-top:14px"></div>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">How we label each pair: "Staying together", "Agreed" or "Announced" means a player said so, reported by at least two outlets; "Expected" means outlets agree but no player has said it; "Reported, not announced" means press reports only. Combined points are our sum of the {RK_DATE} ranking; * = one player is outside our top 20, total from Actu Padel. Pairs that only one outlet reported are left out. Sources, checked 26 Dec 2026: Tennis Tonic (15 Dec), Actu Padel (men 14 Dec, women 10 Dec), Analistas Padel "New Premier Padel pairs 2027" (17 Dec, updated 22 Dec), Vibrando Padel (22 Dec), Padel Addict (women, 14 Dec) and PadelStar (18 Dec, updated 21 Dec). Injuries: Padel Addict, PadelStar and Analistas Padel. We will update this when Premier Padel publishes the first 2027 entry lists.</p></div></section>
 <section style="padding-top:0" id="rk-gap"><div class="wrap" style="max-width:860px"><div class="sh"><h2>How far apart are two players in the ranking?</h2><p class="muted">Pick any two players from the same top 20. See the points gap and how many titles it equals.</p></div>
 <div class="card" id="rkg"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px">
 <div><label for="rkg-a"><strong>Player 1</strong></label><select class="search" id="rkg-a" style="margin-top:6px"></select></div>
@@ -5582,7 +5636,7 @@ rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP
 <tr><td>Results counted</td><td>Best 22 from the last 52 weeks</td><td>Best 22 from this calendar year only</td></tr>
 <tr><td>Used for</td><td>Entry to events and seeding</td><td>Who plays the season Finals (top 16)</td></tr>
 <tr><td>Resets</td><td>Never: old points drop off week by week</td><td>Every 1 January</td></tr>
-<tr><td>Men's No.1 now</td><td>Coello and Tapia, 20,320</td><td>Coello and Tapia, 18,820</td></tr>
+<tr><td>Men's No.1 (after the Mexico Major)</td><td>Coello and Tapia, 20,320</td><td>Coello and Tapia, 18,820</td></tr>
 <tr><td>Example</td><td>Javier Leal is 15th (3,800)</td><td>Leal is 17th (3,575), one place short of the Finals</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Race figures: Padel Addict's Race table after the Mexico Major. The 16 men and 16 women who qualified are listed on our <a href="{href("premier-padel-finals.html")}#qualified">Premier Padel Finals 2026</a> page.</p></div></section>
@@ -5671,6 +5725,10 @@ rk_faq = [
     ("How many points is the Premier Padel Finals worth?", "The Premier Padel Finals winners get 1,500 FIP ranking points each. Those points replace the points the player won at the previous year's Finals."),
     ("What changes in the padel ranking in 2027?", "From 2027 the ranking counts the best 21 results instead of 22, and quarter-finals and earlier rounds give more points. Titles and finals keep the same points."),
     ("How are LTA Padel rankings calculated?", "In Great Britain, LTA Padel rankings add up your best 6 results from LTA Padel Tour or Senior Tour events in the previous 52 weeks. Points depend on the grade and type of tournament and how far you get, with one set of points per event."),
+    ("Who are the new padel pairs for 2027?", "As of 26 December 2026, the new men's pairs include Miguel Yanguas with Aimar Goñi and Maxi Arce with Javier Leal (both announced), plus reported pairs Guerrero / Nieto, Tello / Campagnolo and Momo González / Edu Alonso. In the women's game, Ari Sánchez and Paula Josemaría are reported to be reuniting and Bea González and Andrea Ustero are expected to team up, but neither was announced yet."),
+    ("Are Coello and Tapia still playing together in 2027?", "Yes, as far as anyone has reported. No split has been announced and every outlet we checked on 26 December 2026 lists Arturo Coello and Agustín Tapia as a pair for 2027. Together they start the year on 39,440 points, far ahead of Galán and Chingotto (25,160)."),
+    ("Who will Ari Sánchez play with in 2027?", "Ari Sánchez is reported in the Spanish press to be reuniting with Paula Josemaría, her partner for 44 titles. It had not been officially announced by 26 December 2026. Her 2026 partner Andrea Ustero is expected to play with Bea González."),
+    ("Do padel players lose ranking points when they change partner?", "No. FIP ranking points belong to each player, not to the pair. A new pair's starting position is based on the two players' points, so changing partner does not cost points."),
     ("When is the first pro padel event of 2027?", "The Hexagon Cup Madrid, 21 to 24 January 2027 at the Caja Mágica, opens the 2027 Hexagon World Series. The full Premier Padel 2027 calendar had not been published as of 17 December 2026; the first event with announced dates is the Gijón P2, 1 to 7 March 2027."),
 ]
 page("padel-rankings.html", "Padel Ranking 2026: FIP World Ranking Top 20 Men and Women",

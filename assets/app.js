@@ -3135,6 +3135,44 @@
     grender();
   }
 
+  /* ---------- padel rankings: make your own 2027 pair (26 Dec 2026) ---------- */
+  var rkpA = document.getElementById("rkp-a"), rkpB = document.getElementById("rkp-b");
+  if (rkpA && rkpB && window.RK && window.RK.pairs) {
+    var pfmt = function (n) { return n.toLocaleString("en-GB"); };
+    [rkpA, rkpB].forEach(function (sel) {
+      [["men", "Men"], ["women", "Women"]].forEach(function (g) {
+        var og = document.createElement("optgroup"); og.label = g[1];
+        window.RK[g[0]].forEach(function (r, i) {
+          var o = document.createElement("option"); o.value = g[0] + ":" + i;
+          o.textContent = r[0] + ". " + r[1] + " (" + pfmt(r[2]) + ")"; og.appendChild(o);
+        });
+        sel.appendChild(og);
+      });
+    });
+    var ps = store.get("pp-rkp", { a: "women:0", b: "women:3" });
+    rkpA.value = ps.a; rkpB.value = ps.b;
+    if (!rkpA.value) rkpA.value = "women:0";
+    if (!rkpB.value) rkpB.value = "women:3";
+    var prender = function () {
+      store.set("pp-rkp", { a: rkpA.value, b: rkpB.value });
+      var pa = rkpA.value.split(":"), pb = rkpB.value.split(":"), out = document.getElementById("rkp-out");
+      if (pa[0] !== pb[0]) { out.innerHTML = "<p><strong>Pick two players from the same list.</strong> Men and women play in separate draws.</p>"; return; }
+      var A = window.RK[pa[0]][+pa[1]], B = window.RK[pa[0]][+pb[1]];
+      if (A[1] === B[1]) { out.innerHTML = "<p>Pick two different players.</p>"; return; }
+      var tot = A[2] + B[2], list = window.RK.pairs[pa[0]], above = 0, same = null;
+      var sn = function (n) { return n.split(" ").pop(); };
+      list.forEach(function (q) { var nm = q[0]; if (nm.indexOf(sn(A[1])) > -1 && nm.indexOf(sn(B[1])) > -1) same = nm; });
+      list.forEach(function (q) { if (q[0] !== same && q[1] > tot) above++; });
+      var place = above + 1, top = list[0];
+      var msg = same ? "This is a real 2027 pair from the table above." : "That would make them pair number " + place + " of " + (list.length + 1) + " on combined points, compared with the 2027 pairs above.";
+      out.innerHTML = '<h3 style="margin:0 0 6px">' + pfmt(tot) + " combined points</h3><p>" + A[1] + " (" + pfmt(A[2]) + ") + " + B[1] + " (" + pfmt(B[2]) + "). " + msg + "</p>" +
+        (top[0] !== same && top[1] > tot ? '<p class="muted" style="margin:6px 0 0">' + pfmt(top[1] - tot) + " points behind " + top[0] + " (" + pfmt(top[1]) + ").</p>" : "") +
+        '<p class="muted" style="margin:6px 0 0">Uses the FIP ranking of ' + window.RK.date + ". A guide only: real entry lists use the latest ranking before each event.</p>";
+    };
+    rkpA.addEventListener("change", prender); rkpB.addEventListener("change", prender);
+    prender();
+  }
+
   /* ---------- racket materials label decoder ---------- */
   var mtb = $("#mt");
   if (mtb && window.MTGO) {
