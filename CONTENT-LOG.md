@@ -1263,3 +1263,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check; preview build; Playwright 1280 + 390 px on 5 changed pages: no page errors, no horizontal overflow; all 5 serve buttons clicked.
 - New pages: 0 (Christmas safety rules). 1 page improved this run (2 today).
 - IndexNow pending https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/padel-racket-for-spin https://padelglassbox.com/serve-rules https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/padel-backhand
+
+## 2026-12-25 (run ~10:45 UTC) Striking distance: /score 3rd pass - padel vs tennis scoring
+- IMPROVED https://padelglassbox.com/score#vs-tennis: new H2 "Is padel scoring the same as tennis?" (answer first), tennis-player moment picker (8 moments: points, 40-40, 6-6, one set all, serve clips the net, changing ends, who serves, ball hits a wall -> tennis vs padel, verdict, tip), 10-row tennis vs padel scoring table, 4 new FAQs in FAQPage JSON-LD (is padel scoring the same as tennis, no-ad vs golden point, third-set super tie-break, let on serve). Title/meta kept (page has clicks; safety rule 4); quick answer date now 25 Dec 2026.
+- Target searches: "padel scoring", "is padel scoring the same as tennis", "padel scoring vs tennis", "does padel use no-ad scoring", "is there a let in padel".
+- Links in: /padel-vs-tennis-vs-pickleball, /padel-racket-for-tennis-players, /tennis-court-dimensions, /net-rules (related boxes, query wording).
+- Sources: FIP Rules of Padel 2026 (rules 1, 2, 5, 6, 13; facts already verified on /score, /tie-break, /net-rules); LTA "Tennis rules: scoring" (deuce, two serves, let, no-ad/match tie-break exist); WTA "Tennis explained" (tie-break to 7, ATP doubles 10-point match tie-break, Grand Slam 10-point final-set tie-break, 90 s / 2 min changeovers); Red Bull tennis scoring guide (no-ad, tie-break); Sportradar tennis scoring types (no-ad, Grand Slam formats). ITF 2026 rules PDF could not be read this run, so tennis no-ad side choice and tie-break end changes were left out.
+- Pages changed today: 3 of 8 cap. No new pages.
+- IndexNow pending https://padelglassbox.com/score https://padelglassbox.com/padel-vs-tennis-vs-pickleball https://padelglassbox.com/padel-racket-for-tennis-players https://padelglassbox.com/tennis-court-dimensions https://padelglassbox.com/net-rules

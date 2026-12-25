@@ -685,6 +685,14 @@ for _f, _row in [
     ("padel-backhand.html", ("how-to-serve-padel.html#sv-spin", "Backhand slice serve", "Some players control a backhand slice serve better. How each serve spin works: {a}.", "padel slice serve")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 25 Dec 2026 striking distance 3rd pass: /score ("padel scoring", "is padel scoring the same as tennis") padel vs tennis scoring (#vs-tennis)
+for _f, _row in [
+    ("padel-vs-tennis-vs-pickleball.html", ("score.html#vs-tennis", "Scoring: padel vs tennis", "What is the same, what changes at 40-40 and one set all: {a}.", "is padel scoring the same as tennis")),
+    ("padel-racket-for-tennis-players.html", ("score.html#vs-tennis", "Tennis player? The score is nearly the same", "Golden point, Star Point and the walls, moment by moment: {a}.", "padel scoring vs tennis")),
+    ("tennis-court-dimensions.html", ("score.html#vs-tennis", "Same score, different court", "Compare tennis and padel scoring side by side: {a}.", "padel vs tennis scoring")),
+    ("net-rules.html", ("score.html#vs-tennis", "Let, fault and the rest of the score", "Every scoring difference between padel and tennis: {a}.", "padel scoring vs tennis scoring")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
@@ -886,7 +894,7 @@ page("racket-finder.html", "Padel Racket Finder: Which Racket Suits You? | Padel
 # ---------------- SCORE KEEPER ----------------
 score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><h1>Padel scoring explained: how it works + free score keeper</h1>
 <p class="lead">How padel scoring works in plain English, a score reader that explains any result such as 7-6(5), and a free scoreboard for your phone. Tap the side that wins each point: it handles deuce, golden point, Star Point, tie-breaks and sets.</p>
-{quick("Padel is scored like tennis: points go 0, 15, 30, 40, game. A set is first to 6 games with a 2-game lead, and at 6-6 a tie-break to 7 points (2 clear) decides it. Matches are usually best of three sets. At 40-40 you play advantage, golden point or Star Point, whichever the organiser picks.", "17 December 2026")}</div></header>
+{quick("Padel is scored like tennis: points go 0, 15, 30, 40, game. A set is first to 6 games with a 2-game lead, and at 6-6 a tie-break to 7 points (2 clear) decides it. Matches are usually best of three sets. At 40-40 you play advantage, golden point or Star Point, whichever the organiser picks.", "25 December 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="score" id="score">
 <div class="score-top"><div class="seg" id="mode" role="group" aria-label="Deuce format"><button type="button" data-v="adv" aria-pressed="true">Advantage</button><button type="button" data-v="golden" aria-pressed="false">Golden point</button><button type="button" data-v="star" aria-pressed="false">Star Point</button></div>
 <div class="btns" style="margin:0"><button class="btn sm" type="button" id="rename">Names</button><button class="btn sm" type="button" id="swap-srv">Switch server</button></div></div>
@@ -1016,6 +1024,26 @@ score = f'''<header class="hero" style="padding-bottom:10px"><div class="wrap"><
 <tr><td>Super tie-break</td><td>At one set all, a 10-point tie-break (2 clear) decides the match.</td><td>Amateur tournaments and leagues</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">How long each format takes: <a href="{href("padel-match-length.html")}">how long is a padel match?</a></p></div></section>
+<section style="padding-top:0" id="vs-tennis"><div class="wrap"><div class="sh"><h2>Is padel scoring the same as tennis?</h2>
+<p class="muted">Almost. Points, games, sets and the 6-6 tie-break work exactly as in tennis. The real difference is 40-40: many padel games use a golden point or the 2026 Star Point instead of advantage. The walls change how you win a point, not how you count it.</p></div>
+<div class="card" id="vt">
+<p style="margin:0 0 10px"><b>Coming from tennis? Pick a moment in the match</b></p>
+<div class="opts" id="vt-pick" role="group" aria-label="Moment in the match"><button class="opt" type="button" data-v="points" aria-pressed="false">Counting points</button><button class="opt" type="button" data-v="deuce" aria-pressed="true">40-40</button><button class="opt" type="button" data-v="tb" aria-pressed="false">6-6 in a set</button><button class="opt" type="button" data-v="third" aria-pressed="false">One set all</button><button class="opt" type="button" data-v="let" aria-pressed="false">Serve clips the net</button><button class="opt" type="button" data-v="ends" aria-pressed="false">Changing ends</button><button class="opt" type="button" data-v="server" aria-pressed="false">Who serves</button><button class="opt" type="button" data-v="wall" aria-pressed="false">Ball hits a wall</button></div>
+<div id="vt-out" aria-live="polite" style="margin-top:14px"></div>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><table class="mt"><thead><tr><th scope="col">Part of the score</th><th scope="col">Tennis</th><th scope="col">Padel</th><th scope="col">Same?</th></tr></thead><tbody>
+<tr><td>Points in a game</td><td>Love, 15, 30, 40, game</td><td>Love, 15, 30, 40, game</td><td>Same</td></tr>
+<tr><td>40-40</td><td>Advantage; some events play one deciding point (no-ad)</td><td>Advantage, golden point or Star Point, chosen by the organiser</td><td>Different</td></tr>
+<tr><td>Set</td><td>6 games, 2 clear</td><td>6 games, 2 clear</td><td>Same</td></tr>
+<tr><td>6-6</td><td>Tie-break to 7, 2 clear</td><td>Tie-break to 7, 2 clear; change ends every 6 points</td><td>Same</td></tr>
+<tr><td>One set all</td><td>Full third set; ATP Tour doubles play a 10-point match tie-break; Grand Slams play a 10-point tie-break at 6-6 in the last set</td><td>Full third set; a 10-point super tie-break is an option the organiser can choose</td><td>Similar</td></tr>
+<tr><td>Serve clips the net, lands in</td><td>Let: serve again</td><td>Let: serve again, unless the ball then hits the fence (fault)</td><td>Nearly</td></tr>
+<tr><td>Serves per point</td><td>Two</td><td>Two</td><td>Same</td></tr>
+<tr><td>Who can win a point</td><td>Either side, every rally</td><td>Either pair, every rally</td><td>Same</td></tr>
+<tr><td>Changing ends</td><td>After odd games; 90 s rest, 2 min between sets</td><td>After odd games; up to 90 s, up to 120 s between sets</td><td>Same</td></tr>
+<tr><td>Walls</td><td>None in play</td><td>Ball may hit the glass after bouncing; your point is lost if it hits their glass or fence first</td><td>Different</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.92rem">Padel: FIP Rules of Padel (2026 edition), rules 1, 2, 5, 6 and 13, and our <a href="{href("net-rules.html")}">padel net rules</a>. Tennis: LTA "Tennis rules and scoring", WTA "Tennis explained", Red Bull tennis scoring guide and the Sportradar tennis scoring types list (checked 25 December 2026). Pro tours and leagues can change formats from year to year, so check the event rules. More on the deciding point: <a href="{href("golden-point-star-point.html")}">golden point vs Star Point</a>. Full side-by-side of the three sports: <a href="{href("padel-vs-tennis-vs-pickleball.html")}">padel vs tennis vs pickleball</a>.</p></div></section>
 <section style="padding-top:0" id="score-app"><div class="wrap"><div class="sh"><h2>Do you need a padel score app?</h2><p class="muted">No. The score keeper above runs in your phone's browser, so there is nothing to download and no account to make.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Option</th><th scope="col">Good for</th><th scope="col">Watch out for</th></tr></thead><tbody>
 <tr><td>This web score keeper</td><td>Free, no sign-up, golden point and Star Point, saved on your phone</td><td>Needs the page open on a phone at the net post</td></tr>
@@ -1059,6 +1087,10 @@ score_faq = [
     ("Can a padel set end 6-5?", "No. A set needs 6 games and a 2-game lead. At 6-5 another game is played, so the set ends 7-5 or goes to a tie-break at 6-6."),
     ("What do RET and W.O. mean in a padel result?", "RET means a pair retired during the match, so the other pair won. W.O. means walkover: the match was not played, for example because a pair did not turn up in time."),
     ("What happens if players disagree on the score in padel?", "Without an umpire, keep the points everyone agrees on, drop the ones in doubt and play on from there. If you still cannot agree, go back to a score you all accept or toss a coin. The FIP rules do not set a method, so this follows tennis advice."),
+    ("Is padel scoring the same as tennis?", "Nearly. Points (15, 30, 40), games, sets to six and the tie-break at 6-6 are the same. The main difference is 40-40: padel often plays a golden point or Star Point instead of advantage. Walls change how a point is won, not how it is counted."),
+    ("Does padel use no-ad scoring like tennis doubles?", "Padel's version is the golden point: at 40-40 one deciding point wins the game, and the receiving pair chooses who receives it. The pro tours use Star Point from 2026, which plays advantage twice before a deciding point."),
+    ("Is the third set in padel a super tie-break, like in tennis doubles?", "Not by default. The normal padel match is three full sets with a tie-break at 6-6. Under the FIP rules the organiser may replace the third set with a 10-point super tie-break, and many amateur events do."),
+    ("Is there a let on the serve in padel, like in tennis?", "Yes. If the serve touches the net and lands in the correct box, it is a let and you serve again. Unlike tennis, if that ball then hits the metal fence before bouncing again, it is a fault."),
     ("How many games are in a padel match?", "A best of three match has at least 12 games (6-0 6-0) and at most 39 if every set goes to a tie-break (7-6 6-7 7-6)."),
 ]
 page("score.html", "Padel Scoring Explained: How It Works + Free Score Keeper",

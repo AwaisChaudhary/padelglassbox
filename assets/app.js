@@ -7818,3 +7818,35 @@
   });
   draw("slice");
 })();
+
+/* ---------- score page: padel vs tennis scoring picker (25 Dec 2026) ---------- */
+(function () {
+  var box = document.getElementById("vt");
+  if (!box) return;
+  var pick = document.getElementById("vt-pick"), out = document.getElementById("vt-out");
+  var D = {
+    points: { v: "Same", t: "Love, 15, 30, 40, game. You need four points to win a game.", p: "Exactly the same count: love, 15, 30, 40, game. Say the serving pair's score first.", tip: "Nothing new to learn here." },
+    deuce: { v: "Different", t: "Deuce, then advantage: win two points in a row to win the game. Some events play no-ad instead: one deciding point at 40-40.", p: "The organiser picks one of three: advantage (as in tennis), golden point (one deciding point; the receiving pair chooses who receives it) or Star Point (advantage twice, then a deciding point if it reaches 40-40 a third time). The pro tours use Star Point from 2026.", tip: "Agree the deuce rule before the first serve. Most club matches use golden point." },
+    tb: { v: "Same", t: "Tie-break: first to 7 points, 2 clear. The set ends 7-6.", p: "Tie-break: first to 7 points, 2 clear. The set ends 7-6. Change ends after every 6 points, with 20 seconds, not a full rest.", tip: "Serve order is the same idea too: one point, then two each." },
+    third: { v: "Similar", t: "A normal match plays a full third set. ATP Tour doubles play a 10-point match tie-break instead, and Grand Slams play a 10-point tie-break at 6-6 in the last set.", p: "The normal match plays a full third set with a 7-point tie-break at 6-6. The FIP rules let the organiser use a 10-point super tie-break instead, and many amateur events and leagues do.", tip: "Ask the organiser: full third set or super tie-break?" },
+    let: { v: "Nearly the same", t: "Let: the serve touched the net and landed in the box, so you serve again.", p: "Let as well, and you serve again. But if the ball lands in the box and then hits the metal fence before it bounces again, it is a fault.", tip: "Glass after the bounce is fine on the serve; fence is not." },
+    ends: { v: "Same", t: "Change ends after odd games (1, 3, 5...). No sit-down after game 1; later changeovers are 90 seconds and 2 minutes between sets.", p: "Change ends after odd games (1, 3, 5...). No rest after game 1; later changes allow up to 90 seconds and up to 120 seconds between sets.", tip: "The score caller above tells you when the game count is odd." },
+    server: { v: "Same", t: "In doubles each team chooses who serves first in each set, and the four players take turns game by game.", p: "Each pair chooses who serves first at the start of each set; the order then stays for the whole set, one game each in turn.", tip: "The server changes side after every point, starting from the right." },
+    wall: { v: "Different", t: "There are no walls in play: the lines decide in or out.", p: "Your shot must bounce on their side first. After that it may hit the glass and stay in play. If it hits their glass or fence before bouncing, you lose the point.", tip: "This changes how a point is won, not how the score is counted." }
+  };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function show(k) {
+    var d = D[k]; if (!d) return;
+    var btns = pick.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-v") === k ? "true" : "false");
+    out.innerHTML = '<p style="margin:0 0 10px"><span class="pill">' + esc(d.v) + '</span></p>' +
+      '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">' +
+      '<div class="tile" style="min-height:0"><h3 style="margin:0 0 6px">Tennis</h3><p style="margin:0">' + esc(d.t) + '</p></div>' +
+      '<div class="tile" style="min-height:0"><h3 style="margin:0 0 6px">Padel</h3><p style="margin:0">' + esc(d.p) + '</p></div></div>' +
+      '<p class="muted" style="margin:10px 0 0">' + esc(d.tip) + '</p>';
+  }
+  pick.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-v]"); if (b) show(b.getAttribute("data-v"));
+  });
+  show("deuce");
+})();
