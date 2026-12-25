@@ -7921,3 +7921,49 @@
   });
   render();
 })();
+// Lob height calculator (/padel-lob #lbh): lowest lob over the net player's reach, simple no-drag estimate
+(function () {
+  var box = document.getElementById("lbh"); if (!box) return;
+  var pIn = document.getElementById("lbh-p"), HIn = document.getElementById("lbh-H");
+  var st = { j: 0, h: 8, L: 8.5, m: 0.5 };
+  function calc(p, H) {
+    var y0 = 0.8, h = st.h, L = st.L, R = 1.33 * H / 100 + 0.35 + st.j + st.m;
+    function lin(x) { return y0 + (x + h) * (-y0 / (L + h)); }
+    var k = Math.min.apply(null, [p, p + 1].map(function (xc) { return (R - lin(xc)) / ((xc + h) * (xc - L)); }));
+    function y(x) { return lin(x) + k * (x + h) * (x - L); }
+    var ax = -h, ay = -1, pts = [];
+    for (var i = 0; i <= 80; i++) { var x = -h + i * (L + h) / 80, v = y(x); pts.push([x, v]); if (v > ay) { ay = v; ax = x; } }
+    var t = (L + h) / Math.sqrt(9.81 / (-2 * k));
+    return { R: R - st.m, apex: ay, ax: ax, net: y(0), t: t, pts: pts };
+  }
+  function X(x) { return 210 + x * 20; } function Y(v) { return 180 - Math.min(v, 9) * 20; }
+  function render() {
+    var p = parseFloat(pIn.value), H = parseFloat(HIn.value), r = calc(p, H);
+    document.getElementById("lbh-pv").textContent = p.toFixed(1) + " m";
+    document.getElementById("lbh-Hv").textContent = H + " cm";
+    document.getElementById("lbh-t").textContent = "Lob at least " + r.apex.toFixed(1) + " m high";
+    var where = r.ax < -0.5 ? Math.abs(r.ax).toFixed(1) + " m on your side of the net" : (r.ax > 0.5 ? r.ax.toFixed(1) + " m past the net" : "right over the net");
+    document.getElementById("lbh-a").textContent = "Their reach with the racket is about " + r.R.toFixed(2) + " m. Your lob should peak at " + r.apex.toFixed(1) + " m, " + where + ", pass the net " + (r.net - 0.88).toFixed(1) + " m above the tape and stay in the air for about " + r.t.toFixed(1) + " s.";
+    var x;
+    if (r.apex > 6) x = "Over 6 m: indoors this can touch the ceiling or a light, which loses the point (FIP 13.1(g)). Land it shorter, or lob when they are closer to the net.";
+    else if (r.apex > 5) x = "A high lob. Fine outdoors on a calm day and in tall halls; in a low hall, check the roof first.";
+    else if (r.t < 1.75) x = "A fast, attacking lob: little time for them to turn, but little margin too. Follow it to the net with your partner.";
+    else x = "A normal lob height. Add height if you are off balance or it is windy; the higher lob buys more time.";
+    document.getElementById("lbh-x").textContent = x + " This is our estimate with no air drag, so add a little extra.";
+    document.getElementById("lbh-path").setAttribute("points", r.pts.map(function (q) { return X(q[0]).toFixed(1) + "," + Y(q[1]).toFixed(1); }).join(" "));
+    var np = document.getElementById("lbh-np"); np.setAttribute("x1", X(p)); np.setAttribute("x2", X(p)); np.setAttribute("y2", Y(r.R));
+    var ap = document.getElementById("lbh-ap"); ap.setAttribute("cx", X(r.ax)); ap.setAttribute("cy", Y(r.apex));
+    var at = document.getElementById("lbh-apt"); at.setAttribute("x", X(r.ax)); at.setAttribute("y", Y(r.apex) - 8); at.textContent = r.apex.toFixed(1) + " m";
+  }
+  [pIn, HIn].forEach(function (el) { el.addEventListener("input", render); });
+  ["j", "h", "L", "m"].forEach(function (k) {
+    var g = document.getElementById("lbh-" + k); if (!g) return;
+    g.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-v]"); if (!b) return;
+      st[k] = parseFloat(b.getAttribute("data-v"));
+      g.querySelectorAll("button").forEach(function (q) { q.setAttribute("aria-pressed", q === b ? "true" : "false"); });
+      render();
+    });
+  });
+  render();
+})();

@@ -17,10 +17,67 @@ lb_err = [
     ("Always down the line", "Cross-court is longer, so you have more room for error. Use down the line as a surprise."),
 ]
 lb_err_html = "".join(f'<div class="card"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a, b in lb_err)
+
+# 25 Dec 2026 striking distance 2nd pass: lob height calculator (#lbh) + lob drills (#lb-drills). Geometry is our own estimate.
+import math as _lbm
+def _lob_min(p=2.5, H=180, jump=0.0, h=8.0, L=8.5, m=0.5, y0=0.8):
+    R = 1.33 * H / 100 + 0.35 + jump + m
+    lin = lambda x: y0 + (x + h) * (-y0 / (L + h))
+    k = min((R - lin(xc)) / ((xc + h) * (xc - L)) for xc in (p, p + 1.0))
+    y = lambda x: lin(x) + k * (x + h) * (x - L)
+    ap = max((-h + i * (L + h) / 2000 for i in range(2001)), key=y)
+    t = (L + h) / _lbm.sqrt(9.81 / (-2 * k))
+    return y(ap), t
+def _lbh_row(p):
+    c = "".join(f"<td>{_lob_min(p=p, H=H, jump=j)[0]:.1f} m <span class=\"muted\">({_lob_min(p=p, H=H, jump=j)[1]:.1f} s)</span></td>" for H, j in ((170, 0), (185, 0), (185, 0.45)))
+    return f"<tr><td>{p:g} m</td>{c}</tr>"
+_lbh_q = lambda i, lab, opts, on: f'<div class="q"><h3>{lab}</h3><div class="opts" id="lbh-{i}" role="group" aria-label="{lab}">' + "".join(f'<button class="opt" type="button" data-v="{v}" aria-pressed="{"true" if v == on else "false"}">{t}</button>' for v, t in opts) + '</div></div>'
+lb_height = f'''<section style="padding-top:0" id="height"><div class="wrap"><div class="sh"><h2>How high should a padel lob be? The lob height calculator</h2><p class="muted">Coaches say "high enough to go over their heads", but nobody gives a number. Set how tall the net player is, where they stand and where you want the lob to land. The calculator works out the lowest lob that still passes over their reach, even after one step back, and how long it stays in the air.</p></div>
+<div class="gen" id="lbh">
+<div class="gen-main"><div class="card">
+<div class="q"><h3><label for="lbh-p">The net player stands this far from the net: <b id="lbh-pv">2.5 m</b></label></h3><input id="lbh-p" type="range" min="1.5" max="4" step="0.5" value="2.5" style="width:100%;accent-color:#1d55e6"><p class="muted" style="margin:6px 0 0">Most club players volley from about 2 to 3 m. Further back is harder to lob.</p></div>
+<div class="q"><h3><label for="lbh-H">The net player's height: <b id="lbh-Hv">180 cm</b></label></h3><input id="lbh-H" type="range" min="155" max="200" step="5" value="180" style="width:100%;accent-color:#1d55e6"></div>
+{_lbh_q("j", "Can they jump for it?", [("0", "No jump"), ("0.25", "Small jump"), ("0.45", "Big jump")], "0")}
+{_lbh_q("h", "I hit the lob from", [("9.5", "Near my back glass (9.5 m from the net)"), ("8", "Behind my service line (8 m)"), ("6", "Inside my service line (6 m)")], "8")}
+{_lbh_q("L", "I want it to land", [("7.5", "Just past their service line (7.5 m)"), ("8.5", "Deep (8.5 m)"), ("9.5", "Very deep, near the glass (9.5 m)")], "8.5")}
+{_lbh_q("m", "Safety margin over their racket", [("0", "None (just over)"), ("0.5", "0.5 m"), ("1", "1 m (windy or a tall smasher)")], "0.5")}
+</div></div>
+<aside class="gen-side"><div class="result" id="lbh-out" aria-live="polite"><h2 id="lbh-t"></h2><p id="lbh-a"></p><p id="lbh-x" class="wr-src"></p></div></aside>
+</div>
+<div class="card" style="margin-top:18px;padding:14px"><svg id="lbh-svg" viewBox="0 0 420 200" role="img" aria-labelledby="lbh-cap" style="width:100%;display:block">
+<rect x="0" y="0" width="420" height="200" fill="#0c1a3d" rx="8"/>
+<line x1="10" y1="60" x2="410" y2="60" stroke="#e8f84a" stroke-width="1" stroke-dasharray="5 4" opacity=".7"/>
+<text x="14" y="54" font-size="9" fill="#e8f84a">6 m: lowest clear height the FIP allows indoors</text>
+<line x1="10" y1="180" x2="410" y2="180" stroke="#7a8ba8" stroke-width="2"/>
+<line x1="210" y1="180" x2="210" y2="162.4" stroke="#e4eef6" stroke-width="3"/>
+<line x1="10" y1="180" x2="10" y2="120" stroke="#7a8ba8" stroke-width="3"/><line x1="410" y1="180" x2="410" y2="120" stroke="#7a8ba8" stroke-width="3"/>
+<text x="214" y="194" font-size="9" fill="#e4eef6">net</text><text x="14" y="194" font-size="9" fill="#e4eef6">your glass</text><text x="406" y="194" font-size="9" fill="#e4eef6" text-anchor="end">their glass</text>
+<line id="lbh-np" x1="260" y1="180" x2="260" y2="120" stroke="#ff8a5c" stroke-width="4" stroke-linecap="round"/>
+<polyline id="lbh-path" fill="none" stroke="#e8f84a" stroke-width="2.5" points=""/>
+<circle id="lbh-ap" r="4" fill="#e8f84a" cx="0" cy="0"/><text id="lbh-apt" font-size="10" fill="#e8f84a" text-anchor="middle" x="0" y="0"></text>
+</svg><p id="lbh-cap" class="muted" style="font-size:.85rem;margin:6px 0 0">Side view to scale (20 x 9 m). Orange line: the net player's reach with racket. Yellow: your lob.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption style="text-align:left;padding:10px 0;font-weight:700">Lowest safe lob height (and time in the air), hit from 8 m behind the net, landing 8.5 m past it, 0.5 m over their reach</caption><thead><tr><th scope="col">Net player stands</th><th scope="col">1.70 m player, no jump</th><th scope="col">1.85 m player, no jump</th><th scope="col">1.85 m player, big jump</th></tr></thead><tbody>
+{"".join(_lbh_row(d) for d in (1.5, 2, 2.5, 3, 4))}
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>What the numbers say</h3><p>A lob that peaks at about 4 to 4.5 m passes most club net players standing 2 to 3 m from the net. Each metre they stand further back needs about half a metre to a metre more height. Higher than the minimum buys time, but outdoors it drifts in wind, and too high indoors can hit the roof.</p></div>
+<div class="card"><h3>Fast lob vs high lob</h3><p>The lowest result is your fast (attacking) lob: about 1.6 to 1.8 s in the air, so they have little time to turn. A high defensive lob of 6 to 7 m takes longer and gives your pair time to get back into position.</p></div>
+<div class="card"><h3>Mind the roof</h3><p>The FIP rules ask for at least 6 m of clear height over the court. A lob that touches the ceiling or a light before it bounces loses the point (FIP 13.1(g)), so in a low hall aim deeper, not higher.</p></div>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">How it works (our own estimate, not a lab test): reach with a racket = about 1.33 x body height (a common rule of thumb for standing reach) + 0.35 m of racket above the hand + the jump you pick. The lob is hit at 0.8 m and must stay above that reach where the player stands and one step (1 m) behind. The path is a simple curve under gravity with no air drag. A real padel ball slows down in the air, so real lobs need a little more height and stay up a little longer. Net 0.88 m in the middle and 6 m minimum clear height from the FIP Rules of Padel 2026.</p></div></section>
+<section style="padding-top:0" id="lb-drills"><div class="wrap"><div class="sh"><h2>Padel lob drills: five ways to practise the lob</h2><p class="muted">Start with drill 1 alone or with one feeder, then add pressure. Log each set in the <a href="#lbt">lob tracker</a> above.</p></div>
+<div class="tbl"><table><thead><tr><th scope="col">Drill</th><th scope="col">Set-up</th><th scope="col">Set</th><th scope="col">What it trains</th></tr></thead><tbody>
+<tr><td>1. Target zone</td><td>Put cones or towels between their service line and back glass. Lob from the baseline at the cones.</td><td>20 balls, cross-court then down the line</td><td>Depth and aim</td></tr>
+<tr><td>2. Height line</td><td>Ask a partner to stand at the net with the racket up (or picture a line 4 m high). Every lob must pass above it and still land in the zone.</td><td>15 balls, then a partner steps back 1 m</td><td>Height without going long</td></tr>
+<tr><td>3. Lob on the move</td><td>A feeder sends balls wide to the corners. Move, set your feet and lob cross-court.</td><td>3 sets of 8, rest 1 minute</td><td>Lobbing when rushed</td></tr>
+<tr><td>4. Lob vs attack</td><td>One player at the net smashes or volleys, the other lobs only. Swap roles every 5 balls.</td><td>4 rounds each</td><td>Choosing high or fast under pressure</td></tr>
+<tr><td>5. Two up, two back</td><td>One pair at the net, one at the back. The net pair feed, the back pair lob to win the net, and the point is played out.</td><td>First to 10 points, swap every 2 points</td><td>The lob in a real point</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Drill ideas checked 25 Dec 2026 against LTA Padel "Tips to play and improve padel lobs" (two up, two back, first to 10), The Padel School "Mastering the padel lob" (cones past the service line, two-on-two games with more lobs; too high can go out in wind) and PadelPoint lob exercise guides (lob on the move, a height marker to clear, lob vs attack with roles swapped every five shots). Set sizes and the height line are our own suggestions. More sessions in the <a href="{href("drills.html")}">drills planner</a>.</p></div></section>'''
 lb = f'''<header class="hero"><div class="wrap"><h1>Padel lob: how to hit a lob in padel, where to aim it and how to answer one.</h1>
 <p class="lead">The lob is the shot that wins the net back, and the most common way to answer a pair at the net. Below: which lob to play, a lob tracker to log where your lobs land in practice, the two lob types, the technique, the lob rules with FIP rule numbers, and what to do when the lob comes at you.</p>
-{quick("A padel lob is a high, soft shot over the opponents at the net, hit from low to high with an open racket face so it bounces past their service line and dies before their back glass. Play a high lob to defend and buy time, or a lower, faster lob over a player who is too close to the net to attack, and aim it cross-court for the most room.", "2026-12-10")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#lbp">lob picker</a> · <a href="#lbt">lob tracker</a> · <a href="#types">types of lob</a> · <a href="#how">how to hit it</a> · <a href="#rules">lob rules</a> · <a href="#lbd">facing a lob</a></p></div></header>
+{quick("A padel lob is a high, soft shot over the opponents at the net, hit from low to high with an open racket face so it bounces past their service line and dies before their back glass. To pass a club net player at 2 to 3 m it needs to peak at about 3.5 to 4.5 m (our calculator below). Play a high lob to defend and buy time, or a lower, faster lob over a player who is too close to the net to attack, and aim it cross-court for the most room.", "2026-12-25")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#lbp">lob picker</a> · <a href="#lbt">lob tracker</a> · <a href="#types">types of lob</a> · <a href="#height">how high?</a> · <a href="#lb-drills">lob drills</a> · <a href="#how">how to hit it</a> · <a href="#rules">lob rules</a> · <a href="#lbd">facing a lob</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="lbp">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Which lob should I play?</h2><p class="muted" style="margin-top:0">Three quick questions about the ball you are hitting.</p>
 {_bq2("lbp", "opp", "Where are your opponents?", [("net", "Both at the net"), ("mid", "One at the net, one back"), ("back", "Both at the back")], "net")}
@@ -65,6 +122,7 @@ lb = f'''<header class="hero"><div class="wrap"><h1>Padel lob: how to hit a lob 
 <tr><td>Lob off the back glass</td><td>Lob after the glass</td><td>The ball has come off your back glass and the other pair are at the net</td><td>Let it drop, stay low and lift it high and deep</td><td>Rushing it before it drops makes it hard to control</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Not sure which one? The <a href="#lbp">lob picker</a> above decides from your balance and their position. How to return serve with a lob, step by step: <a href="{href("padel-return-of-serve.html")}">padel return of serve</a>. Lobs that come off the glass: <a href="{href("padel-back-glass.html")}">playing off the back glass</a>.</p></div></section>
+{lb_height}
 {AD.format("lb-mid")}
 <section id="how"><div class="wrap"><div class="sh"><h2>How do you hit a lob in padel?</h2><p class="muted">Four steps. Use a continental grip, as in our <a href="{href("padel-grip.html")}">grip guide</a>.</p></div>
 <div class="grid">{lb_step_html}</div>
@@ -114,6 +172,10 @@ lb_faq = [
     ("Why do my lobs go out?", "Usually you lift your whole body, swing too hard, or hit while off balance. Stay low, use your legs, slow the swing and aim higher rather than longer."),
 ]
 lb_faq += [
+    ("How high should a padel lob be?", "High enough to pass over the net player's racket, even after they take a step back. For a club player of about 1.80 m standing 2.5 m from the net, our calculator puts the lowest safe lob at about 4 m at its peak, landing past their service line. A defensive lob is usually higher to buy time."),
+    ("How long is a padel lob in the air?", "About 1.6 to 1.8 seconds for a low, fast lob and longer for a high defensive lob, by our simple estimate without air drag. A real padel ball slows down in the air, so real lobs stay up a little longer."),
+    ("Can a lob be too high in padel?", "Yes. Outdoors, a very high lob drifts in the wind and can land out. Indoors, a lob that touches the ceiling or a light before it bounces on their side loses the point (FIP 13.1(g)); the rules ask for at least 6 m of clear height over the court."),
+    ("What is the best drill to practise the lob in padel?", "Start with target practice: cones between their service line and back glass, 20 lobs cross-court. Then play two up, two back: one pair at the net, one at the back lobbing to win the net, first to 10 points and swap every two points."),
     ("What are the two types of lob in padel?", "The high (defensive) lob and the fast (attacking) lob. The high lob goes very high and deep to buy time when you are under pressure. The fast lob is lower and quicker, played over a net player who stands too close, so your pair can take the net."),
     ("Is it a point if a lob bounces and goes over the back wall?", "Yes. If your lob bounces on their side and then leaves the court over the back wall, you win the point on every court, even where out-of-court play is allowed (FIP rule 13.1(e))."),
     ("Can a lob hit the ceiling in padel?", "Not before it bounces. A lob that touches the ceiling, a light or anything above the court before bouncing on the other side loses the point. If it bounces on their side first and then touches the ceiling, it is a good shot."),

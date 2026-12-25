@@ -717,6 +717,14 @@ for _f, _row in [
     ("padel-shoulder-pain.html", ("padel-smash.html#fix", "Smash with less strain", "Turn side-on and stay relaxed: the smash fix table: {a}.", "padel smash technique")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 25 Dec 2026 striking distance 2nd pass: /padel-lob ("padel lob", "how high should a padel lob be", "padel lob drills") lob height calculator (#height) + drills (#lb-drills)
+for _f, _row in [
+    ("drills.html", ("padel-lob.html#lb-drills", "Padel lob drills", "Five lob drills with set sizes, from target cones to two up, two back: {a}.", "padel lob drills")),
+    ("padel-defence.html", ("padel-lob.html#height", "How high must your lob be?", "Set the net player's height and position and see the lowest safe lob: {a}.", "how high should a padel lob be")),
+    ("positioning.html", ("padel-lob.html#height", "Standing at 2.5 m? See the lob it takes", "How each metre back from the net changes the lob needed to pass you: {a}.", "padel lob height calculator")),
+    ("padel-tactics.html", ("padel-lob.html#height", "Fast lob or high lob?", "Height, time in the air and the ceiling, worked out for your court: {a}.", "padel lob height")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
