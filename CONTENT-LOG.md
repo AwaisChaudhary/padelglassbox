@@ -1279,3 +1279,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in (RELATED cards to #hits-player): /padel-volley, /padel-return-of-serve, /net-rules, /padel-communication.
 - Sources: FIP Rules of Padel, in force 1 Jan 2026 (padelfip.com/wp-content/uploads/2025/12/FIP_Rules-of-Padel.pdf): 7.1(d), 8.1, 8.5, 12.2, 12.3, 13.1(c)(g)(i)(j)(k)(m)(o), 14.1(a)(h). Cross-check LTA-hosted rules PDF (IPF 2017 text) rule 8(c) matches 8.5. FIP text is silent on a ball clipping an unswung racket in a rally: said so on the page.
 - IndexNow pending https://padelglassbox.com/wall-rules https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/net-rules https://padelglassbox.com/padel-communication
+
+## 2026-12-25 (16:44 PKT run) striking distance: /out-of-court-play 3rd pass
+- IMPROVED https://padelglassbox.com/out-of-court-play : new H2 #pro "Do pro players play outside the court? Out-of-court play at Premier Padel" (8-row club vs Premier Padel court table, 3 cards, sources line), checker "obj" case now covers TV cameras and the umpire's chair, jump link, 4 new FAQs in FAQPage JSON-LD (20 total), quick answer date 25 Dec. Title/meta kept (safety rule 4).
+- Target searches: "padel out of court rules", "do professional padel players play outside the court", "premier padel out of court play space", "ball hits camera outside the court padel", "light pole out of court padel".
+- Links in: /premier-padel-finals, /premier-padel-2027, /padel-etiquette, /padel-court-cost (related cards).
+- Sources: FIP Rules of Padel in force from 1 Jan 2026 (padelfip.com PDF: court section safety area + light poles, rules 13.1(b)(d)(e)(p), 14.1(j), 16); Premier Padel Rulebook men's 15 Mar 2025 (padelfip.com PDF: 11.6(A)(ii)(b)(c)(g)(i), 11.8(C)(D)(I), 11.9(B)). The tour's 2 m width vs FIP's 3 m is flagged on the page as an older-edition difference.
+- No new pages (safety rules 24-31 Dec). Page changes today: 5 of 8.
+- IndexNow pending https://padelglassbox.com/out-of-court-play https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/padel-etiquette https://padelglassbox.com/padel-court-cost
