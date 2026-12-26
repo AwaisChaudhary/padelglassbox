@@ -155,7 +155,7 @@ df_faq = [
     ("Padel defence or padel defense?", "Same thing: defence is the British spelling and defense the American one. Both mean keeping the point alive from the back of the court until you can take the net."),
 ]
 page("padel-defence.html", "Padel Defence: How to Defend a Smash, Block and Lob",
-     "Padel defence: where to stand, how to defend a smash, the block volley and the defensive lob, FIP rules, the 7 most common defence mistakes, plus a defence picker and tracker.",
+     "Padel defence: where to stand, how to defend a smash, the block volley and defensive lob, FIP rules, the 7 most common mistakes, plus a defence picker.",
      df, df_faq + df_faq_fix, "Padel defence")
 DEMAND_PAGES += ["padel-defence.html"]
 

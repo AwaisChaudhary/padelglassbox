@@ -1387,3 +1387,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources: FIP Rules of Padel 2026 court section (figures already on the page); LTA Padel Court Construction Guidance Note 2025 (enclosure 20.8 x 10.8 m -> 2,418 sq ft is our maths); cross-checked 27 Dec against padelmarket.com/en-gb/blogs/blog/padel-court-dimensions (20 x 10 m, 6.95 m, 5 cm lines, 0.88 m net, 6 m min height, 8 m FIP recommended) and padeladdict.com (0.88/0.92 m net, 1.05 m posts, 3 m glass + 1 m mesh, 5 m centre line). Neither offers a printable plan.
 - No new pages (Christmas safety rules). Pages changed today: 1 of 8.
 - IndexNow pending https://padelglassbox.com/court-dimensions https://padelglassbox.com/padel-court-cost https://padelglassbox.com/padel-court-surfaces https://padelglassbox.com/padel-coach https://padelglassbox.com/court-sizes-compared
+
+## 2026-12-27 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (135 files / 132 indexable, sitemap 132 URLs): 1 issue: /padel-defence meta description 175 chars (over 160, set in the 2nd-pass rewrite). Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, JSON-LD parse, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, html lang, viewport, missing local assets and og:image files.
+- Fixed: /padel-defence description trimmed to 151 chars in demand24.py (page() call). Rebuild: only /padel-defence changed (+ sitemap lastmod); tools/__pycache__ churn reverted.
+- Remaining / acceptable: none.
+- Checks: re-audit clean (0 issues); Playwright 390px /padel-defence (local HTTP): 0 page errors, no overflow.
+- IndexNow pending https://padelglassbox.com/padel-defence
