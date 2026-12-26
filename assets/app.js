@@ -1227,7 +1227,7 @@
   });
 
   /* ---------- tennis players racket picker ---------- */
-  if ($("#tp-out")) pgbPicker("tp", "pgb-tp", { tl: "rec", st: "base", arm: "no", pd: "0" }, function (v) {
+  if ($("#tp-out") && $("#tp-spec")) pgbPicker("tp", "pgb-tp", { tl: "rec", st: "base", arm: "no", pd: "0" }, function (v) {
     var lo = { rec: 350, comp: 355, ex: 360 }[v.tl], hi = lo + 10;
     if (v.tl === "rec") hi = 360;
     if (v.arm === "yes") { lo = 345; hi = 355; } else if (v.arm === "some") { hi = Math.min(hi, 360); lo = Math.min(lo, 350); }
@@ -4663,6 +4663,52 @@
     };
     $$("[data-cqa]", cqab).forEach(function (g) { choose(g, function (v) { cv[g.dataset.cqa] = v; cqrender(); }); });
     cqrender();
+  }
+
+  /* ---------- padel forehand drill session builder (26 Dec 2026) ---------- */
+  var fhdb = $("#fhd");
+  if (fhdb) {
+    var FD = []; try { FD = JSON.parse(fhdb.getAttribute("data-fd")); } catch (err) { FD = []; }
+    var fdv = { who: "1", foc: "cons", min: "20" };
+    var FOCN = { cons: "keep it in play", glass: "play off the glass", choice: "bounce or glass", height: "contact at hip height" };
+    var fdPlan = function () {
+      var who = +fdv.who, left = +fdv.min, plan = [];
+      var ok = FD.filter(function (d) { return d[2] <= who; });
+      var warm = ok.filter(function (d) { return d[0] === "shadow"; })[0];
+      if (warm) { plan.push([warm, 2]); left -= 2; }
+      var main = ok.filter(function (d) { return d[0] !== "shadow"; });
+      main.sort(function (a, b) {
+        var fa = a[3].indexOf(fdv.foc) > -1 ? 0 : 1, fb = b[3].indexOf(fdv.foc) > -1 ? 0 : 1;
+        if (fa !== fb) return fa - fb;
+        return b[2] - a[2];
+      });
+      for (var i = 0; i < main.length && left >= 3; i++) {
+        var m = Math.min(main[i][4], left);
+        plan.push([main[i], m]); left -= m;
+      }
+      if (left > 0 && plan.length) plan[plan.length > 1 ? 1 : 0][1] += left;
+      return plan;
+    };
+    var fdRender = function () {
+      var plan = fdPlan();
+      $("#fhd-h").textContent = fdv.min + " minutes: " + FOCN[fdv.foc];
+      var ol = $("#fhd-list"); ol.innerHTML = "";
+      plan.forEach(function (x) {
+        var li = document.createElement("li");
+        var b = document.createElement("strong"); b.textContent = x[0][1] + " (" + x[1] + " min)";
+        li.appendChild(b); li.appendChild(document.createTextNode(": " + x[0][5] + " Target: " + x[0][6] + "."));
+        ol.appendChild(li);
+      });
+      var hit = plan.some(function (x) { return x[0][0] !== "shadow" && x[0][3].indexOf(fdv.foc) > -1; });
+      $("#fhd-t").textContent = hit ? "Do the drills in this order. Speed up only when you reach a target twice in a row." : "No drill for this focus with this many players: these are the closest. Bring a partner for more choice.";
+    };
+    $$("[data-fhd]", fhdb).forEach(function (g) { choose(g, function (v) { fdv[g.dataset.fhd] = v; fdRender(); }); });
+    var fdc = $("#fhd-copy");
+    if (fdc) fdc.addEventListener("click", function () {
+      var txt = "Padel forehand session, " + $("#fhd-h").textContent + "\n" + $$("#fhd-list li").map(function (li, i) { return (i + 1) + ". " + li.textContent; }).join("\n");
+      try { navigator.clipboard.writeText(txt).then(function () { fdc.textContent = "Copied"; setTimeout(function () { fdc.textContent = "Copy session"; }, 1500); }); } catch (err) { fdc.textContent = "Copy not available"; }
+    });
+    fdRender();
   }
 
   /* ---------- padel defence mistakes checker (26 Dec 2026) ---------- */

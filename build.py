@@ -773,6 +773,14 @@ for _f, _row in [
     ("drills.html", ("padel-chiquita.html#drills", "Chiquita drills", "Five drills for hitting and answering the chiquita, for 2 to 4 players: {a}.", "padel chiquita drills")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 26 Dec 2026 striking distance 2nd pass: /padel-forehand ("padel forehand drills", "how to practise padel forehand alone") drill builder (#drills) links in
+for _f, _row in [
+    ("drills.html", ("padel-forehand.html#drills", "Forehand-only session", "Eight forehand drills, solo to four players, with a session builder: {a}.", "padel forehand drills")),
+    ("padel-solo-practice.html", ("padel-forehand.html#drills", "Forehands on your own", "Back-glass rally from 3 to 4 m: aim for 20, then 50, then 100: {a}.", "how to practise padel forehand alone")),
+    ("padel-training-plan.html", ("padel-forehand.html#drills", "Forehand block for your plan", "A 10, 20 or 30 minute forehand session, built for you: {a}.", "padel forehand drills")),
+    ("padel-backhand.html", ("padel-forehand.html#drills", "Drill the forehand too", "Glass feeds, cross-court rally and the bounce-or-glass call: {a}.", "padel forehand drills")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 26 Dec 2026 striking distance 2nd pass: /padel-defence ("padel defence mistakes", "why do my defensive lobs land short") mistakes checker (#fix)
 for _f, _row in [
     ("fix-my-padel.html", ("padel-defence.html#fix", "Losing points in defence?", "Seven defence mistakes with the cause, the fix and a drill: {a}.", "padel defence mistakes")),

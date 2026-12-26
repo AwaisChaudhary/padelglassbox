@@ -2,10 +2,53 @@
 # Executed from demand15.py (shares page(), quick(), href(), e(), AD, go(), AFF_ATTR, AFF_NOTE, _bq2, _cards).
 
 # ---------- 1. PADEL FOREHAND ----------
+# 26 Dec 2026 striking distance 2nd pass: padel forehand drills (#drills): session builder #fhd + 8-drill table + 4 FAQs
+FH_DRILLS = [
+ # id, name, players (1 solo, 2 pair, 4 four), focus list, minutes block, how, target, source
+ ("shadow", "Shadow swings", 1, ["cons", "glass", "choice", "height"], 2, "No ball. Slow forehand swings in front of a mirror or window: racket back early, turn sideways, contact in front at hip height, short finish towards the target.", "20 calm swings before you hit a ball", "Padel Browser"),
+ ("glassrally", "Back-glass rally", 1, ["cons", "glass"], 6, "Stand 3 to 4 m from your own back glass. Hit the ball into the glass, let it come back, bounce once, and hit it into the glass again. Forehand only, or forehand and backhand in turn.", "20 in a row, then 50, then 100", "Padel Browser; Tienda Padel Point"),
+ ("chase", "Rebound chase", 1, ["glass"], 5, "Start in a back corner. Hit at an angle into the glass so the ball comes back across the court. Move to it, let it bounce and send it back to the same corner.", "work in 90-second bursts with a short rest", "Padel Browser"),
+ ("cross", "Cross-court forehand rally", 2, ["cons", "height"], 6, "Both players at the back, on the diagonal. Only forehands, only cross-court. Aim deep, past the service line, at a calm pace. Count the rally together.", "A team rally of 30, then 50", "Padel Browser"),
+ ("tape", "Hip-height tape", 2, ["height"], 5, "Stretch a band of tape across the back of the court at hip height. A partner feeds; you hit forehands without touching the tape with your racket. It keeps the swing short and the contact at hip height.", "No touches in a set of 10 feeds", "HEAD (coach Oriol Moyés)"),
+ ("feeds", "Glass feeds", 2, ["glass"], 6, "Your partner stands at the net and feeds firm balls that bounce deep and hit your back glass. Let each one come off the glass, step in, and hit a forehand back deep.", "8 of 10 back over the service line", "Padel Browser"),
+ ("call", "Bounce or glass call", 2, ["choice"], 5, "Your partner mixes short and deep feeds. Before you hit, call out loud: \"bounce\" if it lands before the service line, \"glass\" if it lands after it, then play it that way.", "10 right calls in a row", "Our own drill, built on the LTA Padel decision line"),
+ ("cards", "Yellow card, red card", 4, ["choice", "cons"], 8, "Play normal points. A ball that bounces past the service line and is hit before the glass is a yellow card. A second one in the same rally is a red card: that player's pair loses the point.", "Play to 7 points, then swap sides", "LTA Padel"),
+]
+FH_WHO = [("1", "On my own"), ("2", "Two of us"), ("4", "Four players")]
+FH_FOC = [("cons", "Keep it in play"), ("glass", "Play off the glass"), ("choice", "Bounce or glass?"), ("height", "Contact at hip height")]
+FH_MIN = [("10", "10 min"), ("20", "20 min"), ("30", "30 min")]
+_FH_P = {1: "1 (solo)", 2: "2", 4: "4"}
+_FH_FN = dict(FH_FOC)
+_fhd_rows = "".join(
+    f'<tr><th scope="row">{e(n)}</th><td>{_FH_P[p]}</td><td>{e(how)}</td><td>{e(t)}</td><td>{"Any" if len(f) == 4 else e(", ".join(_FH_FN[x] for x in f))}</td></tr>'
+    for _i, n, p, f, m, how, t, s in FH_DRILLS)
+_fhd_json = e(json.dumps([[i, n, p, f, m, how, t] for i, n, p, f, m, how, t, s in FH_DRILLS], ensure_ascii=False))
+FH_DRILL_SEC = f'''<section style="padding-top:0" id="drills"><div class="wrap"><div class="sh"><h2>Padel forehand drills: practise alone or with a partner</h2><p class="muted">Quick answer: on your own, rally against your back glass from 3 to 4 m and aim for 20 forehands in a row, then 50. With a partner, rally forehands cross-court and count to 30. With four, play "yellow card, red card" to train the bounce-or-glass choice. Build a session below.</p></div>
+<div class="quiz" id="fhd" data-fd='{_fhd_json}'>
+<div class="card"><h3 style="font-size:1.2rem;margin-bottom:4px">Forehand drill session builder</h3><p class="muted" style="margin-top:0">Three questions. You get the drills in order, with minutes and a target.</p>
+{_bq2("fhd", "who", "Who is practising?", FH_WHO, "1")}
+{_bq2("fhd", "foc", "What do you want to fix?", FH_FOC, "cons")}
+{_bq2("fhd", "min", "How much time do you have?", FH_MIN, "20")}</div>
+<aside class="result" id="fhd-out" aria-live="polite"><span class="pill b" id="fhd-pill">Your session</span><h2 id="fhd-h" style="margin-top:10px"></h2>
+<ol id="fhd-list" class="tp-hab"></ol><p id="fhd-t" class="wr-src"></p>
+<div class="btns" style="margin-top:10px"><button class="btn lime sm" type="button" id="fhd-copy">Copy session</button></div></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">Eight padel forehand drills: players, how each works, a target and what it trains</caption><thead><tr><th scope="col">Drill</th><th scope="col">Players</th><th scope="col">How it works</th><th scope="col">Target</th><th scope="col">Trains</th></tr></thead><tbody>{_fhd_rows}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Slow first, then faster</h3><p>Start every drill at a pace you can hold for 20 balls. Speed up only when you reach the target twice in a row. Most forehand errors in matches are pace errors.</p></div>
+<div class="card"><h3>Do not crowd the glass</h3><p>In glass drills, step back and away as the ball passes you, then step forward into the rebound. If you stand too close, the ball jams you.</p></div>
+<div class="card"><h3>Count, do not guess</h3><p>A number makes practice honest. Write down your best run each week; the <a href="{href("padel-solo-practice.html")}">solo practice timer</a> and the <a href="{href("drills.html")}">drills planner</a> help.</p></div>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Sources, read 26 Dec 2026: Padel Browser "How to hit a forehand in padel" (10 Jun 2026: shadow swings, solo back-glass feeds, cross-court rallies) and "Best padel drills, solo and partner" (8 Jun 2026: back-glass rally from 3 to 4 m with targets of 20, 50 and 100, rebound chase in 90-second bursts, cross-court rally of 30 then 50, feeds into the back glass); HEAD "5 tips for improving your padel game" (coach Oriol Moyés: tape at hip height); LTA Padel "How to play padel forehands and backhands" (service line as the decision line, "yellow card, red card"); Tienda Padel Point "Key exercises to improve your padel technique" (wall training). Descriptions are in our own words. The "bounce or glass call" drill, the targets for the tape, glass-feed and call drills and the session builder are our own.</p></div></section>'''
+fh_drill_faq = [
+    ("What are the best padel forehand drills?", "Three cover most needs: a back-glass rally on your own, a cross-court forehand rally with a partner, and feeds into your back glass so you learn to play the ball after the wall. With four players, \"yellow card, red card\" trains the choice between playing off the bounce and waiting for the glass."),
+    ("How can I practise my padel forehand on my own?", "Stand 3 to 4 m from your back glass, hit the ball into it and play the rebound after one bounce, again and again. Add 20 shadow swings before you start and a rebound chase from a back corner in 90-second bursts."),
+    ("How many forehands in a row should I hit in a drill?", "A common target for the solo back-glass rally is 20 in a row, then 50, then 100. With a partner, aim for a cross-court rally of 30 balls, then 50. Only speed up once you reach the target twice."),
+    ("How do I practise forehands off the back glass?", "Ask a partner at the net to feed firm, deep balls that hit your back glass. Step back as the ball passes, let it come off the glass, step in and hit a forehand back deep. On your own, use the back-glass rally."),
+]
 pf = f'''<header class="hero"><div class="wrap"><h1>Padel forehand: how to hit it, which type to play, and how to fix yours</h1>
-<p class="lead">The padel forehand is shorter and calmer than a tennis forehand. Learn the four steps, the three forehand types (flat, topspin, slice), when to play off the bounce or wait for the glass, and use two free tools: a forehand picker that shows where to aim, and a fault fixer for forehands that go into the net, fly long or come late.</p>
-{quick("To hit a padel forehand, take the racket back early with a short backswing, turn sideways, and meet the ball out in front of you at about hip height, pushing through the back of the ball towards your target with a short finish. Play it flat most of the time, use a little topspin only on easy balls in front of you, and slice balls at chest height or off the back glass to keep them low; if the ball bounces after the service line, let it come off the glass first.", "12 December 2026")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#fh-picker">which forehand?</a> · <a href="#fixer">fault fixer</a> · <a href="#steps">4 steps</a> · <a href="#types">forehand types</a> · <a href="#glass">bounce or glass</a> · <a href="#fh-rules">rules</a> · <a href="#mistakes">mistakes</a></p></div></header>
+<p class="lead">The padel forehand is shorter and calmer than a tennis forehand. Learn the four steps, the three forehand types (flat, topspin, slice), when to play off the bounce or wait for the glass, and use three free tools: a forehand picker that shows where to aim, a fault fixer for forehands that go into the net, fly long or come late, and a drill builder for practice alone or with a partner.</p>
+{quick("To hit a padel forehand, take the racket back early with a short backswing, turn sideways, and meet the ball out in front of you at about hip height, pushing through the back of the ball towards your target with a short finish. Play it flat most of the time, use a little topspin only on easy balls in front of you, and slice balls at chest height or off the back glass to keep them low; if the ball bounces after the service line, let it come off the glass first.", "26 December 2026")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#fh-picker">which forehand?</a> · <a href="#fixer">fault fixer</a> · <a href="#steps">4 steps</a> · <a href="#types">forehand types</a> · <a href="#glass">bounce or glass</a> · <a href="#fh-rules">rules</a> · <a href="#mistakes">mistakes</a> · <a href="#drills">drills</a></p></div></header>
 <section style="padding-top:10px" id="fh-picker"><div class="wrap"><div class="sh"><h2>Which forehand should I hit? Forehand picker</h2><p class="muted">Pick how high the ball is, where you meet it and where your opponents are. You get the forehand type, where to aim on their side and why. These are coaching rules of thumb, not rules.</p></div>
 <div class="quiz" id="fhp">
 <div class="card">
@@ -92,6 +135,7 @@ pf = f'''<header class="hero"><div class="wrap"><h1>Padel forehand: how to hit i
     ("Late preparation", "If the racket goes back only when the ball arrives, you rush the finish. Get it back as soon as you know it is a forehand."),
     ("Standing still", "Not turning and not moving the feet leaves you too close or too far. Take small steps until the ball is at the side of your body."),
 ], pill="Mistake")}</div></div></section>
+{FH_DRILL_SEC}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What about the backhand?</h2></div>
 <p>The padel backhand works on the same ideas: racket back early, short backswing, turn sideways, contact in front, push through towards the target. Most players hit it one-handed with the continental grip, which also makes it easier to play off the glass and at the net. If a ball is high on your backhand side, it is often a chance to play a <a href="{href("bandeja-vs-vibora.html")}">bandeja</a> or a <a href="{href("padel-volley.html")}">volley</a> instead.</p>
 <p style="margin-top:12px">Next steps: <a href="{href("padel-lob.html")}">the lob</a>, <a href="{href("padel-chiquita.html")}">the chiquita</a>, <a href="{href("padel-return-of-serve.html")}">return of serve</a>, <a href="{href("padel-solo-practice.html")}">solo practice</a> and the full <a href="{href("fix-my-padel.html")}">problem fixer</a>.</p>
@@ -110,8 +154,8 @@ pf_faq = [
     ("How hard should I hit a padel forehand?", "Less hard than you think. Most forehand errors come from overhitting. Control the pace and aim low, cross-court or at the feet of the net player."),
 ]
 page("padel-forehand.html", "Padel Forehand: How to Hit It, Types + Forehand Picker",
-     "How to hit a padel forehand in 4 steps: flat, topspin or slice, where to aim, bounce or glass, FIP rules, mistakes, plus a free forehand picker and fault fixer.",
-     pf, pf_faq, "Padel forehand")
+     "How to hit a padel forehand in 4 steps: flat, topspin or slice, where to aim, bounce or glass, FIP rules, 8 forehand drills, plus a picker and drill builder.",
+     pf, pf_faq + fh_drill_faq, "Padel forehand")
 
 # ---------- 2. PADEL RACKET SHAPES ----------
 _RS_PATH = {
