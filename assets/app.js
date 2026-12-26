@@ -686,6 +686,86 @@
     };
     cdr.addEventListener("input", crRun); crRun();
   }
+  /* ---------- printable court plan (/court-dimensions, 27 Dec 2026) ---------- */
+  var cpl = $("#cpl-out");
+  if (cpl) {
+    var cpU = "m", cpW = "stepped", cpD = $("#cpl-diag"), cpN = $("#cpl-notes");
+    var cpFt = function (m) { var i = Math.round(m / 0.0254), f = Math.floor(i / 12), r = i % 12; return f ? f + " ft" + (r ? " " + r + " in" : "") : r + " in"; };
+    var cpL = function (m) {
+      var mt = m < 1 ? Math.round(m * 100) + " cm" : (Math.round(m * 100) / 100) + " m";
+      return cpU === "m" ? mt : cpU === "ft" ? cpFt(m) : mt + " (" + cpFt(m) + ")";
+    };
+    var cpT = function (x, y, s, o) { o = o || {}; return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 3.2) + '"' + (o.rot ? ' transform="rotate(' + o.rot + " " + x + " " + y + ')"' : "") + ' text-anchor="' + (o.a || "middle") + '"' + (o.b ? ' font-weight="700"' : "") + ' fill="' + (o.c || "#0b1a46") + '">' + s + "</text>"; };
+    // dimension line between two points with end ticks and a label
+    var cpDim = function (x1, y1, x2, y2, m, lx, ly, rot) {
+      var v = x1 === x2, t = 1.6;
+      var tk = v ? "M" + (x1 - t) + " " + y1 + "h" + 2 * t + "M" + (x2 - t) + " " + y2 + "h" + 2 * t : "M" + x1 + " " + (y1 - t) + "v" + 2 * t + "M" + x2 + " " + (y2 - t) + "v" + 2 * t;
+      return '<path d="M' + x1 + " " + y1 + "L" + x2 + " " + y2 + tk + '" stroke="#1e46c8" stroke-width=".35" fill="none"/>' + cpT(lx, ly, cpL(m), { rot: rot, c: "#1e46c8" });
+    };
+    var cpSvg = function () {
+      var X = 40, Y = 30, S = 10, s = []; // top view: 1 m = 10 units = 1 cm on paper at 1:100
+      s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 277 190" width="277mm" height="190mm" font-family="Arial, Helvetica, sans-serif" role="img" aria-label="Padel court plan with measurements">');
+      s.push('<rect width="277" height="190" fill="#fff"/>');
+      s.push(cpT(X, 9, "Padel court plan (FIP Rules of Padel 2026)", { a: "start", fs: 4.4, b: 1 }));
+      s.push(cpT(X, 14.5, "Top view at 1:100 and side view at 1:200 when printed on A4 landscape at 100%. Inside measurements.", { a: "start", fs: 2.8, c: "#4d5d80" }));
+      // court
+      s.push('<rect x="' + X + '" y="' + Y + '" width="200" height="100" fill="#e8efff"/>');
+      // walls: back walls glass, side glass 4 m at each end, mesh in the middle
+      s.push('<g stroke-linecap="butt"><path d="M' + X + " " + (Y - 1) + "v102M" + (X + 200) + " " + (Y - 1) + 'v102" stroke="#6fa8dc" stroke-width="2"/>');
+      s.push('<path d="M' + X + " " + (Y - 1) + "h40M" + (X + 160) + " " + (Y - 1) + "h40M" + X + " " + (Y + 101) + "h40M" + (X + 160) + " " + (Y + 101) + 'h40" stroke="#6fa8dc" stroke-width="2"/>');
+      s.push('<path d="M' + (X + 40) + " " + (Y - 1) + "h120M" + (X + 40) + " " + (Y + 101) + 'h120" stroke="#7a8ba8" stroke-width="1.4" stroke-dasharray="1.2 1"/></g>');
+      // lines (drawn 0.5 units = 5 cm at 1:100)
+      s.push('<g stroke="#0b1a46" stroke-width=".5" fill="none"><path d="M' + (X + 30.5) + " " + Y + "v100M" + (X + 169.5) + " " + Y + "v100M" + (X + 28.5) + " " + (Y + 50) + 'h143"/></g>');
+      s.push('<path d="M' + (X + 100) + " " + (Y - 3) + 'v106" stroke="#0b1a46" stroke-width="1"/><circle cx="' + (X + 100) + '" cy="' + (Y - 3) + '" r="1" fill="#0b1a46"/><circle cx="' + (X + 100) + '" cy="' + (Y + 103) + '" r="1" fill="#0b1a46"/>');
+      if (cpD.checked) s.push('<path d="M' + X + " " + Y + "L" + (X + 200) + " " + (Y + 100) + '" stroke="#c0392b" stroke-width=".35" stroke-dasharray="2 1.5"/>' + cpT(X + 62, Y + 27, "Diagonal " + cpL(Math.sqrt(500)), { rot: 26.57, c: "#c0392b" }));
+      s.push(cpT(X + 102, Y + 5, "net", { a: "start", fs: 2.8, c: "#4d5d80" }) + cpT(X + 15, Y + 52, "back area", { fs: 2.6, c: "#4d5d80" }) + cpT(X + 65, Y + 80, "service box", { fs: 2.6, c: "#4d5d80" }));
+      // dimensions
+      s.push(cpDim(X, Y + 114, X + 200, Y + 114, 20, X + 100, Y + 119.5));
+      s.push(cpDim(X - 9, Y, X - 9, Y + 100, 10, X - 11, Y + 50, -90));
+      s.push(cpDim(X, Y - 7, X + 30.5, Y - 7, 3.05, X + 15, Y - 9) + cpDim(X + 30.5, Y - 7, X + 100, Y - 7, 6.95, X + 65, Y - 9) + cpDim(X + 100, Y - 7, X + 169.5, Y - 7, 6.95, X + 135, Y - 9) + cpDim(X + 169.5, Y - 7, X + 200, Y - 7, 3.05, X + 185, Y - 9));
+      s.push(cpDim(X + 209, Y, X + 209, Y + 50, 5, X + 214, Y + 25, -90) + cpDim(X + 209, Y + 50, X + 209, Y + 100, 5, X + 214, Y + 75, -90));
+      s.push(cpDim(X, Y + 108, X + 40, Y + 108, 4, X + 20, Y + 106.5) + cpT(X + 60, Y + 106.5, "side glass", { fs: 2.6, c: "#4d5d80" }));
+      // side view at 1:200: 1 m = 5 units
+      var SX = 40, SY = 180, k = 5, g = [];
+      g.push(cpT(SX, 155, "Side wall from the outside (" + (cpW === "stepped" ? "stepped court" : "crystal court") + ")", { a: "start", fs: 3, b: 1 }));
+      var glass = cpW === "stepped" ? "M" + SX + " " + SY + "v-15h10v-5h10v20zM" + (SX + 100) + " " + SY + "v-15h-10v-5h-10v20z" : "M" + SX + " " + SY + "v-15h20v15zM" + (SX + 100) + " " + SY + "v-15h-20v15z";
+      g.push('<path d="' + glass + '" fill="#cfe3f5" stroke="#6fa8dc" stroke-width=".5"/>');
+      // mesh: 4 m high over the outer 2 m at each end, 3 m elsewhere
+      var mm = "M" + SX + " " + (SY - 15) + "v-5h10v5zM" + (SX + 90) + " " + (SY - 15) + "v-5h10v5z";
+      mm += cpW === "stepped" ? "M" + (SX + 10) + " " + (SY - 10) + "v-5h10v5zM" + (SX + 80) + " " + (SY - 10) + "v-5h10v5zM" + (SX + 20) + " " + SY + "v-15h60v15z" : "M" + (SX + 20) + " " + SY + "v-15h60v15z";
+      g.push('<path d="' + mm + '" fill="#f1f3f7" stroke="#7a8ba8" stroke-width=".4" stroke-dasharray=".8 .6"/>');
+      g.push('<path d="M' + (SX - 4) + " " + SY + "h108" + '" stroke="#0b1a46" stroke-width=".4"/><path d="M' + (SX + 50) + " " + SY + "v-4.4" + '" stroke="#0b1a46" stroke-width=".8"/>');
+      // heights as level marks to the right of the sketch
+      (cpW === "stepped" ? [4, 3, 2] : [4, 3]).forEach(function (hm) { var yy = SY - hm * k; g.push('<path d="M' + (SX + 100) + " " + yy + "h6" + '" stroke="#1e46c8" stroke-width=".3"/>' + cpT(SX + 107, yy + 1, cpL(hm) + (hm === 4 ? " back wall" : hm === 3 ? " glass" : " step"), { a: "start", fs: 2.4, c: "#1e46c8" })); });
+      s.push(g.join(""));
+      // notes block
+      if (cpN.checked) {
+        var nx = 176, ny = 158, rows = [["Net height, middle", cpL(0.88)], ["Net height, posts", cpL(0.92)], ["Net posts, max height", cpL(1.05)], ["Line width", cpL(0.05)], ["Centre line past service line", "at least " + cpL(0.2)], ["Size tolerance", "± 0.5%"], ["Clear height indoors", "at least " + cpL(6)], ["Area", cpU === "ft" ? "about 2,153 sq ft" : cpU === "m" ? "200 m²" : "200 m² (2,153 sq ft)"]];
+        rows.forEach(function (r, i) { s.push(cpT(nx, ny + i * 3.8, r[0], { a: "start", fs: 2.5, c: "#4d5d80" }) + cpT(nx + 96, ny + i * 3.8, r[1], { a: "end", fs: 2.5, b: 1 })); });
+      }
+      s.push(cpT(40, 188.5, "padelglassbox.com/court-dimensions", { a: "start", fs: 2.4, c: "#7a8ba8" }));
+      s.push("</svg>");
+      return s.join("");
+    };
+    var cpRun = function () { $("#cpl-out").innerHTML = cpSvg(); };
+    choose($("#cpl-unit"), function (u) { cpU = u; cpRun(); });
+    choose($("#cpl-wall"), function (w) { cpW = w; cpRun(); });
+    [cpD, cpN].forEach(function (c) { c.addEventListener("change", cpRun); });
+    var cpGet = function (blob, name) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500); };
+    $("#cpl-svg").addEventListener("click", function () { cpGet(new Blob([cpSvg()], { type: "image/svg+xml" }), "padel-court-plan.svg"); toast("Plan downloaded"); });
+    $("#cpl-png").addEventListener("click", function () {
+      var img = new Image(), url = URL.createObjectURL(new Blob([cpSvg()], { type: "image/svg+xml" }));
+      img.onload = function () { var c = document.createElement("canvas"); c.width = 2770; c.height = 1900; c.getContext("2d").drawImage(img, 0, 0, 2770, 1900); URL.revokeObjectURL(url); c.toBlob(function (b) { if (b) { cpGet(b, "padel-court-plan.png"); toast("Plan downloaded"); } }); };
+      img.src = url;
+    });
+    $("#cpl-print").addEventListener("click", function () {
+      var w = window.open("", "_blank");
+      if (!w) { toast("Allow pop-ups to print the plan"); return; }
+      w.document.write('<!doctype html><html><head><title>Padel court plan</title><style>@page{size:A4 landscape;margin:10mm}html,body{margin:0}svg{display:block}</style></head><body>' + cpSvg() + "<script>window.onload=function(){window.print()}<\/script></body></html>");
+      w.document.close();
+    });
+    cpRun();
+  }
   /* ---------- level calculator ---------- */
   var lq = $("#lvquiz");
   if (lq) {

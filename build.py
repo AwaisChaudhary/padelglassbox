@@ -581,6 +581,14 @@ for _f, _row in [
     ("padel-rules-quiz.html", ("court-dimensions.html", "Missed a court question?", "Net height, line width and wall heights from the FIP rules: {a}.", "official padel court dimensions")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 27 Dec 2026 striking distance (3rd pass): /court-dimensions printable plan links in with query wording
+for _f, _row in [
+    ("padel-court-cost.html", ("court-dimensions.html#plan", "Need a court drawing?", "Print a 1:100 padel court plan or download it as SVG or PNG: {a}.", "padel court dimensions drawing")),
+    ("padel-court-surfaces.html", ("court-dimensions.html#plan", "Marking out the lines?", "A labelled plan with every line in metres or feet, ready to print: {a}.", "printable padel court plan")),
+    ("padel-coach.html", ("court-dimensions.html#plan", "A court plan for your sessions", "Print the padel court dimensions on A4 to sketch drills on: {a}.", "padel court dimensions plan")),
+    ("court-sizes-compared.html", ("court-dimensions.html#plan", "Print the padel court", "A true-to-scale 1:100 padel court drawing in metres and feet: {a}.", "padel court layout drawing")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 11 Dec 2026 striking distance (run 3): /padel-footwork ("padel footwork", "split step padel", "padel footwork drills") links in with query wording
 for _f, _row in [
     ("padel-volley.html", ("padel-footwork.html", "Late to the volley?", "Split step as they hit, then shuffle: a step picker for every ball: {a}.", "padel footwork")),
@@ -1898,7 +1906,7 @@ NOTAPE = f'''<section style="padding-top:0" id="no-tape"><div class="wrap"><div 
 court = f'''<header class="hero"><div class="wrap"><h1>Padel court dimensions: size in metres and feet</h1>
 <p class="lead">Every official measurement from the FIP rules (in force from 1 January 2026) on one court you can explore, a full table in metres and feet, the distance between any two spots, the space you need to build one, and simple ways to check a court is right.</p>
 {quick("A padel court is 20 m long and 10 m wide inside the walls (65 ft 7 in × 32 ft 10 in), with the service lines 6.95 m from the net. The net is 0.88 m high in the middle and 0.92 m at the posts, the back walls are 4 m high (3 m glass + 1 m mesh), and indoor courts need at least 6 m of clear height.", "21 December 2026")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#dim-table">full table (m + ft)</a> · <a href="#distance">distance between two spots</a> · <a href="#no-tape">check with your racket</a> · <a href="#square">check a court</a> · <a href="#space">space to build</a> · <a href="#walls">wall types</a> · <a href="#singles">singles court</a></p></div></header>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#dim-table">full table (m + ft)</a> · <a href="#distance">distance between two spots</a> · <a href="#no-tape">check with your racket</a> · <a href="#square">check a court</a> · <a href="#plan">printable plan</a> · <a href="#space">space to build</a> · <a href="#walls">wall types</a> · <a href="#singles">singles court</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap">
 <div class="dim-bar"><div class="seg" id="unit" role="group" aria-label="Units"><button type="button" data-v="m" aria-pressed="true">Metres</button><button type="button" data-v="ft" aria-pressed="false">Feet</button></div></div>
 <div class="dims-layout">
@@ -1931,6 +1939,26 @@ court = f'''<header class="hero"><div class="wrap"><h1>Padel court dimensions: s
 <tr><td>Diagonal of one half (back corner to the far net post)</td><td>14.14 m</td><td>46 ft 5 in</td></tr>
 <tr><td>Diagonal of one service box</td><td>8.56 m</td><td>28 ft 1 in</td></tr>
 </tbody></table><p class="muted">Diagonals are maths from the FIP sizes. If both diagonals of a rectangle match, its corners are square. Lines are 5 cm wide, so mark which edge you measure to and keep it the same for every line.</p></div>
+</div></section>
+<section style="padding-top:0" id="plan"><div class="wrap"><div class="sh"><h2>Padel court dimensions drawing: print or download a plan</h2><p class="muted">A clean, labelled court plan for marking out lines, briefing a builder or pinning on the club wall. Pick your units and wall type, then print it on A4 landscape at 100% for a true 1:100 top view (the 20 m court comes out 20 cm long), or download it as SVG or PNG.</p></div>
+<div class="tool card">
+<div class="grid">
+<div class="q"><h3>Units</h3><div class="seg" id="cpl-unit" role="group" aria-label="Plan units"><button type="button" data-v="m" aria-pressed="true">Metres</button><button type="button" data-v="ft" aria-pressed="false">Feet</button><button type="button" data-v="both" aria-pressed="false">Both</button></div></div>
+<div class="q"><h3>Side walls</h3><div class="seg" id="cpl-wall" role="group" aria-label="Side wall type"><button type="button" data-v="stepped" aria-pressed="true">Stepped</button><button type="button" data-v="crystal" aria-pressed="false">Crystal</button></div></div>
+<div class="q"><h3>Show</h3><div class="check pick"><label><input type="checkbox" id="cpl-diag" checked><span>Diagonal check line</span></label><label><input type="checkbox" id="cpl-notes" checked><span>Net, lines and height notes</span></label></div></div>
+</div>
+<div id="cpl-out" class="cpl-out" style="margin-top:16px;background:#fff;border-radius:12px;overflow:hidden"></div>
+<div class="btns"><button class="btn" type="button" id="cpl-print">Print plan (A4)</button><button class="btn ghost" type="button" id="cpl-png">Download PNG</button><button class="btn ghost" type="button" id="cpl-svg">Download SVG</button></div>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><h3 style="margin-top:14px">What the plan shows, and where each figure comes from</h3><table class="mt mt-plain"><thead><tr><th scope="col">On the plan</th><th scope="col">Figure</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><td>Court inside the walls</td><td>20 × 10 m (± 0.5%)</td><td>FIP Rules of Padel, court section</td></tr>
+<tr><td>Service lines</td><td>6.95 m from the net, 3.05 m from the back wall</td><td>FIP</td></tr>
+<tr><td>Centre service line</td><td>5 m from each side wall, at least 20 cm past the service line</td><td>FIP</td></tr>
+<tr><td>Lines</td><td>5 cm wide (drawn 0.5 mm wide at 1:100, so true to scale)</td><td>FIP</td></tr>
+<tr><td>Net</td><td>0.88 m middle, 0.92 m at the posts, posts up to 1.05 m</td><td>FIP</td></tr>
+<tr><td>Walls</td><td>Back 3 m glass + 1 m mesh; side glass 4 m long at each end (stepped: 3 m then 2 m high; crystal: 3 m all the way)</td><td>FIP, two allowed layouts</td></tr>
+<tr><td>Diagonal</td><td>22.36 m</td><td>Our maths: √(20² + 10²)</td></tr>
+</tbody></table><p class="muted">The side view is a simple sketch to explain the two wall layouts, not a building drawing. Builders work from the FIP court approval document and their national federation's guidance (in the UK, the LTA Padel Court Construction Guidance Note 2025).</p></div>
 </div></section>
 {NOTAPE}
 <section style="padding-top:0" id="space"><div class="wrap"><div class="sh"><h2>How much space do you need for a padel court?</h2><p class="muted">The court is 20 × 10 m, but the frame, the gaps between courts and the room above it add up. Figures from the LTA Padel Court Construction Guidance Note (2025) and the FIP rules.</p></div>
@@ -1986,13 +2014,18 @@ court_faq = [
     ("Is a padel court smaller than a tennis court?", "Yes. A padel court is 20 x 10 m (200 square metres). A tennis doubles court is 23.77 x 10.97 m (about 261 square metres), so padel is about three quarters of the area, before counting the space tennis needs around the lines."),
     ("How much space do you need to build a padel court?", "LTA Padel's 2025 guidance asks for an enclosure of at least 20.8 x 10.8 m for one court (the 20 x 10 m court plus its frame), and about 11.5 m of extra width for each court built side by side. Add room for access paths and, indoors, at least 6 m of clear height."),  # 3 Dec run 40 (PS1)
     # 21 Dec 2026 striking distance 2nd pass
+    # 27 Dec 2026 striking distance 3rd pass: printable plan
+    ("Can I download a padel court dimensions drawing?", "Yes. The plan maker on this page draws the court with every FIP measurement in metres, feet or both. Download it as SVG (for CAD or design apps) or PNG, or print it. It is free and works on your phone."),
+    ("What scale should I print a padel court plan at?", "Print the plan on A4 landscape at 100% (no 'fit to page') and the top view is 1:100: the 20 m court is 20 cm long and 10 cm wide on the paper, so 1 cm equals 1 m. The side view is at 1:200."),
+    ("How many square feet is a padel court?", "About 2,153 sq ft (200 m²) inside the walls. With the frame, one court needs an enclosure of about 20.8 x 10.8 m (68 ft 3 in x 35 ft 5 in), or about 2,418 sq ft, before paths and run-off."),
+    ("How do I mark out padel court lines from a plan?", "Mark the net line halfway along the side walls (10 m from each back wall), then each service line 3.05 m from its back wall and the centre line 5 m from each side wall. Lines are 5 cm wide, so always measure to the same edge, and check both diagonals match (22.36 m) before you paint."),
     ("How far is it from the net to the back wall in padel?", "10 m (32 ft 10 in): 6.95 m from the net to the service line, then 3.05 m from the service line to the back wall. From the middle of the net to a back corner it is 11.18 m (36 ft 8 in)."),
     ("How can you check the net height without a tape measure?", "Stand two padel rackets end to end at the middle of the net. The FIP allows a racket up to 45.5 cm long, so two full-length rackets reach 91 cm and the top of the net should be about 3 cm below that (0.88 m). At the posts it should be about 1 cm above (0.92 m). Measure your own racket first, as some are shorter."),
     ("How long is a padel court from corner to corner?", "22.36 m (73 ft 4 in) inside the walls. That is 2.36 m longer than the 20 m straight down the court, so a cross-court ball has about 12% more room."),
     ("How thick is the glass on a padel court?", "In the UK, the LTA's 2025 guidance gives 10 mm toughened glass for indoor courts and 12 mm for outdoor courts. The FIP rulebook gives no thickness: it sends builders to its separate court approval document, so check with your own federation."),
 ]
 page("court-dimensions.html", "Padel Court Dimensions: Size in Metres and Feet (FIP 2026)",
-     "Padel court dimensions: 20 x 10 m (65 ft 7 in x 32 ft 10 in), 6.95 m service line, 0.88 m net, 4 m walls. Full m + ft table, distance tool and size checker.", court, court_faq, "Court dimensions")
+     "Padel court dimensions: 20 x 10 m (65 ft 7 in x 32 ft 10 in), 6.95 m service line, 0.88 m net, 4 m walls. Full m + ft table and a printable 1:100 court plan.", court, court_faq, "Court dimensions")
 
 # ---------------- LEVEL CALCULATOR ----------------
 LVQ = [

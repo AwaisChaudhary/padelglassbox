@@ -1014,3 +1014,4 @@ table { font-variant-numeric: tabular-nums; }
   body.print-cs .cs-b ul { font-size: 10pt; }
   @page { size: A4; margin: 12mm; }
 }
+.cpl-out svg { display: block; width: 100%; height: auto; } /* 27 Dec: printable court plan */
