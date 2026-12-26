@@ -1329,3 +1329,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - No new pages (Christmas safety rules). Pages improved today: 2 (cap 8).
 - Checks: node --check; preview build; Playwright 1280 + 390 px on 5 changed pages: no page errors, no horizontal overflow; helper clicked through 3 cases.
 - IndexNow pending https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-back-glass https://padelglassbox.com/beginners https://padelglassbox.com/padel-tactics https://padelglassbox.com/fix-my-padel
+
+## 2026-12-26 (striking distance: /bandeja-vs-vibora 2nd pass)
+- Improved /bandeja-vs-vibora for "bandeja padel", "bandeja vs víbora", "types of overhead in padel", "who takes the lob down the middle padel", "what is a gancho in padel" (no GSC position on file; first list item not improved in the last 5 days).
+- New H2 "What are the types of overhead in padel?" (#overhead-types): 6 overheads compared (when, contact and spin, aim, pro share men/women) + 3 cards. New H2 "Who takes the overhead down the middle?" (#middle): middle-lob picker tool (your side, your hand, partner's hand, where the lob goes, how you are placed -> whose ball, what to play, what to call) + pair table for all 4 hand combinations. Quick answer adds the bandeja's pro share (dated 26 Dec). 4 new FAQs (18 total). Title/meta unchanged.
+- Links in: /shots, /padel-communication, /which-side-padel, /padel-improvement-guide (related cards with query wording).
+- Sources: Sánchez-Alcaraz et al. 2020, IJERPH 17(19) 7027 (overhead shares, already used on /shots); Padel Browser "Complete guide to padel shots" (Jun 2026) and "Left side vs right side in padel" (Sep 2026); Bounce "Padel shots" (Jul 2026); Minter Dial "The overhead in padel" (Mar 2026); LTA ClubSpark club article on the gancho. Gancho/rulo meanings differ between sources: marked on the page.
+- No new pages (safety rules 24-31 Dec).
+- IndexNow pending https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/shots https://padelglassbox.com/padel-communication https://padelglassbox.com/which-side-padel https://padelglassbox.com/padel-improvement-guide

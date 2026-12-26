@@ -4738,6 +4738,53 @@
     render();
   })();
 
+  /* ---------- middle lob picker (bandeja-vs-vibora, 26 Dec 2026) ---------- */
+  (function () {
+    var out = $("#ohw"), hh = $("#ohw-h"), pp = $("#ohw-p"), cc = $("#ohw-c");
+    if (!out || !hh || !pp || !cc) return;
+    var st = { side: "left", me: "R", pt: "R", lob: "mid", bal: "ok" };
+    // forehand toward the middle? left-side player: middle is on their right; right-side player: on their left
+    function fhMid(side, hand) { return side === "left" ? hand === "R" : hand === "L"; }
+    function shot(fh, bal) {
+      if (bal === "back") return "Play a slow bandeja deep, or let it reach the back glass and play it after the bounce. Don't run backwards to force a smash.";
+      return fh ? "It is on your forehand: bandeja deep, a víbora into the corner if the lob is short, or smash if it is easy and close to the net." : "It is on your backhand side: a safe bandeja-style backhand overhead or a soft gancho, or let it go to the glass. Keep it deep.";
+    }
+    function render() {
+      $$("[data-ohw]").forEach(function (g) { $$("button", g).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === st[g.dataset.ohw] ? "true" : "false"); }); });
+      var pside = st.side === "left" ? "right" : "left";
+      var myFh = fhMid(st.side, st.me), ptFh = fhMid(pside, st.pt), h, p, c;
+      if (st.lob === "mine") {
+        var fhOut = !myFh; // outside of my body is the opposite side to the middle
+        h = "Your ball";
+        p = shot(fhOut, st.bal);
+        c = "Call \"mine\" early. Your partner moves to cover the middle.";
+      } else if (st.lob === "his") {
+        h = "Your partner's ball";
+        p = "Let them take it. Step towards the middle and back a little, ready for the next ball.";
+        c = "If they call \"yours\" because they are stuck, it becomes your ball: play a safe bandeja or let it go to the glass.";
+      } else if (myFh && !ptFh) {
+        h = "Your ball, on your forehand";
+        p = shot(true, st.bal);
+        c = "Call \"mine\". The middle is on your forehand and your partner's backhand.";
+      } else if (!myFh && ptFh) {
+        h = "Your partner's ball";
+        p = "The middle is on their forehand and your backhand. Let them take it and cover the gap they leave.";
+        c = "Only take it if they call \"yours\" or they are clearly out of position.";
+      } else if (myFh && ptFh) {
+        h = st.bal === "ok" ? "Yours if you are better placed" : "Probably your partner's";
+        p = st.bal === "ok" ? "You both have the forehand in the middle. The player further forward and balanced usually takes it. " + shot(true, "ok") : "You both have the forehand in the middle, and you are moving back, so your partner is likely better placed.";
+        c = "Agree this before the match, then call early. Silence is how both of you leave it.";
+      } else {
+        h = st.bal === "ok" ? "Yours, played safe" : "Let it go to the glass";
+        p = st.bal === "ok" ? "The middle is on both of your backhands. Whoever is balanced takes it with a safe backhand overhead or soft gancho, deep." : "The middle is on both backhands and you are moving back. Let it bounce and come off the back glass, then lob or play a bajada.";
+        c = "Call early. Many pairs with this setup let deep middle lobs reach the glass.";
+      }
+      hh.textContent = h; pp.textContent = p; cc.textContent = c;
+    }
+    $$("[data-ohw]").forEach(function (g) { $$("button", g).forEach(function (b) { b.addEventListener("click", function () { st[g.dataset.ohw] = b.dataset.v; render(); }); }); });
+    render();
+  })();
+
   /* ---------- position trainer (positioning, 11 Dec 2026) ---------- */
   (function () {
     var svg = $("#pt-court"), q = $("#pt-q"), fb = $("#pt-fb"), nx = $("#pt-next"), ag = $("#pt-again"), sc = $("#pt-score"), stp = $("#pt-step");
