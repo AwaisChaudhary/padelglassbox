@@ -797,6 +797,14 @@ for _f, _row in [
     ("padel-lob.html", ("padel-defence.html#fix", "Lobs landing short?", "The usual cause and the fix, in a defence mistakes checker: {a}.", "why do my defensive lobs land short")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 27 Dec 2026 striking distance 2nd pass: /positioning ("when to go to the net in padel", "padel formations") (#net-when, #formations)
+for _f, _row in [
+    ("padel-lob.html", ("positioning.html#net-when", "Good lob? Now go to the net", "When a lob lets you move up, and when to stay back, in 8 cases: {a}.", "when to go to the net in padel")),
+    ("padel-tactics.html", ("positioning.html#net-when", "Winning the net back", "Can we go up now? A helper for pairs stuck at the back: {a}.", "when to go to the net in padel")),
+    ("padel-communication.html", ("positioning.html#formations", "Both go, or nobody goes", "Both up, both back or one up one back: when each works: {a}.", "padel formations")),
+    ("beginners.html", ("positioning.html#net-when", "Should beginners go to the net?", "Yes, after a deep lob. See when to go and when to stay: {a}.", "when to go to the net in padel")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
@@ -2155,6 +2163,53 @@ deuce_faq = [
 page("golden-point-star-point.html", "Golden Point vs Star Point vs Advantage in Padel, Explained | Padel Glass Box",
      "How padel games end at 40-40: classic advantage, golden point and the new 2026 Star Point. Try all three on an interactive deuce simulator.", deuce, deuce_faq, "Golden point vs Star Point")
 
+
+# 27 Dec 2026 striking distance 2nd pass: when to go to the net (#net-when) + formations (#formations)
+POS_GTN_OPP = [("net", "Both at the net"), ("back", "Both at the back")]
+POS_GTN_SHOT = [("lob", "Deep lob or deep ball"), ("short", "Short lob or a floating ball"), ("feet", "Low, soft ball at their feet"), ("drive", "Hard, flat drive")]
+POS_GTN = {
+ "net|lob": ("go", "Go up together", "The ball passed over the net players and lands deep, near their back glass, so they have to turn and run. Walk in side by side as soon as you see it pass their rackets, and stop about 2 m from the net with a split step as they hit."),
+ "net|short": ("stay", "Stay back and defend", "A lob that lands near the service line is an easy overhead for them. Stay about 1 m in front of your back glass, in line with your partner, and get ready for a bandeja or a smash."),
+ "net|feet": ("wait", "Take a few steps, then read it", "A low ball makes the net players volley upwards. Step in and split step as they hit: if they lift it, keep going and volley; if they keep it low and deep, stop where you are. If your ball sat up, stay back: they can volley down at you."),
+ "net|drive": ("stay", "Stay back", "A hard ball at two net players usually comes back even faster, before you can cross no man's land. Stay back and wait for a deep lob or a low ball to move in."),
+ "back|lob": ("go", "Take the net first", "A deep ball pushes them onto their back glass. While they play it off the glass, walk in with your partner and take the net before they do."),
+ "back|short": ("stay", "Stay back", "A short, floating ball lets them step in and attack it, or come to the net themselves. Stay back with your partner and play the next ball deep."),
+ "back|feet": ("wait", "Read, then decide", "A short ball pulls them forward from the glass. If they arrive late and have to lift it, move up together. If they reach it early, stay back: they can now attack or take the net."),
+ "back|drive": ("wait", "Come in only if it reaches their glass", "If the drive goes deep and they must play it off the back glass, move in together. If they take it early in front of the glass, stay where you are and keep the ball deep."),
+}
+POS_GTN_PILL = {"go": "Go to the net", "wait": "Read, then decide", "stay": "Stay back"}
+_pos_gtn_rows = "".join(f'<tr><td>{e(ol)}</td><td>{e(sl)}</td><td><b>{e(POS_GTN_PILL[POS_GTN[o+"|"+k][0]])}</b>: {e(POS_GTN[o+"|"+k][1])}</td></tr>' for o, ol in POS_GTN_OPP for k, sl in POS_GTN_SHOT)
+def _pos_bq(name, title, opts, on):
+    b = "".join(f'<button type="button" class="opt" data-v="{val}" aria-pressed="{"true" if val == on else "false"}">{e(lab)}</button>' for val, lab in opts)
+    return f'<div class="q"><h3>{e(title)}</h3><div class="opts" data-gtn="{name}" role="group" aria-label="{e(title)}">{b}</div></div>'
+POS_NET_WHEN = f'''<section style="padding-top:0" id="net-when"><div class="wrap"><div class="sh"><h2>When should you go to the net in padel?</h2><p class="muted">Quick answer: go to the net after a shot that takes time away from the other pair, most often a deep lob that passes over the net players, and go together with your partner. After a short or floating ball, stay back and defend. Stop about 2 m from the net, not on it.</p></div>
+<div class="quiz" id="gtn" data-g='{e(json.dumps({k: list(v) for k, v in POS_GTN.items()}, ensure_ascii=False))}'>
+<div class="card"><h3 style="font-size:1.2rem;margin-bottom:4px">Can we go to the net now?</h3><p class="muted" style="margin-top:0">You and your partner are at the back. Pick where the other pair is and the shot you just played.</p>
+{_pos_bq("opp", "Where is the other pair?", POS_GTN_OPP, "net")}
+{_pos_bq("shot", "What shot did your pair just play?", POS_GTN_SHOT, "lob")}
+{_pos_bq("pt", "Where is your partner?", [("back", "Back, in line with me"), ("up", "Already moving forward")], "back")}</div>
+<aside class="result" id="gtn-out" aria-live="polite"><span class="pill b" id="gtn-pill">Go to the net</span><h2 id="gtn-h" style="margin-top:10px">Go up together</h2><p id="gtn-p"></p><p id="gtn-t" class="wr-src"></p></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">All 8 cases from the helper above</caption><thead><tr><th scope="col">The other pair</th><th scope="col">Your shot</th><th scope="col">What to do next</th></tr></thead><tbody>{_pos_gtn_rows}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>The shot first, then the run</h3><p>Start moving when you see your ball is good, not before. Watch your partner's shot: a high, deep lob is your signal to move, a short one is your signal to stay.</p></div>
+<div class="card"><h3>Both go, or nobody goes</h3><p>If one of you cannot follow, say so with one word ("stay"). Going up alone leaves a gap through the middle and a ball at the net player's feet.</p></div>
+<div class="card"><h3>Arrive balanced</h3><p>Use short, quick steps, not a sprint, and split step as the other pair hits. Stopping a little short of your spot is better than arriving fast and off balance.</p></div>
+</div></div></section>
+<section style="padding-top:0" id="formations"><div class="wrap"><div class="sh"><h2>Both at the net, both at the back or one up one back?</h2><p class="muted">The three formations you will see in a padel match, and when each one makes sense.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Formation</th><th scope="col">When you use it</th><th scope="col">Strength</th><th scope="col">Weak spot</th></tr></thead><tbody>
+<tr><td><b>Both at the net</b></td><td>After a deep lob or a ball that forces a weak reply</td><td>The attacking position: winners mostly come from the net</td><td>Lobs over you: go back together when one passes you</td></tr>
+<tr><td><b>Both at the back</b></td><td>When you are lobbed, after a short ball, and while receiving</td><td>Time to use the glass and lob your way back to the net</td><td>You cannot win many points from here: look for the next deep lob</td></tr>
+<tr><td><b>One up, one back</b></td><td>Only for a moment, while the pair is moving</td><td>None worth keeping: it is a stage between the other two</td><td>A big gap on the diagonal and through the middle, and the net player is open at the feet</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Sources, read 27 Dec 2026: Padel Browser "How to take the net in padel (subida)" (19 Oct 2026: deep cross-court lob as the main way up, stay back after a short lob, "go together, or neither goes", split step as the opponent hits; it reports a study by Muñoz and colleagues of 416 baseline-to-net moves in men's matches, where 60.6% of them came after a lob) and "Padel doubles strategy for beginners" (14 Apr 2026: about 2 m from the net, about 1 m from the back glass, move forward together after a quality shot, one up one back only for a short time); LTA Padel "Lobs" (a deep lob bounces just past the service line and before the back glass and lets you move forward); Wilson "Key tactics of padel" (lob from the back to win the net back). The 8 cases and the formation table are our own summary of this coaching advice, not rules.</p>
+<p class="muted" style="margin-top:10px">How to hit the lob that gets you there: <a href="{href("padel-lob.html")}#height">padel lob height</a>. After the return of serve: <a href="{href("padel-return-of-serve.html")}#after">go up or stay back</a>. When the lob comes back over you: <a href="{href("padel-defence.html")}">how to defend</a>.</p></div></section>
+'''
+pos_faq_net = [
+    ("When should you go to the net in padel?", "After a shot that takes time away from the other pair: a deep lob over the net players, or a deep ball they must play off their back glass. Move up together with your partner and stop about 2 m from the net. After a short or floating ball, stay back."),
+    ("What is the best shot to take the net in padel?", "The deep lob, ideally cross-court, landing past the service line and before the back glass. It makes the net players turn and run, which gives you and your partner time to walk in together."),
+    ("Is one up, one back OK in padel?", "Only for a moment while you are moving. Held for longer it leaves a gap on the diagonal and through the middle, and the net player is easy to hit at the feet. Move up and back as a pair."),
+    ("Should beginners go to the net in padel?", "Yes, after a good deep lob, even if your volleys are not strong yet. Most points are won from the net. Stay back after a short or weak ball, and always go up with your partner, never alone."),
+]
 # ---------------- POSITIONING ----------------
 # Court drawn top-down, 30 px per metre, 20 px padding. Your team at the bottom.
 def _m(x, y): return 20 + x * 30, 20 + y * 30
@@ -2168,7 +2223,7 @@ POS_SVG = '''<svg viewBox="0 0 340 640" id="pos-court" role="img" aria-label="To
 </svg>'''
 pos = f'''<header class="hero"><div class="wrap"><h1>Where to stand in padel.</h1>
 <p class="lead">Where to stand in padel for every moment of the point: serving, receiving, at the net and in defence. Pick a moment to see all four players on the court, then test yourself with the position trainer. Your team is at the bottom: you on the left, your partner on the right.</p>
-{quick("In padel, stand about 2 to 2.5 metres from the net when you attack, and about 1 to 1.5 metres in front of the back glass when you defend or receive. Move up and back together with your partner, about 3 metres apart, both shading towards the side the ball is on, and never stop between the service line and the net while an opponent is hitting.", "11 December 2026")}</div></header>
+{quick("In padel, stand about 2 to 2.5 metres from the net when you attack, and about 1 to 1.5 metres in front of the back glass when you defend or receive. Move up and back together with your partner, about 3 metres apart, both shading towards the side the ball is on, and never stop between the service line and the net while an opponent is hitting. Go to the net together after a deep lob, and stay back after a short one.", "27 December 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap">
 <div class="opts" id="pos-pick" role="group" aria-label="Choose a situation" style="margin-bottom:12px">
 <button class="opt" type="button" data-s="serve" aria-pressed="true">Your team serves</button>
@@ -2238,6 +2293,7 @@ pos = f'''<header class="hero"><div class="wrap"><h1>Where to stand in padel.</h
 <div class="card"><h3>Cross it together</h3><p>Both players move up at the same time. If only one goes, the pair ends up one up and one back, with a gap down the diagonal.</p></div>
 </div>
 <p class="muted" style="margin-top:12px">Train the split-step with the <a href="{href("padel-footwork.html")}">footwork trainer</a>.</p></div></section>
+{POS_NET_WHEN}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Where can you stand? What the rules say</h2><p class="muted">Positioning is mostly tactics, but a few FIP rules (2026 edition) decide where players may stand and what happens if the serve hits someone.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Question</th><th scope="col">The rule</th><th scope="col">FIP rule</th></tr></thead><tbody>
 <tr><td>Where must the server stand?</td><td>With a foot behind the service line, between the centre line and the side wall, until the ball is hit. Feet may not touch the service line or the centre line.</td><td style="white-space:nowrap">6.1, 6.3</td></tr>
@@ -2273,7 +2329,7 @@ pos_faq = [
     ("Can partners swap receiving sides during a set?", "No. Under FIP rules 8.2 and 8.3 the receiving pair decides who receives on which side at the start of each set and keeps that order until the set ends. You can change at the start of the next set."),
 ]
 page("positioning.html", "Where to Stand in Padel: Positioning Guide + Court Trainer",
-     "Where to stand in padel: 2-2.5 m from the net, 1-1.5 m off the back glass, moving as a pair. Interactive court, position trainer and the FIP rules.", pos, pos_faq, "Where to stand in padel")
+     "Where to stand in padel: 2-2.5 m from the net, 1-1.5 m off the back glass, moving as a pair. Court trainer, when to go to the net, and the FIP rules.", pos, pos_faq + pos_faq_net, "Where to stand in padel")
 
 # ---------------- SERVE RULES + CHECKER ----------------
 def _q(qid, label, opts):

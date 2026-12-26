@@ -4701,6 +4701,27 @@
     arender();
   }
 
+  /* ---------- positioning: can we go to the net now? (27 Dec 2026) ---------- */
+  var gtb = $("#gtn");
+  if (gtb && $("#gtn-out")) {
+    var GT = {}; try { GT = JSON.parse(gtb.getAttribute("data-g")); } catch (err) { GT = {}; }
+    var gv = { opp: "net", shot: "lob", pt: "back" };
+    var gl = function (f, t) { return '<a href="' + (location.protocol === "file:" ? f + ".html" : "/" + f) + '" style="color:#e8f84a">' + t + "</a>"; };
+    var grender = function () {
+      var r = GT[gv.opp + "|" + gv.shot]; if (!r) return;
+      $("#gtn-pill").textContent = { go: "Go to the net", wait: "Read, then decide", stay: "Stay back" }[r[0]];
+      $("#gtn-h").textContent = r[1]; $("#gtn-p").textContent = r[2];
+      var t;
+      if (r[0] === "go") t = gv.pt === "up" ? "Your partner is already moving: go with them, side by side, about 3 m apart." : "Tell your partner \"up\" and move together, side by side, about 3 m apart.";
+      else if (r[0] === "stay") t = gv.pt === "up" ? "Your partner has started forward: call \"stay\" so they drop back in line with you." : "You are both back and in line: good. Wait for a deep lob to move in.";
+      else t = gv.pt === "up" ? "Your partner is already moving: if you stop, they stop too, level with you." : "Move with your partner, step for step, and split step together.";
+      var more = gv.shot === "lob" || gv.shot === "short" ? gl("padel-lob", "how to hit a deep lob") : gv.shot === "feet" ? gl("padel-chiquita", "the chiquita") : gl("padel-defence", "padel defence");
+      $("#gtn-t").innerHTML = t + " More: " + more;
+    };
+    $$("[data-gtn]", gtb).forEach(function (g) { choose(g, function (v) { gv[g.dataset.gtn] = v; grender(); }); });
+    grender();
+  }
+
   /* ---------- side glass and double walls: two-wall path viewer (26 Dec 2026) ---------- */
   var swb = $("#swv");
   if (swb && $("#swv-svg")) {
