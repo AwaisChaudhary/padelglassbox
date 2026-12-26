@@ -4665,6 +4665,21 @@
     cqrender();
   }
 
+  /* ---------- padel defence mistakes checker (26 Dec 2026) ---------- */
+  var dffb = $("#dff");
+  if (dffb) {
+    var DF = {}; try { DF = JSON.parse(dffb.getAttribute("data-df")); } catch (err) { DF = {}; }
+    var dfrender = function (k) {
+      var r = DF[k]; if (!r) return;
+      $("#dff-h").textContent = r[0];
+      $("#dff-c").textContent = "Usual cause: " + r[1];
+      $("#dff-f").textContent = "Fix: " + r[2];
+      $("#dff-d").textContent = "Drill: " + r[3];
+    };
+    $$("[data-dff]", dffb).forEach(function (g) { choose(g, dfrender); });
+    dfrender("short");
+  }
+
   /* ---------- back glass rebound picker ---------- */
   var bgb = $("#bgp");
   if (bgb) {

@@ -1361,3 +1361,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /padel-volley, /padel-defence, /positioning (to #answer), /drills (to #drills).
 - Sources (read 26 Dec 2026): Padel Rules "The chiquita in padel" (upd. 1 Nov 2026); Padel Reference "Comment faire une chiquita au padel ?"; LTA Padel "Volley tips and techniques"; The Padel School "The padel volley"; Padel USA "How to improve your volleys" (20 Nov 2025); Babolat "Padel shots" (3 Nov 2025); FIP Rules of Padel 2026 rule 13.1.
 - IndexNow pending https://padelglassbox.com/padel-chiquita https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-defence https://padelglassbox.com/positioning https://padelglassbox.com/drills
+
+## 2026-12-26 (run 7) Striking distance: /padel-defence 2nd pass
+- Improved https://padelglassbox.com/padel-defence: new section #fix "Padel defence mistakes: what goes wrong and how to fix it" with a 7-symptom mistakes checker (usual cause, fix, drill), a 7-row mistakes table, 4 new FAQs in FAQPage JSON-LD (14 total), jump link, meta mentions the 7 mistakes, quick-answer checked date 26 Dec. Title unchanged.
+- Target searches: "padel defence", "padel defence mistakes", "why do my defensive lobs land short", "who takes the middle ball in padel defence".
+- Links in (RELATED rows to #fix): /fix-my-padel, /padel-tactics, /padel-communication, /padel-lob.
+- Sources (read 26 Dec 2026): The Padel School "The three most common padel tactics errors"; Tienda Padel Point "Mistakes when defending in padel" + "Common mistakes when training the defensive lob"; LTA ClubSpark Ely Padel Club "How to deal with lobs in padel". General coaching advice in own words; no new rule claims.
+- No new pages (Christmas safety rules). Page changes today: 7 of 8.
+- IndexNow pending https://padelglassbox.com/padel-defence https://padelglassbox.com/fix-my-padel https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-communication https://padelglassbox.com/padel-lob

@@ -773,6 +773,14 @@ for _f, _row in [
     ("drills.html", ("padel-chiquita.html#drills", "Chiquita drills", "Five drills for hitting and answering the chiquita, for 2 to 4 players: {a}.", "padel chiquita drills")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 26 Dec 2026 striking distance 2nd pass: /padel-defence ("padel defence mistakes", "why do my defensive lobs land short") mistakes checker (#fix)
+for _f, _row in [
+    ("fix-my-padel.html", ("padel-defence.html#fix", "Losing points in defence?", "Seven defence mistakes with the cause, the fix and a drill: {a}.", "padel defence mistakes")),
+    ("padel-tactics.html", ("padel-defence.html#fix", "Stuck at the back?", "Why you never win the net back, and six other defence mistakes: {a}.", "common padel defence mistakes")),
+    ("padel-communication.html", ("padel-defence.html#fix", "Middle balls in defence", "Who takes the middle when you are both at the back, and other defence fixes: {a}.", "padel defence tips")),
+    ("padel-lob.html", ("padel-defence.html#fix", "Lobs landing short?", "The usual cause and the fix, in a defence mistakes checker: {a}.", "why do my defensive lobs land short")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
