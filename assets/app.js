@@ -4649,6 +4649,22 @@
     swrender();
   }
 
+  /* ---------- answering a chiquita at the net (26 Dec 2026) ---------- */
+  var cqab = $("#cqa");
+  if (cqab) {
+    var CQ = {}; try { CQ = JSON.parse(cqab.getAttribute("data-cq")); } catch (err) { CQ = {}; }
+    var cv = { h: "low", o: "both" };
+    var cqrender = function () {
+      var r = CQ[cv.h + "|" + cv.o]; if (!r) return;
+      $("#cqa-pill").textContent = { attack: "Attack", steady: "Keep the pressure", soft: "Play it soft", save: "Just get it back" }[r[0]];
+      $("#cqa-h").textContent = r[1]; $("#cqa-p").textContent = r[2];
+      var t = (cv.h === "feet" || cv.h === "low") ? "Bend with your knees, racket head up, a short block. Next time, step in earlier to meet it higher. " : "Stay balanced and keep it controlled: placement beats power. ";
+      $("#cqa-t").innerHTML = t + "More on low volleys: " + lbl("padel-volley", "how to volley in padel");
+    };
+    $$("[data-cqa]", cqab).forEach(function (g) { choose(g, function (v) { cv[g.dataset.cqa] = v; cqrender(); }); });
+    cqrender();
+  }
+
   /* ---------- back glass rebound picker ---------- */
   var bgb = $("#bgp");
   if (bgb) {

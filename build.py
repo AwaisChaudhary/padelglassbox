@@ -765,6 +765,14 @@ for _f, _row in [
     ("which-side-padel.html", ("padel-back-glass.html#side", "Corner balls on each side", "Forehand or backhand off the side glass, for left and right players: {a}.", "padel side glass and corner balls")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 26 Dec 2026 striking distance 2nd pass: /padel-chiquita ("chiquita padel", "how to return a chiquita", "chiquita drills") answer helper (#answer) + drills (#drills)
+for _f, _row in [
+    ("padel-volley.html", ("padel-chiquita.html#answer", "A chiquita at your feet?", "What to play off a low ball at the net, by height and by what they do: {a}.", "how to return a chiquita in padel")),
+    ("padel-defence.html", ("padel-chiquita.html#answer", "When they play the chiquita on you", "Soft and low, or volley down? A two-question answer helper: {a}.", "how to defend a chiquita")),
+    ("positioning.html", ("padel-chiquita.html#answer", "Too many half-volleys at the net?", "Why chiquitas land at your feet, and what to play back: {a}.", "chiquita padel")),
+    ("drills.html", ("padel-chiquita.html#drills", "Chiquita drills", "Five drills for hitting and answering the chiquita, for 2 to 4 players: {a}.", "padel chiquita drills")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""

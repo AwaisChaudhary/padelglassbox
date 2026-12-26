@@ -1353,3 +1353,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources: Padel Addict "When to play with walls in a padel match" (13 Apr 2025); Tennis Warehouse / Padel Warehouse "Using the walls in padel"; Padel Magazine "How to play with double walls in padel" (coach Kristina Clément); Tienda Padelpoint "How to play balls on the side wall" (Apr 2026); FIP Rules of Padel 2026 rule 12.3.
 - Daily count 26 Dec: 5 page improvements (cap 8).
 - IndexNow pending https://padelglassbox.com/padel-back-glass https://padelglassbox.com/wall-rules https://padelglassbox.com/padel-footwork https://padelglassbox.com/padel-communication https://padelglassbox.com/which-side-padel
+
+## 2026-12-26 (run 16:44) - Striking distance: /padel-chiquita 2nd pass
+- Improved https://padelglassbox.com/padel-chiquita (6th page change today, under the cap of 8; no new pages, safety rules 24-31 Dec).
+- Target searches: "chiquita padel", "how to return a chiquita in padel", "how to defend a chiquita at the net", "padel chiquita drills", "what happens if the ball hits your feet padel". No GSC position on file.
+- Added: H2 "How do you answer a chiquita when you are at the net?" with answer helper (#cqa: ball height x what the other pair does -> shot, reason, tip), 12-case table built from the same data, 4 technique/rule cards; H2 "Chiquita drills" with a 5-drill table; quick answer + lead + jump links updated (date 26 Dec); 4 new FAQs in FAQPage JSON-LD (15 total). Title/meta unchanged (safety rule 4).
+- Links in: /padel-volley, /padel-defence, /positioning (to #answer), /drills (to #drills).
+- Sources (read 26 Dec 2026): Padel Rules "The chiquita in padel" (upd. 1 Nov 2026); Padel Reference "Comment faire une chiquita au padel ?"; LTA Padel "Volley tips and techniques"; The Padel School "The padel volley"; Padel USA "How to improve your volleys" (20 Nov 2025); Babolat "Padel shots" (3 Nov 2025); FIP Rules of Padel 2026 rule 13.1.
+- IndexNow pending https://padelglassbox.com/padel-chiquita https://padelglassbox.com/padel-volley https://padelglassbox.com/padel-defence https://padelglassbox.com/positioning https://padelglassbox.com/drills
