@@ -435,6 +435,78 @@ page("padel-return-of-serve.html", "Padel Return of Serve: Where to Stand, Best 
      rt, rt_faq + rt_faq_after, "Return of serve")
 
 # ---------- 3. BACK GLASS ----------
+# 26 Dec 2026 striking distance 2nd pass: side glass and double walls (#side): wall path viewer (#swv) + table + 4 FAQs
+# Path coordinates: top view of your half, left-side player. SVG 400x400, net y=20, back glass y=380, side walls x=20/380 (36 px per m).
+# wing: "side" = the wing on the side-wall side (backhand for a right-hander on the left), "mid" = the other wing.
+BG_SW = {
+ "side": {"name": "Side glass only", "es": "pared lateral",
+   "pts": [[330, 30], [130, 235], [20, 300], [135, 362]], "hits": [2], "c": [112, 340], "w": [150, 318], "wing": "side",
+   "h": "It comes off the side glass and drifts back and away from the wall",
+   "p": "The ball bounced, hit your side glass and is now moving towards the back of the court and slowly away from the wall. It loses speed fast. Wait side-on with your feet parallel to the side wall, let it pass in front of you and meet it about waist height before it bounces again.",
+   "shot": "Low ball cross-court or a safe lob. Swing from low to high and keep the ball going forwards."},
+ "open": {"name": "Side glass, then back glass (opening double wall)", "es": "doble pared abierta",
+   "pts": [[330, 30], [118, 258], [20, 330], [74, 380], [196, 300]], "hits": [2, 3], "c": [178, 312], "w": [210, 288], "wing": "mid",
+   "h": "It opens out towards the middle of the court",
+   "p": "After the side glass and then the back glass, the ball comes back out towards the centre, not along your wall. Do not wait in the corner: turn and follow the ball with your body as it goes round, and meet it in front of you near the middle. It needs height to reach both walls, so it usually comes out slow.",
+   "shot": "Lob or a soft ball down the middle. It is often on your other wing after you turn, so prepare early."},
+ "close": {"name": "Back glass, then side glass (closing double wall)", "es": "doble pared cerrada",
+   "pts": [[250, 30], [92, 298], [46, 380], [20, 352], [64, 228]], "hits": [2, 3], "c": [56, 252], "w": [92, 232], "wing": "side",
+   "h": "It runs back along your side wall, towards the net",
+   "p": "When the back glass comes first, the side glass sends the ball back up the court close to the same side wall. The most common mistake is drifting to the middle as if it would open out: stay near the side wall, let the ball come past the leg nearest the wall and hit it there.",
+   "shot": "Straight down the line or a lob. There is little room, so a short, compact swing."},
+ "corner": {"name": "Right into the corner", "es": "esquina",
+   "pts": [[300, 30], [84, 322], [20, 380], [104, 306]], "hits": [2], "c": [90, 316], "w": [126, 290], "wing": "side",
+   "h": "Hard to read: go to the corner with it",
+   "p": "When the ball lands close to where the side and back glass meet, nobody can tell which wall it will hit first, or whether it hits the corner itself and pops straight back. Go towards the corner with the ball, racket in front of you, and be ready to play it from either wing.",
+   "shot": "Whatever you can control: usually a high lob. Do not try to win the point from here."},
+}
+BG_SW_ORDER = ["side", "open", "close", "corner"]
+def _sw_shot(k, side, hand):
+    wing = BG_SW[k]["wing"]
+    # left-side right-hander: side wall is on the backhand side
+    wall_bh = (side == "left") == (hand == "right")
+    bh = wall_bh if wing == "side" else not wall_bh
+    return "backhand" if bh else "forehand"
+_sw_rows = "".join(f'<tr><th scope="row">{e(BG_SW[k]["name"])}</th><td><i lang="es">{e(BG_SW[k]["es"])}</i></td><td>{e(BG_SW[k]["h"])}</td><td>{e(BG_SW[k]["shot"])}</td><td style="white-space:nowrap">{_sw_shot(k, "right", "right").capitalize()} / {_sw_shot(k, "left", "right")}</td></tr>' for k in BG_SW_ORDER)
+BG_SIDE = f'''<section style="padding-top:0" id="side"><div class="wrap"><div class="sh"><h2>How to play off the side glass and the corner (double walls)</h2><p class="muted">Quick answer: a ball that hits the side glass first and then the back glass opens out towards the middle, so turn and follow it. A ball that hits the back glass first and then the side glass runs back along your side wall towards the net, so stay near the wall and let it come to you. If it lands right in the corner, go to the corner with it, racket in front.</p></div>
+<div class="quiz" id="swv" data-sw='{e(json.dumps(BG_SW, ensure_ascii=False))}'>
+<div class="card"><h3 style="font-size:1.2rem;margin-bottom:4px">Two-wall path viewer</h3><p class="muted" style="margin-top:0">Pick the walls in the order the ball hits them. The court is seen from above, with the net at the top.</p>
+{_bq2("swv", "k", "Which walls, in which order?", [(k, BG_SW[k]["name"]) for k in BG_SW_ORDER], "open")}
+{_bq2("swv", "side", "Your side", [("left", "Left (backhand side)"), ("right", "Right (forehand side)")], "left")}
+{_bq2("swv", "hand", "You play", [("right", "Right-handed"), ("left", "Left-handed")], "right")}
+<div style="margin-top:14px;max-width:420px"><svg id="swv-svg" viewBox="0 0 400 400" role="img" aria-label="Top view of your half of a padel court. The ball path is drawn in yellow from the other side, to the bounce, into the walls and back out. The green ring is where to meet the ball and the white dot is where to wait." style="width:100%;display:block">
+<rect x="0" y="0" width="400" height="400" rx="12" fill="#0b1530"/>
+<rect x="20" y="20" width="360" height="360" fill="#1d4f8f" opacity=".55"/>
+<path d="M20 20H380" stroke="#e4eef6" stroke-width="3" opacity=".8"/><text x="200" y="14" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6" text-anchor="middle" opacity=".8">net</text>
+<path d="M20 270H380M200 20V270" stroke="#e4eef6" stroke-width="1.5" opacity=".55"/>
+<text x="200" y="284" font-family="Onest, sans-serif" font-size="10" fill="#e4eef6" text-anchor="middle" opacity=".6">service line</text>
+<path d="M20 380H380" stroke="#9fd8ff" stroke-width="7" opacity=".55"/><text x="200" y="396" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6" text-anchor="middle" opacity=".8">back glass</text>
+<path d="M20 20V380M380 20V380" stroke="#9fd8ff" stroke-width="7" opacity=".4"/>
+<text x="10" y="200" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6" text-anchor="middle" opacity=".8" transform="rotate(-90 10 200)">left side glass</text>
+<text x="390" y="200" font-family="Onest, sans-serif" font-size="11" fill="#e4eef6" text-anchor="middle" opacity=".8" transform="rotate(90 390 200)">right side glass</text>
+<path id="swv-in" d="" fill="none" stroke="#e8f84a" stroke-width="2.5" stroke-dasharray="6 5"/>
+<path id="swv-out" d="" fill="none" stroke="#e8f84a" stroke-width="3"/>
+<g id="swv-hits"></g>
+<circle id="swv-b" r="5" fill="#e8f84a"/><circle id="swv-c" r="16" fill="#4be08a" fill-opacity=".22" stroke="#4be08a" stroke-width="2"/><circle id="swv-w" r="7" fill="#fff"/>
+</svg></div>
+<p class="muted" style="margin:10px 0 0;font-size:.9rem">Dashed: the ball coming in to its bounce. Solid: after the bounce, with a ring where it touches each wall. White dot: where to wait. Green ring: where to meet it. A simple drawing to show the direction, not a measurement.</p></div>
+<aside class="result" id="swv-out-box" aria-live="polite"><span class="pill b" id="swv-pill">Forehand</span><h2 id="swv-h" style="margin-top:10px"></h2><p id="swv-p"></p><p id="swv-s"></p><p id="swv-t" class="wr-src"></p></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">Side glass and double walls at a glance (last column: right-handed player on the right / on the left)</caption><thead><tr><th scope="col">The ball hits</th><th scope="col">Spanish name</th><th scope="col">Where it comes out</th><th scope="col">Best shot</th><th scope="col">Usually played with</th></tr></thead><tbody>{_sw_rows}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Read the first wall</h3><p>Watch which wall the ball touches first. Side first: it will open to the middle. Back first: it will close along the side wall. That one look tells you where to go.</p></div>
+<div class="card"><h3>Side-on, feet along the wall</h3><p>For side glass balls stand sideways with your feet roughly parallel to the side wall, so the ball passes in front of you and you can hit it forwards.</p></div>
+<div class="card"><h3>Call it</h3><p>An opening double wall ends near the middle, where your partner may also go for it. The player whose corner it came into usually follows it all the way, and says "mine" early.</p></div>
+<div class="card"><h3>Is it in?</h3><p>Yes. After one bounce on your side the ball may touch the side glass, back glass and the corner as often as it likes; it is only over when it bounces a second time (FIP rule 12.3). Every wall call: <a href="{href("wall-rules.html")}">wall rules</a>.</p></div>
+</div>
+<p class="muted" style="margin-top:14px">Getting there in time: <a href="{href("padel-footwork.html")}">padel footwork</a>. Who takes the middle ball: <a href="{href("padel-communication.html")}">partner calls</a>. Which side suits you: <a href="{href("which-side-padel.html")}">left or right side quiz</a>.</p>
+<p class="muted" style="margin-top:10px;font-size:.9rem">Sources, read 26 Dec 2026: Padel Addict "When to play with walls in a padel match" (13 Apr 2025: side wall stance, opening double wall after a very cross-court ball or side-wall-first ball, closing double wall comes out by the leg nearest the side wall); Tennis Warehouse / Padel Warehouse "Using the walls in padel" (side then back kicks into the middle; back then side kicks further up the court along the side wall; communicate who takes which ball); Padel Magazine "How to play with double walls in padel" (coach Kristina Clément: follow the ball to the corner with the racket in front, forehand/backhand by side, drifting to the middle is the classic mistake); Tienda Padelpoint "How to play balls on the side wall" (April 2026: sideways, feet parallel to the wall, waist height, soft and controlled). Rule: FIP Rules of Padel 2026, rule 12.3. The drawing and the forehand/backhand column are our own summary for right-handed players; left-handers swap.</p></div></section>
+'''
+bg_faq_side = [
+    ("How do you play a ball off the side wall in padel?", "Turn sideways with your feet roughly parallel to the side wall, let the ball bounce, hit the glass and pass in front of you, then hit it about waist height with a smooth, low-to-high swing before it bounces again. Keep the ball going forwards: a low cross-court ball or a lob."),
+    ("What is a double wall in padel?", "A ball that touches two walls after its bounce. If it hits the side glass first and then the back glass it is an opening double wall (doble pared abierta) and comes out towards the middle. If it hits the back glass first and then the side glass it is a closing double wall (doble pared cerrada) and runs back along the side wall towards the net."),
+    ("Which way does the ball come out off the side and back glass?", "It depends on which wall it hits first. Side glass first, then back glass: out towards the middle of the court. Back glass first, then side glass: back up the court along the same side wall. Read the first wall and move before the second touch."),
+    ("What happens if the ball hits the corner where the two glass walls meet?", "It is still in play, like any wall after a good bounce (FIP rule 12.3); only a second bounce ends the rally. It can come out in any direction, or straight back at you, so move to the corner with the ball, racket in front, and play a safe lob."),
+]
 bg_steps = [
     ("Turn side-on early", "As soon as the ball passes you, turn sideways to the side wall and take the racket back. Do not face the glass square on."),
     ("Give it room", "Move away from the glass with small, quick steps. Most mistakes come from standing too close to the wall."),
@@ -450,9 +522,9 @@ bg_err = [
     ("Flat feet", "Backing up flat-footed leaves you stuck. Stay on the balls of your feet and keep moving."),
 ]
 bg = f'''<header class="hero"><div class="wrap"><h1>How to play off the back glass (back wall) in padel</h1>
-{quick("To play off the back glass in padel, turn side-on as the ball passes you, move back and a little to the side so you have about 1 to 1.5 m of space, let the ball hit the glass and finish its rebound, then step forward and hit it in front of you before it bounces again. Read the speed first: a fast, flat ball comes out a long way, so stay further from the glass; a slow, high lob drops close to the wall, so move in.", "2026-12-10")}
-<p class="lead" style="margin-top:12px">Letting the ball come off the back glass is the skill tennis players find hardest when they start padel. Below: a rebound viewer that shows where the ball comes out, a shot picker, which shot to play at each height, the contrapared (hitting into your own glass), common mistakes, drills and the back glass rules with FIP rule numbers.</p>
-<p class="muted" style="margin-top:12px">Jump to: <a href="#rbv">rebound viewer</a> · <a href="#bgp">shot picker</a> · <a href="#steps">5 basics</a> · <a href="#height">which shot at which height</a> · <a href="#contrapared">contrapared</a> · <a href="#mistakes">mistakes and drills</a> · <a href="#rules">back glass rules</a></p></div></header>
+{quick("To play off the back glass in padel, turn side-on as the ball passes you, move back and a little to the side so you have about 1 to 1.5 m of space, let the ball hit the glass and finish its rebound, then step forward and hit it in front of you before it bounces again. Read the speed first: a fast, flat ball comes out a long way, so stay further from the glass; a slow, high lob drops close to the wall, so move in. Off two walls, side glass first opens to the middle; back glass first runs along the side wall.", "2026-12-26")}
+<p class="lead" style="margin-top:12px">Letting the ball come off the back glass is the skill tennis players find hardest when they start padel. Below: a rebound viewer that shows where the ball comes out, a shot picker, which shot to play at each height, a two-wall path viewer for side glass and corner balls, the contrapared (hitting into your own glass), common mistakes, drills and the back glass rules with FIP rule numbers.</p>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#rbv">rebound viewer</a> · <a href="#bgp">shot picker</a> · <a href="#steps">5 basics</a> · <a href="#height">which shot at which height</a> · <a href="#side">side glass and double walls</a> · <a href="#contrapared">contrapared</a> · <a href="#mistakes">mistakes and drills</a> · <a href="#rules">back glass rules</a></p></div></header>
 <section style="padding-top:10px" id="rbv"><div class="wrap"><div class="sh"><h2>Back glass rebound viewer: where will the ball come out?</h2><p class="muted">Pick the ball you face. The drawing shows the court from the side: the ball bounces, hits your back glass and comes back out. Green is the best place to meet it.</p></div>
 <div class="quiz"><div class="card">
 <h3 style="margin-bottom:6px">How does the ball arrive?</h3>
@@ -502,6 +574,7 @@ bg = f'''<header class="hero"><div class="wrap"><h1>How to play off the back gla
 <div class="card"><h3>Side glass, then back glass</h3><p>Usually comes out towards the middle of the court, nearer your partner. Agree who takes these.</p></div>
 <div class="card"><h3>Back glass, then side glass</h3><p>Runs further along the side wall and comes out nearer the net, on the same side. Read the first wall it hits to guess the second.</p></div>
 </div></div></section>
+{BG_SIDE}
 <section style="padding-top:0" id="contrapared"><div class="wrap"><div class="sh"><h2>Contrapared: hitting into your own back glass</h2><p class="muted">A contrapared is a shot you hit backwards into your own back glass so it bounces off and flies over the net. It is legal (FIP rule 14.1(b)) but a last resort.</p></div>
 <div class="grid">
 <div class="card"><h3>When to use it</h3><p>Only when you cannot play the ball any other way: a lob has gone over you and the ball is in the last metre before your back glass, or a corner rebound will not come out far enough.</p></div>
@@ -544,6 +617,7 @@ bg_faq = [
     ("Can the ball hit the back glass and the side glass in padel?", "Yes. After one bounce on your side the ball may touch the back glass, side glass and fence as many times as it likes; you just have to hit it before it bounces a second time (FIP rule 12.3)."),
     ("Is it out if the ball hits the back glass without bouncing?", "Yes. If the other pair's shot hits your back glass before it bounces on your ground, it is out and you win the point (FIP rule 13.1(g)). Let it go."),
     ("Why does the ball come out so far off the back glass?", "Because it was hit fast and flat, often with topspin. A fast ball keeps a lot of its speed after the glass and comes a long way back towards the net, so stand further back and let it come to you."),
+    *bg_faq_side,
     ("Is playing off the back glass hard for tennis players?", "It is the skill most tennis players find hardest at first, because in tennis you never wait for a ball to come back to you. Start with the throw-and-catch and extra-bounce drills, and use the glass as often as you can."),
 ]
 page("padel-back-glass.html", "Padel Back Glass: How to Play Off the Back Wall (Drills)",

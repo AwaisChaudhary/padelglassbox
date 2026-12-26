@@ -1345,3 +1345,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources read 26 Dec 2026: Nox "Ganar la red en padel"; Padel Browser "How to return serve in padel"; The Padel School "Essential padel return rules" and "How to return serve in padel". 12-case advice is our own summary, labelled as such.
 - No new pages (safety rule 1). Pages changed today: 4 of 8.
 - IndexNow pending https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/positioning https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-chiquita https://padelglassbox.com/padel-tactics
+
+## 2026-12-26 (run 5) - Striking distance: /padel-back-glass 2nd pass (side glass and double walls)
+- Improved https://padelglassbox.com/padel-back-glass (item 18 of the STRIKING DISTANCE list; items 1-17 all improved in the last 5 days). Targets: "padel back glass", "how to play off the side wall padel", "double wall padel" / "doble pared", "which way does the ball come off the side and back glass", "ball hits the corner padel".
+- New H2 #side with a two-wall path viewer (#swv: wall order x side x hand -> top-view drawing, where to wait/meet it, forehand or backhand, shot), a 4-row at-a-glance table (Spanish names, wing for right/left players), 4 cards, 4 new FAQs (15 total). Quick answer, lead and jump links updated; title/meta kept (safety rule 4). No new page, no new sitemap URL.
+- Links in (Related guides) from /wall-rules, /padel-footwork, /padel-communication, /which-side-padel.
+- Sources: Padel Addict "When to play with walls in a padel match" (13 Apr 2025); Tennis Warehouse / Padel Warehouse "Using the walls in padel"; Padel Magazine "How to play with double walls in padel" (coach Kristina Clément); Tienda Padelpoint "How to play balls on the side wall" (Apr 2026); FIP Rules of Padel 2026 rule 12.3.
+- Daily count 26 Dec: 5 page improvements (cap 8).
+- IndexNow pending https://padelglassbox.com/padel-back-glass https://padelglassbox.com/wall-rules https://padelglassbox.com/padel-footwork https://padelglassbox.com/padel-communication https://padelglassbox.com/which-side-padel

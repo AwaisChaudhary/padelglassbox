@@ -4621,6 +4621,34 @@
     arender();
   }
 
+  /* ---------- side glass and double walls: two-wall path viewer (26 Dec 2026) ---------- */
+  var swb = $("#swv");
+  if (swb && $("#swv-svg")) {
+    var SW = {}; try { SW = JSON.parse(swb.getAttribute("data-sw")); } catch (err) { SW = {}; }
+    var sw = { k: "open", side: "left", hand: "right" };
+    var swrender = function () {
+      var d = SW[sw.k]; if (!d) return;
+      var fx = function (x) { return sw.side === "right" ? 400 - x : x; };
+      var P = d.pts.map(function (q) { return [fx(q[0]), q[1]]; });
+      $("#swv-in").setAttribute("d", "M" + P[0][0] + " " + P[0][1] + "L" + P[1][0] + " " + P[1][1]);
+      $("#swv-out").setAttribute("d", "M" + P.slice(1).map(function (q) { return q[0] + " " + q[1]; }).join("L"));
+      $("#swv-b").setAttribute("cx", P[1][0]); $("#swv-b").setAttribute("cy", P[1][1]);
+      $("#swv-hits").innerHTML = d.hits.map(function (i) { return '<circle cx="' + P[i][0] + '" cy="' + P[i][1] + '" r="6" fill="none" stroke="#e8f84a" stroke-width="2"/>'; }).join("");
+      $("#swv-c").setAttribute("cx", fx(d.c[0])); $("#swv-c").setAttribute("cy", d.c[1]);
+      $("#swv-w").setAttribute("cx", fx(d.w[0])); $("#swv-w").setAttribute("cy", d.w[1]);
+      var wallBh = (sw.side === "left") === (sw.hand === "right");
+      var bh = d.wing === "side" ? wallBh : !wallBh;
+      var wing = bh ? "Backhand" : "Forehand";
+      $("#swv-pill").textContent = sw.k === "corner" ? "Either wing, most often the " + wing.toLowerCase() : wing;
+      $("#swv-h").textContent = d.h;
+      $("#swv-p").textContent = d.p;
+      $("#swv-s").textContent = "Shot: " + d.shot;
+      $("#swv-t").innerHTML = "Spanish name: " + d.es + ". " + (sw.k === "open" ? "It ends near the middle: call it early so your partner knows. " : "") + "Rules for every wall: " + lbl("wall-rules", "padel wall rules");
+    };
+    $$("[data-swv]", swb).forEach(function (g) { choose(g, function (v) { sw[g.dataset.swv] = v; swrender(); }); });
+    swrender();
+  }
+
   /* ---------- back glass rebound picker ---------- */
   var bgb = $("#bgp");
   if (bgb) {

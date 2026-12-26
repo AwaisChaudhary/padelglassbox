@@ -757,6 +757,14 @@ for _f, _row in [
     ("padel-tactics.html", ("padel-return-of-serve.html#after", "Taking the net from the return", "A go-up-or-stay-back helper for the receiving pair: {a}.", "padel return tactics")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 26 Dec 2026 striking distance 2nd pass: /padel-back-glass ("padel back glass", "how to play off the side wall padel", "double wall padel") side glass and double walls (#side)
+for _f, _row in [
+    ("wall-rules.html", ("padel-back-glass.html#side", "Side glass, then back glass?", "Which way a two-wall ball comes out, and how to play it: {a}.", "how to play off the side wall in padel")),
+    ("padel-footwork.html", ("padel-back-glass.html#side", "Moving for corner balls", "Follow an opening double wall, stay by the wall for a closing one: {a}.", "padel double wall footwork")),
+    ("padel-communication.html", ("padel-back-glass.html#side", "Double wall into the middle: whose ball?", "An opening double wall ends near the centre. See the path and who follows it: {a}.", "double wall padel")),
+    ("which-side-padel.html", ("padel-back-glass.html#side", "Corner balls on each side", "Forehand or backhand off the side glass, for left and right players: {a}.", "padel side glass and corner balls")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
