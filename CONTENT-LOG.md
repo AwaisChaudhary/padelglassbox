@@ -1337,3 +1337,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources: Sánchez-Alcaraz et al. 2020, IJERPH 17(19) 7027 (overhead shares, already used on /shots); Padel Browser "Complete guide to padel shots" (Jun 2026) and "Left side vs right side in padel" (Sep 2026); Bounce "Padel shots" (Jul 2026); Minter Dial "The overhead in padel" (Mar 2026); LTA ClubSpark club article on the gancho. Gancho/rulo meanings differ between sources: marked on the page.
 - No new pages (safety rules 24-31 Dec).
 - IndexNow pending https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/shots https://padelglassbox.com/padel-communication https://padelglassbox.com/which-side-padel https://padelglassbox.com/padel-improvement-guide
+
+## 2026-12-26 (15:50 PKT run) Striking distance: /padel-return-of-serve 2nd pass
+- Improved https://padelglassbox.com/padel-return-of-serve : new section "After the return: should you go to the net or stay back?" (#after) with a go-up-or-stay-back helper (return type, quality, partner position), a 12-case table from the same data, 3 tip cards, 4 new FAQs in FAQPage JSON-LD (15 total), meta updated, quick-answer date 26 Dec.
+- Target searches: "padel return of serve", "how to return serve in padel", "should you go to the net after the return padel", "should I go to the net after a lob return".
+- Links in: /positioning, /padel-lob, /padel-chiquita, /padel-tactics (to #after).
+- Sources read 26 Dec 2026: Nox "Ganar la red en padel"; Padel Browser "How to return serve in padel"; The Padel School "Essential padel return rules" and "How to return serve in padel". 12-case advice is our own summary, labelled as such.
+- No new pages (safety rule 1). Pages changed today: 4 of 8.
+- IndexNow pending https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/positioning https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-chiquita https://padelglassbox.com/padel-tactics

@@ -749,6 +749,14 @@ for _f, _row in [
     ("padel-improvement-guide.html", ("bandeja-vs-vibora.html#overhead-types", "Which overheads to learn first", "Over half of pro overheads are bandejas. See all six and where to start: {a}.", "types of overhead in padel")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 26 Dec 2026 striking distance 2nd pass: /padel-return-of-serve ("padel return of serve", "should you go to the net after the return padel") after the return (#after)
+for _f, _row in [
+    ("positioning.html", ("padel-return-of-serve.html#after", "After you return serve", "When to move up to the net and when to stay back, in 12 cases: {a}.", "go to the net after the return")),
+    ("padel-lob.html", ("padel-return-of-serve.html#after", "Lobbed the return?", "Whether to follow it to the net depends on where it landed: {a}.", "padel return of serve")),
+    ("padel-chiquita.html", ("padel-return-of-serve.html#after", "Chiquita on the return, then what?", "Move up or stay back after a low return: {a}.", "how to return serve in padel")),
+    ("padel-tactics.html", ("padel-return-of-serve.html#after", "Taking the net from the return", "A go-up-or-stay-back helper for the receiving pair: {a}.", "padel return tactics")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""

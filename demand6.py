@@ -296,6 +296,47 @@ page("padel-volley.html", "Padel Volley: How to Volley in Padel (Types, Drills, 
      vo, vo_faq, "Padel volley")
 
 # ---------- 2. RETURN OF SERVE ----------
+# 26 Dec 2026 striking distance 2nd pass: after the return - go to the net or stay back? (#after)
+RT_AF_RET = [("lob", "Deep lob over the net player"), ("feet", "Low, at the feet of the server coming in"), ("deep", "Deep drive, the server stayed back"), ("short", "Short, or it floated up")]
+RT_AF_Q = [("good", "Good: it did what I wanted"), ("ok", "Not sure yet"), ("bad", "Weak: they can attack it")]
+RT_AF = {
+ "lob|good": ("go", "Go up together", "The lob passed the net player and landed deep, so the other pair has to turn and run back. Walk in with your partner side by side and stop around your volley spot, a couple of metres from the net, with a split step as they hit."),
+ "lob|ok": ("wait", "Take two steps and read them", "Move in a little while the ball is in the air and watch the net player. If they turn and chase it, keep going to the net. If they set up for an overhead, stop, split step and get ready to defend from the back."),
+ "lob|bad": ("stay", "Stay back and defend", "A short lob is an easy overhead for the net player. Get back near the glass with your partner, in line, and be ready for a smash or a bandeja."),
+ "feet|good": ("go", "Move up now", "The server has to lift a low ball from their feet. Go forward as soon as you hit it, without stopping to watch, so you can volley the ball they lift. Your partner moves up with you."),
+ "feet|ok": ("wait", "Move up to the service line, then read it", "Go forward a few steps and split step as the server plays. If they have to volley up, keep going and attack. If they volley it low and deep, stop and play the next ball from where you are."),
+ "feet|bad": ("stay", "Stay back", "A low ball that sat up lets the server volley down at you. Stay back, keep low and get ready to defend."),
+ "deep|good": ("go", "Come in: take the net first", "Nobody is at the net on their side, or only one player is. A deep ball pushes them back, so walk in with your partner and take the net before they do."),
+ "deep|ok": ("wait", "Come in only if they hit from the back glass", "If they have to play the ball off their back glass, move in. If they take it early, stay where you are and play the next ball deep again."),
+ "deep|bad": ("stay", "Stay back and rally", "A short drive lets them attack or come to the net themselves. Stay back and keep the ball deep or lob."),
+ "short|good": ("stay", "Stay back", "A short or floating return is rarely a good one at club level: the net player can step in and volley. Stay back with your partner and defend."),
+ "short|ok": ("stay", "Stay back", "Wait at the back with your partner, in line. Move in only after you hit a deep lob or a ball at their feet."),
+ "short|bad": ("stay", "Stay back and get low", "Expect a hard volley or an overhead. Both players back, knees bent, racket up in front of you."),
+}
+RT_AF_PILL = {"go": "Go to the net", "wait": "Read, then decide", "stay": "Stay back"}
+_rt_af_rows = "".join(f'<tr><td>{e(rl)}</td><td>{e(ql.split(":")[0])}</td><td><b>{e(RT_AF_PILL[RT_AF[r+"|"+q][0]])}</b>: {e(RT_AF[r+"|"+q][1])}</td></tr>' for r, rl in RT_AF_RET for q, ql in RT_AF_Q)
+RT_AFTER = f'''<section style="padding-top:0" id="after"><div class="wrap"><div class="sh"><h2>After the return: should you go to the net or stay back?</h2><p class="muted">Quick answer: go to the net after a deep lob that passes the net player or a low return that makes the server lift the ball, and move up together with your partner. After a short or floating return, stay back with your partner and defend.</p></div>
+<div class="quiz" id="atn" data-af='{e(json.dumps({k: list(v) for k, v in RT_AF.items()}, ensure_ascii=False))}'>
+<div class="card"><h3 style="font-size:1.2rem;margin-bottom:4px">Go up or stay back?</h3><p class="muted" style="margin-top:0">Pick the return you just played and how it came off.</p>
+{_bq2("atn", "ret", "What return did you play?", RT_AF_RET, "lob")}
+{_bq2("atn", "q", "How good was it?", RT_AF_Q, "good")}
+{_bq2("atn", "pt", "Where is your partner?", [("back", "Back, in line with me"), ("up", "Already near the service line or net")], "back")}</div>
+<aside class="result" id="atn-out" aria-live="polite"><span class="pill b" id="atn-pill">Go to the net</span><h2 id="atn-h" style="margin-top:10px"></h2><p id="atn-p"></p><p id="atn-t" class="wr-src"></p></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">All 12 cases from the helper above</caption><thead><tr><th scope="col">Your return</th><th scope="col">How it went</th><th scope="col">What to do next</th></tr></thead><tbody>{_rt_af_rows}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Move as a pair</h3><p>Go up and drop back together, side by side. One player at the net and one at the back leaves a big gap between you. If your partner is already up and your return was weak, your partner steps back in line with you.</p></div>
+<div class="card"><h3>Stop and split step</h3><p>Do not run all the way to the net. Stop around your volley position, about 2 m from the net, and split step just as the other pair hits, so you can move either way.</p></div>
+<div class="card"><h3>Why it matters</h3><p>In padel the pair at the net wins most points. Taking the net after the return is the receiving pair's best chance to turn the point around. More on court position: <a href="{href("positioning.html")}">where to stand in padel</a>.</p></div>
+</div>
+<p class="muted" style="margin-top:14px">The two returns that let you take the net: <a href="{href("padel-lob.html")}">the lob</a> and <a href="{href("padel-chiquita.html")}">the chiquita</a>. What to do once you are up there: <a href="{href("padel-volley.html")}">how to volley</a>. If the lob comes back over you: <a href="{href("padel-defence.html")}">how to defend</a>.</p>
+<p class="muted" style="margin-top:10px;font-size:.9rem">Sources, read 26 Dec 2026: Nox "Ganar la red en pádel" (move up as soon as you feel your return was good, especially off a weaker second serve; play the chiquita to the server's feet, then go up with your partner); Padel Browser "How to return serve in padel" (low cross-court or lob, then move to the net); The Padel School "Essential padel return rules" (partner stands back in line with the returner; standing inside the service line makes a good serve hard to defend) and "How to return serve in padel" (the return starts the point, it does not finish it). The 12 cases are our own summary of this advice, not an official rule.</p></div></section>
+'''
+rt_faq_after = [
+    ("Should you go to the net after the return in padel?", "Yes, when the return is good: a deep lob that passes the net player, or a low ball the server has to lift. Move up with your partner and stop about 2 m from the net. After a short or floating return, stay back and defend."),
+    ("Should I go to the net after a lob return?", "If the lob passes over the net player and lands deep, yes: the other pair has to turn and chase it, so you and your partner walk in together. If the lob is short and they can smash it, stay back."),
+    ("When should the returner's partner move to the net?", "At the same time as the returner. If the partner starts at the service line or net and the return is good, they stay up and the returner joins them. If the return is weak, the partner drops back in line with the returner."),
+    ("Where should I stop when I come to the net after the return?", "Around your volley position, about 2 m from the net, not right on it. Split step as the other pair hits so you can cover a lob or a low ball."),
+]
 rt_prob = [
     ("Going for winners", "The return's job is to get the ball back and make the server's team play another shot. Aim deep or at the feet of the server coming in."),
     ("Taking it too early", "Against a good serve, let the ball come off the side glass. That gives you room to swing and better timing."),
@@ -304,9 +345,9 @@ rt_prob = [
     ("Not reading the server", "Most servers repeat their spin and target. After a few points, start a step towards where their serve usually goes."),
 ]
 rt = f'''<header class="hero"><div class="wrap"><h1>Padel return of serve: how to return serve, where to stand and which return to play</h1>
-{quick("To return serve in padel, stand between the back glass and the service line on the diagonal from the server, let the serve bounce in your box (and off the side glass if it is a good one), and play a safe return: low and cross-court towards the server's feet, or a deep lob over the net player. The return's job is not to win the point but to stop the serving pair winning it quickly; pro data shows the server's pair wins almost every point that ends in the first two shots.", "2026-12-10")}
+{quick("To return serve in padel, stand between the back glass and the service line on the diagonal from the server, let the serve bounce in your box (and off the side glass if it is a good one), and play a safe return: low and cross-court towards the server's feet, or a deep lob over the net player. The return's job is not to win the point but to stop the serving pair winning it quickly; pro data shows the server's pair wins almost every point that ends in the first two shots.", "2026-12-26")}
 <p class="lead" style="margin-top:12px">Half your points start with a return. Below: a return picker for the serve you face, a return tracker for practice, which return beats which serve, what the research says, the five most common return problems and the return rules with FIP rule numbers.</p>
-<p class="muted" style="margin-top:12px">Jump to: <a href="#rtp">return picker</a> · <a href="#rtt">return tracker</a> · <a href="#stand">where to stand</a> · <a href="#which">which return</a> · <a href="#data">what the data says</a> · <a href="#rules">return rules</a></p></div></header>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#rtp">return picker</a> · <a href="#rtt">return tracker</a> · <a href="#stand">where to stand</a> · <a href="#which">which return</a> · <a href="#data">what the data says</a> · <a href="#after">after the return: net or back?</a> · <a href="#rules">return rules</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="rtp">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Return picker</h2><p class="muted" style="margin-top:0">Tell it about the serve. It tells you where to stand and what to hit.</p>
 {_bq2("rtp", "tgt", "Where does the serve go?", [("glass", "Into the side glass"), ("t", "Down the middle (T)"), ("body", "At my body"), ("easy", "Slow, to the middle of the box")], "glass")}
@@ -361,7 +402,7 @@ rt = f'''<header class="hero"><div class="wrap"><h1>Padel return of serve: how t
 <p class="muted" style="margin-top:12px;font-size:.9rem">A small study (2012 tournaments in Valencia, 18 matches), so treat the numbers as a guide. It did not measure where serves went.</p></div></section>
 <section><div class="wrap"><div class="sh"><h2>Five common return problems and the fix</h2></div><div class="grid">{_cards(rt_prob)}</div>
 <p class="muted" style="margin-top:14px">Return drill: put a target (a towel or cone) about 1 m square in the opposite back corner. Your partner serves 20 balls; score one point for each return that lands near the target and one for each return you follow to the net. Log the session in the <a href="#rtt">return tracker</a> above. More drills: <a href="{href("drills.html")}">drills planner</a>.</p></div></section>
-<section style="padding-top:0" id="rules"><div class="wrap"><div class="sh"><h2>Return of serve rules in padel</h2><p class="muted">From the FIP Rules of Padel (in force from 1 January 2026). Full detail and a checker: <a href="{href("serve-rules.html")}">serve rules</a>.</p></div>
+{RT_AFTER}<section style="padding-top:0" id="rules"><div class="wrap"><div class="sh"><h2>Return of serve rules in padel</h2><p class="muted">From the FIP Rules of Padel (in force from 1 January 2026). Full detail and a checker: <a href="{href("serve-rules.html")}">serve rules</a>.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Question</th><th scope="col">The rule</th><th scope="col">FIP rule</th></tr></thead><tbody>
 <tr><td>Must the serve bounce?</td><td>Yes. Let it bounce in your service box, then hit it before it bounces a second time.</td><td style="white-space:nowrap">8.1</td></tr>
 <tr><td>The serve hit me (or my racket) before it bounced</td><td>Point to the serving pair. So you cannot volley the serve.</td><td style="white-space:nowrap">8.5</td></tr>
@@ -390,8 +431,8 @@ rt_faq = [
     ("What is a good return percentage in padel?", "There is no official number. As a practice goal we suggest getting at least 8 of 10 returns in play. Track it with the return tracker on this page and look at first and second serves separately."),
 ]
 page("padel-return-of-serve.html", "Padel Return of Serve: Where to Stand, Best Returns, Rules",
-     "Padel return of serve: where to stand, which return beats each serve, a return picker and tracker, what pro data shows, and the FIP 2026 return rules.",
-     rt, rt_faq, "Return of serve")
+     "Padel return of serve: where to stand, which return beats each serve, when to go to the net after the return, a return tracker, pro data and the FIP 2026 rules.",
+     rt, rt_faq + rt_faq_after, "Return of serve")
 
 # ---------- 3. BACK GLASS ----------
 bg_steps = [

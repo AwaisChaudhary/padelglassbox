@@ -4602,6 +4602,25 @@
     rrender();
   }
 
+  /* ---------- after the return: net or stay back (26 Dec 2026) ---------- */
+  var atb = $("#atn");
+  if (atb) {
+    var AF = {}; try { AF = JSON.parse(atb.getAttribute("data-af")); } catch (err) { AF = {}; }
+    var av = { ret: "lob", q: "good", pt: "back" };
+    var arender = function () {
+      var r = AF[av.ret + "|" + av.q]; if (!r) return;
+      var pill = { go: "Go to the net", wait: "Read, then decide", stay: "Stay back" }[r[0]];
+      $("#atn-pill").textContent = pill; $("#atn-h").textContent = r[1]; $("#atn-p").textContent = r[2];
+      var t;
+      if (r[0] === "go") t = av.pt === "up" ? "Your partner is already up: join them side by side." : "Your partner moves up with you, side by side.";
+      else if (r[0] === "stay") t = av.pt === "up" ? "Your partner is up on their own: they should drop back in line with you." : "You are both back, in line: good. Wait for a deep lob or a low ball to move in.";
+      else t = av.pt === "up" ? "Your partner is already up: if you stop, they hold their spot and cover the middle." : "Your partner moves with you, step for step.";
+      $("#atn-t").innerHTML = t + " Where to stop: " + lbl("positioning", "where to stand in padel");
+    };
+    $$("[data-atn]", atb).forEach(function (g) { choose(g, function (v) { av[g.dataset.atn] = v; arender(); }); });
+    arender();
+  }
+
   /* ---------- back glass rebound picker ---------- */
   var bgb = $("#bgp");
   if (bgb) {
