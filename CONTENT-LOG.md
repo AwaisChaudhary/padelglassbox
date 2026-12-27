@@ -1464,3 +1464,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in (Related guides rows to #intermediate): /padel-tactics, /padel-improvement-guide, /positioning, /level-calculator.
 - Checks: node --check OK; preview + Playwright at 1280/390 on 5 changed pages: no page errors, no horizontal overflow; live build.
 - IndexNow pending https://padelglassbox.com/fix-my-padel https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-improvement-guide https://padelglassbox.com/positioning https://padelglassbox.com/level-calculator
+
+## 2026-12-28 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (135 files / 132 indexable, sitemap 132 URLs): 1 issue: /fix-my-padel meta description 165 chars (over 160, set in the 28 Dec 01:44 UTC first pass). Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQPage JSON-LD vs visible text, BreadcrumbList, JSON-LD parse, robots.txt + sitemap.xml validity, noindex vs sitemap, canonical/og:url = clean URL, hreflang, html lang.
+- Fixed: /fix-my-padel description trimmed to 155 chars in improve.py (page() call; also og:description + WebPage JSON-LD). Rebuild: only /fix-my-padel changed (+ .lastmod.json); tools/__pycache__ churn reverted.
+- Remaining / acceptable: none.
+- WEEKLY (Monday) heaviest pages, HTML incl. inline: shots 83.2 KB, padel-rankings 80.5, padel-volley 77.4, how-to-serve-padel 73.3, padel-world-cup 72.6, wall-rules 72.3, padel-grip 69.1, rules 69.0, fix-my-padel 68.3, padel-for-seniors 66.9. None over 300 KB: no trim needed.
+- Checks: re-audit clean (0 issues); Playwright 390px /fix-my-padel + /shots (local HTTP): 0 page errors, no overflow.
+- IndexNow pending https://padelglassbox.com/fix-my-padel

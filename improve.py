@@ -179,7 +179,7 @@ fx_faq = [
     ("Why do I lose more points when I hit harder in padel?", "A hard ball bounces off the back glass and comes back, while you are often off balance. Placement wins more points: low balls to the feet, deep lobs and steady bandejas until you get a short or high ball."),
 ]
 page("fix-my-padel.html", "Fix My Padel: Common Padel Mistakes and How to Fix Them",
-     "Common padel mistakes for beginners and intermediate players: pick your problem for the cause, three fixes and a drill, or rate 7 tactical habits for your top fixes.",
+     "Padel mistakes for beginners and intermediate players: pick a problem for its cause, 3 fixes and a drill, or rate 7 tactical habits to find your top fixes.",
      fx, fx_faq, "Fix my padel")
 
 # ---------------- WHICH SIDE: left or right (I4) ----------------
