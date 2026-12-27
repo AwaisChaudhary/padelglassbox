@@ -1015,3 +1015,10 @@ table { font-variant-numeric: tabular-nums; }
   @page { size: A4; margin: 12mm; }
 }
 .cpl-out svg { display: block; width: 100%; height: auto; } /* 27 Dec: printable court plan */
+
+/* split-step timing test (27 Dec 2026) */
+.sst-track { position: relative; height: 64px; margin: 16px 0 8px; border-radius: 18px; background: linear-gradient(165deg, var(--deep-2), #081a55); overflow: hidden; }
+.sst-mark { position: absolute; top: 8px; bottom: 8px; left: 80%; width: 4px; margin-left: -2px; border-radius: 2px; background: var(--ball); }
+.sst-dot { position: absolute; top: 50%; left: 4%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.18); }
+.sst-track.hit .sst-mark { box-shadow: 0 0 14px 4px var(--ball); }
+.sst-msg { font-weight: 600; min-height: 1.6em; margin: 6px 0 10px; }

@@ -805,6 +805,14 @@ for _f, _row in [
     ("beginners.html", ("positioning.html#net-when", "Should beginners go to the net?", "Yes, after a deep lob. See when to go and when to stay: {a}.", "when to go to the net in padel")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 27 Dec 2026 striking distance 2nd pass: /padel-footwork ("split step timing padel", "padel footwork for bandeja") (#timing, #by-shot)
+for _f, _row in [
+    ("bandeja-vs-vibora.html", ("padel-footwork.html#by-shot", "Feet first for the bandeja", "Turn early, quick steps back, set your feet: footwork for every padel shot: {a}.", "padel footwork for each shot")),
+    ("padel-return-of-serve.html", ("padel-footwork.html#timing", "Split as the server hits", "Test whether your split step lands on time, in 10 swings: {a}.", "split step timing test")),
+    ("padel-solo-practice.html", ("padel-footwork.html#timing", "Solo footwork at home", "A split-step timing test and a reaction trainer you can do in a room: {a}.", "padel split step timing")),
+    ("padel-smash.html", ("padel-footwork.html#by-shot", "Get behind the ball", "Side steps back, then into the smash: footwork shot by shot: {a}.", "padel footwork for the smash")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""

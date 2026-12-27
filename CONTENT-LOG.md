@@ -1403,3 +1403,12 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources (read 27 Dec 2026): Padel Browser "How to take the net in padel (subida)" (19 Oct 2026; deep cross-court lob as main trigger, stay back after a short lob, go together or neither goes, split step; reports Muñoz et al.: 416 baseline-to-net transitions, 60.6% after a lob) and "Padel doubles strategy for beginners" (14 Apr 2026; ~2 m from the net, ~1 m off the glass, one up one back only briefly); LTA Padel "Lobs" (deep lob bounces past the service line, before the glass, lets you move forward); Wilson "Key tactics of padel" (lob from the back to win the net back). The 8 cases are our own summary, labelled so on the page.
 - Checks: node --check; preview build; Playwright 1280 + 390 px on 5 changed pages: no page errors, no horizontal overflow; helper clicked through 3 cases.
 - IndexNow pending https://padelglassbox.com/positioning https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-communication https://padelglassbox.com/beginners
+
+## 2026-12-27 (run ~12:45 PKT) Striking distance: /padel-footwork 2nd pass
+- Page improved: https://padelglassbox.com/padel-footwork (item 22 on the STRIKING DISTANCE list, last improved 11 Dec). Title kept.
+- Added: split-step timing test (#sst, own tool), "How do you time the split step in padel?" H2 with research card, "Footwork for each padel shot" 8-row table (#by-shot), jump links, timing drill row, 4 new FAQs (14 total in FAQPage JSON-LD).
+- Target searches: "padel footwork", "split step padel", "split step timing padel", "padel footwork for bandeja", "padel footwork at home".
+- Links in: /bandeja-vs-vibora, /padel-return-of-serve, /padel-solo-practice, /padel-smash (Related guides cards).
+- Sources: Filipčič A, Leskošek B, Filipčič T (2017) Journal of Human Kinetics 55:97-105 (PMC5304278); LTA Padel "How to play off the back glass" and "Skills for beginners"; The Padel School "The bandeja in padel". Scoring rules of the test labelled as our own rule of thumb.
+- No new pages (safety rules 24-31 Dec). Today's page changes: 4th of max 8.
+- IndexNow pending https://padelglassbox.com/padel-footwork https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/padel-solo-practice https://padelglassbox.com/padel-smash

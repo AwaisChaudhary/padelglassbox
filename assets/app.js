@@ -5314,6 +5314,76 @@
     $("#fwt-stop").addEventListener("click", function () { fstop(false); });
   }
 
+  /* ---------- split-step timing test (27 Dec 2026) ---------- */
+  var sstb = $("#sst");
+  if (sstb) {
+    var sdot = $("#sst-dot"), strack = $("#sst-track"), smsg = $("#sst-msg"), sgo = $("#sst-go"), sland = $("#sst-land");
+    var srun = false, sphase = "idle", sreps = 0, sres = [], sraf = null, swait = null, sT0 = 0, sDur = 0, sPause = 0, sContact = 0, sDone = false;
+    var SN = 10, START = 4, MARK = 80;
+    var srate = function (dt) { if (dt < -120) return "early"; if (dt <= 250) return "ok"; if (dt <= 400) return "bit"; return "late"; };
+    var sfmt = function (ms) { return (ms >= 0 ? "+" : "-") + (Math.abs(ms) / 1000).toFixed(2) + " s"; };
+    var spos = function (now) {
+      var t = now - sT0, half = sDur / 2;
+      if (sPause && t > half) t = t < half + sPause ? half : t - sPause;
+      return START + (MARK - START) * Math.min(t / sDur, 1.25);
+    };
+    var supd = function () { $("#sst-rep").textContent = sreps + " / " + SN; $("#sst-ok").textContent = sres.filter(function (r) { return r.r === "ok"; }).length + " on time"; };
+    var sfinish = function () {
+      srun = false; sphase = "idle"; sland.disabled = true; sgo.disabled = false; sgo.textContent = "Go again";
+      var ok = sres.filter(function (r) { return r.r === "ok"; }).length;
+      var timed = sres.filter(function (r) { return r.dt !== null && r.dt > -999; });
+      var avg = timed.length ? timed.reduce(function (s, r) { return s + r.dt; }, 0) / timed.length : 0;
+      var spread = timed.length ? timed.reduce(function (s, r) { return s + Math.abs(r.dt - avg); }, 0) / timed.length : 0;
+      var early = sres.filter(function (r) { return r.r === "early"; }).length, late = sres.filter(function (r) { return r.r === "late" || r.r === "bit"; }).length;
+      var h, p, pill;
+      if (ok >= 8) { pill = "Great timing"; h = ok + " of 10 on time"; p = "You land as they hit. Now keep it going in a real rally, on every opponent shot, not only the easy ones."; }
+      else if (early > late) { pill = "Too early"; h = ok + " of 10 on time: you land before the hit"; p = "You guess the moment and land too soon, so you are flat-footed again when the ball comes. Watch the racket until it starts its forward swing, and only then hop."; }
+      else if (late > 0) { pill = "A bit late"; h = ok + " of 10 on time: you land after the hit"; p = "You start the hop as you see the ball leave, which is too late at the net. Start your hop as their racket starts to move forward, not when the ball comes off."; }
+      else { pill = "Keep practising"; h = ok + " of 10 on time"; p = "Your timing jumps around. Do two more rounds and try to keep the same rhythm each swing."; }
+      $("#sst-pill").textContent = pill; $("#sst-h").textContent = h;
+      $("#sst-p").textContent = p + (timed.length ? " Average: " + sfmt(avg) + " from contact. Spread: " + (spread / 1000).toFixed(2) + " s (smaller is more consistent)." : "");
+      var best = +store.get("pgb-sst-best", "0"); if (ok > best) { best = ok; store.set("pgb-sst-best", String(ok)); }
+      $("#sst-best").textContent = "Your best on this device: " + best + " of 10 on time.";
+      $("#sst-res").hidden = false; smsg.textContent = "Done. " + ok + " of 10 on time.";
+    };
+    var snext, srecord = function (dt, why) {
+      cancelAnimationFrame(sraf); clearTimeout(swait);
+      var r = dt === null ? "late" : srate(dt);
+      sres.push({ dt: dt, r: r }); sreps++; supd(); sphase = "gap";
+      var txt = { ok: "On time", bit: "A little late", late: "Late", early: "Early" }[r];
+      smsg.textContent = why || (txt + " (" + sfmt(dt) + ")");
+      strack.classList.remove("hit");
+      swait = setTimeout(function () { if (sreps >= SN) sfinish(); else snext(); }, 1000);
+    };
+    var sframe = function (now) {
+      if (!srun || sphase !== "swing") return;
+      sdot.style.left = spos(now) + "%";
+      if (now >= sContact) strack.classList.add("hit");
+      if (now > sContact + 700) { srecord(null, "Late: no landing by 0.7 s after the hit"); return; }
+      sraf = requestAnimationFrame(sframe);
+    };
+    snext = function () {
+      sphase = "wait"; sdot.style.left = START + "%"; smsg.textContent = "Ready…";
+      swait = setTimeout(function () {
+        sDur = 650 + Math.random() * 650; sPause = Math.random() < 0.3 ? 300 + Math.random() * 250 : 0;
+        sT0 = performance.now(); sContact = sT0 + sDur + sPause; sphase = "swing"; smsg.textContent = "Swing " + (sreps + 1);
+        sraf = requestAnimationFrame(sframe);
+      }, 700 + Math.random() * 900);
+    };
+    var stap = function () {
+      if (!srun) return;
+      if (sphase === "wait") { srecord(-999, "Early: there was no swing yet. Wait for the racket to move."); return; }
+      if (sphase === "swing") srecord(Math.round(performance.now() - sContact));
+    };
+    sgo.addEventListener("click", function () {
+      srun = true; sreps = 0; sres = []; supd(); $("#sst-res").hidden = true;
+      sgo.disabled = true; sland.disabled = false; sland.focus(); snext();
+    });
+    sland.addEventListener("pointerdown", function (ev) { ev.preventDefault(); stap(); });
+    sland.addEventListener("keydown", function (ev) { if (ev.key === " " || ev.key === "Enter") { ev.preventDefault(); stap(); } });
+    document.addEventListener("keydown", function (ev) { if (srun && ev.key === " " && document.activeElement !== sland && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement || {}).tagName || "")) { ev.preventDefault(); stap(); } });
+  }
+
   /* ---------- footwork step picker (11 Dec 2026) ---------- */
   var fwpb = $("#fwp");
   if (fwpb) {
