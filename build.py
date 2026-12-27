@@ -572,6 +572,14 @@ for _f, _row in [
     ("court-dimensions.html", ("wall-rules.html", "What the walls are for", "Which glass and fence you may play off, and when: {a}.", "padel glass and fence rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 27 Dec 2026 striking distance: /court-sizes-compared 4th pass ("ceiling height for padel / badminton / tennis") links in to #ceiling
+for _f, _row in [
+    ("court-dimensions.html", ("court-sizes-compared.html#ceiling", "Ceiling height by sport", "Padel needs 6 m, tennis 9 m, badminton up to 12 m: check your hall: {a}.", "ceiling height for padel, tennis and badminton")),
+    ("padel-court-cost.html", ("court-sizes-compared.html#ceiling", "Is your building tall enough?", "Clear height for indoor padel next to other sports, with a hall checker: {a}.", "indoor padel ceiling height")),
+    ("badminton-court-dimensions.html", ("court-sizes-compared.html#ceiling", "How high must the hall be?", "6.7 m for fun up to 12 m for top events, next to padel and tennis: {a}.", "badminton ceiling height")),
+    ("tennis-court-dimensions.html", ("court-sizes-compared.html#ceiling", "Indoor height compared", "9 m at the net for tennis, against padel, badminton and squash: {a}.", "indoor tennis court ceiling height")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 9 Dec 2026 striking distance: /court-dimensions ("padel court dimensions", "padel court size", "in feet") links in with query wording
 for _f, _row in [
     ("padel-court-cost.html", ("court-dimensions.html", "Exact court size", "Every measurement in metres and feet, plus a size and square checker: {a}.", "padel court dimensions")),

@@ -2724,6 +2724,41 @@
     screnderS();
   }
 
+  /* ---------- court sizes compared: ceiling height checker (27 Dec 2026) ---------- */
+  var hhEl = $("#hh-out");
+  if (hhEl && $("#hh-r")) {
+    var hhR = $("#hh-r"), hhU = "m";
+    var hhFt = function (m) { var i = Math.round(m * 39.3701); return Math.floor(i / 12) + " ft " + (i % 12) + " in"; };
+    var hhF = function (m) { return hhU === "ft" ? hhFt(m) : m.toFixed(1) + " m"; };
+    var HH = [
+      ["Padel", [[6, "a", "Too low", "below the FIP minimum of 6 m"], [8, "i", "Meets the FIP minimum", "LTA Padel wants 8 m over the net"], [99, "b", "Meets FIP and LTA", "6 m at the ends and 8 m over the net"]]],
+      ["Tennis", [[9, "a", "Too low at the net", "the LTA asks for 9 m over the net"], [99, "b", "Enough at the net", "9 m (LTA) to 9.14 m (WA guide)"]]],
+      ["Badminton", [[6.7, "a", "Too low", "recreational halls start at about 6.7 m"], [7.5, "i", "Recreational", "competition wants 7.5-9 m"], [9, "i", "Competition", "BWF tournaments ask for 9 m"], [12, "b", "BWF tournaments", "12 m is needed for the Olympics and World Tour"], [99, "b", "Top international", "meets the 12 m BWF asks for at the biggest events"]]],
+      ["Squash", [[5.64, "a", "Too low", "a singles court needs 5.64 m"], [7.31, "b", "Singles court", "a doubles court needs 7.31 m"], [99, "b", "Singles and doubles", "meets both World Squash heights"]]],
+      ["Table tennis", [[3, "a", "Too low", "club and recreational play needs 3 m"], [4, "i", "Club and recreational", "English national events want 4 m"], [5, "i", "National events", "ITTF international events want 5 m"], [99, "b", "International", "meets the 5 m ITTF minimum"]]],
+      ["Pickleball", [[4.9, "a", "Low for lobs", "builders suggest about 16-18 ft; there is no official minimum"], [5.5, "i", "Within builder advice", "about 16-18 ft suggested; not an official rule"], [99, "b", "Plenty for lobs", "above the 16-18 ft builders suggest; not an official rule"]]]
+    ];
+    var hhRender = function () {
+      var h = +hhR.value;
+      $("#hh-v").textContent = hhF(h);
+      var fit = 0;
+      hhEl.innerHTML = '<ul class="check" style="margin:0">' + HH.map(function (sp) {
+        var b = sp[1].filter(function (x) { return h < x[0]; })[0] || sp[1][sp[1].length - 1];
+        if (b[1] !== "a") fit++;
+        return '<li style="list-style:none;padding:4px 0"><strong>' + sp[0] + '</strong> <span class="pill ' + b[1] + '">' + b[2] + '</span> <span class="muted">' + b[3] + '</span></li>';
+      }).join("") + '</ul><p style="margin:8px 0 0"><strong>' + fit + ' of 6 sports</strong> fit under ' + hhF(h) + '.</p>';
+    };
+    hhR.addEventListener("input", hhRender);
+    $$("button", $("#hh-u")).forEach(function (bt) {
+      bt.addEventListener("click", function () {
+        hhU = bt.dataset.v;
+        $$("button", $("#hh-u")).forEach(function (x) { x.setAttribute("aria-pressed", x === bt ? "true" : "false"); });
+        hhRender();
+      });
+    });
+    hhRender();
+  }
+
   /* ---------- padel grip: grip check ---------- */
   var gc = $("#gc");
   if (gc && window.GCFIX) {
