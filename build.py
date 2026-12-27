@@ -453,6 +453,14 @@ for _f, _row in [
     ("which-side-padel.html", ("shots.html#shot-use", "Left and right side in numbers", "Which shots each side plays more often: {a}.", "padel shots by side")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 27 Dec 2026 striking distance: /shots 4th pass (padel shots by level) links in
+for _f, _row in [
+    ("level-calculator.html", ("shots.html#shot-levels", "Which shots go with your level?", "Tick the shots you can play in a match and see your stage and next shot: {a}.", "padel shots by level")),
+    ("padel-improvement-guide.html", ("shots.html#shot-levels", "Your next shot to learn", "Shots by level, from the first serve to the víbora: {a}.", "padel shots by level")),
+    ("padel-lessons.html", ("shots.html#shot-levels", "What will you learn, and when?", "The shots players usually add at each level: {a}.", "padel shots for each level")),
+    ("padel-beginner-plan.html", ("shots.html#shot-levels", "The beginner shot list", "The four shots to own first, and what comes after: {a}.", "what shots a beginner needs")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 24 Dec 2026 striking distance: /rules 3rd pass (one-page printable cheat sheet) links in
 for _f, _row in [
     ("padel-lessons.html", ("rules.html#cheat-sheet", "Bring the rules to your lesson", "Every rule a beginner needs on one printable page: {a}.", "padel rules cheat sheet")),
@@ -1450,11 +1458,61 @@ assert (_uR, _uL) == (3934, 4507)
 _use_tbl = "".join(f'<tr><th scope="row"><a href="{href(f)}">{e(n)}</a></th><td><b>{100*(a+b)/(_uR+_uL):.1f}%</b><span aria-hidden="true" style="display:block;height:7px;margin-top:5px;border-radius:9px;background:#1d55e6;width:{100*(a+b)/(_uR+_uL)/26*100:.0f}%"></span></td><td>{100*a/_uR:.1f}%</td><td>{100*b/_uL:.1f}%</td></tr>' for _k, n, a, b, f in _USE)
 _use_q = "".join(f'<div class="q msh-row" data-k="{k}" data-w="{100*(a+b)/(_uR+_uL):.1f}" data-n="{e(n)}" data-u="{href(f)}" style="margin-bottom:14px"><h3 style="font-size:1rem;margin-bottom:6px">{e(n)}</h3><div class="opts" role="group" aria-label="{e(n)}" style="gap:6px">' + "".join(f'<button class="opt" type="button" data-v="{v}" aria-pressed="{"true" if v == 1 else "false"}" style="padding:8px 10px;font-size:.92rem">{t}</button>' for v, t in ((0, "Not yet"), (1, "Sometimes"), (2, "Reliable"))) + '</div></div>' for k, n, a, b, f in _USE)
 _spk_tbl = "".join(f'<tr><th scope="row"><a href="{href(f)}">{e(n)}</a></th><td>{e(sp)}</td><td>{e(w)}</td><td>{wh}</td><td>{lv}</td></tr>' for n, sp, w, wh, lv, f in _SPK_ROWS)
+# 27 Dec 2026 striking distance: /shots 4th pass - padel shots by level (sources: The Padel School Rating Guide, Bounce "Padel levels" 21 Jul 2026, MATCHi levels, Playtomic levels, Padel Browser 14 Nov 2026)
+SHOT_LV_STAGES = [
+    (1, "Starting out", "about 1 to 2", "Serves go in, slow rallies, first balls off the back glass, simple volleys."),
+    (2, "Developing", "about 2.5 to 3.5", "Aimed serves, volleys with direction, lobs that let you move up, a slow bandeja."),
+    (3, "Intermediate", "about 4", "Bandeja with control, the right ball to lob, side glass, putting away easy lobs."),
+    (4, "Advanced club", "about 4.5 to 5.5", "Víbora, bandeja under pressure, double walls, bajada, changing pace at the net."),
+]
+SHOT_LV = [
+    ("s1", 1, "Serve underhand into the right box most of the time", "how-to-serve-padel.html", "the padel serve"),
+    ("s2", 1, "Rally slowly with forehand and backhand, without the walls", "padel-forehand.html", "the padel forehand"),
+    ("s3", 1, "Let a slow ball come off the back glass, then play it back", "padel-back-glass.html", "playing off the back glass"),
+    ("s4", 1, "Block a simple volley back over the net", "padel-volley.html", "the padel volley"),
+    ("d1", 2, "Aim your serve, for example at the glass or the body", "how-to-serve-padel.html", "where to aim the serve"),
+    ("d2", 2, "Volley at a comfortable height and choose where it goes", "padel-volley.html", "volley types and drills"),
+    ("d3", 2, "Lob deep enough that you and your partner can move up", "padel-lob.html", "how high and deep to lob"),
+    ("d4", 2, "Play most slow back-glass balls back without a mistake", "padel-back-glass.html", "the back glass guide"),
+    ("d5", 2, "Hit a slow bandeja back into court (direction can wait)", "bandeja-vs-vibora.html", "how to hit a bandeja"),
+    ("i1", 3, "Hit the bandeja with control and pick its direction", "bandeja-vs-vibora.html", "bandeja vs víbora"),
+    ("i2", 3, "Use the lob to reset the point, on the right ball", "padel-lob.html", "lob types and when to lob"),
+    ("i3", 3, "Return serve with a plan: low, to the feet, or a lob", "padel-return-of-serve.html", "the return of serve"),
+    ("i4", 3, "Play balls off the side glass at medium pace", "padel-back-glass.html", "side glass and double walls"),
+    ("i5", 3, "Put away a short, easy lob with a smash", "padel-smash.html", "the padel smash"),
+    ("i6", 3, "Drop a chiquita at the net players' feet", "padel-chiquita.html", "the chiquita"),
+    ("a1", 4, "Hit a víbora that stays low after the bounce", "bandeja-vs-vibora.html", "how to hit a víbora"),
+    ("a2", 4, "Keep the bandeja deep when you are under pressure", "bandeja-vs-vibora.html", "overheads under pressure"),
+    ("a3", 4, "Defend balls off two walls (back and side) at medium pace", "padel-back-glass.html", "double walls"),
+    ("a4", 4, "Attack a high ball off the back glass with a bajada, both sides", "padel-back-glass.html", "the bajada"),
+    ("a5", 4, "Change pace and direction on the volley to open the court", "padel-volley.html", "attacking volleys"),
+]
+_slv_rows = "".join(
+    f'<tr><th scope="row">{n}. {e(nm)}</th><td style="white-space:nowrap">{e(lv)}</td><td>{"; ".join(e(x[2]) for x in SHOT_LV if x[1] == n)}</td></tr>'
+    for n, nm, lv, _d in SHOT_LV_STAGES)
+_slv_boxes = "".join(
+    f'<div class="q"><h3>{n}. {e(nm)} <span class="muted" style="font-weight:400">({e(lv)})</span></h3><ul class="check pick">'
+    + "".join(f'<li><label><input type="checkbox" data-slv="{k}"><span>{e(t)}</span></label></li>' for k, st, t, _f, _a in SHOT_LV if st == n)
+    + "</ul></div>"
+    for n, nm, lv, _d in SHOT_LV_STAGES)
+SHOT_LV_SEC = f'''<section style="padding-top:0" id="shot-levels"><div class="wrap"><div class="sh"><h2>Padel shots by level: which shots should you have?</h2><p class="muted">Quick answer: a beginner needs the serve, slow rallies, simple volleys and the first balls off the back glass. The bandeja usually arrives around level 3.5 to 4 on the common 1 to 7 club scales, and the víbora and double-wall defence around 4.5 to 5. Tick what you can do in a real match and see where your shots sit.</p></div>
+<div class="quiz" id="slv" data-g=\'{e(json.dumps({k: [st, t, f, a] for k, st, t, f, a in SHOT_LV}, ensure_ascii=False))}\' data-s=\'{e(json.dumps([[n, nm, lv] for n, nm, lv, _d in SHOT_LV_STAGES], ensure_ascii=False))}\'>
+<div class="card"><h3 style="font-size:1.2rem;margin-bottom:4px">Which shots can you play in a match?</h3><p class="muted" style="margin-top:0">Only tick a shot if it works most of the time in a real game, not just in a drill. Your ticks stay on this device.</p>
+{_slv_boxes}<button type="button" class="btn sm ghost" id="slv-reset">Clear my ticks</button></div>
+<aside class="result" id="slv-out" aria-live="polite"><span class="pill b" id="slv-pill">Your shots</span><h2 id="slv-h" style="margin-top:10px">Tick the shots you can play</h2><p id="slv-p">Start with the first group.</p><div id="slv-next"></div><p id="slv-t" class="wr-src">A rough guide from published level guides, not an official rating.</p></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">Padel shots at each stage (rough level on 1 to 7 club scales)</caption><thead><tr><th scope="col">Stage</th><th scope="col">Rough level</th><th scope="col">Shots you can play in a match</th></tr></thead><tbody>{_slv_rows}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Scales do not match</h3><p>Playtomic, MATCHi, Bounce and coaching schools each use their own scale (0 to 7, 1 to 7 or 1 to 10), so "level 4" does not mean the same thing everywhere. Use the stage, not the number. For a number on one scale, try the <a href="{href("level-calculator.html")}">padel level calculator</a>.</p></div>
+<div class="card"><h3>Gaps matter more than new shots</h3><p>If you have a víbora but lose easy balls off the back glass, fix the glass first. Lower-stage shots come up far more often: the volley alone is about a quarter of all shots (see <a href="#shot-use">most used shots</a>).</p></div>
+<div class="card"><h3>Guides disagree on some shots</h3><p>The chiquita is one example: one guide lists it for upper beginners, another only with advanced tactics. We put it in the intermediate stage. If your coach teaches it earlier, follow your coach.</p></div>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Sources, read 27 Dec 2026: The Padel School "Padel Rating Guide" (1.0 to 7.0: slow bandeja without direction at 3.5; bandeja with control and direction, lob often on the wrong ball and side-glass returns still inconsistent at 4.0; víbora that cannot yet stop the high bounce and double-glass defence at 4.5 to 5.0); Bounce "Padel levels" (21 Jul 2026, 1 to 7: legal serve and short rallies at 1 to 2; aimed serves, controlled lobs and volleys at 3; bandeja, purposeful returns and lobs to reset at 4; bandeja under pressure, víbora and volley change at 5); MATCHi skill levels (1 to 10: overheads still a struggle at 3 to 5, comfortable off the glass at 6); Playtomic "Padel levels" (lobs, chiquitas and bandejas listed with advanced tactics); Padel Browser "Padel levels explained" (14 Nov 2026: a reliable bajada on both sides at 5.0 to 6.0). The stages, the wording and the tick rule are our own summary.</p></div></section>
+'''
 shots = f'''<header class="hero"><div class="wrap"><h1>Padel shots: every type and name, explained.</h1>
 <p class="lead">What each padel shot is for, when to play it, and one tip to get it right. Each card shows the ball's path, with the net in the middle and the glass at the ends. Not sure which shot to hit? Use the shot picker below.</p>
-{quick("Padel has about 15 shot types. The basics are the serve, return, forehand, backhand, volley and lob (globo); the overheads are the bandeja, víbora, smash (remate, x3, x4) and rulo; the touch and wall shots are the chiquita, drop shot (dejada), contrapared and bajada. Learn the volley and lob first. In a study of 8,441 shots from nine national-level matches, the volley was the most used shot (26%), while the smash was only 5%.", "2026-12-21")}
+{quick("Padel has about 15 shot types. The basics are the serve, return, forehand, backhand, volley and lob (globo); the overheads are the bandeja, víbora, smash (remate, x3, x4) and rulo; the touch and wall shots are the chiquita, drop shot (dejada), contrapared and bajada. Learn the volley and lob first; the bandeja usually comes around level 3.5 to 4 and the víbora around 4.5 to 5. In a study of 8,441 shots from nine national-level matches, the volley was the most used shot (26%), while the smash was only 5%.", "2026-12-27")}
 <div class="btns"><a class="btn lime" href="#shot-picker">Which shot should I play?</a><a class="btn ghost" href="#shot-names">All padel shot names</a><a class="btn ghost" href="#shot-quiz">Name-the-shot quiz</a></div>
-<p class="muted" style="margin-top:10px;color:#c9d6f5">Jump to: <a href="#shot-picker">shot picker</a> · <a href="#shot-names">shot names</a> · <a href="#shot-spin">spin and timing</a> · <a href="#shot-use">most used shots</a> · <a href="#shot-win">which overhead wins</a> · <a href="#shot-rules">shot rules</a> · <a href="#shot-quiz">quiz</a></p></div></header>
+<p class="muted" style="margin-top:10px;color:#c9d6f5">Jump to: <a href="#shot-picker">shot picker</a> · <a href="#shot-names">shot names</a> · <a href="#shot-spin">spin and timing</a> · <a href="#shot-use">most used shots</a> · <a href="#shot-levels">shots by level</a> · <a href="#shot-win">which overhead wins</a> · <a href="#shot-rules">shot rules</a> · <a href="#shot-quiz">quiz</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap">
 <div class="filters seg" id="shot-filter" role="group" aria-label="Filter shots by level" style="background:#fff;border:1px solid var(--line)"><button type="button" data-v="all" aria-pressed="true" style="color:var(--ink)">All</button><button type="button" data-v="Beginner" aria-pressed="false" style="color:var(--ink)">Beginner</button><button type="button" data-v="Intermediate" aria-pressed="false" style="color:var(--ink)">Intermediate</button><button type="button" data-v="Advanced" aria-pressed="false" style="color:var(--ink)">Advanced</button></div>
 <div class="grid">{shot_cards}</div></div></section>
@@ -1534,6 +1592,7 @@ shots = f'''<header class="hero"><div class="wrap"><h1>Padel shots: every type a
 <tr><td>2. Playing regular matches</td><td>Bandeja, <a href="{href("padel-chiquita.html")}">chiquita</a>, contrapared, drop shot</td><td>Safe ways to keep the net and to escape when you are pushed back.</td></tr>
 <tr><td>3. Strong club level</td><td>Víbora, <a href="{href("padel-back-glass.html")}">bajada</a>, rulo, <a href="{href("padel-smash.html")}">smash (x3, x4)</a></td><td>Attacking shots. Play them when the ball is right, not every time.</td></tr>
 </tbody></table></div></div></section>
+{SHOT_LV_SEC}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What makes padel shots different from tennis?</h2></div><div class="grid">
 <div class="card"><h3>Shorter swings</h3><p>The court is small and the ball comes back off the glass, so compact swings and control beat raw power.</p></div>
 <div class="card"><h3>Let it come off the glass</h3><p>Many balls are easier after the back glass. Wait for the rebound instead of rushing: <a href="{href("padel-back-glass.html")}">how to play off the back glass</a>. The <a href="{href("wall-rules.html")}">wall rules checker</a> shows what is in and out.</p></div>
@@ -1566,6 +1625,10 @@ shots_faq = [
     ("What is the most used shot in padel?", "The volley. In a study of 8,441 shots from nine Spanish national-level men's matches, the volley made up about 26% of all shots. Next came forehands and backhands without the glass (15.5%) and shots after the back glass (about 13%)."),
     ("How often do you smash in padel?", "Less than most people think. In the same study only about 5% of all shots were smashes, or roughly one shot in 20, and about 7% were bandejas. The left-side player smashed more often than the right-side player (6.3% against 3.8%)."),
     ("How many shots are in a padel point?", "About eight on average in that study: 8,441 shots in 1,055 points, counting both teams and the serve. Club rallies can be shorter or longer."),
+    ("What shots should a beginner padel player have?", "The underhand serve into the right box, slow forehand and backhand rallies, a simple blocked volley and the first slow balls off the back glass. Level guides from Bounce and The Padel School put these at about level 1 to 2.5 on 1 to 7 club scales. The lob and an aimed serve come next."),
+    ("At what level do you learn the bandeja in padel?", "Usually around level 3.5 to 4. The Padel School's rating guide has a slow bandeja without direction at 3.5 and a controlled bandeja with direction at 4.0; Bounce lists the bandeja at level 4 and a bandeja under pressure at level 5."),
+    ("When should you learn the víbora in padel?", "After the bandeja is reliable, usually around level 4.5 to 5. The Padel School guide says a 4.5 player can hit the víbora but cannot yet stop the high bounce, and Bounce lists it in the full shot menu of an advanced club player (level 5)."),
+    ("What shots does an intermediate padel player have?", "A controlled bandeja, lobs used to reset the point, a return of serve with a plan, balls off the side glass at medium pace and a smash on short, easy lobs. Double walls, the víbora and the bajada usually come after that."),
     ("Which padel shot should I practise first to win more?", "Start with the shot you use often but cannot trust yet. For most new players that is the volley, then the ball after the back glass, then the lob. Use the shot check on this page to find yours."),
 ]
 page("shots.html", "Padel Shots: All Types and Names Explained (Picker + Quiz)",

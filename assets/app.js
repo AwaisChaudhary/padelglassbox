@@ -4701,6 +4701,40 @@
     arender();
   }
 
+  /* ---------- shots: padel shots by level (27 Dec 2026) ---------- */
+  var slb = $("#slv");
+  if (slb && $("#slv-out")) {
+    var SG = {}, SS = [];
+    try { SG = JSON.parse(slb.getAttribute("data-g")); SS = JSON.parse(slb.getAttribute("data-s")); } catch (err) { SG = {}; SS = []; }
+    var SKEY = "pgb-shot-levels";
+    var sOn = store.get(SKEY, {}); if (!sOn || typeof sOn !== "object") sOn = {};
+    var sl = function (f, t) { var a = f.split("#"); return '<a href="' + (location.protocol === "file:" ? a[0] : "/" + a[0].replace(/\.html$/, "")) + (a[1] ? "#" + a[1] : "") + '" style="color:#e8f84a">' + t + "</a>"; };
+    var boxes = $$("[data-slv]", slb);
+    var srender = function () {
+      var have = {}, tot = {}, miss = {};
+      SS.forEach(function (st) { have[st[0]] = 0; tot[st[0]] = 0; miss[st[0]] = []; });
+      Object.keys(SG).forEach(function (k) { var st = SG[k][0]; tot[st]++; if (sOn[k]) have[st]++; else miss[st].push(k); });
+      var done = 0;
+      for (var i = 0; i < SS.length; i++) { var n = SS[i][0]; if (have[n] >= tot[n] - 1) done = n; else break; }
+      var any = Object.keys(sOn).some(function (k) { return sOn[k]; });
+      var pill = $("#slv-pill"), h = $("#slv-h"), p = $("#slv-p"), nx = $("#slv-next");
+      if (!any) { pill.textContent = "Your shots"; h.textContent = "Tick the shots you can play"; p.textContent = "Start with the first group: the four shots every new player needs."; nx.innerHTML = ""; return; }
+      if (done === 0) { pill.textContent = "Stage 1 in progress"; h.textContent = "Starting out"; p.textContent = "You are building the first shots. Level guides put this at about level 1 on 1 to 7 club scales."; }
+      else { var st = SS[done - 1]; pill.textContent = "Stage " + done + " of " + SS.length; h.textContent = st[1]; p.textContent = done === SS.length ? "Your shots match an advanced club player (" + st[2] + " on 1 to 7 club scales). Next: consistency over a whole match, and fewer gaps." : "Your shots match the " + st[1].toLowerCase() + " stage, " + st[2] + " on 1 to 7 club scales. The next stage is " + SS[done][1].toLowerCase() + "."; }
+      var next = [], gaps = [];
+      SS.forEach(function (stg) { var n = stg[0]; if (n <= done) gaps = gaps.concat(miss[n]); else if (n === done + 1) next = miss[n].slice(); });
+      var list = gaps.concat(next).slice(0, 3);
+      if (!list.length) { nx.innerHTML = ""; return; }
+      nx.innerHTML = '<p style="margin:10px 0 6px"><b>' + (gaps.length ? "Fix first, then learn next:" : "Learn next:") + "</b></p><ul style=\"margin:0;padding-left:18px\">" + list.map(function (k) { var g = SG[k]; return "<li>" + g[1] + " (" + sl(g[2], g[3]) + ")" + (gaps.indexOf(k) > -1 ? " <i>gap below your stage</i>" : "") + "</li>"; }).join("") + "</ul>";
+    };
+    boxes.forEach(function (b) {
+      var k = b.getAttribute("data-slv"); b.checked = !!sOn[k];
+      b.addEventListener("change", function () { sOn[k] = b.checked; store.set(SKEY, sOn); srender(); });
+    });
+    var sr = $("#slv-reset"); if (sr) sr.addEventListener("click", function () { sOn = {}; store.set(SKEY, sOn); boxes.forEach(function (b) { b.checked = false; }); srender(); });
+    srender();
+  }
+
   /* ---------- positioning: can we go to the net now? (27 Dec 2026) ---------- */
   var gtb = $("#gtn");
   if (gtb && $("#gtn-out")) {
