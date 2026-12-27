@@ -4922,6 +4922,44 @@
     dfrender("short");
   }
 
+  /* ---------- intermediate mistakes check on /fix-my-padel (28 Dec 2026) ---------- */
+  var imcb = $("#imc");
+  if (imcb) {
+    var IM = {}; try { IM = JSON.parse(imcb.getAttribute("data-imc")); } catch (err) { IM = {}; }
+    var imKeys = Object.keys(IM);
+    var imVal = {};
+    var imRender = function () {
+      var ol = $("#imc-l"); if (!ol) return;
+      var list = imKeys.map(function (k, i) { return { k: k, v: imVal[k] || 0, i: i }; });
+      var clean = list.filter(function (x) { return x.v === 0; }).length;
+      var top = list.filter(function (x) { return x.v > 0; }).sort(function (a, b) { return b.v - a.v || a.i - b.i; }).slice(0, 3);
+      ol.innerHTML = "";
+      if (!top.length) {
+        $("#imc-h").textContent = "No big leaks: nice work";
+        $("#imc-s").textContent = "You marked all 7 habits as rare. Check it in a real match with the tracker, or film a set and watch where you stand after each lob.";
+        return;
+      }
+      var often = list.filter(function (x) { return x.v === 2; }).length;
+      $("#imc-h").textContent = often ? "Start with this one: " + IM[top[0].k][0] : "Small leaks: start with the first one below";
+      $("#imc-s").textContent = clean + " of 7 habits clean, " + often + " marked often. Your top " + top.length + (top.length === 1 ? " fix:" : " fixes, most costly first:");
+      top.forEach(function (x) {
+        var r = IM[x.k];
+        var li = document.createElement("li");
+        var b = document.createElement("strong"); b.textContent = r[0] + (x.v === 2 ? " (often)" : " (sometimes)");
+        var p1 = document.createElement("span"); p1.textContent = " Fix: " + r[2] + " Drill: " + r[3] + " ";
+        var a = document.createElement("a"); a.href = r[4]; a.textContent = r[5]; a.style.color = "inherit";
+        li.appendChild(b); li.appendChild(p1); li.appendChild(a);
+        ol.appendChild(li);
+      });
+    };
+    $$("[data-imc]", imcb).forEach(function (g) {
+      var k = g.getAttribute("data-imc");
+      var on = $("[aria-pressed=true]", g); imVal[k] = on ? parseInt(on.dataset.v, 10) : 0;
+      choose(g, function (v) { imVal[k] = parseInt(v, 10); imRender(); });
+    });
+    imRender();
+  }
+
   /* ---------- back glass rebound picker ---------- */
   var bgb = $("#bgp");
   if (bgb) {

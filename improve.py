@@ -88,10 +88,40 @@ def _fix_card(x):
 
 fx_btns = "".join(f'<button type="button" class="opt" data-v="{x["id"]}" aria-pressed="{"true" if i == 0 else "false"}">{e(x["b"])}</button>' for i, x in enumerate(FIX))
 fx_js = {x["id"]: {"q": x["q"], "cause": x["cause"], "fix": x["fix"], "drill": x["drill"], "links": [[f[:-5], t] for f, t in x["links"]]} for x in FIX}
+
+# 28 Dec 2026 striking distance 1st pass: intermediate tactical mistakes ("padel intermediate mistakes", "padel tactical mistakes", "no man's land padel")
+# Sources read 28 Dec 2026: The Padel School "The three most common padel tactics errors" + "Intermediate match analysis" (3.5-4.5 level);
+# LTA ClubSpark Ely Padel Club "Take the net, keep the net, win the point: intermediate padel match analysis"; Tienda Padel Point "Tactical mistakes of intermediate padel players".
+# Each habit below is named by at least two of them; the fixes and drills are general coaching advice in our own words.
+IMC = [
+ ("power", "I hit hard when a soft ball would do", "A hard ball bounces off their back glass and comes straight back, often with you out of position.", "Play to place, not to hurt: low to the feet, a chiquita, a deep lob or a slow bandeja. Hit hard only on a high, short ball you can put away or out of the court.", "Soft-only points: play games where no ball may be hit hard. First to 7.", "padel-chiquita.html", "The chiquita"),
+ ("nomans", "I stop between the service line and the net", "You stop in no man's land, so balls land at your feet and lobs go over you.", "In defence start about a step behind the service line. In attack get all the way up to about 2 to 2.5 m from the net. Move through the middle zone, never stop in it.", "Lob and go: feed a lob, both players move up together and freeze on the coach's call. Check you are past the zone.", "positioning.html", "Where to stand"),
+ ("badlob", "I go to the net after a short lob", "A lob that does not clear them gives them an easy overhead while you are running forward.", "Go up only when your lob passes over their heads and makes them turn. If it is short, stay back, turn and get ready to defend.", "Lob call: after every lob, your partner calls go or stay. Play 10 points and count the right calls.", "positioning.html#net-when", "When to go to the net"),
+ ("rush", "Once I reach the net I go for the winner straight away", "The ball comes back, or you miss, because they were still in a good position.", "Push them back first with deep, steady bandejas and volleys to the corners and glass. Finish only when a ball is short, high or in the middle.", "Three before the kill: at the net, play at least three deep balls before you may try a winner.", "bandeja-vs-vibora.html", "Bandeja vs víbora"),
+ ("watch", "I watch my own overhead instead of moving", "You stay where you hit, so the next ball goes past you or lands at your feet.", "Hit the bandeja deep, then step straight back in towards the net. Look at the hitter, not at your ball.", "Bandeja and close: a partner feeds a lob, you play a bandeja, then touch a cone 2.5 m from the net before the next feed.", "bandeja-vs-vibora.html", "Overheads"),
+ ("smashback", "I smash lobs while I am still moving back", "Off balance, the smash is weak or out, and you are far from the net when it comes back.", "Play a bandeja or víbora to keep the net. If the lob is too deep, let it bounce off the glass and attack from there.", "Deep lob choice: a partner feeds deep lobs. Call bandeja or glass before the ball drops, then play it.", "padel-smash.html", "When to smash"),
+ ("apart", "My partner and I end up far apart or on different lines", "Gaps open down the middle and on the angles, and nobody knows whose ball it is.", "Move as a pair: when one goes up or back, the other goes too, about 3 m apart. Call mine or yours on every middle ball.", "Rope rally: hold a 3 m cord between you in shadow play and move up and back together.", "padel-communication.html", "Partner calls"),
+]
+_imc_lv = [("2", "Often"), ("1", "Sometimes"), ("0", "Rarely")]
+_imc_qs = "".join(_bq2("imc", k, b, _imc_lv, "1") for k, b, *_ in IMC)
+_imc_rows = "".join(f'<tr><th scope="row">{e(b)}</th><td>{e(c)}</td><td>{e(f)}</td><td><a href="{href(l)}">{e(lt)}</a></td></tr>' for k, b, c, f, d, l, lt in IMC)
+IMC_HTML = f'''<section style="padding-top:0" id="intermediate"><div class="wrap"><div class="sh"><h2>What mistakes do intermediate padel players make?</h2><p class="muted">Quick answer: once your shots work, points are lost to decisions. Seven tactical habits come up again and again in coach reviews of intermediate matches (about level 3.5 to 4.5). Rate how often each one happens to you, and get your top three fixes with a drill for each.</p></div>
+<div class="quiz" id="imc" data-imc='{e(json.dumps({k: [b, c, f, d, href(l), lt] for k, b, c, f, d, l, lt in IMC}, ensure_ascii=False))}'>
+<div class="card"><h2 style="font-size:1.2rem;margin:0 0 4px">Intermediate mistakes check</h2><p class="muted" style="margin-top:0">Think about your last few matches. Be honest: your partner can help.</p>{_imc_qs}</div>
+<aside class="result" id="imc-out" aria-live="polite"><span class="pill b">Your top fixes</span><h2 id="imc-h" style="margin-top:10px"></h2><p id="imc-s"></p><ol id="imc-l" style="padding-left:20px;color:#d6e0fb;display:grid;gap:10px"></ol><p class="wr-src">Count it in real matches with the <a href="{href("padel-match-tracker.html")}">match tracker</a>, or put the drills into a <a href="{href("padel-training-plan.html")}">4-week plan</a>.</p></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">Seven tactical mistakes of intermediate padel players: what happens and the fix</caption><thead><tr><th scope="col">The habit</th><th scope="col">What happens</th><th scope="col">The fix</th><th scope="col">Read next</th></tr></thead><tbody>{_imc_rows}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>What is no man's land in padel?</h3><p>The middle of your half, between the service line and about 2 m from the net. It is too far back to volley well and too far forward to defend lobs. Pass through it; do not stop in it.</p></div>
+<div class="card"><h3>Beginner or intermediate mistake?</h3><p>Beginner mistakes are mostly technique: the long swing, the wrong grip, panic off the glass (see the <a href="#fx">fixer</a> above). Intermediate mistakes are mostly choices: when to go up, when to attack, where to stand.</p></div>
+<div class="card"><h3>Fix one at a time</h3><p>Pick the habit you marked "often" that costs most points, and give it one or two weeks. The <a href="{href("padel-tactics.html")}">tactics trainer</a> lets you practise the choice in drawn situations.</p></div>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Sources, read 28 Dec 2026: The Padel School "The three most common padel tactics errors" (hitting hard when it is not needed, no man's land, smashing while moving back) and "Intermediate match analysis" (coming in after a bad lob, rushing the point at the net, watching the ball after a bandeja, no man's land); LTA ClubSpark, Ely Padel Club "Take the net, keep the net, win the point" (the same four habits, with the second fence post as the net marker); Tienda Padel Point "Tactical mistakes of intermediate padel players" (power over placement, attacking without building the point, not recovering position, gaps between partners). The check, its scoring, the fixes and the drills are our own, in our own words, and not a lesson.</p></div></section>'''
+
 fx = f'''<header class="hero"><div class="wrap"><h1>Fix my padel: why do I keep doing that?</h1>
 <p class="lead">Pick the problem that costs you the most points. Get the likely cause in plain words, three fixes, and one drill with reps to practise this week.</p>
-{quick("Most padel problems for new and improving players come from four habits: swinging like in tennis, standing in the wrong place (too close to the net or the back glass), trying to win the point from the back, and not talking to your partner. Shorten your swing, volley about 2 to 2.5 m from the net, wait about 1 m off the back glass, and call every middle ball.")}
-<p class="muted" style="margin-top:8px;font-size:.9rem">Last updated 26 Nov 2026. General coaching advice in our own words, not a lesson. For pain, see a doctor or physio.</p></div></header>
+{quick("Most padel problems for new and improving players come from four habits: swinging like in tennis, standing in the wrong place (too close to the net or the back glass), trying to win the point from the back, and not talking to your partner. Shorten your swing, volley about 2 to 2.5 m from the net, wait about 1 m off the back glass, and call every middle ball. Intermediate players lose most points to seven tactical habits instead: hitting hard when a soft ball would do, stopping in no man's land, going to the net after a short lob, rushing the winner, watching their own overhead, smashing while moving back, and drifting apart from their partner.", "28 Dec 2026")}
+<p class="muted" style="margin-top:8px;font-size:.9rem">Last updated 28 Dec 2026. General coaching advice in our own words, not a lesson. For pain, see a doctor or physio.</p>
+<p class="muted" style="margin-top:6px">Jump to: <a href="#fx">problem fixer</a> · <a href="#common">most common mistakes</a> · <a href="#intermediate">intermediate mistakes check</a> · <a href="#all">all problems and fixes</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="fx">
 <div class="card">
 <h2 style="font-size:1.3rem;margin-bottom:4px">Padel problem fixer</h2>
@@ -106,7 +136,7 @@ fx = f'''<header class="hero"><div class="wrap"><h1>Fix my padel: why do I keep 
 <div class="btns" style="margin:12px 0 0"><button class="btn sm" type="button" id="fx-copy">Copy list</button><button class="btn ghost sm" type="button" id="fx-clear">Clear list</button></div></div></div></section>
 <script>window.FIX={json.dumps(fx_js)};</script>
 {AD.format("fix-mid")}
-<section><div class="wrap"><div class="sh"><h2>What are the most common padel mistakes?</h2><p class="muted">The mistakes coaches see most in new and improving players, and the quick fix for each.</p></div>
+<section id="common"><div class="wrap"><div class="sh"><h2>What are the most common padel mistakes?</h2><p class="muted">The mistakes coaches see most in new and improving players, and the quick fix for each.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Mistake</th><th scope="col">Quick fix</th><th scope="col">Learn more</th></tr></thead><tbody>
 <tr><td>Long, tennis-style swing</td><td>Racket back to shoulder height, short finish in front</td><td><a href="{href("shots.html")}">Shots</a></td></tr>
 <tr><td>Hitting too hard from the back</td><td>Medium pace, aim at feet, gaps and corners</td><td><a href="{href("drills.html")}">Drills</a></td></tr>
@@ -119,7 +149,8 @@ fx = f'''<header class="hero"><div class="wrap"><h1>Fix my padel: why do I keep 
 <tr><td>Not talking to your partner</td><td>Call "mine" or "yours"; agree who takes the middle</td><td><a href="{href("which-side-padel.html")}">Sides</a></td></tr>
 <tr><td>Moving apart from your partner</td><td>Move up and back together, about 3 m apart</td><td><a href="{href("positioning.html")}">Positioning</a></td></tr>
 </tbody></table></div></div></section>
-<section style="padding-top:0"><div class="wrap" style="max-width:860px"><div class="sh"><h2>All problems and fixes</h2><p class="muted">The same advice as the fixer, open any one.</p></div>
+{IMC_HTML}
+<section style="padding-top:0" id="all"><div class="wrap" style="max-width:860px"><div class="sh"><h2>All problems and fixes</h2><p class="muted">The same advice as the fixer, open any one.</p></div>
 <div style="display:grid;gap:12px">{"".join(_fix_card(x) for x in FIX)}</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How do I get better at padel faster?</h2></div><div class="grid">
 <div class="card"><h3>Work on one thing at a time</h3><p>Not sure which is your biggest leak? Count it with the <a href="{href("padel-match-tracker.html")}">match tracker</a>. Practise its drill for a week or two, or build a <a href="{href("padel-training-plan.html")}">4-week training plan</a>. Changing five things at once rarely sticks.</p></div>
@@ -142,9 +173,13 @@ fx_faq = [
     ("Who takes the ball down the middle in padel?", "Agree it before you play. A common rule is that the player with the forehand in the middle takes it, which is the left-side player when both partners are right-handed. Always call 'mine' or 'yours'."),
     ("How do I get better at padel quickly?", "Work on one problem at a time with a simple drill, play regular matches at your level, and take a lesson now and then so a coach can spot the cause of your errors."),
     ("Why does my elbow hurt after playing padel?", "Common reasons are gripping too tightly, a racket that is too heavy, head-heavy or hard, and a sudden increase in how much you play. See a doctor or physio if it lasts, and do not play through pain."),
+    ("What mistakes do intermediate padel players make?", "Mostly tactical ones: hitting hard when a soft ball would do, stopping in no man's land, going to the net after a short lob, rushing the winner at the net, watching their own overhead, smashing while moving back, and drifting apart from their partner."),
+    ("What is no man's land in padel?", "The middle part of your half, between the service line and about 2 m from the net. From there you cannot volley well or cover lobs, so move through it to the net or stay back behind the service line."),
+    ("Should you go to the net after every lob in padel?", "No. Go up only when your lob clears the net players and makes them turn. After a short lob, stay back and get ready to defend their overhead."),
+    ("Why do I lose more points when I hit harder in padel?", "A hard ball bounces off the back glass and comes back, while you are often off balance. Placement wins more points: low balls to the feet, deep lobs and steady bandejas until you get a short or high ball."),
 ]
 page("fix-my-padel.html", "Fix My Padel: Common Padel Mistakes and How to Fix Them",
-     "Hitting the glass, losing at the net or missing lobs? Pick your padel problem and get the cause, three fixes and a drill with reps. Common mistakes, fixed.",
+     "Common padel mistakes for beginners and intermediate players: pick your problem for the cause, three fixes and a drill, or rate 7 tactical habits for your top fixes.",
      fx, fx_faq, "Fix my padel")
 
 # ---------------- WHICH SIDE: left or right (I4) ----------------

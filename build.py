@@ -821,6 +821,14 @@ for _f, _row in [
     ("padel-lob.html", ("padel-defence.html#fix", "Lobs landing short?", "The usual cause and the fix, in a defence mistakes checker: {a}.", "why do my defensive lobs land short")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 28 Dec 2026 striking distance 1st pass: /fix-my-padel ("intermediate padel mistakes", "padel tactical mistakes") check (#intermediate)
+for _f, _row in [
+    ("padel-tactics.html", ("fix-my-padel.html#intermediate", "Intermediate padel mistakes", "Rate seven tactical habits and get your top three fixes with a drill: {a}.", "intermediate padel mistakes check")),
+    ("padel-improvement-guide.html", ("fix-my-padel.html#intermediate", "Stuck at intermediate?", "Seven tactical mistakes that cost improving players points, and the fix for each: {a}.", "common intermediate padel mistakes")),
+    ("positioning.html", ("fix-my-padel.html#intermediate", "Stopping in no man's land?", "It is one of seven common intermediate mistakes. Check yours: {a}.", "padel tactical mistakes")),
+    ("level-calculator.html", ("fix-my-padel.html#intermediate", "Level 3.5 to 4.5?", "The tactical habits coaches see most at this level, with fixes: {a}.", "intermediate padel mistakes")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 27 Dec 2026 striking distance 2nd pass: /positioning ("when to go to the net in padel", "padel formations") (#net-when, #formations)
 for _f, _row in [
     ("padel-lob.html", ("positioning.html#net-when", "Good lob? Now go to the net", "When a lob lets you move up, and when to stay back, in 8 cases: {a}.", "when to go to the net in padel")),
