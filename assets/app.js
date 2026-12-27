@@ -2698,6 +2698,32 @@
     frender();
   }
 
+  /* ---------- padel grip: wrist strap check (27 Dec 2026) ---------- */
+  var scEl = $("#sc-out");
+  if (scEl && $("#sc-list")) {
+    var scb = $$("input", $("#sc-list"));
+    var scs = store.get("pp-sc", []);
+    if (!Array.isArray(scs)) scs = [];
+    scb.forEach(function (b) { b.checked = scs.indexOf(b.dataset.s) > -1; });
+    var SCM = {
+      off: "Put the strap on before every point. The FIP rules say every racket has a cord and it is worn on the wrist, and if the racket leaves your hand and hits the ball you lose the point.",
+      loose: "Slide the stopper further down so the loop sits just above the wrist bone and cannot slip over your hand.",
+      tight: "Loosen the stopper a little. Snug is enough: you should turn your wrist freely and the cord should not leave a mark.",
+      twist: "Put your hand through the loop before you take your grip and let the cord hang behind your wrist, not round the handle.",
+      worn: "Replace the cord. Sweat and wear weaken the fibres and the knot; brands sell replacement cords and some rackets have clip-off cords.",
+      long: "Check it: under the FIP rules the cord must not be stretchy and must be 35 cm long at most. A longer or elastic cord is not allowed in official play."
+    };
+    var screnderS = function () {
+      var on = scb.filter(function (b) { return b.checked; }).map(function (b) { return b.dataset.s; });
+      store.set("pp-sc", on);
+      var rule = on.indexOf("off") > -1 || on.indexOf("long") > -1 || on.indexOf("worn") > -1;
+      $("#sc-h").textContent = !on.length ? "Ready to play" : rule ? "Fix this before you play" : on.length === 1 ? "One small fix" : on.length + " small fixes";
+      $("#sc-p").textContent = !on.length ? "Hand through the loop, stopper down until snug, cord behind the wrist, then the continental grip. Tick anything that feels wrong and the fix appears here." : on.map(function (k) { return SCM[k]; }).join(" ");
+    };
+    scb.forEach(function (b) { b.addEventListener("change", screnderS); });
+    screnderS();
+  }
+
   /* ---------- padel grip: grip check ---------- */
   var gc = $("#gc");
   if (gc && window.GCFIX) {

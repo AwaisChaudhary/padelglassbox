@@ -1429,3 +1429,12 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources (read 27 Dec 2026): The Padel School "Padel Rating Guide" (1.0-7.0); Bounce "Padel levels" (21 Jul 2026, 1-7); MATCHi skill levels (1-10); Playtomic "Padel levels" (Apr 2025, edited May 2025); Padel Browser "Padel levels explained" (14 Nov 2026). Bandeja ~3.5-4 and víbora ~4.5-5 agreed by The Padel School + Bounce; stages, wording and tick rule are our own and labelled so.
 - Checks: node --check; preview build; Playwright 1280 + 390 px on 5 changed pages: no page errors, no horizontal overflow; checker clicked through (7 ticks -> stage 1, 2 next shots).
 - IndexNow pending https://padelglassbox.com/shots https://padelglassbox.com/level-calculator https://padelglassbox.com/padel-improvement-guide https://padelglassbox.com/padel-lessons https://padelglassbox.com/padel-beginner-plan
+
+## 2026-12-27 (evening run) Striking distance: /padel-grip 4th pass - padel wrist strap
+- Improved https://padelglassbox.com/padel-grip : new H2 #strap "How do you wear the padel wrist strap?" (steps, strap check tool #sc, situations table, sources), quick answer updated (27 Dec), jump link, 4 new FAQs (22 total) in FAQPage JSON-LD. Title/meta kept (safety rule 4).
+- Target searches: "how to wear a padel wrist strap", "padel wrist strap rules", "do you have to wear the wrist strap in padel", "padel strap broke during point".
+- Links in (Related guides -> /padel-grip#strap): /rules, /padel-equipment, /padel-etiquette.
+- Sources: FIP Rules of Padel 2026 (cord not stretchy, max 35 cm, worn on wrist; 13.1(m) thrown racket), The Padel School "4 padel rules you probably didn't know about", Padel Magazine 16 Oct 2024 (broken strap, FIP Gold Lyon; let vs lost point noted as varying), NOX (worn cord), HEAD interchangeable cord, Wilson detachable cords.
+- Daily count: 7th page improvement on 27 Dec (cap 8). No new pages, no new sitemap URLs.
+- Checks: node --check OK, preview + live build OK (132 URLs, same), Playwright 1280/390 on 4 pages: no page errors, no overflow.
+- IndexNow pending https://padelglassbox.com/padel-grip https://padelglassbox.com/rules https://padelglassbox.com/padel-equipment https://padelglassbox.com/padel-etiquette
