@@ -8484,3 +8484,29 @@
   });
   render();
 })();
+
+/* ---------- Star Point hold calculator (28 Dec 2026) ---------- */
+(function () {
+  var box = document.getElementById("spc"); if (!box) return;
+  var inp = document.getElementById("spc-p"), tb = document.getElementById("spc-t");
+  function D(p, f) { var q = 1 - p; if (f === "golden") return p; if (f === "adv") return p * p / (p * p + q * q); return p * p + 2 * p * q * (p * p + 2 * p * q * p); }
+  function H(p, f) { var q = 1 - p; return Math.pow(p, 4) * (1 + 4 * q + 10 * q * q) + 20 * Math.pow(p, 3) * Math.pow(q, 3) * D(p, f); }
+  function N(p, f) { var q = 1 - p; if (f === "golden") return 1; if (f === "adv") return 2 / (1 - 2 * p * q); return 2 + 2 * p * q * (2 + 2 * p * q); }
+  function pc(x) { return (x * 100).toFixed(0) + "%"; }
+  var F = [["adv", "Advantage"], ["golden", "Golden point"], ["star", "Star Point"]];
+  function render() {
+    var p = parseInt(inp.value, 10) / 100;
+    document.getElementById("spc-pv").textContent = Math.round(p * 100) + "%";
+    tb.innerHTML = F.map(function (f) { return "<tr><td>" + (f[0] === "star" ? "<b>" + f[1] + "</b>" : f[1]) + "</td><td>" + pc(D(p, f[0])) + "</td><td>" + pc(H(p, f[0])) + "</td><td>" + (f[0] === "adv" ? N(p, f[0]).toFixed(1) + " (no limit)" : N(p, f[0]).toFixed(1)) + "</td></tr>"; }).join("");
+    var s = D(p, "star"), a = D(p, "adv"), g = D(p, "golden"), reach = Math.pow(2 * p * (1 - p), 2);
+    document.getElementById("spc-h").textContent = pc(s) + " from deuce";
+    var x;
+    if (Math.abs(p - 0.5) < 0.005) x = "Two equal pairs: every format is a coin flip at 40-40. The formats only change how long the game lasts.";
+    else if (p > 0.5) x = "The serving pair wins " + pc(s) + " of deuce games with Star Point, against " + pc(a) + " with advantage and " + pc(g) + " with golden point.";
+    else x = "The receivers are the stronger pair here: they break " + pc(1 - s) + " of deuce games with Star Point, " + pc(1 - a) + " with advantage and " + pc(1 - g) + " with golden point.";
+    x += " About " + pc(reach) + " of deuce games reach the Star Point itself.";
+    document.getElementById("spc-x").textContent = x;
+  }
+  inp.addEventListener("input", render);
+  render();
+})();

@@ -289,6 +289,14 @@ for _f, _row in [
     ("padel-vs-tennis-vs-pickleball.html", ("padel-for-seniors.html#joint", "Choosing a sport after a joint replacement?", "What hospitals say about doubles pickleball and tennis, and how padel compares: {a}.", "padel after joint replacement")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 28 Dec 2026 striking distance: /golden-point-star-point links in
+for _f, _row in [
+    ("padel-mental-game.html", ("golden-point-star-point.html#odds", "Deciding points in 2026", "How often a game reaches the Star Point, and how much it helps the server: {a}.", "Star Point hold calculator")),
+    ("padel-match-length.html", ("golden-point-star-point.html#star-rules", "Why pro games got shorter", "Two advantages, then one deciding point: {a}.", "Star Point rules at a glance")),
+    ("padel-tactics.html", ("golden-point-star-point.html#odds", "Big points at 40-40", "Golden point, Star Point or advantage: who each one helps, in numbers: {a}.", "Star Point vs golden point")),
+    ("padel-statistics.html", ("golden-point-star-point.html#odds", "Deuce in numbers", "Hold chances under advantage, golden point and Star Point: {a}.", "Star Point hold calculator")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 13 Dec 2026 striking distance 2nd pass: /how-to-serve-padel ("padel serve" pos ~56) more links in
 for _f, _row in [
     ("score.html", ("how-to-serve-padel.html", "Whose serve is it?", "Who serves this game, from which side and who receives: {a}.", "padel serve: who serves now")),
@@ -2212,8 +2220,50 @@ page("level-calculator.html", "Padel Level Calculator: What Is My Padel Level (1
      "What is my padel level? Answer 7 quick questions for an estimated level from 1 to 7, what each level means, how Playtomic levels work and what to practise.", lvl, lvl_faq, "Level calculator")
 
 # ---------------- GOLDEN POINT vs STAR POINT ----------------
-deuce = f'''<header class="hero"><div class="wrap"><h1>Golden point, Star Point or advantage?</h1>
-<p class="lead">Padel has three ways to finish a game at 40-40. Play the same points through all three below and watch how each one decides the game.</p></div></header>
+# 28 Dec 2026 striking distance: /golden-point-star-point first pass - Star Point odds calculator + rules at a glance
+def _sp_d(p, f):
+    q = 1 - p
+    if f == "golden": return p
+    if f == "adv": return p * p / (p * p + q * q)
+    return p * p + 2 * p * q * (p * p + 2 * p * q * p)
+def _sp_hold(p, f):
+    q = 1 - p
+    return p ** 4 * (1 + 4 * q + 10 * q * q) + 20 * p ** 3 * q ** 3 * _sp_d(p, f)
+def _sp_pts(p, f):
+    q = 1 - p
+    if f == "golden": return 1.0
+    if f == "adv": return 2 / (1 - 2 * p * q)
+    return 2 + 2 * p * q * (2 + 2 * p * q)
+_sp_rows = "".join(f'<tr><td>{round(p*100)}%</td><td>{_sp_hold(p,"adv")*100:.1f}%</td><td>{_sp_hold(p,"golden")*100:.1f}%</td><td><b>{_sp_hold(p,"star")*100:.1f}%</b></td><td>{_sp_pts(p,"adv"):.1f} / {_sp_pts(p,"star"):.1f}</td><td>{(2*p*(1-p))**2*100:.0f}%</td></tr>' for p in (0.5, 0.55, 0.6, 0.65, 0.7))
+SP_ODDS = f'''<section style="padding-top:0" id="odds"><div class="wrap"><div class="sh"><h2>Does the Star Point help the server? Hold calculator</h2><p class="muted">Quick answer: a little less than advantage, a lot more than golden point. With the Star Point the serving pair must still win an advantage to escape, so the stronger pair keeps most of the edge it had under advantage, while games can no longer run on for ever.</p></div>
+<div class="quiz" id="spc"><div class="card" style="min-width:0"><h3 style="font-size:1.2rem;margin-bottom:4px">How often does the serving pair hold?</h3><p class="muted" style="margin-top:0">Set how many points the serving pair usually wins on its own serve. Club doubles is often around 55 to 60%; a big serve with a strong net game can be higher.</p>
+<div class="q"><h3><label for="spc-p">Serving pair wins <b id="spc-pv">60%</b> of points</label></h3><input id="spc-p" class="cal-range" type="range" min="40" max="75" step="1" value="60"></div>
+<div class="tbl" style="margin-top:10px"><table class="mt"><thead><tr><th scope="col">At 40-40</th><th scope="col">Win the game from deuce</th><th scope="col">Hold from 0-0</th><th scope="col">Average points after 40-40</th></tr></thead><tbody id="spc-t"></tbody></table></div></div>
+<aside class="result" id="spc-out" aria-live="polite"><span class="pill b">Star Point</span><h2 id="spc-h" style="margin-top:10px">67% from deuce</h2><p id="spc-x"></p><p class="wr-src">Our own maths model: every point is treated as independent with the same chance, which real points are not. Use it to compare the three formats, not to predict a match.</p></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">Chance to hold serve from 0-0, by deuce format (our model)</caption><thead><tr><th scope="col">Server wins this share of points</th><th scope="col">Advantage</th><th scope="col">Golden point</th><th scope="col">Star Point</th><th scope="col">Points after 40-40, advantage / Star Point</th><th scope="col">Deuce games that reach the Star Point</th></tr></thead><tbody>{_sp_rows}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>What the numbers say</h3><p>Golden point hands the receivers the best chance to break, because one lucky point is enough. Star Point sits close to advantage: the server still needs to lose an advantage twice before the single point arrives.</p></div>
+<div class="card"><h3>How rare is the Star Point?</h3><p>Even between equal pairs, only about one deuce game in four goes all the way to the deciding point. Most deuce games still end on an advantage, just as they did before 2026.</p></div>
+<div class="card"><h3>Mainly shorter games</h3><p>The main change is length: a deuce game now has at most 5 points after 40-40. FIP President Luigi Carraro told Padel Addict that an 18 and a half minute first game in a women's quarter-final would have taken just over 4 minutes with the new rule.</p></div>
+</div></div></section>'''
+SP_RULES = f'''<section style="padding-top:0" id="star-rules"><div class="wrap"><div class="sh"><h2>Star Point rules at a glance (2026)</h2><p class="muted">Last checked 28 Dec 2026 against the FIP announcement and the USA Padel rules (June 2026 edition).</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><td>When does it start?</td><td>At the first deuce (40-40) of a game</td><td>FIP, 18 Dec 2025</td></tr>
+<tr><td>How many advantages?</td><td>Two. Win an advantage point and you win the game; lose it and it is 40-40 again</td><td>FIP, 18 Dec 2025</td></tr>
+<tr><td>What is the Star Point?</td><td>The single point played after the second advantage is lost. Whoever wins it wins the game</td><td>FIP, 18 Dec 2025</td></tr>
+<tr><td>Who chooses the side?</td><td>The receiving pair chooses the side the Star Point is served to</td><td>USA Padel rules 3.6.1.4</td></tr>
+<tr><td>Is it used in tie-breaks?</td><td>No. Tie-breaks are still won by two clear points, with no sudden-death point</td><td>USA Padel rules 3.6.2-3.6.3</td></tr>
+<tr><td>Who approved it?</td><td>The FIP General Assembly, unanimously, on 28 November 2025</td><td>FIP, 18 Dec 2025</td></tr>
+<tr><td>Which tours use it?</td><td>Premier Padel, CUPRA FIP Tour, FIP Promises and the amateur FIP Beyond, from 2026</td><td>FIP, 18 Dec 2025</td></tr>
+<tr><td>First events</td><td>FIP Bronze Melbourne (5-11 Jan 2026) on the FIP Tour; Riyadh P1 (9-14 Feb 2026) on Premier Padel</td><td>FIP, 18 Dec 2025</td></tr>
+<tr><td>USA</td><td>Used in all USA Padel-sanctioned tournaments and matches; a director may switch to golden point only to finish a weather-hit event, with USA Padel approval</td><td>USA Padel rules 3.6.1, 6.6.1</td></tr>
+<tr><td>Club and friendly games</td><td>Any of the three formats, as long as everyone agrees before the first serve</td><td>Our advice</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Sources, read 28 Dec 2026: FIP "Between innovation and tradition: introducing the Star Point" (padelfip.com, 18 Dec 2025, with the same text in the FIP press release PDF); USA Padel "Rules and Regulations", edition 8.11, updated 30 June 2026, sections 3.6 and 6.6; Padel Addict "What is the Star Point? This is Premier Padel's new scoring system" (18 Dec 2025). Other national federations may set their own formats for their events: check the entry information. Written by the Padel Glass Box team.</p>
+<p class="muted" style="margin-top:10px">Keep the score with any of the three formats: <a href="{href("score.html")}">padel score keeper</a>. What happens at 6-6: <a href="{href("tie-break.html")}">tie-break rules</a>. Staying calm on the deciding point: <a href="{href("padel-mental-game.html")}">pressure plan</a>.</p></div></section>'''
+deuce = f'''<header class="hero"><div class="wrap"><h1>Star Point in padel: Star Point vs golden point vs advantage</h1>
+<p class="lead">Star Point is padel's deuce rule since 2026: at 40-40 you play advantage, and if the game goes back to deuce twice, one point (the Star Point) wins the game. Golden point decides the game on the first 40-40, and classic advantage has no limit. Play the same points through all three below.</p>
+<p class="muted" style="margin-top:10px"><a href="#odds">Does it help the server?</a> · <a href="#star-rules">Star Point rules at a glance</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="score" id="deuce">
 <div class="score-top"><p style="margin:0;font-weight:700">The score is 40-40. Who wins the next point?</p><div class="btns" style="margin:0"><button class="btn sm" type="button" id="dz-rand">Play a random game</button><button class="btn sm" type="button" id="dz-reset">Back to 40-40</button></div></div>
 <div class="teams dz-btns"><button class="btn lime" type="button" data-w="0">Team A wins the point</button><button class="btn lime" type="button" data-w="1">Team B wins the point</button></div>
@@ -2245,7 +2295,9 @@ deuce = f'''<header class="hero"><div class="wrap"><h1>Golden point, Star Point 
 <div class="card"><h3>National events</h3><p>Some federations follow the pro tours. In the US, USPA-sanctioned tournaments use Star Point from January 2026. Always check the event's own rules.</p></div>
 <div class="card"><h3>Your club game</h3><p>Friendly games can use any of the three. Golden point keeps games short when court time is tight. Agree on one before the first serve, so nobody argues at 40-40.</p></div>
 <div class="card"><h3>Tie-breaks</h3><p>None of this changes the tie-break. At 6-6 you play to 7 points with a two-point lead. See who serves each point on our <a href="{href("tie-break.html")}">tie-break page</a>.</p></div>
-</div></div></section>'''
+</div></div></section>
+{SP_ODDS}
+{SP_RULES}'''
 deuce_faq = [
     ("What is the Star Point in padel?", "A deuce format used from 2026. You play advantage twice. If the game reaches 40-40 a third time, one deciding point, the Star Point, wins the game."),
     ("What is the golden point in padel?", "At 40-40 one point decides the game. The receiving pair chooses which player receives it, and whoever wins the point wins the game."),
@@ -2253,9 +2305,14 @@ deuce_faq = [
     ("Is golden point still used in padel?", "Yes. Many clubs and social games still use it, as it keeps games short. Professional tours moved to Star Point in 2026."),
     ("How many points can a game last with Star Point?", "At most 5 points after the first 40-40, so 11 points in total from 0-0. With classic advantage there is no limit."),
     ("Which deuce format should we use in a friendly game?", "Any of the three is fine. Golden point is quickest, advantage is the most traditional, and Star Point matches the pro game. Just agree before you start."),
+    ("When did the Star Point start in padel?", "The FIP General Assembly approved it on 28 November 2025. It was first used at FIP Bronze Melbourne (5-11 January 2026) and on Premier Padel from the Riyadh P1 (9-14 February 2026)."),
+    ("Does the Star Point apply in a tie-break?", "No. It is only for 40-40 in a normal game. Tie-breaks and match tie-breaks are still won by two clear points."),
+    ("Is the Star Point the same as the golden point?", "No. Golden point is one deciding point at the first 40-40. With the Star Point you first play two advantages, and only the third 40-40 goes to a single deciding point."),
+    ("Does the Star Point favour the server?", "Compared with golden point, yes. In our model a pair that wins 60% of its serve points wins about 67% of deuce games with Star Point, 69% with advantage and 60% with golden point. Real matches vary."),
+    ("How often does a game reach the Star Point?", "Not often. Even between two equal pairs, only about one deuce game in four reaches the deciding point; the rest end on an advantage."),
 ]
-page("golden-point-star-point.html", "Golden Point vs Star Point vs Advantage in Padel, Explained | Padel Glass Box",
-     "How padel games end at 40-40: classic advantage, golden point and the new 2026 Star Point. Try all three on an interactive deuce simulator.", deuce, deuce_faq, "Golden point vs Star Point")
+page("golden-point-star-point.html", "Star Point in Padel: New Deuce Rule vs Golden Point (2026) | Padel Glass Box",
+     "What is the Star Point in padel? Two advantages, then one deciding point. Compare it with golden point and advantage, rules at a glance and a hold calculator.", deuce, deuce_faq, "Golden point vs Star Point")
 
 
 # 27 Dec 2026 striking distance 2nd pass: when to go to the net (#net-when) + formations (#formations)
