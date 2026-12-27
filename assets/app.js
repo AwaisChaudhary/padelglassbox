@@ -5485,6 +5485,33 @@
     bhrender();
   }
 
+  /* ---------- tennis to padel backhand switch helper (27 Dec 2026) ---------- */
+  var t2pb = $("#t2p");
+  if (t2pb) {
+    var t2v = { bh: "t2", p: "glass" };
+    var t2lk = function (f, t) { return '<a href="' + (location.protocol === "file:" ? f.replace(/(#|$)/, ".html$1") : "/" + f) + '" style="color:#e8f84a">' + t + "</a>"; };
+    var T2B = {
+      t2: { n: "From a two-handed topspin backhand", c: ["Learn a one-handed backhand for wide balls and balls off the glass. Keep two hands only for balls close to your body when you have time.", "Swap the brush-up topspin for a flat backhand below the waist and a slice above it."], k: "Your stable two-handed contact on balls at body height." },
+      t1: { n: "From a one-handed topspin backhand", c: ["Move to the continental grip and keep it for every shot, so you never change grip in a rally.", "Cut the big loop: racket back early, no higher than your shoulder, then push through the back of the ball."], k: "Your reach and early shoulder turn: both work well in padel." },
+      ts: { n: "From a slice backhand", c: ["Keep your slice for balls above the waist: it is one of the best padel shots.", "Learn the flat backhand for balls below the waist. A sliced low ball floats up for an easy volley."], k: "Your slice. It already stays low off their glass." }
+    };
+    var T2P = {
+      glass: { c: "If the ball bounces past the service line, let it hit the glass. Turn side-on, move forward with it and hit when it drops to about waist height.", d: "\u201cYellow card, red card\u201d (LTA Padel): play points where letting a deep ball bounce without using the glass costs a warning, then the point.", l: ["padel-back-glass", "playing off the back glass"] },
+      long: { c: "Take pace off. In padel a hard ball hits their glass and comes back to them. Aim to bounce it well before their back glass.", d: "Cross-court backhand rally: 20 balls each that must bounce between their service line and back glass without touching the glass first.", l: ["padel-lob", "deep lobs that land in"] },
+      float: { c: "Close the racket face a little and meet the ball beside your front hip, not late. Below the waist, play it flat, not sliced.", d: "Cross-court rally on the backhand diagonal: count how many in a row you keep below shoulder height on their side.", l: ["padel-chiquita", "low balls to the feet"] },
+      net: { c: "At the net, use one hand and block: no backswing, firm wrist, racket out in front. Let the ball's pace do the work.", d: "Volley block drill: a partner feeds from the back, you block 20 backhand volleys deep, then 20 low to the feet.", l: ["padel-volley", "how to volley"] }
+    };
+    var t2render = function () {
+      var b = T2B[t2v.bh], q = T2P[t2v.p];
+      $("#t2p-h").textContent = b.n;
+      $("#t2p-list").innerHTML = b.c.concat([q.c]).map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      $("#t2p-spec").innerHTML = "<dt>Keep</dt><dd>" + b.k + "</dd><dt>First drill</dt><dd>" + q.d + "</dd>";
+      $("#t2p-link").innerHTML = "Next: " + t2lk(q.l[0], q.l[1]) + " · check a fault with the " + '<a href="#fixer" style="color:#e8f84a">fault fixer</a>';
+    };
+    $$("[data-t2p]", t2pb).forEach(function (g) { choose(g, function (v) { t2v[g.dataset.t2p] = v; t2render(); }); });
+    t2render();
+  }
+
   /* ---------- middle ball decider ---------- */
   var pcb = $("#pcd");
   if (pcb) {

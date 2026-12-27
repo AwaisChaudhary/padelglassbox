@@ -813,6 +813,14 @@ for _f, _row in [
     ("padel-smash.html", ("padel-footwork.html#by-shot", "Get behind the ball", "Side steps back, then into the smash: footwork shot by shot: {a}.", "padel footwork for the smash")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 27 Dec 2026 striking distance 2nd pass: /padel-backhand ("padel backhand vs tennis backhand", "two handed backhand padel") (#from-tennis)
+for _f, _row in [
+    ("padel-racket-for-tennis-players.html", ("padel-backhand.html#from-tennis", "Your tennis backhand in padel", "Grip, swing and spin changes, plus a switch helper for one- and two-handers: {a}.", "padel backhand vs tennis backhand")),
+    ("padel-vs-tennis-vs-pickleball.html", ("padel-backhand.html#from-tennis", "Coming from tennis?", "What changes on the backhand, side by side: {a}.", "padel backhand vs tennis backhand")),
+    ("padel-grip.html", ("padel-backhand.html#from-tennis", "Leaving the tennis backhand grip", "Why padel uses the continental grip on the backhand too: {a}.", "tennis to padel backhand")),
+    ("padel-back-glass.html", ("padel-backhand.html#from-tennis", "Tennis habits off the glass", "Let it pass, turn and move forward: the tennis-to-padel switch helper: {a}.", "tennis to padel backhand")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""

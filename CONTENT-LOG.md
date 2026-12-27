@@ -1412,3 +1412,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Sources: Filipčič A, Leskošek B, Filipčič T (2017) Journal of Human Kinetics 55:97-105 (PMC5304278); LTA Padel "How to play off the back glass" and "Skills for beginners"; The Padel School "The bandeja in padel". Scoring rules of the test labelled as our own rule of thumb.
 - No new pages (safety rules 24-31 Dec). Today's page changes: 4th of max 8.
 - IndexNow pending https://padelglassbox.com/padel-footwork https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/padel-solo-practice https://padelglassbox.com/padel-smash
+
+## 27 Dec 2026 (run, ~10:45 UTC) - Striking distance: /padel-backhand 2nd pass
+- Improved https://padelglassbox.com/padel-backhand : new section "Padel backhand vs tennis backhand: what changes?" (#from-tennis) with a quick answer, a 7-row tennis vs padel table (grip, backswing, spin, power, ball behind you, contact height, one or two hands) and a new tennis-to-padel switch helper (#t2p: 3 tennis backhand types x 4 problem areas -> 3 changes in order, what to keep, first drill, next link). Quick-answer date 27 Dec, lead + jump link updated, 4 new FAQs (14 total, in FAQPage JSON-LD). Title/meta kept (safety rule 4).
+- Target searches: "padel backhand vs tennis backhand", "two handed backhand padel", "tennis to padel backhand", "topspin backhand padel".
+- Links in: /padel-racket-for-tennis-players, /padel-vs-tennis-vs-pickleball, /padel-grip, /padel-back-glass (related rows to #from-tennis).
+- Sources (read 27 Dec 2026): LTA Padel "How to play padel forehands and backhands" and "Padel vs tennis"; Babolat "Padel techniques" (22 Oct 2025); The Padel School "From tennis to padel". Plans are our own rules of thumb, written in our own words.
+- Today's page changes on this site: 4 of 8 cap. No new pages.
+- IndexNow pending https://padelglassbox.com/padel-backhand https://padelglassbox.com/padel-racket-for-tennis-players https://padelglassbox.com/padel-vs-tennis-vs-pickleball https://padelglassbox.com/padel-grip https://padelglassbox.com/padel-back-glass
