@@ -7,6 +7,14 @@ More runs this week does NOT mean more pages. Every run, whatever its brief says
 5. Never touch AdSense code, ads.txt, consent or verification tags; never add or move ad slots; keep About, Contact and Privacy pages working (AdSense reviewers check them).
 6. Every change must leave the page more useful to a reader: verified facts (2+ trusted sources), own words, no filler, no keyword stuffing, no AI-sounding padding.
 
+## ADSENSE FOCUS 2026-12-28 (Awais 28 Dec 02:30: "I want all sites traffic to go up and I want all sites adsense approved ASAP")
+Padel Glass Box has been "Getting ready" in AdSense since 28 Nov. Until approved, every quality pass also makes the site approval-ready (Safety rules above still apply: no new pages, 1 page per run, 8 pages/day):
+1. Most-visited pages first (check GA4/CONTENT-LOG): each must be the most useful answer on the web - our own tools/tables/diagrams, verified facts (2+ sources), a short "how we check / last checked" box, no filler or repeated boilerplate.
+2. Merge near-duplicate pages into the stronger one (facts as H2/FAQ, then noindex the weaker; zero-click pages only, max 5 per run).
+3. Trust pages: About says who runs the site and how content is checked (contact email visible); Contact explains what to contact about; Privacy mentions Google AdSense cookies and consent. Never touch ads.txt, AdSense code or consent tags.
+4. No page where ads would outnumber content.
+Log each pass as "ADSENSE PASS <date>" in CONTENT-LOG.md.
+
 ## COMPETITOR WATCH 21 Dec 2026 (daily; actu-padel.com Premier Padel 2027 calendar (upd. 18 Dec), Wikipedia Premier Padel 2026 (nothing on 2027); racketguide.com could NOT be read this run, last known count 2,512 rackets on 14 Dec)
 We have 135 html pages (132 in the sitemap). /padel-racket-database is still 29 rackets: the 60-by-21-Dec target was MISSED, no growth for two weeks.
 1. GAP: racket database 29 vs 2,512. Plan: we cannot win on size, so stop aiming at a count for its own sake. Add the 10 most-searched 2026/2027 models per run (maker spec page + 1 retailer) on the existing page until about 60, then stop.
