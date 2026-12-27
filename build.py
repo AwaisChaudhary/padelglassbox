@@ -821,6 +821,14 @@ for _f, _row in [
     ("padel-lob.html", ("padel-defence.html#fix", "Lobs landing short?", "The usual cause and the fix, in a defence mistakes checker: {a}.", "why do my defensive lobs land short")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 28 Dec 2026 striking distance 1st pass: /padel-elbow ("padel elbow exercises", "return to padel after tennis elbow") (#return)
+for _f, _row in [
+    ("padel-injuries.html", ("padel-elbow.html#return", "Coming back from tennis elbow?", "Exercises from NHS leaflets and a 7-step return-to-padel planner: {a}.", "return to padel after tennis elbow")),
+    ("padel-wrist-pain.html", ("padel-elbow.html#exercises", "Pain on the outside of the elbow?", "That is padel elbow. Forearm exercises and how long it takes: {a}.", "padel elbow exercises")),
+    ("padel-racket-weight.html", ("padel-elbow.html#racket", "Sore elbow?", "Weight, balance and core for an arm-friendly racket, plus a return plan: {a}.", "best padel racket for tennis elbow")),
+    ("padel-shoulder-pain.html", ("padel-elbow.html#return", "Elbow sore too?", "How long to rest and how to come back step by step: {a}.", "padel elbow recovery planner")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 28 Dec 2026 striking distance 1st pass: /fix-my-padel ("intermediate padel mistakes", "padel tactical mistakes") check (#intermediate)
 for _f, _row in [
     ("padel-tactics.html", ("fix-my-padel.html#intermediate", "Intermediate padel mistakes", "Rate seven tactical habits and get your top three fixes with a drill: {a}.", "intermediate padel mistakes check")),

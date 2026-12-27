@@ -5332,6 +5332,56 @@
     prender();
   }
 
+  /* ---------- return-to-padel planner on /padel-elbow (28 Dec 2026) ---------- */
+  var rtpb = $("#ept");
+  if (rtpb && $("#ept-out")) {
+    var RTS = []; try { RTS = JSON.parse(rtpb.getAttribute("data-steps")); } catch (err) { RTS = []; }
+    var rtpv = {};
+    var rtRender = function () {
+      var pill = "", h = "", p = "", li = [];
+      var step = parseInt(rtpv.step || "0", 10);
+      var next = Math.min(step + 1, RTS.length);
+      var stepTxt = function (n) { return RTS[n - 1] ? "Step " + n + ", " + RTS[n - 1][0] + ": " + RTS[n - 1][1] : ""; };
+      if (rtpv.flag === "yes" || rtpv.pain === "night") {
+        pill = "See someone first"; h = "Get it checked before you play";
+        p = rtpv.flag === "yes" ? "Numbness, weakness or pain spreading down the arm are reasons NHS leaflets give to see a GP or physio. Do not return to padel until it has been checked." : "Pain at rest or at night is worth checking with a GP or physio before you go back to padel.";
+        li = ["Rest the arm from gripping and lifting that hurts.", "Book a GP or physio appointment and mention that you play padel.", "Keep your legs and fitness going without loading the arm."];
+      } else if (rtpv.pain === "daily" || rtpv.ex === "worse" || rtpv.ex === "no") {
+        pill = "Stage 0: settle and strengthen"; h = "No padel yet: calm it down and start the exercises";
+        p = rtpv.pain === "daily" ? "Everyday tasks still hurt, so the tendon is not ready for a racket." : rtpv.ex === "worse" ? "Your exercises are making it worse: do fewer reps, a lighter weight, or rest them for a couple of days." : "Start the forearm exercises first. Go back to the racket when they feel easy and daily gripping does not hurt.";
+        li = ["Do the exercises in the table below 2 to 3 times a day. Mild discomfort is fine if it settles soon after.", "Rest from what hurts: hard gripping, lifting with the palm down, padel.", rtpv.dur === "new" ? "NHS self-care: painkillers or a gel, and a hot or cold pack. See a GP if it is no better after 2 weeks." : "You have had it for a while: if you have not seen a GP or physio yet, now is a good time."];
+      } else if (rtpv.hit === "sore") {
+        var back = Math.max(step - 1, 0);
+        pill = "Step back"; h = back ? "Go back to step " + back : "Pause the hitting for a few days";
+        p = "Soreness the next day means the last session was too much. Keep doing the exercises and drop one step.";
+        li = ["Take 2 to 3 days off hitting.", back ? stepTxt(back) : "Then restart with " + stepTxt(1), "Shorter sessions and a fresh overgrip so you do not squeeze."];
+      } else if (step >= 6 && rtpv.hit === "fine") {
+        pill = "Step 7"; h = "You are ready for full matches";
+        p = "You have played a practice match without pain. Build back to your usual amount slowly.";
+        li = ["Add one session a week at a time, with rest days between.", "Keep the exercises going for a few more weeks.", "Check your racket and habits with the arm-load check above so it does not come back."];
+      } else {
+        var go = rtpv.hit === "fine" ? next : Math.max(step, 1);
+        if (rtpv.ex === "ache" && go > 2) go = Math.max(step, 1);
+        pill = "Step " + go + " of 7"; h = "This week: step " + go + ", " + (RTS[go - 1] ? RTS[go - 1][0].toLowerCase() : "");
+        p = rtpv.hit === "fine" ? "Your last step felt fine during play and the next morning, so move up one step." : "Start low on the ladder and see how the arm feels the next morning.";
+        if (rtpv.ex === "ache") p += " Your exercises still cause some ache, so stay on the early steps until they feel easy.";
+        if (rtpv.pain === "light") p += " Gripping hard still hurts a little: keep sessions short.";
+        li = [stepTxt(go), "Play it 2 or 3 times with a rest day in between before you move up.", "Move up only if it felt fine during play and the next morning; if not, go back one step."];
+      }
+      if (rtpv.dur === "long" && rtpv.flag !== "yes") li.push("After more than 3 months, NHS leaflets say recovery can take longer. A physio can tailor the exercises.");
+      $("#ept-pill").textContent = pill; $("#ept-pill").className = "pill " + (pill.indexOf("Step 7") === 0 ? "b" : pill.indexOf("Step") === 0 ? "i" : "a");
+      $("#ept-h").textContent = h; $("#ept-p").textContent = p;
+      var ol = $("#ept-l"); ol.innerHTML = "";
+      li.forEach(function (t) { var x = document.createElement("li"); x.textContent = t; ol.appendChild(x); });
+    };
+    $$("[data-ept]", rtpb).forEach(function (g) {
+      var k = g.getAttribute("data-ept");
+      var on = $("[aria-pressed=true]", g); rtpv[k] = on ? on.dataset.v : "";
+      choose(g, function (v) { rtpv[k] = v; rtRender(); });
+    });
+    rtRender();
+  }
+
   /* ---------- compare two padel rackets ---------- */
   var rcb = $("#rc-out");
   if (rcb && $("#rc-rows")) {

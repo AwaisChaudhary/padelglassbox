@@ -96,6 +96,58 @@ page("padel-weather.html", "Can You Play Padel in the Rain? Weather Checker",
      wx, wx_faq, "Padel weather")
 
 # ---------- 2. PADEL ELBOW ----------
+# 28 Dec 2026 striking distance 1st pass: exercises + return-to-padel planner (#return)
+# Sources read 28 Dec 2026: Berkshire Healthcare NHS FT "Lateral elbow tendinopathy" (Feb 2026); Leicestershire Partnership NHS Trust
+# "Tennis elbow" (2026); NHS Borders / Right Decisions "Tennis elbow" physio leaflet (reviewed Oct 2025); Sherwood Forest Hospitals NHS FT
+# "Tennis elbow" (Oct 2025); ITF "Injury clinic: tennis elbow" (27 Apr 2022, staged return order for tennis). The padel ladder and the
+# move-up rule are our own adaptation of the ITF order, labelled as such.
+PE_LADDER = [
+    ("1", "Mini padel", "Soft forehands and backhands from the service lines, about 10 to 15 minutes.", "Contact in front of you, relaxed grip."),
+    ("2", "Rallies from the back", "Cross-court rallies at medium pace. Forehands first, backhands gently, two hands if that feels easier. No balls off the glass yet.", "Short swing, firm wrist at contact."),
+    ("3", "Back glass and slice", "Add balls off the back glass and slice backhands, still at low pace.", "Step back early so you never hit late or behind you."),
+    ("4", "Volleys", "Soft block volleys first, then deeper volleys to the corners.", "Let the racket meet the ball; do not swing at it."),
+    ("5", "Overheads and serve", "Bandeja and víbora first, then flat smashes. Serve and return.", "Overheads and backhands load the arm most, so they come last."),
+    ("6", "Practice match", "One easy friendly or americano round with rests between games.", "Stop if the pain comes back during play."),
+    ("7", "Full matches", "Back to your usual games, adding one session a week at a time.", "Keep the exercises going for a few more weeks."),
+]
+PE_EX = [
+    ("Slow wrist lowering", "Forearm on a table, palm down, light weight. Lift the wrist with your other hand, then lower it slowly on its own.", "About 10 times, 2 to 3 times a day (Leicestershire); NHS Borders: hold 3 to 5 s, lower slowly, 5 to 10 times, 2 to 3 times a day."),
+    ("Wrist hold (isometric)", "Keep the wrist still while your other hand presses against the back of it. Press harder as it gets easier.", "No set dose: little and often (Berkshire). A good first exercise when moving hurts."),
+    ("Grip squeeze", "Squeeze a soft ball as firmly as you can without making the pain worse.", "30 seconds, 5 to 10 times a day (NHS Borders)."),
+    ("Forearm turns", "Hold a hammer or stick with the thumb up, then slowly turn the palm down and up.", "5 to 10 times, 2 to 3 times a day (NHS Borders)."),
+    ("Forearm stretch", "Arm straight in front, palm down, gently bend the wrist down with the other hand.", "Hold 10 to 20 seconds, a few times, 2 to 3 times a day (NHS leaflets vary)."),
+]
+PE_TIME = [
+    ("Clear improvement with the right exercises", "8 to 12 weeks", "Leicestershire Partnership NHS Trust"),
+    ("Most cases settle without surgery", "6 to 12 months", "Sherwood Forest Hospitals NHS FT"),
+    ("Settles on its own in 80 to 90% of people", "1 to 2 years", "Berkshire Healthcare NHS FT"),
+    ("Can last", "Over a year", "NHS Borders; NHS (tennis elbow)"),
+]
+_pe_lad_rows = "".join(f'<tr><th scope="row">{n}. {e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for n, a, b, c in PE_LADDER)
+_pe_ex_rows = "".join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in PE_EX)
+_pe_t_rows = "".join(f'<tr><th scope="row">{e(a)}</th><td>{e(b)}</td><td>{e(c)}</td></tr>' for a, b, c in PE_TIME)
+PE_RETURN = f'''<section style="padding-top:0" id="return"><div class="wrap"><div class="sh"><h2>How do you come back to padel after tennis elbow?</h2><p class="muted">Quick answer: rest from what hurts, do daily forearm exercises, and go back to padel only when everyday gripping no longer hurts. Then climb a 7-step ladder, from soft mini padel to full matches, moving up only when a step felt fine during play and the next morning.</p></div>
+<div class="quiz" id="ept" data-steps='{e(json.dumps([[a, b] for n, a, b, c in PE_LADDER], ensure_ascii=False))}'>
+<div class="card"><h2 style="font-size:1.2rem;margin:0 0 4px">Return-to-padel planner</h2><p class="muted" style="margin-top:0">Five questions about your elbow today. It tells you which step to be on and what to do this week.</p>
+{_bq2("ept", "pain", "Pain in everyday life", [("none", "None"), ("light", "Only when gripping hard or lifting"), ("daily", "In daily tasks (cup, door handle)"), ("night", "At rest or at night")], "light")}
+{_bq2("ept", "dur", "How long have you had it?", [("new", "Under 2 weeks"), ("mid", "2 to 12 weeks"), ("long", "Over 3 months")], "mid")}
+{_bq2("ept", "ex", "Your forearm exercises", [("no", "Not started"), ("ache", "Mild ache that settles within 1 to 2 hours"), ("easy", "Easy and pain-free"), ("worse", "They make it worse")], "no")}
+{_bq2("ept", "hit", "Last time you hit a ball", [("none", "Not played since"), ("fine", "Fine during play and next morning"), ("sore", "Sore the next day")], "none")}
+{_bq2("ept", "step", "Highest step you played without pain", [("0", "None yet"), ("1", "1"), ("2", "2"), ("3", "3"), ("4", "4"), ("5", "5"), ("6", "6")], "0")}
+{_bq2("ept", "flag", "Numbness, weakness or pain spreading down the arm?", [("no", "No"), ("yes", "Yes")], "no")}</div>
+<aside class="result" id="ept-out" aria-live="polite"><span class="pill" id="ept-pill"></span><h2 id="ept-h" style="margin-top:10px"></h2><p id="ept-p"></p><ol id="ept-l" style="padding-left:20px;color:#d6e0fb;display:grid;gap:8px"></ol><p class="wr-src">A guide, not a diagnosis. If you are unsure, ask a GP or physiotherapist. Rackets for a sore arm: <a href="#racket">what to look for</a>.</p></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">The 7-step return-to-padel ladder (our padel version of the ITF return order for tennis elbow)</caption><thead><tr><th scope="col">Step</th><th scope="col">What you play</th><th scope="col">Focus</th></tr></thead><tbody>{_pe_lad_rows}</tbody></table></div>
+<h3 style="margin:26px 0 8px" id="exercises">Which exercises help padel elbow?</h3>
+<p class="muted" style="margin-top:0">Graded strengthening is the main treatment in NHS physio leaflets. Start light, add load slowly, and keep going for weeks, not days. Mild discomfort is fine if it settles soon after you stop; if an exercise makes your symptoms clearly worse, do fewer or rest it for a couple of days.</p>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">Forearm exercises for tennis elbow from NHS leaflets, with the dose each one gives</caption><thead><tr><th scope="col">Exercise</th><th scope="col">How</th><th scope="col">How much</th></tr></thead><tbody>{_pe_ex_rows}</tbody></table></div>
+<h3 style="margin:26px 0 8px" id="how-long">How long does padel elbow take to heal?</h3>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">Recovery times for tennis elbow given by NHS sources (they measure different things)</caption><thead><tr><th scope="col">What they say</th><th scope="col">Time</th><th scope="col">Source</th></tr></thead><tbody>{_pe_t_rows}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Which shots hurt most?</h3><p>Backhands usually hurt first with tennis elbow (ITF), and in padel so do late balls off the back glass. That is why they come late on the ladder, and why a shoulder turn on the <a href="{href("padel-backhand.html")}">backhand</a> matters.</p></div>
+<div class="card"><h3>Rest is not doing nothing</h3><p>Keep fit while the arm settles: legs, core and cardio. The <a href="{href("padel-workout.html")}">padel workout builder</a> can skip arm work. Rest the arm from what hurts, not from all activity.</p></div>
+<div class="card"><h3>See someone if</h3><p>you get numbness, weakness or pain spreading down the arm, the pain is getting worse even though you changed what you do, or it is no better after 2 weeks of self-care (NHS). Pain at night or at rest is also worth checking.</p></div>
+</div>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Sources, read 28 Dec 2026: Berkshire Healthcare NHS FT "Lateral elbow tendinopathy" (Feb 2026: isometric and slow-lowering exercises, little and often, should not significantly increase symptoms, 80-90% settle over 1-2 years); Leicestershire Partnership NHS Trust "Tennis elbow" (2026: graded strengthening, stretch 10 s x 3, slow lowering 10 times 2-3 times a day, improvement after 8-12 weeks, when to see a GP or physio); NHS Borders "Tennis elbow" physio leaflet (reviewed Oct 2025: wrist curl, hammer turns, squeeze ball, should be fairly pain free); Sherwood Forest Hospitals NHS FT "Tennis elbow" (Oct 2025: mild discomfort that settles within 1-2 hours, most settle in 6-12 months); ITF "Injury clinic: tennis elbow" (Apr 2022: stage 2 return order mini-tennis, baseline, slice, volleys, all backhands, smash and serve, practice match, match; backhands usually hurt). The planner, the padel ladder and the move-up rule are our own, in our own words, and are not medical advice.</p></div></section>'''
 pe_causes = [
     ("Late contact", "Hitting the ball beside or behind your body, often after it comes off the back glass, makes the forearm do the work instead of your legs and shoulders."),
     ("Wristy backhands", "Short backhands where the wrist flicks over the ball load the tendons on the outside of the elbow. Turn your shoulders and keep the wrist firm."),
@@ -107,7 +159,8 @@ pe_causes = [
 ]
 pe = f'''<header class="hero"><div class="wrap"><h1>Padel elbow: why it happens and the arm-load check.</h1>
 <p class="lead">Pain on the outside of the elbow is the most common padel complaint. Answer eight questions about your racket, your shots and how much you play. The check shows which habits load your arm most and what to change first.</p>
-{quick("Padel elbow is the padel name for tennis elbow (lateral epicondylitis): pain on the outside of the elbow from overloaded forearm tendons. In padel it is most often linked to late contact and wristy backhands, gripping too tight, mishits, a racket that is heavy, head-heavy or stiff for you, and playing much more than before. For arm-friendly gear, look at about 340 to 360 g, low balance (under about 260 mm) and a soft core. The NHS advises rest from what hurts and seeing a GP if it is no better after 2 weeks.", "2026-11-27")}</div></header>
+{quick("Padel elbow is tennis elbow (lateral epicondylitis) caused by padel: pain on the outside of the elbow from overloaded forearm tendons, most often linked to late contact, wristy backhands, a tight grip and a racket that is heavy, head-heavy or stiff for you. Rest from what hurts, do daily forearm exercises, and come back through short, easy sessions; NHS leaflets say most people improve within 8 to 12 weeks of the right exercises, but it can last a year or more. For a sore arm, look at about 340 to 360 g, low balance (under about 260 mm) and a soft core, and see a GP if it is no better after 2 weeks of self-care.", "28 Dec 2026")}
+<p class="muted" style="margin-top:8px">Jump to: <a href="#pec">arm-load check</a> · <a href="#racket">best racket for tennis elbow</a> · <a href="#return">return-to-padel planner</a> · <a href="#exercises">exercises</a> · <a href="#how-long">how long it lasts</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="pec">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Arm-load check</h2><p class="muted" style="margin-top:0">Pick what fits you best. Not sure? Choose "not sure".</p>
 {_bq2("pec", "wt", "Racket weight", [("light", "Under 355 g"), ("mid", "355 to 370 g"), ("heavy", "Over 370 g"), ("x", "Not sure")], "x")}
@@ -123,7 +176,7 @@ pe = f'''<header class="hero"><div class="wrap"><h1>Padel elbow: why it happens 
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What causes padel elbow?</h2><p class="muted">Usually several small things together, not one shot.</p></div>
 <div class="grid">{_cards(pe_causes)}</div></div></section>
 {AD.format("pe-mid")}
-<section><div class="wrap"><div class="sh"><h2>What is the best padel racket for tennis elbow?</h2><p class="muted">No racket cures it. Shop and coach guides broadly agree on these starting points; it makes sense, but studies have not proven it.</p></div>
+<section id="racket"><div class="wrap"><div class="sh"><h2>What is the best padel racket for tennis elbow?</h2><p class="muted">No racket cures it. Shop and coach guides broadly agree on these starting points; it makes sense, but studies have not proven it.</p></div>
 <div class="tbl"><table><thead><tr><th>Feature</th><th>Easier on the elbow</th><th>Harder on the elbow</th></tr></thead><tbody>
 <tr><td>Weight</td><td>About 340 to 360 g, if you can still swing it smoothly</td><td>Over about 370 g</td></tr>
 <tr><td>Balance</td><td>Low (head-light), under about 260 mm</td><td>High (head-heavy), over about 270 mm</td></tr>
@@ -148,6 +201,7 @@ pe = f'''<header class="hero"><div class="wrap"><h1>Padel elbow: why it happens 
 <div class="card"><h3>Coming back</h3><p>Start with short, easy sessions, a lighter or softer racket if yours is heavy, and stop if the pain returns. A brace eases symptoms but does not fix the cause.</p></div>
 </div>
 <p class="muted" style="margin-top:14px">Knee, back, calf and shoulder too: the full <a href="{href("padel-injuries.html")}">padel injuries guide</a> and its prevention check. This page is general information and does not replace advice from a doctor or physiotherapist. Outside the UK, follow your local health service.</p></div></section>
+{PE_RETURN}
 <section style="padding-top:0"><div class="wrap"><div class="aff-box"><h3>Arm-friendly gear</h3><p>Round rackets are usually the lightest-feeling and most forgiving. Check each one's weight (about 340 to 360 g), balance (low) and core (soft) on the product page before you buy.</p><ul class="aff-links"><li><a href="{go("padel-round-rackets")}" {AFF_ATTR}>Round rackets</a></li><li><a href="{go("padel-rackets")}" {AFF_ATTR}>All rackets</a></li><li><a href="{go("padel-overgrips")}" {AFF_ATTR}>Overgrips</a></li><li><a href="{go("padel-balls")}" {AFF_ATTR}>Fresh balls</a></li></ul>{AFF_NOTE}</div>
 <p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: NHS "Tennis elbow" (what it is, rest, painkillers or gel, hot or cold packs, strap, GP after 2 weeks, how long it lasts; same facts as our injuries guide); The Padel Paper "Prevention, diagnosis and treatment of tennis elbow in padel players" (28 Aug 2023, physiotherapist author: grip size, heavy or head-heavy rackets, backhand wrist position, warm-up, forearm strength); Justpadel "The least chance of a padel arm" (19 Jan 2022: contact beside or behind the body, short wristy backhands, cushioning, round light rackets, rest); Esprit Padel "Epicondylitis in padel" (2 Sep 2026: tight grip, off-centre contact, too light can mean harder swings, low balance, stiffness, eccentric exercises 2-3 times a week, braces). Advice in our own words; the check is our own summary, not a diagnosis.</p></div></section>'''
 pe_faq = [
@@ -156,10 +210,14 @@ pe_faq = [
     ("Can I play padel with tennis elbow?", "It is better to rest from what makes it worse. The NHS advises rest, painkillers or gel and hot or cold packs, and seeing a GP if it is no better after 2 weeks. Come back with short, easy sessions."),
     ("Does a heavy padel racket cause tennis elbow?", "A racket that is heavy or head-heavy for you adds load on every swing, so it is a common factor. But a racket that is far too light can make you swing harder. Choose one you can swing smoothly."),
     ("How long does padel elbow last?", "It often gets better within a few weeks of rest, but the NHS says tennis elbow can last much longer, sometimes more than a year. Coming back too fast is a common reason it returns."),
+    ("How long should I rest from padel with tennis elbow?", "Rest from padel and other gripping that hurts until everyday tasks such as lifting a cup are pain-free and your forearm exercises feel easy. That is often a few weeks. Then come back step by step, starting with soft mini padel, rather than going straight into matches."),
+    ("What exercises help padel elbow?", "NHS physio leaflets use graded forearm strengthening: wrist holds against your other hand, slowly lowering a light weight with the palm down, forearm turns with a hammer, a grip squeeze and a gentle forearm stretch, done 2 to 3 times a day. Mild discomfort is fine if it settles soon after."),
+    ("How do I return to padel after tennis elbow?", "Climb in steps: mini padel from the service lines, rallies from the back, balls off the glass and slice, volleys, then overheads and the serve, a practice match and finally full matches. Move up only when a step felt fine during play and the next morning; if it is sore the next day, go back one step."),
+    ("Which padel shots hurt most with tennis elbow?", "Backhands usually hurt first, especially wristy or late ones, and so do balls hit late off the back glass and overheads. Bring these back last and use a shoulder turn and a firm wrist instead of a wrist flick."),
     ("Does an elbow brace help padel elbow?", "A forearm strap or brace may ease the pain while you play, but it does not fix the cause. Combine it with rest, better technique and arm-friendly gear."),
 ]
-page("padel-elbow.html", "Padel Elbow: Causes, Best Racket + Arm-Load Check",
-     "Padel elbow (tennis elbow): what causes it, the best racket weight, balance and core for a sore arm, prevention, NHS self-care and a free arm-load check.",
+page("padel-elbow.html", "Padel Elbow: Causes, Exercises, Best Racket + Return Plan",
+     "Padel elbow (tennis elbow): causes, NHS-based exercises, a return-to-padel planner, the best racket weight and balance for a sore arm, and an arm-load check.",
      pe, pe_faq, "Padel elbow")
 
 DEMAND_PAGES += ["padel-weather.html", "padel-elbow.html"]
