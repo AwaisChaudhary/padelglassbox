@@ -238,6 +238,45 @@
     build();
   })();
 
+  /* ---------- glossary term decoder (29 Dec 2026) ---------- */
+  var gdec = $("#gdec");
+  if (gdec && $("#glist")) (function () {
+    var norm = function (x) { x = (x || "").toLowerCase(); return x.normalize ? x.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : x; };
+    var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var rx = function (x) { return x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/['\u2019]/g, "['\u2019]?").replace(/[\s-]+/g, "[\\s-]+"); };
+    var terms = $$("#glist > div").map(function (d) {
+      var sp = $$(":scope > span", d), last = sp[sp.length - 1], a = last ? last.querySelector("a") : null;
+      var t = d.querySelector("b").textContent, forms = [t].concat((d.dataset.alias || "").split("|").filter(Boolean));
+      return { t: t, c: d.dataset.cat, m: last ? last.textContent.replace(/\s*More$/, "") : "", href: a ? a.getAttribute("href") : "", forms: forms.map(norm).sort(function (x, y) { return y.length - x.length; }) };
+    });
+    var inp = $("#gdec-in"), out = $("#gdec-out"), sum = $("#gdec-sum"), mark = $("#gdec-mark");
+    var run = function () {
+      var raw = inp.value, txt = norm(raw), hits = [], found = [];
+      if (raw.length !== txt.length) txt = raw.toLowerCase(); /* fallback keeps positions aligned */
+      terms.forEach(function (T) {
+        T.forms.forEach(function (f) {
+          var re = new RegExp("(^|[^a-z0-9])(" + rx(f) + ")(?![a-z0-9])", "g"), m;
+          while ((m = re.exec(txt))) { var s0 = m.index + m[1].length, e0 = s0 + m[2].length; hits.push({ s: s0, e: e0, T: T }); re.lastIndex = e0; }
+        });
+      });
+      hits.sort(function (a, b) { return a.s - b.s || (b.e - b.s) - (a.e - a.s); });
+      var keep = [], end = -1;
+      hits.forEach(function (h) { if (h.s >= end) { keep.push(h); end = h.e; if (found.indexOf(h.T) === -1) found.push(h.T); } });
+      if (!raw.trim()) { sum.textContent = "Paste a sentence or tap an example."; out.innerHTML = ""; mark.hidden = true; return; }
+      var html = "", pos = 0;
+      keep.forEach(function (h) { html += esc(raw.slice(pos, h.s)) + "<mark>" + esc(raw.slice(h.s, h.e)) + "</mark>"; pos = h.e; });
+      mark.innerHTML = html + esc(raw.slice(pos)); mark.hidden = !keep.length;
+      sum.textContent = found.length ? "Found " + found.length + " padel term" + (found.length === 1 ? "" : "s") + ":" : "No padel terms found. Try a word such as bandeja, globo, malla or golden point, or search the full list below.";
+      out.innerHTML = found.map(function (T) {
+        return '<div><b>' + esc(T.t) + '</b><span class="pill">' + esc(T.c) + '</span><span>' + esc(T.m) + (T.href ? ' <a href="' + esc(T.href) + '">More</a>' : "") + "</span></div>";
+      }).join("");
+    };
+    var timer = null;
+    inp.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(run, 250); });
+    $("#gdec-go").addEventListener("click", run);
+    $$("[data-gdec]", gdec).forEach(function (b) { b.addEventListener("click", function () { inp.value = b.dataset.gdec; run(); }); });
+  })();
+
   /* ---------- home: live 3D court (canvas). Court in metres: x -5..5, y 0..20 (near to far), z up. ---------- */
   var cv3 = document.getElementById("court3d");
   if (cv3 && cv3.getContext) (function () {
