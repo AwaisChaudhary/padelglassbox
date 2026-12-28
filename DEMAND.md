@@ -1,5 +1,6 @@
 ## COMPETITOR WATCH 28 Dec 2026 (daily; Premier Padel 2027 calendar published 22 Dec: ESPN (full dated table), Gulf Times, Gulf News, Abu Dhabi Media Office, Diari de Tarragona; Padel Magazine 23 Nov; racketguide.com not re-checked, last known 2,512 rackets)
 SAFETY RULES and ADSENSE FOCUS below still come first: no new pages until 31 Dec.
+NEXT (28 Dec 22:44 run, daily cap of 8 reached): first run on 29 Dec PKT takes the score keeper (/score) tool pass from the WEEKLY FOCUS (free from 29 Dec under the 3-day rule).
 We have 135 html pages (132 in the sitemap); /padel-racket-database is still 29 rackets (no growth for three weeks).
 1. DONE 28 Dec (this watch): /premier-padel-2027 still said 'calendar not published, 8 events'. Now: all 25 events in 16 countries with dates, tier and a 'how sure' column (12 with dates in 2+ sources), our own by-country and by-month counts, new FAQs, title/meta; /padel-rankings 2027 lines fixed. RE-CHECK weekly: the 13 single-source dates (Cancún, NewGiza, Asunción, Buenos Aires, Valladolid, Valencia, London, Málaga, Rotterdam, Milan, Kuwait, Dubai, Acapulco) against premierpadel.com / padelfip.com; Diari de Tarragona says 23 events, everyone else 25.
 2. GAP: racket database 29 vs 2,512. Plan unchanged: 10 most-searched 2026/2027 models per run (maker spec page + 1 retailer) on the existing page, up to ~60.

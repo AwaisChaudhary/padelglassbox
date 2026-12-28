@@ -1529,3 +1529,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in (Related guides): /padel-court-cost (#rv-covered), /court-dimensions, /padel-court-surfaces (#rv-how), /padel-coach (#rv-price).
 - Checks: node --check, preview build, Playwright 1280/390 on 5 pages: no page errors, no overflow; JS result matches the Python worked example (with and without rent).
 - IndexNow pending https://padelglassbox.com/padel-court-revenue-calculator https://padelglassbox.com/padel-court-cost https://padelglassbox.com/court-dimensions https://padelglassbox.com/padel-court-surfaces https://padelglassbox.com/padel-coach
+
+## 2026-12-28 (22:44 PKT run) Daily cap reached: checks + IndexNow only (no page changed)
+- 8 main pages were already changed today (PKT): /fix-my-padel, /padel-elbow, /padel-cost, /level-calculator, /premier-padel-2027, /racket-finder, /americano, /padel-court-revenue-calculator. SAFETY RULE 2 (max 8 pages per site per day) overrides the "improve one page every run" brief, so this run changed no page. No new pages (safety rule 1). Monday GSC refresh skipped: no Claude in Chrome in this cloud run.
+- Checks: node --check assets/app.js OK; preview build 133 pages, sitemap 132 URLs (+0 -0); Playwright 1280 + 390 px on today's 8 pages + /score + home: no page errors, no horizontal overflow; live build leaves the repo unchanged.
+- IndexNow re-sent for today's 8 main pages (see below).
+- NEXT RUN (29 Dec PKT): last WEEKLY FOCUS tool without a 2026-12-28 pass is the score keeper (/score, last changed 25 Dec, so it is free from 29 Dec under the 3-day rule): how-to + worked example + how-we-check box + FAQs, title kept (safety rule 4).
+- IndexNow pending https://padelglassbox.com/fix-my-padel https://padelglassbox.com/padel-elbow https://padelglassbox.com/padel-cost https://padelglassbox.com/level-calculator https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/racket-finder https://padelglassbox.com/americano https://padelglassbox.com/padel-court-revenue-calculator
