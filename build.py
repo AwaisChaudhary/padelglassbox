@@ -461,6 +461,14 @@ for _f, _row in [
     ("which-side-padel.html", ("shots.html#shot-use", "Left and right side in numbers", "Which shots each side plays more often: {a}.", "padel shots by side")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 28 Dec 2026 striking distance: /americano 1st pass links in
+for _f, _row in [
+    ("king-of-the-court.html", ("americano.html#am-rules", "Prefer mixing partners?", "Americano rules on scoring, serving, rests and ties, plus a free draw: {a}.", "padel Americano rules")),
+    ("round-robin.html", ("americano.html#am-schedule", "Want to change partners instead?", "A ready 7-round Americano schedule for 8 players: {a}.", "Americano schedule for 8 players")),
+    ("padel-team-generator.html", ("americano.html#am-rest", "Odd number of players?", "See how many rest each round and how many rounds make it fair: {a}.", "Americano rest planner")),
+    ("padel-league.html", ("americano.html", "A social night between league weeks", "Make an Americano or Mexicano draw with a live leaderboard: {a}.", "padel Americano generator")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 28 Dec 2026 striking distance: /level-calculator 1st pass (match level checker + worked example) links in
 for _f, _row in [
     ("padel-booking-apps.html", ("level-calculator.html#match", "Is that open match right for you?", "Enter all four players' levels and see the team gap and fairest pairing: {a}.", "padel match level checker")),
@@ -1918,9 +1926,72 @@ page("glossary.html", f"Padel Terms Glossary: {len(D['glossary'])} Words + How t
 # ---------------- AMERICANO / MEXICANO GENERATOR ----------------
 def pts_opts():
     return "".join(f'<button class="opt" type="button" data-v="{p}" aria-pressed="{"true" if p == 24 else "false"}">{p} points</button>' for p in (16, 21, 24, 32))
+# 28 Dec 2026 striking distance: /americano 1st pass (rules table, rest planner, 8-player schedule, how we check)
+AM8 = [("A+B v C+D", "E+F v G+H"), ("A+C v E+G", "B+D v F+H"), ("A+D v E+H", "B+C v F+G"), ("A+E v B+F", "C+G v D+H"),
+       ("A+F v C+H", "B+E v D+G"), ("A+G v D+F", "B+H v C+E"), ("A+H v B+G", "C+F v D+E")]
+def _am8_check():
+    from collections import Counter
+    part, opp = Counter(), Counter()
+    for rnd in AM8:
+        for m in rnd:
+            a, b = m.split(" v ")
+            ta, tb = a.split("+"), b.split("+")
+            part["".join(sorted(ta))] += 1; part["".join(sorted(tb))] += 1
+            for x in ta:
+                for y in tb: opp["".join(sorted(x + y))] += 1
+    assert len(part) == 28 and set(part.values()) == {1}, "AM8 partners"
+    assert len(opp) == 28 and set(opp.values()) == {2}, "AM8 opponents"
+_am8_check()
+AMER_PLUS = f'''<section style="padding-top:0" id="am-how"><div class="wrap"><div class="sh"><h2>How do I use the Americano generator?</h2><p class="muted">Three steps, then a worked example with 10 players.</p></div>
+<div class="grid">
+<div class="card"><h3>1. Set it up</h3><p>Pick Americano or Mexicano and the points per match. Type one name per line, then the number of courts and rounds. The tool uses as many courts as your players can fill.</p></div>
+<div class="card"><h3>2. Play a round</h3><p>Each card shows who plays with whom and on which court, and who rests. After each match, type both scores. The leaderboard updates as you type.</p></div>
+<div class="card"><h3>3. Finish the night</h3><p>Add rounds while you have court time. In Mexicano the next round is only made when the last one is complete. Tap Copy results to paste the table into your group chat.</p></div>
+</div>
+<div class="card" style="margin-top:14px;padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><caption style="text-align:left;padding:12px 0 6px;font-weight:600">Worked example: 10 players, 2 courts, 24 points, 5 rounds</caption><thead><tr><th scope="col">What you see</th><th scope="col">Why</th></tr></thead><tbody>
+<tr><td>8 play, 2 rest each round</td><td>2 courts hold 8 players, so 10 - 8 = 2 sit out.</td></tr>
+<tr><td>Everyone rests once in 5 rounds</td><td>5 rounds x 2 rests = 10 rests, one for each player. Everyone plays 4 matches.</td></tr>
+<tr><td>Nobody rests two rounds in a row</td><td>The draw picks the players who have rested least, and not those who just sat out.</td></tr>
+<tr><td>New partner each round</td><td>The draw tries many mixes and keeps the one with the fewest repeat partners, then the fewest repeat opponents.</td></tr>
+<tr><td>Ranked by points per match</td><td>Only while some players have played more matches than others. When matches are equal it ranks by total points.</td></tr>
+</tbody></table></div></div></section>
+<section style="padding-top:0" id="am-rules"><div class="wrap"><div class="sh"><h2>What are the rules of a padel Americano?</h2><p class="muted">There is no official FIP rulebook for Americano. Rallies follow the normal <a href="{href("rules.html")}">padel rules</a>; the format rules below are what clubs and booking apps commonly use. Agree them before the first round.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Rule</th><th scope="col">What most groups do</th><th scope="col">Other ways you will see</th></tr></thead><tbody>
+<tr><td>Scoring</td><td>Count single points, not games. Every rally is one point and both teams keep what they win (14-10 means 14 for each winner, 10 for each loser).</td><td>Timed rounds: play until the buzzer, then the points so far count.</td></tr>
+<tr><td>Points per match</td><td>24 points: the match ends when the two scores add up to 24, so 12-12 is a valid result.</td><td>12, 16, 21 or 32. Fewer points mean more rounds and more partners.</td></tr>
+<tr><td>Serving</td><td>Serve in blocks, alternating teams. With 24 points, each of the 4 players serves 6 points in a row.</td><td>Blocks of 4 points, or 2 points in short timed rounds.</td></tr>
+<tr><td>Serve order</td><td>Player A, then someone from the other team, then A's partner, then the last player (A, C, B, D).</td><td>Agree it on court before the first point.</td></tr>
+<tr><td>Players resting</td><td>Spread rests as evenly as you can and compare points per match.</td><td>Give resting players bonus points, for example half the match target (12 for a 24-point match).</td></tr>
+<tr><td>Ties on the leaderboard</td><td>Most points in total wins.</td><td>Matches won, then head-to-head, then point difference. A friendly night can also have joint winners.</td></tr>
+<tr><td>Partners</td><td>A new partner every round (Americano) or partners picked from the leaderboard (Mexicano).</td><td>Fixed pairs all night: that is a <a href="{href("round-robin.html")}">round robin</a>, not an Americano.</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">This tool counts points, ranks by points per match while rests are uneven, and breaks ties by matches won. It does not add bonus points for resting.</p></div></section>
+<section style="padding-top:0" id="am-rest"><div class="wrap"><div class="sh"><h2>How many players can rest, and is it fair?</h2><p class="muted">Enter your numbers. The planner shows who plays each round, how many rounds make the rests equal, and the lowest number of rounds for everyone to partner everyone once.</p></div>
+<div class="card" id="amr">
+<div class="gen-nums" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div class="q"><h3><label for="amr-p">Players</label></h3><input class="search" id="amr-p" type="number" min="4" max="24" value="10" inputmode="numeric"></div>
+<div class="q"><h3><label for="amr-c">Courts</label></h3><input class="search" id="amr-c" type="number" min="1" max="6" value="2" inputmode="numeric"></div>
+<div class="q"><h3><label for="amr-r">Rounds</label></h3><input class="search" id="amr-r" type="number" min="1" max="30" value="7" inputmode="numeric"></div></div>
+<div class="tbl"><table class="mt mt-plain" style="min-width:0"><tbody id="amr-out"></tbody></table></div>
+<p class="muted" id="amr-note" aria-live="polite" style="margin:10px 0 0"></p></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Best numbers</h3><p>4, 8, 12, 16, 20 or 24 players with enough courts: everyone plays every round and nobody waits.</p></div>
+<div class="card"><h3>5, 6 or 7 players</h3><p>One court, so 1 to 3 players rest each round. With 5 players, 5 rounds give everyone one rest and 4 matches.</p></div>
+<div class="card"><h3>9, 10 or 11 players</h3><p>Two courts and 1 to 3 rests a round. Pick a number of rounds the planner marks as equal, or rank by points per match.</p></div>
+</div></div></section>
+<section style="padding-top:0" id="am-schedule"><div class="wrap"><div class="sh"><h2>Americano schedule for 8 players (2 courts)</h2><p class="muted">No phone on court? Give each player a letter and use this 7-round plan. Everyone partners every other player exactly once and plays against every other player exactly twice. We checked this with a script when building the page.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain" style="min-width:0"><thead><tr><th scope="col">Round</th><th scope="col">Court 1</th><th scope="col">Court 2</th></tr></thead><tbody>
+{"".join(f"<tr><td>{i}</td><td>{a}</td><td>{b}</td></tr>" for i, (a, b) in enumerate(AM8, 1))}
+</tbody></table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>4 players, 1 court</h3><p>Play 3 rounds: A+B v C+D, A+C v B+D, A+D v B+C. Everyone partners each player once. Play the 3 rounds twice for a longer session.</p></div>
+<div class="card"><h3>How long it takes</h3><p>Seven rounds of 24 points usually fit a two-hour booking. For 90 minutes, use 16-point matches or play 5 rounds.</p></div>
+<div class="card"><h3>Other numbers</h3><p>For 12 or 16 players, or any number with rests, the generator at the top of the page makes a fair draw for you.</p></div>
+</div></div></section>'''
+AMER_SRC = f'''<section style="padding-top:0" id="am-sources"><div class="wrap"><div class="card"><h3>How we check this page</h3><p>Last checked 28 Dec 2026 by the Padel Glass Box team. Americano and Mexicano are social formats with no official FIP rules, so we compare what organisers publish: Playtomic Manager help "New Tournament Tools: King of the Court, Americano, and Mexicano" (updated 21 Dec 2026: common targets of 12, 24 or 32 points, leaderboards rank accumulated points before wins by default, resting players get compensation points); Padel Browser "Padel tournament formats" (20 May 2026: 16, 21 or 24 points, Mexicano pairs 1st with 4th against 2nd and 3rd); PadelFormat on Tennis Connected "How to run a padel Americano" (26 Oct 2026: 24-point matches, blocks of 6 serves in the order A, C, B, D, half-target rest credit); Rnkd "Padel Americano format explained" (7 Apr 2026: 4 to 24 players, serve changes every 4 points, tie-break order). Where they differ, the rules table shows both. The worked example, rest planner and 8-player schedule are our own work. Spotted something out of date? Tell us via the <a href="{href("about.html")}">About page</a>.</p></div></div></section>'''
 amer = f'''<header class="hero"><div class="wrap"><h1>Americano and Mexicano draw maker.</h1>
 <p class="lead">Type in your players, pick a format and get every round with partners and courts. Enter the points after each match and the leaderboard updates live. Free, no sign-up, saved on this device.</p>
-{quick("An Americano is a social padel format for 4 or more players: you change partner every round, each match is a fixed number of points (often 16, 21, 24 or 32) and you keep every point you win. The highest total wins. A Mexicano works the same way, but only round 1 is random: each later round is drawn from the leaderboard, usually 1st and 4th against 2nd and 3rd on court 1, so similar players meet. Seven rounds of 24 points fit about a two-hour booking.")}</div></header>
+{quick("An Americano is a social padel format for 4 or more players: you change partner every round, each match is a fixed number of points (often 16, 21, 24 or 32) and you keep every point you win. The highest total wins. A Mexicano works the same way, but only round 1 is random: each later round is drawn from the leaderboard, usually 1st and 4th against 2nd and 3rd on court 1, so similar players meet. Seven rounds of 24 points fit about a two-hour booking.", "28 Dec 2026")}
+<p class="muted" style="margin-top:10px"><a href="#am-how">How to use it (worked example)</a> · <a href="#am-rules">Americano rules</a> · <a href="#am-rest">Rest planner</a> · <a href="#am-schedule">8-player schedule</a> · <a href="#am-sources">How we check</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap gen">
 <div class="gen-main">
 <div class="card" id="mx-setup">
@@ -1960,6 +2031,7 @@ amer = f'''<header class="hero"><div class="wrap"><h1>Americano and Mexicano dra
 <tr><td>6th and 7th</td><td>Court 2</td><td>Team B</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Pairing the top player with the 4th keeps each match close. Some clubs use other pairings (such as 1st and 3rd against 2nd and 4th); agree the rule before you start. The tool above uses 1st and 4th against 2nd and 3rd.</p></div></section>
+{AMER_PLUS}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which social format should you pick?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Format</th><th scope="col">Partners</th><th scope="col">Best for</th></tr></thead><tbody>
 <tr><td>Americano</td><td>Change every round, planned</td><td>Mixing a group that doesn't know each other</td></tr>
@@ -1984,6 +2056,7 @@ amer = f'''<header class="hero"><div class="wrap"><h1>Americano and Mexicano dra
 <div class="card"><h3>Playing outside in December?</h3><p>Warm up for longer and keep the ball tubes warm in a bag between rounds. Check our <a href="{href("padel-weather.html")}#winter">winter padel tips</a> and the <a href="{href("padel-gifts.html")}">padel gift ideas</a> for prizes.</p></div>
 </div>
 <p class="muted" style="margin-top:12px;font-size:.9rem">The round planner assumes about 30 seconds per point (a 24-point match is often 10 to 15 minutes) plus 3 minutes to change partners and courts, with 10 minutes held back for the warm-up. Real speed depends on level and long rallies.</p></div></section>
+{AMER_SRC}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Players of mixed level?</h3><p>Ask everyone to try the <a href="{href("level-calculator.html")}">level calculator</a>, then play Mexicano so levels sort themselves out.</p></div>
 <div class="card"><h3>Warm up first</h3><p>Start the night with the <a href="{href("warm-up.html")}">10-minute warm-up timer</a> on court.</p></div>
@@ -1999,10 +2072,15 @@ amer_faq = [
     ("Who wins a padel Americano?", "The player with the most points in total after the last round. If players have played a different number of matches because of rests, compare points per match."),
     ("How long does a padel Americano take?", "It depends on the points per match and the number of rounds. Seven rounds of 24 points usually fits a two-hour court booking, with short breaks to change partners."),
     ("How do you run a Christmas padel Americano?", "Pick a theme (Christmas jumpers, short 12- or 16-point rounds, or a bring-a-friend Mexicano), check how many rounds fit your court time with the planner on this page, then make the draw. Give prizes for most points per match and for the best festive top."),
+    ("Who serves in a padel Americano?", "Agree it before the first point. A common way for 24-point matches is that each player serves 6 points in a row, alternating teams (A, then C, then B, then D). Some groups change server every 4 points instead."),
+    ("What happens if players sit out a round in an Americano?", "They score nothing that round, so compare points per match, or give resting players a fixed bonus such as half the match target. Booking apps such as Playtomic add compensation points automatically. This tool ranks by points per match while rests are uneven."),
+    ("How do you break a tie in a padel Americano?", "Most groups use total points first, then matches won, then head-to-head or point difference. Playtomic ranks accumulated points before wins by default. Decide the order before you start, or allow joint winners on a friendly night."),
+    ("What is the Americano schedule for 8 players?", "Seven rounds on two courts, so everyone partners each other player once and plays against each player twice. Round 1 is A+B v C+D and E+F v G+H; the full 7-round table is on this page."),
+    ("Can you play an Americano with 5, 6 or 10 players?", "Yes. Each court holds 4 players, so the rest sit out each round. With 5 players on 1 court, 5 rounds give everyone one rest and 4 matches. With 10 players on 2 courts, 5 rounds give everyone one rest."),
     ("How many rounds of Americano fit in two hours?", "With 24 points per match, about 7 rounds. With 16 points, about 10 rounds. That allows roughly 30 seconds per point, 3 minutes to change partners and 10 minutes to warm up."),
 ]
 page("americano.html", "Padel Americano and Mexicano Generator: Draw + Leaderboard",
-     "Free padel Americano and Mexicano generator for 4 to 24 players: every round with partners and courts, points entry, a live leaderboard and format tips.", amer, amer_faq, "Americano generator")
+     "Free padel Americano and Mexicano generator for 4 to 24 players: draw, live leaderboard, Americano rules, rest planner and an 8-player schedule.", amer, amer_faq, "Americano generator")
 
 # ---------------- COURT DIMENSIONS ----------------
 def dt(m, x, y, extra=""):

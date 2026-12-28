@@ -7102,6 +7102,36 @@
     calc();
   })();
 
+  // Americano rest planner (americano page, 28 Dec 2026)
+  (function () {
+    var out = document.getElementById("amr-out");
+    if (!out) return;
+    var pe = document.getElementById("amr-p"), ce = document.getElementById("amr-c"), re = document.getElementById("amr-r"), note = document.getElementById("amr-note");
+    function num(el, lo, hi, d) { var v = parseInt(el.value, 10); if (isNaN(v)) v = d; return Math.max(lo, Math.min(hi, v)); }
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    function pl(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+    function calc() {
+      var n = num(pe, 4, 24, 10), c = num(ce, 1, 6, 2), r = num(re, 1, 30, 7);
+      var used = Math.min(c, Math.floor(n / 4)), play = used * 4, rest = n - play;
+      var slots = r * play, lo = Math.floor(slots / n), hi = Math.ceil(slots / n), nHi = slots - lo * n;
+      var cycle = rest ? n / gcd(n, rest) : 1;
+      var fair = []; for (var k = cycle; k <= 30 && fair.length < 4; k += cycle) fair.push(k);
+      var rows = [
+        ["Each round", play + " play on " + pl(used, "court") + (rest ? ", " + rest + " rest" : ", nobody rests")],
+        ["Matches each in " + pl(r, "round"), lo === hi ? "Everyone plays " + pl(lo, "match") : (n - nHi) + " players play " + lo + ", " + nHi + " play " + hi],
+        ["Rests each", rest ? (r - hi === r - lo ? pl(r - lo, "rest") + " for everyone" : "Between " + (r - hi) + " and " + (r - lo)) : "None"],
+        ["Rounds that make it equal", rest ? fair.join(", ") + (fair.length ? "" : "none up to 30") : "Any number"],
+        ["Rounds to partner everyone once", "At least " + (n - 1) + (rest ? " (more with rests)" : "")]
+      ];
+      out.innerHTML = rows.map(function (x) { return "<tr><th scope=\"row\">" + x[0] + "</th><td>" + x[1] + "</td></tr>"; }).join("");
+      var msg = lo === hi ? "Fair: everyone plays the same number of matches, so total points decide the winner." : "Not equal: rank by points per match (this tool does it for you), or play " + fair[0] + " rounds" + (fair[1] ? " or " + fair[1] : "") + ".";
+      if (c > used) msg += " You only need " + pl(used, "court") + ".";
+      note.textContent = msg;
+    }
+    [pe, ce, re].forEach(function (el) { el.addEventListener("input", calc); });
+    calc();
+  })();
+
   /* ---------- World Cup team tie scorer ---------- */
   (function () {
     var root = $("#wt"), out = $("#wt-out"); if (!root || !out) return;
