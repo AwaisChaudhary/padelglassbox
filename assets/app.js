@@ -2077,6 +2077,39 @@
     rdraw();
   }
 
+  /* ---------- dropped racket / cap / ball checker (/net-rules) ---------- */
+  var dr = $("#dr");
+  if (dr) {
+    var dst = { w: "rs", p: "own" };
+    var ddraw = function () {
+      var w = dst.w, pl = dst.p, c, h, t, r;
+      if (w === "rs") { c = "fault"; h = "You lose the point"; t = "If your racket leaves your hand or the wrist cord breaks during the point, your team loses the point at once, wherever the racket lands."; r = "FIP rule 13.1(r)"; }
+      else if (w === "rt") { c = "fault"; h = "You lose the point"; t = "A ball hit with a thrown racket loses the point. Throwing the racket is also bad conduct under the FIP etiquette rules."; r = "FIP rule 13.1(m)"; if (pl !== "own") { t += " It also touched the net or their court, which loses the point on its own (13.1(a))."; r = "FIP rules 13.1(m) and 13.1(a)"; } }
+      else if (w === "ob") {
+        if (pl === "opp") { c = "good"; h = "Usually play on"; t = "A ball lying on their side does not stop the point. If your shot hits it, your shot still counts. Stop and replay only if that ball moves and gets in the way or is a danger."; r = "FIP rules 14.1(f) and 10.1(d)"; }
+        else { c = "let"; h = "Let: replay the point"; t = "A ball from another court on your court is a let. Stop straight away: if you play on, you lose the right to the let."; r = "FIP rules 10.1(b) and 10.1(e)"; }
+      }
+      else if (pl === "own") {
+        c = "good"; h = "Play on";
+        t = (w === "pb" ? "A spare ball" : "Your cap or glasses") + " on your own side, touching nothing, has no FIP call, so keep playing and pick it up after the point. If it rolls across and puts an opponent off, it becomes a let (rule 11); a second time, the referee can give the point away.";
+        r = "FIP rule 11 (no rule for an item that stays on your side: our fair call)";
+      }
+      else { c = "fault"; h = "You lose the point"; t = "Anything you wear or carry counts like your body. If it touches " + (pl === "net" ? "the net or a post" : "the other team's court") + " while the ball is in play, the point goes to them."; r = "FIP rule 13.1(a)"; }
+      $("#dr-out").className = "result " + c;
+      $("#dr-txt").innerHTML = "<h2>" + h + "</h2><p>" + t + "</p><p class=\"wr-src\">Based on " + r + ".</p>";
+    };
+    $$("[data-dr]", dr).forEach(function (g) {
+      $$(".opt", g).forEach(function (o) {
+        o.addEventListener("click", function () {
+          dst[g.dataset.dr] = o.dataset.v;
+          $$(".opt", g).forEach(function (x) { x.setAttribute("aria-pressed", x === o ? "true" : "false"); });
+          ddraw();
+        });
+      });
+    });
+    ddraw();
+  }
+
   /* ---------- out-of-court play checker ---------- */
   var oc = $("#oc");
   if (oc && window.OC) {

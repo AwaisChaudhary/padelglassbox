@@ -1554,3 +1554,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Remaining: none.
 - Checks: re-audit clean (seo_audit 0, extra checks 0); Playwright 390px /glossary and /premier-padel-2027 (local HTTP): 0 page errors, no overflow (scrollWidth 390).
 - IndexNow pending https://padelglassbox.com/glossary https://padelglassbox.com/premier-padel-2027
+
+## 2026-12-29 striking distance: /net-rules 4th pass (dropped racket, cap, spare ball)
+- Page improved: https://padelglassbox.com/net-rules - new H2 #dropped with a dropped-item checker (#dr: racket slipped / thrown / cap or glasses / spare ball / ball from another court x own side / net / their side -> call + FIP rule), 9-row calls table, 3 cards, quick answer extended (13.1(r), 13.1(a)) and dated 29 Dec, jump link, 4 new FAQs in FAQPage JSON-LD (22 total). Title/meta kept (safety rule 4).
+- Target searches: "padel net rules", "what happens if you drop your racket in padel", "can you throw your racket at the ball in padel", "cap falls on the net padel", "ball falls out of pocket padel", Danish "padel regler bat over nettet" (pos ~52).
+- Why this page: first STRIKING DISTANCE list page not improved in the last 5 days going top-down (last 23 Dec). No new pages (safety rules 24-31 Dec). Monday GSC refresh not due (Tuesday).
+- Links in (4): /padel-grip, /padel-etiquette, /rules, /padel-rules-quiz -> /net-rules#dropped.
+- Sources: FIP Rules of Padel (padelfip.com PDF, in force 1 Jan 2026): racket section item 9 (non-elastic cord up to 35 cm, use obligatory), rules 10 b) d) e), 11 (interference; second unintentional interference loses the point), 13 a) i) m) o) r), 14 f). IPF 2017 regulations (hosted by LTA) agree on the cord and rule 11. Items with no FIP rule are labelled "not stated" with our fair call.
+- IndexNow pending https://padelglassbox.com/net-rules https://padelglassbox.com/padel-grip https://padelglassbox.com/padel-etiquette https://padelglassbox.com/rules https://padelglassbox.com/padel-rules-quiz
