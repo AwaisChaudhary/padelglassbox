@@ -23,6 +23,9 @@ We have 135 html pages (132 in the sitemap). /padel-racket-database is still 29 
 4. BETTER-THAN-THEM (new): 'Plan my padel trip' on /premier-padel-2027: pick your country and months, get the events you could travel to, with an add-to-calendar button and a clear 'dates may move' flag on provisional ones. actu-padel has a plain table only.
 5. OPEN from 14 Dec: 'racket upgrade path' on /racket-finder.
 
+## WEEKLY FOCUS 2026-12-28 (Monday scorecard) - READ FIRST
+Week 21-27 Dec: 30 sessions (14-20 Dec: 27). Google impressions 2-5/day. AdSense 'Getting ready' since 28 Nov. Last week's quality pass on the formerly-ranking pages was done but has not moved impressions yet. ONE change this week: the ADSENSE FOCUS block on the free tools people actually use (score keeper, racket finder, Americano generator, level calculator, court revenue calculator): each tool page gets a clear how-to, worked example, sources and last-checked box so it reads as a finished product, not a widget. No new pages.
+
 ## WEEKLY FOCUS 2026-12-21 (Monday scorecard) - READ FIRST
 Week 14-20 Dec: 27 sessions (7-13 Dec: 31). Google rankings collapsed 13 Dec (impressions ~1/day; 124 pages still indexed). ONE change this week: quality pass on the pages that used to rank (/court-dimensions, /padel-world-cup, /shots, /fix-my-padel, /out-of-court-play): answer-first, first-hand style detail, fix thin or duplicated sections, check titles do not over-promise. No new pages.
 
