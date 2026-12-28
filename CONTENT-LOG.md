@@ -1519,3 +1519,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in (Related guides): /king-of-the-court (#am-rules), /round-robin (#am-schedule), /padel-team-generator (#am-rest), /padel-league.
 - Checked: node --check; preview build; 5 changed pages at 1280 + 390 px, no JS errors, no horizontal overflow; rest planner tested (10/2/7 and 9/3/5). No new pages.
 - IndexNow pending https://padelglassbox.com/americano https://padelglassbox.com/king-of-the-court https://padelglassbox.com/round-robin https://padelglassbox.com/padel-team-generator https://padelglassbox.com/padel-league
+
+## 2026-12-28 (19:44 PKT run) Striking distance: /padel-court-revenue-calculator 1st pass (ADSENSE PASS 2026-12-28, WEEKLY FOCUS tool page)
+- IMPROVED https://padelglassbox.com/padel-court-revenue-calculator : targets "padel court revenue calculator", "how much does a padel court make", "padel court break-even price", "is a covered padel court worth it", "padel court payback". No GSC position on file (Search Console not reachable from a cloud run).
+- Calculator: new payback-goal input and "Price you need" line (price per court hour and per player to break even and to pay back in N years).
+- New sections: how to use it + worked example (2 outdoor courts, no rent: £115,464 profit, 1.2-year payback, 10% break-even), price-you-need table (no rent vs £5,000/month rent at 30-70% busy), canopy payback table (534 extra hours a year per court at £30 to repay £75,000 in 5 years). All are our own sums; build.py asserts the price solver gives the stated profit.
+- Quick answer dated 28 Dec with jump links; "How we check this page" box (#rv-sources); meta updated, title kept; 4 new FAQs (11 total).
+- Sources (checked 5 Dec 2026, unchanged): LTA "Developing Padel Facilities on Education Sites"; LTA Padel court construction guidance 2025; Savills "The UK padel market" (12 Mar 2026); Reform Sports (court builder, flagged). Country prices from /padel-cost#by-country (28 Dec).
+- Links in (Related guides): /padel-court-cost (#rv-covered), /court-dimensions, /padel-court-surfaces (#rv-how), /padel-coach (#rv-price).
+- Checks: node --check, preview build, Playwright 1280/390 on 5 pages: no page errors, no overflow; JS result matches the Python worked example (with and without rent).
+- IndexNow pending https://padelglassbox.com/padel-court-revenue-calculator https://padelglassbox.com/padel-court-cost https://padelglassbox.com/court-dimensions https://padelglassbox.com/padel-court-surfaces https://padelglassbox.com/padel-coach

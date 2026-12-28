@@ -7,6 +7,55 @@
 # Reform Sports 'is padel court management profitable'). We only had /padel-court-cost (build cost), nothing on income or payback.
 # Facts: LTA 'Developing Padel Facilities on Education Sites' guide (June 2022 data), LTA 2025 construction guidance (already on
 # /padel-court-cost), Savills 'The UK padel market' (12 Mar 2026), Reform Sports (26 Jun 2026, a court builder: claims flagged).
+# 28 Dec 2026 striking distance 1st pass: worked example, price needed, covered vs outdoor, how we check.
+# _rv_model mirrors model() in assets/app.js (court revenue calculator); the worked numbers below come from it.
+import math
+_RV_DEF = dict(n=2, h=14, d=360, occ=50, pp=36, op=24, ps=50, ex=300, b=71000, cv=0, lt=1, ls=40, sf=1500, fe=5, st=2000, rn=0, ot=500, yr=5)
+def _rv_model(v, occ=None):
+    occ = v["occ"] if occ is None else occ
+    n = v["n"]; sold = n * v["h"] * v["d"] * occ / 100; ps = v["ps"] / 100
+    avg = v["pp"] * ps + v["op"] * (1 - ps)
+    court = sold * avg; extra = v["ex"] * 12 * n; inc = court + extra
+    fixed = sold * v["ls"] / 100 * v["lt"] + v["sf"] * n + (v["st"] + v["rn"] + v["ot"]) * 12
+    run = fixed + inc * v["fe"] / 100
+    build = (v["b"] + v["cv"]) * n; prof = inc - run
+    return dict(sold=sold, avg=avg, court=court, extra=extra, inc=inc, run=run, fixed=fixed, build=build, prof=prof,
+                pay=build / prof if prof > 0 else None)
+def _rv_price(v, occ=None, years=None):
+    # average price per court hour needed for profit = build/years (years None -> break-even, profit 0)
+    m = _rv_model(v, occ)
+    target = m["build"] / years if years else 0
+    if m["sold"] <= 0: return None
+    return max(0, ((target + m["fixed"]) / (1 - v["fe"] / 100) - m["extra"]) / m["sold"])
+def _rv_be(v):
+    if _rv_model(v, 100)["prof"] <= 0: return None
+    lo, hi = 0.0, 100.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if _rv_model(v, mid)["prof"] > 0: hi = mid
+        else: lo = mid
+    return hi
+def _m(x): return ("-" if x < 0 else "") + "£" + f"{round(abs(x)):,}"
+def _py(p): return "never" if p is None else ("under 1 year" if p < 1 else f"{p:.1f} years")
+_W = _rv_model(_RV_DEF)
+assert round(_W["sold"]) == 5040 and round(_W["avg"]) == 30 and round(_W["inc"]) == 158400, _W
+_check = dict(_RV_DEF); _check["pp"] = _check["op"] = _rv_price(_RV_DEF, years=5)
+assert abs(_rv_model(_check)["prof"] - _W["build"] / 5) < 1, "price solver"
+_check["pp"] = _check["op"] = _rv_price(_RV_DEF)
+assert abs(_rv_model(_check)["prof"]) < 1, "break-even price"
+_W_BE = _rv_be(_RV_DEF)
+_P0, _P5 = _rv_price(_RV_DEF), _rv_price(_RV_DEF, years=5)
+_RENT = dict(_RV_DEF, rn=5000)
+def _pc(v, o, y=None):
+    x = _rv_price(v, o, y); return f"£{x:.0f} <span class=\"muted\">(£{x/4:.2f} each)</span>"
+_rv_price_rows = "".join(f"<tr><td>{o}%</td><td>{_pc(_RV_DEF, o)}</td><td>{_pc(_RV_DEF, o, 5)}</td><td>{_pc(_RENT, o)}</td><td>{_pc(_RENT, o, 5)}</td></tr>" for o in (30, 40, 50, 70))
+_R50 = _rv_price(_RENT, 50, 5); _RB = _rv_be(_RENT)
+def _canopy_hours(avg, years, canopy=75000):
+    # extra sold hours per court per year so that the extra profit pays the canopy back in `years`
+    per_hour = avg * (1 - _RV_DEF["fe"] / 100) - _RV_DEF["ls"] / 100 * _RV_DEF["lt"]
+    return canopy / years / per_hour
+_rv_cov_rows = "".join(f"<tr><td>£{a}</td><td>{_canopy_hours(a, 5):,.0f} hours (about {_canopy_hours(a, 5)/360:.1f} a day)</td><td>{_canopy_hours(a, 10):,.0f} hours (about {_canopy_hours(a, 10)/360:.1f} a day)</td></tr>" for a in (25, 30, 40))
+_CH30 = _canopy_hours(30, 5)
 _rv_cur = '<select class="search" id="rv-cur"><option value="£">£ (UK)</option><option value="€">€</option><option value="$">$ (US)</option><option value="AED ">AED</option></select>'
 def _rv_in(i, label, val, step="1", mn="0", mx="", note=""):
     m = f' max="{mx}"' if mx else ""
@@ -15,7 +64,8 @@ def _rv_in(i, label, val, step="1", mn="0", mx="", note=""):
 _rv_bnote = f'LTA 2025: about £71,000 for one lit outdoor court. See <a href="{href("padel-court-cost.html")}">padel court cost</a>.'
 rv = f'''<header class="hero"><div class="wrap"><h1>Padel court revenue calculator: will a court pay for itself?</h1>
 <p class="lead">Thinking of opening a padel club or adding courts to a tennis or leisure club? Enter your courts, opening hours, prices and costs. The calculator shows yearly income, running costs, profit before tax and loans, how long the build takes to pay back, and how busy the courts must be just to break even.</p>
-{quick("A padel court earns <strong>hours sold × price per hour</strong>. The LTA's venue guide uses about <strong>12 playing hours a day</strong> per court and tells new venues to aim for <strong>70% use in year one</strong>. Its own cautious example, 6 bookings a day at £30, comes to about <strong>£63,000 a year for a covered court</strong> and <strong>£36,800 for an outdoor one</strong> (2022 data). Take away lighting, a resurfacing fund, staff, booking fees and rent, then divide the build cost by what is left to get your payback time.", "5 Dec 2026")}</div></header>
+{quick("A padel court earns <strong>hours sold × price per hour</strong>. The LTA's venue guide uses about <strong>12 playing hours a day</strong> per court and tells new venues to aim for <strong>70% use in year one</strong>. Its own cautious example, 6 bookings a day at £30, comes to about <strong>£63,000 a year for a covered court</strong> and <strong>£36,800 for an outdoor one</strong> (2022 data). Take away lighting, a resurfacing fund, staff, booking fees and rent, then divide the build cost by what is left to get your payback time. In our worked example (2 outdoor courts on land you own, £30 an hour on average, 50% busy) that is about <strong>{_m(_W['prof'])} profit a year</strong> and a payback of <strong>{_W['pay']:.1f} years</strong>; add £5,000 a month rent and payback stretches to <strong>{_rv_model(_RENT)['pay']:.1f} years</strong>.", "28 Dec 2026")}
+<p class="muted" style="margin-top:10px"><a href="#rv-how">How to use it (worked example)</a> · <a href="#rv-price">What price do I need?</a> · <a href="#rv-covered">Is a canopy worth it?</a> · <a href="#rv-runcost">Running costs</a> · <a href="#rv-sources">How we check</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap gen">
 <div class="gen-main">
 <div class="card" id="rv">
@@ -49,6 +99,10 @@ rv = f'''<header class="hero"><div class="wrap"><h1>Padel court revenue calculat
 {_rv_in("rn", "Rent or lease, per month", 0, "50")}
 {_rv_in("ot", "Insurance, cleaning, power, other, per month", 500, "50")}
 </div>
+<h2 style="font-size:1.5rem;margin-top:18px">4. Your goal</h2>
+<div class="rv-grid">
+{_rv_in("yr", "Pay back the build in (years)", 5, "1", "1", "30", "Used for the price you need. Many owners aim for 3 to 7 years.")}
+</div>
 <p class="msg" id="rv-err" role="alert" style="color:#a43c13;min-height:0"></p>
 <div class="btns" style="margin-top:4px"><button class="btn ghost sm" type="button" id="rv-copy">Copy my numbers</button><button class="btn ghost sm" type="button" id="rv-reset">Reset</button></div>
 </div>
@@ -58,6 +112,34 @@ rv = f'''<header class="hero"><div class="wrap"><h1>Padel court revenue calculat
 <div class="wrap"><div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><h3>Profit at different occupancy levels</h3><table class="mt mt-plain" id="rv-tbl"><thead><tr><th scope="col">Courts busy</th><th scope="col">Income a year</th><th scope="col">Profit a year</th><th scope="col">Payback</th></tr></thead><tbody></tbody></table>
 <p class="muted">Profit here means before tax, loan repayments and depreciation. Prices in the UK usually include VAT: if you are VAT-registered, enter prices without it. Your numbers stay on this device.</p></div></div>
 </section>
+<section style="padding-top:0" id="rv-how"><div class="wrap" style="max-width:900px"><div class="sh"><h2>How do I use the padel court revenue calculator?</h2><p class="muted">Three steps, then the worked example the starting numbers give.</p></div>
+<div class="grid">
+<div class="card"><h3>1. Put in your courts</h3><p>Number of courts, bookable hours a day and days open. Then move the slider to how busy you expect the courts to be. Start low: 40% to 50% is a fair first guess for a new site.</p></div>
+<div class="card"><h3>2. Put in prices and costs</h3><p>Copy peak and off-peak prices from clubs near you, then add your build quote and monthly costs. Leave a cost at 0 only if you really will not pay it.</p></div>
+<div class="card"><h3>3. Read the result</h3><p>The panel shows profit, payback, the occupancy you need to break even and the price per hour you need for your payback goal. The table below it shows the same plan at 30% to 85% busy.</p></div>
+</div>
+<div class="card" style="margin-top:14px;padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><caption style="text-align:left;padding:12px 0 6px;font-weight:600">Worked example: the starting numbers (2 outdoor courts, own land, no rent)</caption><thead><tr><th scope="col">Step</th><th scope="col">Sum</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><td>Hours sold</td><td>2 courts × 14 hours × 360 days × 50%</td><td>{_W['sold']:,.0f} hours</td></tr>
+<tr><td>Average price</td><td>Half at £36 peak, half at £24 off-peak</td><td>£{_W['avg']:.0f} an hour</td></tr>
+<tr><td>Income</td><td>{_W['sold']:,.0f} × £30, plus £300 a month extra per court</td><td>{_m(_W['inc'])}</td></tr>
+<tr><td>Running costs</td><td>Lights, £1,500 resurfacing fund per court, 5% fees, £2,500 a month staff and other</td><td>{_m(_W['run'])}</td></tr>
+<tr><td>Profit before tax and loans</td><td>Income minus running costs</td><td>{_m(_W['prof'])} a year</td></tr>
+<tr><td>Payback</td><td>£142,000 build ÷ profit</td><td>{_W['pay']:.1f} years</td></tr>
+<tr><td>Break-even</td><td>Lowest occupancy that covers running costs</td><td>{math.ceil(_W_BE)}%</td></tr>
+</tbody></table>
+<p class="muted">This is the cheapest kind of club: no rent, no canopy, low staff costs. It also assumes outdoor courts stay 50% busy all year, which is hard in a UK winter. Add your rent and real wages and the picture changes fast, as the next table shows.</p></div></div></section>
+<section style="padding-top:0" id="rv-price"><div class="wrap" style="max-width:900px"><div class="sh"><h2>What price per hour do I need to break even?</h2><p class="muted">The price you need depends on how busy you are and on fixed costs such as rent. Our sums with the calculator, for the same 2-court example.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Courts busy</th><th scope="col">No rent: break even</th><th scope="col">No rent: pay back in 5 years</th><th scope="col">£5,000 a month rent: break even</th><th scope="col">£5,000 rent: pay back in 5 years</th></tr></thead><tbody>
+{_rv_price_rows}
+</tbody></table>
+<p class="muted">Average price per court hour across peak and off-peak, with each player's share of 4 in brackets. Running costs only: no loan interest or tax.</p></div>
+<p style="margin-top:14px">Two lessons come out of this. First, on land you already own the court hire price is rarely the problem: fixed costs are low, so even modest prices cover them. Second, rent changes everything. With £5,000 a month rent and courts 50% busy, you need about <strong>£{_R50:.0f} an hour</strong> on average to pay the build back in 5 years, and below about <strong>{math.ceil(_RB)}% busy</strong> the club loses money at £30 an hour. Compare that with what players pay near you (UK, US, Spain and Dubai prices are on <a href="{href("padel-cost.html")}#by-country">how much padel costs</a>). The calculator does the same sum for your own numbers in the "Price you need" line.</p></div></section>
+<section style="padding-top:0" id="rv-covered"><div class="wrap" style="max-width:900px"><div class="sh"><h2>Is a covered padel court worth the extra cost?</h2><p class="muted">The LTA's 2022 figure for a canopy is about £75,000 per court. A canopy only pays if it sells extra hours: in winter, in rain and in summer heat.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Average price per hour</th><th scope="col">Extra hours a year per court to repay a £75,000 canopy in 5 years</th><th scope="col">In 10 years</th></tr></thead><tbody>
+{_rv_cov_rows}
+</tbody></table>
+<p class="muted">Our sums: canopy cost ÷ years ÷ profit per extra hour (price minus 5% fees and lighting). Over 360 days a year.</p></div>
+<p style="margin-top:14px">So at £30 an hour, a canopy must sell about <strong>{_CH30:,.0f} extra hours a year</strong> per court to pay for itself in 5 years. If your outdoor courts are often empty in winter or rain, that is realistic; if you are in a dry, mild place, it may not be. The LTA also notes covered courts stay busy all year, while outdoor courts drop in winter. To test your own site, run the calculator twice: once with your outdoor hours and occupancy and no canopy cost, then with the canopy and the occupancy you expect under a roof. Check the clear height you need on the <a href="{href("court-dimensions.html")}">court dimensions</a> page.</p></div></section>
 {AD.format("rv-mid")}
 <section><div class="wrap" style="max-width:900px"><div class="sh"><h2>What do players pay per hour for a padel court?</h2><p class="muted">Prices are per court hour, shared by four players.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Where</th><th scope="col">Indoor or covered</th><th scope="col">Outdoor</th></tr></thead><tbody>
@@ -77,7 +159,7 @@ rv = f'''<header class="hero"><div class="wrap"><h1>Padel court revenue calculat
 <div class="card"><h3>Winter hits outdoor courts</h3><p>About 55% of UK courts have no roof (Savills). The LTA notes a bigger drop in winter for outdoor courts, while covered courts stay busy all year.</p></div>
 </div>
 <p style="margin-top:14px">The quiet hours decide whether a club makes money. Evenings and weekends fill themselves in most towns; weekday mornings and early afternoons do not. Court builder Reform Sports suggests academies and lessons to fill these "dead hours". Other ideas: cheaper daytime prices, groups for parents and older players (see <a href="{href("padel-for-seniors.html")}">padel for seniors</a>), school and company bookings, and social formats such as an <a href="{href("americano.html")}">Americano</a>, a <a href="{href("padel-league.html")}">league</a> or a <a href="{href("ladder.html")}">ladder</a>.</p></div></section>
-<section style="padding-top:0"><div class="wrap" style="max-width:900px"><div class="sh"><h2>What does it cost to run a padel court?</h2></div>
+<section style="padding-top:0" id="rv-runcost"><div class="wrap" style="max-width:900px"><div class="sh"><h2>What does it cost to run a padel court?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Cost</th><th scope="col">Planning figure</th><th scope="col">Notes</th></tr></thead><tbody>
 <tr><td>Building the court</td><td>About £71,000 for 1 lit outdoor court; £268,000 for 4</td><td>LTA 2025 indicative costs, before VAT and fees. More on <a href="{href("padel-court-cost.html")}">padel court cost</a></td></tr>
 <tr><td>Canopy</td><td>About £75,000 per court (2022)</td><td>LTA education guide; needs about 6 m clear height at the back and 8 m over the net</td></tr>
@@ -100,7 +182,9 @@ rv = f'''<header class="hero"><div class="wrap"><h1>Padel court revenue calculat
 <div class="card"><h3>Coaching</h3><p>Most new members have never played. A coach fills quiet hours and keeps players coming back: see <a href="{href("padel-coach.html")}">becoming a padel coach</a> and <a href="{href("padel-lessons.html")}">padel lessons</a>.</p></div>
 <div class="card"><h3>Launch events</h3><p>Fill the first weeks with free taster sessions and social nights. The <a href="{href("americano.html")}">Americano generator</a> and the <a href="{href("round-robin.html")}">round robin generator</a> do the draws for you.</p></div>
 </div>
-<p class="muted" style="margin-top:16px;font-size:.9rem">Sources, checked 5 Dec 2026: LTA "Developing Padel Facilities on Education Sites" venue guide (figures from June 2022 data, court count January 2025: 12 playing hours a day average, 70% year-1 target, regional pay-and-play prices, LED about £1 an hour, £1,500 sinking fund, year-1 income examples £63,000 covered and £36,800 uncovered, 2-court minimum and 4-6 court preference, peak and off-peak pricing advice); LTA Padel court construction guidance 2025 (1 to 4 court costs); Savills "The UK padel market" (12 Mar 2026: £18.50-£48.80 off-peak, up to £72.50 peak, occupancy above 85%, 55% uncovered courts); Reform Sports "Is padel court management profitable?" (26 Jun 2026, court builder: 1.5-3 year payback claim, staffing, dead-hours programming). This page is a planning aid, not financial advice: speak to an accountant before you invest.</p></div></section>
+</div></section>
+<section style="padding-top:0" id="rv-sources"><div class="wrap" style="max-width:900px"><div class="card"><h3>How we check this page</h3><p>Last checked 28 Dec 2026 by the Padel Glass Box team. Facts were checked on 5 Dec 2026 against: LTA "Developing Padel Facilities on Education Sites" venue guide (figures from June 2022 data, court count January 2025: 12 playing hours a day average, 70% year-1 target, regional pay-and-play prices, LED about £1 an hour, £1,500 sinking fund, year-1 income examples £63,000 covered and £36,800 uncovered, 2-court minimum and 4-6 court preference, peak and off-peak pricing advice); LTA Padel court construction guidance 2025 (1 to 4 court costs); Savills "The UK padel market" (12 Mar 2026: £18.50-£48.80 off-peak, up to £72.50 peak, occupancy above 85%, 55% uncovered courts); Reform Sports "Is padel court management profitable?" (26 Jun 2026, court builder: 1.5-3 year payback claim, staffing, dead-hours programming). Player prices by country come from our <a href="{href("padel-cost.html")}#by-country">padel cost</a> page (checked 28 Dec 2026).</p>
+<p>The worked example, the price table and the canopy table are our own sums. They use the same formula as the calculator, and a script checks that the price we show really gives the stated profit before each publish. We only use figures from the LTA, Savills or two independent sources; a claim from a company that sells courts is named as such. This page is a planning aid, not financial advice: speak to an accountant before you invest.</p></div></div></section>
 <section><div class="wrap"><div class="aff-box"><h3>Stocking the club shop</h3><p>Racket hire, balls and grips are small but steady extra income for a new club, and every new player needs them. Browse what players buy most.</p><ul class="aff-links"><li><a href="{go("padel-balls")}" {AFF_ATTR}>Padel balls</a></li><li><a href="{go("padel-overgrips")}" {AFF_ATTR}>Overgrips</a></li><li><a href="{go("padel-round-rackets")}" {AFF_ATTR}>Beginner round rackets</a></li></ul>{AFF_NOTE}</div></div></section>'''
 rv_faq = [
     ("How much does a padel court make a year?", "It depends on hours sold and price. The LTA's venue guide gives a cautious example of 6 bookings a day at £30, about £63,000 a year for a covered court and £36,800 for an outdoor one (2022 data). Busy city courts that sell more hours at higher prices earn more; quiet rural courts earn less."),
@@ -109,10 +193,14 @@ rv_faq = [
     ("How busy are padel courts?", "The LTA uses about 12 playing hours a day per court and a 70% target for a venue's first year. Savills reports some UK courts above 85% full and open until 1am, while outdoor courts drop in winter."),
     ("How much should I charge for a padel court?", "Check clubs within 20 minutes of you. The LTA's 2022 data ranged from about £17 to £37 an hour by region; Savills found £18.50 to £48.80 off-peak and up to £72.50 at peak in 2026. Charging more at peak times and less in the day helps fill the court."),
     ("What are the running costs of a padel court?", "The LTA suggests about £1 an hour for LED lighting and about £1,500 per court a year for resurfacing. On top come booking and card fees, insurance, cleaning, staff and, for indoor clubs, rent, heating and rates."),
+    ("How do I use the padel court revenue calculator?", "Enter your courts, bookable hours and days open, set how busy you expect them to be, then add your prices and costs. The result shows yearly profit, payback time, the occupancy you need to break even and the price per hour you need for your payback goal."),
+    ("What price per hour do I need to break even on a padel court?", f"It depends on fixed costs and how busy you are. In our 2-court example with no rent, about £{_P0:.0f} an hour covers running costs at 50% busy; with £5,000 a month rent you need about £{_rv_price(_RENT, 50):.0f} to break even and about £{_R50:.0f} to pay the build back in 5 years. Use the calculator's price line for your own numbers."),
+    ("Is a covered padel court worth it?", f"Only if the roof sells extra hours. With the LTA's 2022 canopy figure of about £75,000 per court, a canopy must add about {_CH30:,.0f} sold hours a year per court at £30 an hour to pay back in 5 years. Wet or very hot places reach that more easily."),
+    ("Does the calculator include VAT, tax and loans?", "No. Profit is before tax, loan repayments and depreciation, and it ignores the months before opening. In the UK, court prices usually include VAT, so if you are VAT-registered enter prices without it."),
     ("How many courts should a padel club have?", "The LTA's venue guide says operators usually want at least 2 courts with toilets and changing rooms, and most prefer 4 to 6 on one site. More courts make leagues, coaching and social events easier to run."),
 ]
 page("padel-court-revenue-calculator.html", "Padel Court Revenue Calculator: Income, Costs and Payback",
-     "Free padel court revenue calculator: courts, hours, occupancy and prices give yearly income, running costs, profit, payback time and break-even occupancy.",
+     "Free padel court revenue calculator: yearly income, running costs, profit, payback and break-even, plus the price per hour you need and whether a canopy pays.",
      rv, rv_faq, "Padel court revenue calculator")
 DEMAND_PAGES += ["padel-court-revenue-calculator.html"]
 exec((ROOT / "demand40.py").read_text())

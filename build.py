@@ -553,6 +553,14 @@ for _f, _row in [
     ("control-vs-power-padel-racket.html", ("racket-finder.html", "Get the full spec", "Shape, weight, balance, core and face for your level in three questions: {a}.", "padel racket finder")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 28 Dec 2026 striking distance 1st pass: /padel-court-revenue-calculator links in (#rv-price, #rv-covered, #rv-how)
+for _f, _row in [
+    ("padel-court-cost.html", ("padel-court-revenue-calculator.html#rv-covered", "Is a canopy worth it?", "How many extra hours a roof must sell to pay for itself: {a}.", "is a covered padel court worth it")),
+    ("court-dimensions.html", ("padel-court-revenue-calculator.html", "Building courts?", "Income, running costs, payback and the price per hour you need: {a}.", "padel court revenue calculator")),
+    ("padel-court-surfaces.html", ("padel-court-revenue-calculator.html#rv-how", "Will a new court pay back?", "A step-by-step worked example for a 2-court club: {a}.", "how much does a padel court make")),
+    ("padel-coach.html", ("padel-court-revenue-calculator.html#rv-price", "Pricing court time?", "The price per hour a club needs to break even or pay back: {a}.", "padel court break-even price")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 28 Dec 2026 striking distance 1st pass: /padel-cost#by-country links in
 for _f, _row in [
     ("padel-booking-apps.html", ("padel-cost.html#by-country", "What should a court cost?", "Court prices per hour in the UK, US, Spain, Dubai and Qatar: {a}.", "how much does padel cost")),

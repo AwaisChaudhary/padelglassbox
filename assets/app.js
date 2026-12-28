@@ -7609,7 +7609,7 @@
   (function () {
     var root = document.getElementById("rv"), out = document.getElementById("rv-out");
     if (!root || !out) return;
-    var IDS = ["n", "h", "d", "pp", "op", "ps", "ex", "b", "cv", "lt", "ls", "sf", "fe", "st", "rn", "ot", "occ"];
+    var IDS = ["n", "h", "d", "pp", "op", "ps", "ex", "b", "cv", "lt", "ls", "sf", "fe", "st", "rn", "ot", "occ", "yr"];
     var el = {}; IDS.forEach(function (k) { el[k] = document.getElementById("rv-" + k); });
     var cur = document.getElementById("rv-cur"), occv = document.getElementById("rv-occ-v"), err = document.getElementById("rv-err");
     var tb = document.querySelector("#rv-tbl tbody"), pres = $$("[data-rvocc]");
@@ -7623,10 +7623,17 @@
       var sold = n * hrs * days * occ / 100, ps = num("ps", 0, 100) / 100;
       var avg = num("pp", 0) * ps + num("op", 0) * (1 - ps);
       var court = sold * avg, extra = num("ex", 0) * 12 * n, inc = court + extra;
-      var run = sold * num("ls", 0, 100) / 100 * num("lt", 0) + num("sf", 0) * n + inc * num("fe", 0, 50) / 100 + (num("st", 0) + num("rn", 0) + num("ot", 0)) * 12;
+      var fixed = sold * num("ls", 0, 100) / 100 * num("lt", 0) + num("sf", 0) * n + (num("st", 0) + num("rn", 0) + num("ot", 0)) * 12;
+      var run = fixed + inc * num("fe", 0, 50) / 100;
       var build = (num("b", 0) + num("cv", 0)) * n, prof = inc - run;
-      return { n: n, sold: sold, avg: avg, court: court, extra: extra, inc: inc, run: run, build: build, prof: prof, pay: prof > 0 ? build / prof : Infinity };
+      return { n: n, sold: sold, avg: avg, court: court, extra: extra, inc: inc, run: run, fixed: fixed, build: build, prof: prof, pay: prof > 0 ? build / prof : Infinity };
     }
+    // average price per court hour needed for a yearly profit of `target` (28 Dec 2026)
+    function needPrice(r, target) {
+      if (r.sold <= 0) return null;
+      return Math.max(0, ((target + r.fixed) / (1 - num("fe", 0, 50) / 100) - r.extra) / r.sold);
+    }
+    function priceTxt(x) { return x == null ? "n/a" : money(x) + " an hour (" + cur.value + (x / 4).toFixed(2) + " each)"; }
     function payTxt(p) { return isFinite(p) ? (p < 1 ? "under 1 year" : p.toFixed(1) + " years") : "never at this level"; }
     function breakeven() {
       var lo = 0, hi = 100;
@@ -7646,6 +7653,7 @@
         '<p><strong>' + Math.round(r.sold).toLocaleString("en-GB") + '</strong> court hours sold a year across ' + r.n + ' court' + (r.n > 1 ? "s" : "") + ', at an average of <strong>' + money(r.avg) + '</strong> an hour.</p>' +
         '<ul><li>Court hire: <strong>' + money(r.court) + '</strong></li><li>Other income: <strong>' + money(r.extra) + '</strong></li><li>Running costs: <strong>' + money(r.run) + '</strong></li><li>Build cost: <strong>' + money(r.build) + '</strong></li></ul>' +
         '<p>Payback: <strong>' + payTxt(r.pay) + '</strong>.</p>' +
+        (function () { var y = Math.max(1, num("yr", 1, 30)); return '<p>Price you need at ' + Math.round(occ) + '% busy: <strong>' + priceTxt(needPrice(r, 0)) + '</strong> to break even, <strong>' + priceTxt(needPrice(r, r.build / y)) + '</strong> to pay back in ' + y + ' year' + (y === 1 ? "" : "s") + '. You charge ' + money(r.avg) + ' on average.</p>'; })() +
         '<p>' + (be == null ? "Even full courts would not cover your costs: lower costs or raise prices." : "Break-even: the courts must be at least <strong>" + Math.ceil(be) + "%</strong> busy to cover running costs.") + '</p>' +
         '<p class="muted" style="color:#9fb0e0">Before tax, loan repayments and depreciation. A planning aid, not financial advice.</p>';
       var rows = "";
