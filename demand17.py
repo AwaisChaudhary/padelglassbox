@@ -4,22 +4,70 @@
 # padelfip.com 18 Dec 2025 + padeladdict + Red Bull (2026: 26 tournaments, 18 countries, Riyadh P1 opener 9 Feb);
 # padelfip.com 11 Aug 2026 + 21 Oct 2026 + sportcal (Hexagon World Series 2027: Madrid 21-24 Jan at Caja Magica, North America March, Scandinavia June, Abu Dhabi 21-24 Oct, eight teams);
 # miamipremierpadel.com (official event site: Miami P1, March 2027, Miami Beach Convention Center); padelfip.com 11 Jun 2026 (2027 changes: more ranking points in opening rounds).
-pp = f'''<header class="hero"><div class="wrap"><h1>Premier Padel 2027 calendar: what is confirmed so far.</h1>
-<p class="lead">The pro padel season, in one place. We list only dates that the organisers have announced, and we update this page when the full 2027 tour is published.</p>
-{quick("The full <strong>Premier Padel 2027 calendar has not been published yet</strong>. It is expected before the end of <strong>December 2026</strong>. Dates already out for eight events: <strong>Gijón P2 1 to 7 March, Miami P1 22 to 28 March, Brussels P2 18 to 25 April, Rome Major 30 May to 6 June, Bordeaux P2 14 to 20 June, Munich P2 18 to 25 July, Madrid P1 finals 4 and 5 September, and Paris Major 5 to 12 September</strong> (provisional).", "17 Dec 2026")}</div></header>
-<section><div class="wrap"><div class="sh"><h2>Premier Padel 2027 dates announced so far</h2><p class="muted">In date order. Checked 17 Dec 2026. The full official calendar is still to come, so dates can move: check with the organiser before you book travel.</p></div>
-<div class="tbl"><table><thead><tr><th>Event</th><th>Dates</th><th>Where</th><th>Status</th></tr></thead><tbody>
-<tr><td>Gijón P2</td><td>1 to 7 March 2027</td><td>Palacio de Deportes de La Guía, Gijón, Spain</td><td>Announced by the organiser</td></tr>
-<tr><td>Miami P1</td><td>22 to 28 March 2027</td><td>Miami Beach Convention Center, Florida, USA</td><td>Announced by the organiser</td></tr>
-<tr><td>Brussels P2</td><td>18 to 25 April 2027</td><td>Gare Maritime, Tour &amp; Taxis, Brussels, Belgium</td><td>Announced by the organiser</td></tr>
-<tr><td>Rome (Italy) Major</td><td>30 May to 6 June 2027</td><td>Foro Italico, Rome, Italy</td><td>Dates announced, tickets on sale</td></tr>
-<tr><td>Bordeaux P2</td><td>14 to 20 June 2027</td><td>Patinoire Mériadeck, Bordeaux, France</td><td>Dates announced</td></tr>
-<tr><td>Munich (Germany) P2</td><td>18 to 25 July 2027 (first day TBC)</td><td>SAP Garden, Munich, Germany</td><td>Venue and week announced; moves from Düsseldorf</td></tr>
-<tr><td>Madrid P1</td><td>Semi-finals and finals 4 and 5 September 2027</td><td>Madrid, Spain</td><td>Final weekend announced; start TBC</td></tr>
-<tr><td>Paris Major</td><td>5 to 12 September 2027</td><td>Roland-Garros, Paris, France</td><td>Provisional</td></tr>
-<tr><td>Other Majors, P1 and P2 events, and the Finals</td><td>To be announced</td><td>To be announced</td><td>Wait for the official calendar</td></tr>
+# 28 Dec 2026 competitor watch: full 2027 calendar published 22 Dec 2026. Sources: ESPN (22 Dec, full table with dates), Gulf Times (22 Dec, all 25 stops + categories), Gulf News (24 Dec),
+# Abu Dhabi Media Office (24 Dec: Abu Dhabi P1 15-21 Feb, Finals 6-12 Dec), Diari de Tarragona (24 Dec: Abu Dhabi, Gijon, Qatar, Munich, Durban, Finals, Portugal ICC dates), Padel Magazine (23 Nov: Brussels, Bordeaux, Paris).
+# Row: (start, end, event, tier, city, country, check) ; check 2 = exact days in 2+ sources, 1 = exact days in one source (stop/tier/month confirmed by a second).
+PP27_CAL = [
+    ("15 Feb", "21 Feb", "Abu Dhabi P1", "P1", "Abu Dhabi", "UAE", 2, "Season opener; first Premier Padel event in Abu Dhabi"),
+    ("1 Mar", "7 Mar", "Gijón P2", "P2", "Gijón", "Spain", 2, "Palacio de Deportes de La Guía"),
+    ("15 Mar", "21 Mar", "Cancún P2", "P2", "Cancún", "Mexico", 1, ""),
+    ("22 Mar", "28 Mar", "Miami P1", "P1", "Miami", "USA", 2, "Miami Beach Convention Center"),
+    ("5 Apr", "10 Apr", "Qatar Major", "Major", "Doha", "Qatar", 2, "First Major of the year"),
+    ("12 Apr", "17 Apr", "NewGiza P2", "P2", "NewGiza (Cairo)", "Egypt", 1, ""),
+    ("19 Apr", "25 Apr", "Brussels P2", "P2", "Brussels", "Belgium", 2, "Padel Magazine lists it from 18 April"),
+    ("3 May", "9 May", "Asunción P2", "P2", "Asunción", "Paraguay", 1, "Back to back with Buenos Aires"),
+    ("10 May", "16 May", "Buenos Aires P1", "P1", "Buenos Aires", "Argentina", 1, "Manu Ginóbili is the promoter"),
+    ("31 May", "6 Jun", "Italy Major", "Major", "Rome", "Italy", 2, "Foro Italico; earlier reports said from 30 May"),
+    ("14 Jun", "20 Jun", "Bordeaux P2", "P2", "Bordeaux", "France", 2, ""),
+    ("28 Jun", "4 Jul", "Valladolid P2", "P2", "Valladolid", "Spain", 1, ""),
+    ("12 Jul", "18 Jul", "Valencia P1", "P1", "Valencia", "Spain", 1, ""),
+    ("19 Jul", "25 Jul", "Germany P2", "P2", "Munich", "Germany", 2, "New: SAP Garden, moves from Düsseldorf"),
+    ("2 Aug", "8 Aug", "London P1", "P1", "London", "UK", 1, "Second year in London"),
+    ("30 Aug", "5 Sep", "Madrid P1", "P1", "Madrid", "Spain", 2, ""),
+    ("6 Sep", "12 Sep", "Paris Major", "Major", "Paris", "France", 2, "Roland-Garros; Padel Magazine lists it from 5 September"),
+    ("20 Sep", "26 Sep", "Málaga P1", "P1", "Málaga", "Spain", 1, "Moves from July to September"),
+    ("27 Sep", "3 Oct", "Rotterdam P2", "P2", "Rotterdam", "Netherlands", 1, ""),
+    ("4 Oct", "10 Oct", "Milan P1", "P1", "Milan", "Italy", 1, ""),
+    ("25 Oct", "31 Oct", "Durban P1", "P1", "Durban", "South Africa", 2, "New: first Premier Padel event in South Africa's Durban"),
+    ("1 Nov", "7 Nov", "FIP World Cup Pairs", "World Cup", "Kuwait", "Kuwait", 1, "Returns to Kuwait"),
+    ("8 Nov", "14 Nov", "Dubai P1", "P1", "Dubai", "UAE", 1, ""),
+    ("22 Nov", "28 Nov", "Mexico Major", "Major", "Acapulco", "Mexico", 1, "Last Major of the year"),
+    ("6 Dec", "12 Dec", "Premier Padel Finals", "Finals", "Barcelona", "Spain", 2, "Top pairs of the season"),
+]
+assert len(PP27_CAL) == 25
+_pp27_countries = {}
+for _r in PP27_CAL:
+    _pp27_countries[_r[5]] = _pp27_countries.get(_r[5], 0) + 1
+assert len(_pp27_countries) == 16
+assert [sum(1 for r in PP27_CAL if r[3] == t) for t in ('Major', 'P1', 'P2')] == [4, 10, 9]
+_pp27_n2 = sum(1 for _r in PP27_CAL if _r[6] == 2)
+_pp27_months = {}
+for _r in PP27_CAL:
+    _m = _r[0].split()[1]
+    _pp27_months[_m] = _pp27_months.get(_m, 0) + 1
+_pp27_rows = "".join(
+    f'<tr><td>{a} to {b}</td><td><strong>{ev}</strong></td><td>{tier}</td><td>{city}, {ctry}</td><td>{"Dates in 2+ sources" if ck == 2 else "Dates in 1 source"}</td><td>{note}</td></tr>'
+    for a, b, ev, tier, city, ctry, ck, note in PP27_CAL)
+_pp27_ctry_rows = "".join(f'<tr><td>{c}</td><td>{n}</td><td>{", ".join(r[2] for r in PP27_CAL if r[5] == c)}</td></tr>'
+    for c, n in sorted(_pp27_countries.items(), key=lambda x: (-x[1], x[0])))
+_MN = {"Jan": "January", "Feb": "February", "Mar": "March", "Apr": "April", "May": "May", "Jun": "June", "Jul": "July", "Aug": "August", "Sep": "September", "Oct": "October", "Nov": "November", "Dec": "December"}
+_pp27_top = max(_pp27_months.values())
+_pp27_busy = [_MN[m] for m in _MN if _pp27_months.get(m) == _pp27_top]
+pp = f'''<header class="hero"><div class="wrap"><h1>Premier Padel 2027 calendar: all 25 tournaments and dates.</h1>
+<p class="lead">The full 2027 pro padel season, in date order, with what we could confirm in more than one place and our own count by country and month.</p>
+{quick("The <strong>Premier Padel 2027 calendar has 25 tournaments in 16 countries</strong>, published on 22 December 2026. It opens with the <strong>Abu Dhabi P1 on 15 to 21 February</strong> and ends with the <strong>Finals in Barcelona on 6 to 12 December</strong>. The four Majors are <strong>Qatar (5 to 10 April), Rome (31 May to 6 June), Paris (6 to 12 September) and Mexico (22 to 28 November)</strong>. New stops: Abu Dhabi, Munich and Durban.", "28 Dec 2026")}</div></header>
+<section id="calendar"><div class="wrap"><div class="sh"><h2>Premier Padel 2027 full calendar</h2><p class="muted">In date order, all dates 2027. Checked 28 Dec 2026. "Dates in 2+ sources" means at least two separate outlets give the same week; "Dates in 1 source" means the stop and its tier are confirmed by a second outlet but the exact days so far come from one. Check with the organiser before you book travel.</p></div>
+<div class="tbl"><table><thead><tr><th>Dates</th><th>Event</th><th>Tier</th><th>Where</th><th>How sure</th><th>Note</th></tr></thead><tbody>
+{_pp27_rows}
 </tbody></table></div>
-<p class="muted" style="margin-top:14px">Not confirmed: PadelReview reports that an Abu Dhabi P1 on 15 to 21 February will open the season, while Padel Magazine still expects a start in Riyadh. Events in Argentina, London, Milan and Rotterdam are talked about, but no dates are announced. We add them when an organiser or Premier Padel confirms them.</p></div></section>
+<p class="muted" style="margin-top:14px">{_pp27_n2} of the 25 have the same dates in at least two sources. Not part of the 25: the first FIP Intercontinental Cup, in Portugal on 24 to 30 May 2027 (Diari de Tarragona; Gulf Times and Gulf News say May).</p></div></section>
+<section style="padding-top:0" id="by-country"><div class="wrap"><div class="sh"><h2>Which countries host Premier Padel in 2027?</h2><p class="muted">Our count from the calendar above.</p></div>
+<div class="tbl"><table><thead><tr><th>Country</th><th>Events</th><th>Which</th></tr></thead><tbody>{_pp27_ctry_rows}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Spain still leads</h3><p>{_pp27_countries["Spain"]} of the 25 events are in Spain, including the Finals. No other country has more than two.</p></div>
+<div class="card"><h3>Busiest months</h3><p>{", ".join(_pp27_busy[:-1]) + " and " + _pp27_busy[-1] if len(_pp27_busy) > 1 else _pp27_busy[0]} each have {_pp27_top} events (counted by start date). January has none: the year starts with the Hexagon Cup team event in Madrid before the tour opens in Abu Dhabi.</p></div>
+<div class="card"><h3>Travelling to watch?</h3><p>Two pairs of events run in back-to-back weeks in the same region: Cancún then Miami in March, and Asunción then Buenos Aires in May. Madrid and the Paris Major also follow each other at the start of September.</p></div>
+</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Hexagon World Series 2027 dates</h2><p class="muted">A team competition with eight teams, run under FIP. It is separate from the Premier Padel ranking tournaments, but it sits on the same calendar.</p></div>
 <div class="tbl"><table><thead><tr><th>Event</th><th>Dates</th><th>Where</th><th>Status</th></tr></thead><tbody>
 <tr><td>Hexagon Cup Madrid</td><td>21 to 24 January 2027</td><td>Caja Mágica, Madrid, Spain</td><td>Confirmed by FIP</td></tr>
@@ -36,8 +84,8 @@ pp = f'''<header class="hero"><div class="wrap"><h1>Premier Padel 2027 calendar:
 {AD.format("pp27-mid")}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How the Premier Padel tour works</h2></div>
 <div class="grid">
-<div class="card"><h3>Four tiers</h3><p>Majors are the top events (four a season, 2,000 points for the winners), then P1 and P2 tournaments. The season ends with the Finals for the top eight pairs. See <a href="{href("padel-rankings.html")}">padel rankings explained</a>.</p></div>
-<div class="card"><h3>How big is the tour?</h3><p>The 2026 tour had 26 tournaments in 18 countries, with about three in four played indoors. It opened with the Riyadh P1 on 9 February and added London and Pretoria.</p></div>
+<div class="card"><h3>Four tiers</h3><p>Majors are the top events (four a season, 2,000 points for the winners), then P1 and P2 tournaments. In 2027 that is 4 Majors, 10 P1s and 9 P2s, plus the FIP World Cup Pairs and the Finals. The season ends with the Finals for the top eight pairs. See <a href="{href("padel-rankings.html")}">padel rankings explained</a>.</p></div>
+<div class="card"><h3>How big is the tour?</h3><p>2027 has 25 tournaments in 16 countries, one fewer event and two fewer countries than 2026 (26 in 18, opened by the Riyadh P1 on 9 February). Abu Dhabi, Munich and Durban are new for 2027.</p></div>
 <div class="card"><h3>What changes in 2027?</h3><p>More ranking points for the early rounds, 21 results counted instead of 22, and new limits on top players entering lower FIP events. Details just below.</p></div>
 </div></div></section>
 <section style="padding-top:0" id="changes-2027"><div class="wrap"><div class="sh"><h2>What changes in pro padel in 2027?</h2><p class="muted">Announced by Premier Padel and FIP on 10 June 2026 in Rome. They were "outlined" for 2027, so small details may still change.</p></div>
@@ -64,20 +112,21 @@ pp = f'''<header class="hero"><div class="wrap"><h1>Premier Padel 2027 calendar:
 <p class="muted" style="margin-top:12px">Work out what a run is worth under the old and new points with the <a href="{href("padel-rankings.html")}">padel rankings calculator</a>. The scoring of matches (golden point, Star Point) is not part of these changes.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Before 2027 starts</h2></div>
 <p>The 2026 season ended with the <a href="{href("premier-padel-finals.html")}">Premier Padel Finals in Barcelona</a>, 10 to 13 December 2026. The last Major of the year was in Acapulco: see <a href="{href("premier-padel-mexico-major.html")}">Premier Padel Mexico Major 2026</a>. New to watching? Learn how scoring works, including the golden point, in <a href="{href("golden-point-star-point.html")}">golden point and star point</a>, and the basics in our <a href="{href("rules.html")}">padel rules</a> guide. Where to stream it: <a href="{href("how-to-watch-premier-padel.html")}">how to watch Premier Padel</a>.</p>
-<p class="muted" style="margin-top:14px;font-size:.9rem">Sources: 2027 event dates checked 17 Dec 2026 in Actu Padel (15 Dec), Padel Magazine (23 Nov and 14 Dec), PadelReview (15 Dec) and Radio Mitre (14 Dec); each date in the table is in at least two of them. 2027 changes checked 4 Dec 2026 on Premier Padel "Premier Padel and FIP outline 2027 changes to support player welfare and sustainable growth" (10 Jun 2026), Padel Addict (10 Jun 2026) and Padel Magazine (12 and 16 Jun 2026), which agree on every number. Other facts checked 28 Nov 2026: FIP (2026 calendar announcement, Hexagon World Series 2027 announcements, 2027 ranking changes), Red Bull and Padel Addict (2026 calendar), Sportcal (Hexagon 2027, 12 Aug 2026), FIP 21 Oct 2026 (Hexagon 2027 format, teams and points), Padeli (2027 calendar status), Miami Premier Padel official site. We add each 2027 tournament when it is officially announced.</p></div></section>'''
+<p class="muted" style="margin-top:14px;font-size:.9rem">Sources: 2027 calendar checked 28 Dec 2026 in ESPN ("El calendario completo de la temporada 2027 de Premier Padel", 22 Dec 2026: every date), Gulf Times (22 Dec 2026: all 25 stops, tiers, 16 countries), Gulf News (24 Dec 2026), Abu Dhabi Media Office (24 Dec 2026: Abu Dhabi P1 and Finals dates), Diari de Tarragona (24 Dec 2026: Abu Dhabi, Gijón, Qatar, Munich, Durban, Finals and Portugal dates) and Padel Magazine (23 Nov 2026: Brussels, Bordeaux and Paris). Earlier dates for Gijón, Miami, Rome and Madrid: Actu Padel, PadelReview and Radio Mitre (Dec 2026). The country and month counts are ours. 2027 changes checked 4 Dec 2026 on Premier Padel "Premier Padel and FIP outline 2027 changes to support player welfare and sustainable growth" (10 Jun 2026), Padel Addict (10 Jun 2026) and Padel Magazine (12 and 16 Jun 2026), which agree on every number. Other facts checked 28 Nov 2026: FIP (2026 calendar announcement, Hexagon World Series 2027 announcements, 2027 ranking changes), Red Bull and Padel Addict (2026 calendar), Sportcal (Hexagon 2027, 12 Aug 2026), FIP 21 Oct 2026 (Hexagon 2027 format, teams and points), Padeli (2027 calendar status), Miami Premier Padel official site. We have no link with Premier Padel or FIP.</p></div></section>'''
 pp_faq = [
-    ("When will the Premier Padel 2027 calendar be released?", "It has not been published yet. The last two calendars came out in December (23 December 2024 and 18 December 2025), so late December 2026 is likely, but no date has been given. Eight events already have dates, from Gijón (1 to 7 March) to the Paris Major (5 to 12 September, provisional)."),
-    ("When does the 2027 padel season start?", "The first confirmed pro event of 2027 is the Hexagon Cup Madrid, 21 to 24 January 2027, at the Caja Mágica. The first Premier Padel ranking event with announced dates is the Gijón P2, 1 to 7 March 2027; an earlier opener in February is reported but not confirmed."),
-    ("Is there a Premier Padel event in Miami in 2027?", "Yes. The Miami Premier Padel P1 is set for 22 to 28 March 2027 at the Miami Beach Convention Center."),
-    ("When are the Premier Padel Majors in 2027?", "The Rome Major is 30 May to 6 June 2027 at the Foro Italico. The Paris Major is provisionally 5 to 12 September 2027 at Roland-Garros. Dates for the other Majors have not been announced."),
-    ("Where is the Germany Premier Padel P2 in 2027?", "In Munich, at the SAP Garden, in the week of 18 to 25 July 2027. It moves from Düsseldorf. The first day is still to be confirmed."),
+    ("When does the 2027 Premier Padel season start?", "The first Premier Padel event of 2027 is the Abu Dhabi P1, 15 to 21 February 2027. Before that, the Hexagon Cup team event is in Madrid on 21 to 24 January."),
+    ("How many tournaments are on the Premier Padel tour in 2027?", "25 tournaments in 16 countries: 4 Majors, 10 P1s, 9 P2s, the FIP World Cup Pairs in Kuwait and the Finals in Barcelona. Spain hosts 6 of them."),
+    ("When are the Premier Padel Majors in 2027?", "Qatar Major 5 to 10 April, Italy Major in Rome 31 May to 6 June (Foro Italico), Paris Major 6 to 12 September (Roland-Garros) and Mexico Major in Acapulco 22 to 28 November."),
+    ("When and where are the Premier Padel Finals 2027?", "In Barcelona, 6 to 12 December 2027."),
+    ("Is there a Premier Padel event in Miami in 2027?", "Yes. The Miami P1 is 22 to 28 March 2027 at the Miami Beach Convention Center, the week after the Cancún P2."),
+    ("Where is the Germany Premier Padel P2 in 2027?", "In Munich, at the SAP Garden, 19 to 25 July 2027. It moves from Düsseldorf."),
+    ("Is there a Premier Padel event in London in 2027?", "Yes, a London P1 on 2 to 8 August 2027, its second year on the tour."),
     ("What is the Hexagon Cup format?", "In 2027 the Hexagon World Series has eight teams, each with a men's and a women's pair. Matches are the best of five super tie-breaks (four to 10 points, a fifth to 6), with the Star Point at 10-10. Four events (Madrid, North America, Scandinavia, Abu Dhabi) count towards one season ranking."),
-    ("What are the Premier Padel ranking changes for 2027?", "From 2027 the ranking counts each player's best 21 results instead of 22, and early rounds give more points (for example a Major quarter-final goes from 360 to 380 points and a P1 round of 16 from 90 to 110). Winners' points don't change. Top players also can't enter lower CUPRA FIP Tour events: men ranked 1 to 24 can't play FIP Silver, for example."),
-    ("How many tournaments are on the Premier Padel tour?", "The 2026 tour had 26 tournaments in 18 countries. The 2027 number will be confirmed with the calendar."),
-    ("Where can I watch Premier Padel?", "In 2026, Red Bull TV showed every event from the quarter-finals on, and earlier rounds were on Premier Padel's YouTube channel. We will update this for 2027 when broadcasters are confirmed."),
+    ("What are the Premier Padel ranking changes for 2027?", "From 2027 the ranking counts each player's best 21 results instead of 22, and early rounds give more points (for example a Major quarter-final goes from 360 to 380 points and a P1 round of 16 from 90 to 110). Winners' points don't change."),
+    ("Where can I watch Premier Padel?", "In 2026, Red Bull TV showed every event from the quarter-finals on, and earlier rounds were on Premier Padel's YouTube channel. In Latin America, ESPN says the 2027 Majors are live on Disney+. See our how-to-watch page for the latest."),
 ]
-page("premier-padel-2027.html", "Premier Padel 2027 Calendar: Dates Confirmed So Far",
-     "Premier Padel 2027 calendar so far: dates for Gijón, Miami, Brussels, Rome, Bordeaux, Munich, Madrid and Paris. The full list is expected in December.",
+page("premier-padel-2027.html", "Premier Padel 2027 Calendar: All 25 Tournaments and Dates",
+     "Premier Padel 2027 calendar: all 25 events in 16 countries, from Abu Dhabi (15 Feb) to the Barcelona Finals (6-12 Dec), with the 4 Majors and how sure each date is.",
      pp, pp_faq, "Premier Padel 2027")
 DEMAND_PAGES += ["premier-padel-2027.html"]
 exec((ROOT / "demand18.py").read_text())

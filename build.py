@@ -6108,14 +6108,14 @@ rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP
 <div class="card"><h3>Run your own ranking</h3><p>Keep a club or friends ranking with the <a href="{href("ladder.html")}">padel ladder tracker</a>, or run a social night with the <a href="{href("americano.html")}">Americano generator</a>.</p></div>
 </div>
 <div class="sh" style="margin-top:28px" id="calendar-2027"><h2>Which pro padel events are confirmed for 2027?</h2></div>
-<div class="card"><p>The full Premier Padel 2027 calendar has not been published yet (checked 17 Dec 2026), but eight events already have dates, starting with the Gijón P2 on 1 to 7 March: see the <a href="{href("premier-padel-2027.html")}">Premier Padel 2027 calendar</a>. The new team event, the <strong>Hexagon World Series</strong> (eight teams, run with FIP), has confirmed its 2027 season:</p>
+<div class="card"><p>The Premier Padel 2027 calendar (published 22 December 2026) has 25 tournaments in 16 countries, from the Abu Dhabi P1 on 15 to 21 February to the Finals in Barcelona on 6 to 12 December: see the <a href="{href("premier-padel-2027.html")}">Premier Padel 2027 calendar</a>. The new team event, the <strong>Hexagon World Series</strong> (eight teams, run with FIP), has confirmed its 2027 season:</p>
 <div class="tbl"><table><thead><tr><th>Dates</th><th>Event</th><th>Place</th></tr></thead><tbody>
 <tr><td>21 to 24 Jan 2027</td><td>Hexagon Cup Madrid (season opener)</td><td>Caja Mágica, Madrid, Spain</td></tr>
 <tr><td>March 2027</td><td>Hexagon World Series</td><td>North America, city to be announced</td></tr>
 <tr><td>June 2027</td><td>Hexagon World Series</td><td>Scandinavia, city to be announced</td></tr>
 <tr><td>21 to 24 Oct 2027</td><td>Hexagon World Series finale</td><td>Abu Dhabi, UAE</td></tr>
 </tbody></table></div>
-<p class="muted" style="margin:10px 0 0;font-size:.9rem">Sources: FIP news (12 Aug 2026 and 21 Oct 2026 Hexagon World Series releases) and SportCal (Madrid dates). We will add Premier Padel 2027 dates when FIP and Premier Padel publish them.</p></div>
+<p class="muted" style="margin:10px 0 0;font-size:.9rem">Sources: FIP news (12 Aug 2026 and 21 Oct 2026 Hexagon World Series releases) and SportCal (Madrid dates). Premier Padel 2027 dates: ESPN, Gulf Times and Abu Dhabi Media Office (22 to 24 Dec 2026).</p></div>
 <div class="sh" style="margin-top:28px"><h2>When were the Premier Padel Finals 2026?</h2></div>
 <div class="card"><p>The 2026 Premier Padel Finals were played on <strong>10 to 13 December 2026</strong> at the <strong>Palau Sant Jordi in Barcelona</strong>. The top 16 men and women in the FIP Race qualified, and the winners get 1,500 ranking points. Lebrón and Augsburger won the men's title and Josemaría and González the women's: <a href="#finals-2026">full results above</a>. The draw and who qualified: <a href="{href("premier-padel-finals.html")}">Premier Padel Finals 2026</a>.</p>
 <p>Missed it? See <a href="{href("how-to-watch-premier-padel.html")}">how to watch Premier Padel</a> for replays and next season. The top 20 above is the first ranking after the Finals ({RK_DATE}).</p>
@@ -6157,7 +6157,7 @@ rk_faq = [
     ("Are Coello and Tapia still playing together in 2027?", "Yes, as far as anyone has reported. No split has been announced and every outlet we checked on 26 December 2026 lists Arturo Coello and Agustín Tapia as a pair for 2027. Together they start the year on 39,440 points, far ahead of Galán and Chingotto (25,160)."),
     ("Who will Ari Sánchez play with in 2027?", "Ari Sánchez is reported in the Spanish press to be reuniting with Paula Josemaría, her partner for 44 titles. It had not been officially announced by 26 December 2026. Her 2026 partner Andrea Ustero is expected to play with Bea González."),
     ("Do padel players lose ranking points when they change partner?", "No. FIP ranking points belong to each player, not to the pair. A new pair's starting position is based on the two players' points, so changing partner does not cost points."),
-    ("When is the first pro padel event of 2027?", "The Hexagon Cup Madrid, 21 to 24 January 2027 at the Caja Mágica, opens the 2027 Hexagon World Series. The full Premier Padel 2027 calendar had not been published as of 17 December 2026; the first event with announced dates is the Gijón P2, 1 to 7 March 2027."),
+    ("When is the first pro padel event of 2027?", "The Hexagon Cup Madrid, 21 to 24 January 2027 at the Caja Mágica, opens the 2027 Hexagon World Series. The first Premier Padel ranking event is the Abu Dhabi P1, 15 to 21 February 2027."),
 ]
 page("padel-rankings.html", "Padel Ranking 2026: FIP World Ranking Top 20 Men and Women",
      "FIP padel ranking after the 2026 Finals (14 Dec): men's and women's top 20 with points and moves, who gained and lost, year-end No.1 and a points calculator.",

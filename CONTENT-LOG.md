@@ -1498,3 +1498,8 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in (Related guides): /padel-booking-apps, /americano, /padel-team-generator, /first-padel-tournament.
 - No new pages; pages changed today: 4 of 8.
 - IndexNow pending https://padelglassbox.com/level-calculator https://padelglassbox.com/padel-booking-apps https://padelglassbox.com/americano https://padelglassbox.com/padel-team-generator https://padelglassbox.com/first-padel-tournament
+
+## ADSENSE PASS 2026-12-28 (competitor watch quick win)
+- /premier-padel-2027: was stale ('calendar not published, 8 events'). Full 2027 calendar published 22 Dec: all 25 events in 16 countries (4 Majors, 10 P1, 9 P2, FIP World Cup Pairs, Finals) with dates, tier, venue notes and a 'how sure' column (12 with the same dates in 2+ sources, 13 single-source for exact days). Own analysis: events by country and busiest months (computed in demand17.py with asserts), travel back-to-back weeks. New quick answer, 10 FAQs, title/meta (content changed a lot). Sources: ESPN 22 Dec, Gulf Times 22 Dec, Gulf News 24 Dec, Abu Dhabi Media Office 24 Dec, Diari de Tarragona 24 Dec, Padel Magazine 23 Nov.
+- /padel-rankings: 'calendar not published' lines (card, sources note, FAQ) corrected to the published calendar.
+- Built with build.py; render-checked at 390px (25 + 16 table rows, no overflow, no JS errors). Pages changed today: 6 of 8.

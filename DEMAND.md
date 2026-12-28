@@ -1,3 +1,12 @@
+## COMPETITOR WATCH 28 Dec 2026 (daily; Premier Padel 2027 calendar published 22 Dec: ESPN (full dated table), Gulf Times, Gulf News, Abu Dhabi Media Office, Diari de Tarragona; Padel Magazine 23 Nov; racketguide.com not re-checked, last known 2,512 rackets)
+SAFETY RULES and ADSENSE FOCUS below still come first: no new pages until 31 Dec.
+We have 135 html pages (132 in the sitemap); /padel-racket-database is still 29 rackets (no growth for three weeks).
+1. DONE 28 Dec (this watch): /premier-padel-2027 still said 'calendar not published, 8 events'. Now: all 25 events in 16 countries with dates, tier and a 'how sure' column (12 with dates in 2+ sources), our own by-country and by-month counts, new FAQs, title/meta; /padel-rankings 2027 lines fixed. RE-CHECK weekly: the 13 single-source dates (Cancún, NewGiza, Asunción, Buenos Aires, Valladolid, Valencia, London, Málaga, Rotterdam, Milan, Kuwait, Dubai, Acapulco) against premierpadel.com / padelfip.com; Diari de Tarragona says 23 events, everyone else 25.
+2. GAP: racket database 29 vs 2,512. Plan unchanged: 10 most-searched 2026/2027 models per run (maker spec page + 1 retailer) on the existing page, up to ~60.
+3. NEXT on the calendar: 'On sale?' ticket column and the Abu Dhabi opener (15-21 Feb) preview on /how-to-watch-premier-padel (Disney+ in Latin America per ESPN; Red Bull TV/YouTube for 2027 still to confirm).
+4. GAP (open since 14 Dec): spec-based spin score on the racket finder, labelled as our estimate.
+5. BETTER-THAN-THEM (now buildable, the calendar exists): 'Plan my padel trip' on /premier-padel-2027: pick country and months, get the events you can reach with an add-to-calendar (.ics) button and a 'dates may move' flag on single-source rows. ESPN, Gulf Times and actu-padel all give a plain list only.
+
 ## SAFETY RULES 24 Dec - 31 Dec 2026 (Christmas boost; Awais: "bring me traffic but I dont want adsense delay or another demotion")
 More runs this week does NOT mean more pages. Every run, whatever its brief says:
 1. NO new pages of any kind, no new sitemap URLs, no doorway or near-duplicate pages. This OVERRIDES any scheduled-task prompt that says to build, add or create pages (bot cluster pages, "at most one new page per run", gap pages etc.): turn such ideas into an H2 + FAQ on an existing page instead (Awais 25 Dec 03:03: "no more adding pages no more demotion just improvements to bring traffic"). ZAWN blog task: max 1 post per day, only if it is genuinely the best answer.
