@@ -529,6 +529,14 @@ for _f, _row in [
     ("padel-back-glass.html", ("net-rules.html", "Ball spinning back over the net?", "When you may reach over to play it: {a}.", "can your racket go over the net in padel")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 28 Dec 2026 striking distance 1st pass: /padel-cost#by-country links in
+for _f, _row in [
+    ("padel-booking-apps.html", ("padel-cost.html#by-country", "What should a court cost?", "Court prices per hour in the UK, US, Spain, Dubai and Qatar: {a}.", "how much does padel cost")),
+    ("padel-court-revenue-calculator.html", ("padel-cost.html#by-country", "What do players pay?", "Published court prices per hour by country, split four ways: {a}.", "padel court price per hour")),
+    ("padel-vs-tennis-vs-pickleball.html", ("padel-cost.html", "Is padel expensive?", "Your cost per game and per month, with prices by country: {a}.", "how much does padel cost")),
+    ("padel-equipment.html", ("padel-cost.html#by-country", "Hire or buy a racket?", "Racket hire prices by country and when buying pays off: {a}.", "padel racket hire cost")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 24 Dec 2026 striking distance 3rd pass: /padel-calories#vs-everyday links in
 for _f, _row in [
     ("padel-cost.html", ("padel-calories.html#vs-everyday", "Padel or the gym?", "Calories in padel vs running, walking, cycling and gym sessions: {a}.", "padel vs running calories")),

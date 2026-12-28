@@ -3970,7 +3970,7 @@
       var tip;
       if (n < 4) tip = "Tip: fill the court. With 4 players your share would be " + pm(pst.court / 4) + " instead of " + pm(courtEach) + ".";
       else if (pst.rent && per >= 4) tip = "Tip: you hire a racket " + per + " times a month (" + pm(pst.rent * per) + "). A beginner racket would pay for itself in about " + Math.max(1, Math.round((window.PCDEF[pst.reg].racket || pst.rent * 10) / (pst.rent * per))) + " months.";
-      else if (pst.court / n * 60 / +pst.len > (pst.reg === "us" ? 15 : pst.reg === "uk" ? 20 : pst.reg === "qa" ? 75 : 999)) tip = "Tip: your court share is above the published typical range. Try off-peak slots or another club.";
+      else if (pst.court / n * 60 / +pst.len > (pst.reg === "us" ? 15 : pst.reg === "uk" ? 20 : pst.reg === "qa" ? 75 : pst.reg === "es" ? 10 : pst.reg === "ae" ? 110 : 999)) tip = "Tip: your court share is above the published typical range. Try off-peak slots or another club.";
       else tip = "Tip: off-peak slots are usually the cheapest way to play more.";
       $("#pc-tip").textContent = tip;
       $("#pc-next").innerHTML = "Next: " + pl("padel-lessons", "lesson prices") + " · " + pl("padel-beginner-plan", "30-day beginner plan") + " · Shop: " + pg("padel-round-rackets", "round rackets");
