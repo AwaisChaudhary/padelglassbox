@@ -821,6 +821,44 @@
     $("#lv-reset").addEventListener("click", function () { LA = {}; store.set("pp-level", LA); lrender(); toast("Answers cleared"); });
     lrender();
   }
+  /* ---------- match level checker (28 Dec 2026) ---------- */
+  var lvm = $("#lvm");
+  if (lvm) {
+    var mIds = ["a", "b", "c", "d"], mNames = ["You", "your partner", "opponent 1", "opponent 2"];
+    var mIn = mIds.map(function (k) { return $("#lvm-" + k); });
+    var mOut = $("#lvm-out");
+    var mSaved = store.get("pp-lvm", null);
+    if (mSaved && mSaved.length === 4) mIn.forEach(function (el, i) { el.value = mSaved[i]; });
+    var mVerdict = function (g) {
+      if (g <= 0.25) return ["Even match", "Either pair can win. Good for a rated or competitive game."];
+      if (g <= 0.5) return ["Close match", "The higher pair is a small favourite. Still a fair game."];
+      if (g <= 1) return ["A stretch", "The lower pair needs a good day. Fine for a friendly game or to learn from stronger players."];
+      return ["Likely one-sided", "The gap is big. For a friendly game, swap partners so the teams are closer."];
+    };
+    var mRender = function () {
+      var v = mIn.map(function (el) { var x = parseFloat(el.value); return isNaN(x) ? null : Math.max(0, Math.min(7, x)); });
+      if (v.some(function (x) { return x === null; })) { mOut.innerHTML = '<span class="pill b">Match check</span><h2 style="margin-top:10px">Enter all four levels</h2><p>Use numbers from 0 to 7.</p>'; return; }
+      store.set("pp-lvm", v);
+      var t1 = (v[0] + v[1]) / 2, t2 = (v[2] + v[3]) / 2, gap = Math.abs(t1 - t2);
+      gap = Math.round(gap * 100) / 100;
+      var spread = Math.max.apply(null, v) - Math.min.apply(null, v);
+      var vd = mVerdict(gap);
+      var fav = gap < 0.05 ? "Neither pair is favourite." : (t1 > t2 ? "Your pair is the favourite." : "The other pair is the favourite.");
+      var pairs = [[[0, 1], [2, 3]], [[0, 2], [1, 3]], [[0, 3], [1, 2]]];
+      var best = pairs.map(function (p) { var g = Math.abs((v[p[0][0]] + v[p[0][1]]) / 2 - (v[p[1][0]] + v[p[1][1]]) / 2); return { p: p, g: Math.round(g * 100) / 100 }; }).sort(function (x, y) { return x.g - y.g; })[0];
+      var bestTxt = best.p[0][1] === 1 ? "Your current pairs are already the most even split." : "Most even split: " + mNames[best.p[0][0]] + " with " + mNames[best.p[0][1]] + " against " + mNames[best.p[1][0]] + " and " + mNames[best.p[1][1]] + " (gap " + best.g.toFixed(2) + ").";
+      var html = '<span class="pill b">Match check</span><h2 style="margin-top:10px">' + vd[0] + '</h2>' +
+        '<dl class="spec"><dt>Your pair\'s average</dt><dd>' + t1.toFixed(2) + '</dd><dt>Their average</dt><dd>' + t2.toFixed(2) + '</dd><dt>Gap</dt><dd>' + gap.toFixed(2) + '</dd><dt>Spread of all four</dt><dd>' + spread.toFixed(1) + '</dd></dl>' +
+        '<p>' + vd[1] + ' ' + fav + '</p>';
+      if (spread > 1.5) html += '<p>The four levels are spread out (' + spread.toFixed(1) + '), so the stronger pair may aim most balls at the lowest-rated player.</p>';
+      if (gap > 0.25) html += '<p>' + bestTxt + '</p>';
+      if (gap > 0.25 && t1 < t2) html += '<p style="font-size:.92rem">On Playtomic, beating a higher-rated pair in a competitive match moves your level up more than a normal win.</p>';
+      html += '<p class="wr-src">Our own guide, not a Playtomic, LTA or MATCHi rule.</p>';
+      mOut.innerHTML = html;
+    };
+    mIn.forEach(function (el) { el.addEventListener("input", mRender); });
+    mRender();
+  }
 
   /* ---------- deuce simulator ---------- */
   var dz = $("#deuce");

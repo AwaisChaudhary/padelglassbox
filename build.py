@@ -461,6 +461,14 @@ for _f, _row in [
     ("which-side-padel.html", ("shots.html#shot-use", "Left and right side in numbers", "Which shots each side plays more often: {a}.", "padel shots by side")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 28 Dec 2026 striking distance: /level-calculator 1st pass (match level checker + worked example) links in
+for _f, _row in [
+    ("padel-booking-apps.html", ("level-calculator.html#match", "Is that open match right for you?", "Enter all four players' levels and see the team gap and fairest pairing: {a}.", "padel match level checker")),
+    ("americano.html", ("level-calculator.html#match", "Even out the teams", "Check two pairs' average levels before you start: {a}.", "padel level difference checker")),
+    ("padel-team-generator.html", ("level-calculator.html", "What is my padel level?", "Seven questions, a level from 1 to 7 and a worked example: {a}.", "padel level calculator")),
+    ("first-padel-tournament.html", ("level-calculator.html#playtomic", "Not sure of your level?", "How Playtomic levels start, move and can be changed: {a}.", "how Playtomic levels work")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 27 Dec 2026 striking distance: /shots 4th pass (padel shots by level) links in
 for _f, _row in [
     ("level-calculator.html", ("shots.html#shot-levels", "Which shots go with your level?", "Tick the shots you can play in a match and see your stage and next shot: {a}.", "padel shots by level")),
@@ -2176,7 +2184,8 @@ def lvq(name, title, opts):
     return f'<div class="q"><h3>{e(title)}</h3><div class="opts" data-lv="{name}" role="group" aria-label="{e(title)}">{b}</div></div>'
 lvl = f'''<header class="hero"><div class="wrap"><h1>What is my padel level?</h1>
 <p class="lead">Answer seven quick questions about your game. You get an estimated level from 1 to 7, what it means, and the one thing to work on next. Free and private: your answers stay on this device.</p>
-{quick("Padel levels run from 0 or 1 (complete beginner) to 7 (professional). Most club players are between 2 and 4.5: about 1 to 2.5 if you are new, 3 to 3.5 if you can rally and use the back glass, 4 to 4.5 if you play a reliable bandeja and think about tactics, and 5 or more if you play regular tournaments. On Playtomic, your level then moves up or down after each competitive match.")}</div></header>
+{quick("Padel levels run from 0 or 1 (complete beginner) to 7 (professional). Most club players are between 2 and 4.5: about 1 to 2.5 if you are new, 3 to 3.5 if you can rally and use the back glass, 4 to 4.5 if you play a reliable bandeja and think about tactics, and 5 or more if you play regular tournaments. On Playtomic, your level then moves up or down after each competitive match.", "28 Dec 2026")}
+<p class="muted" style="margin-top:10px"><a href="#how">How to use it (worked example)</a> · <a href="#match">Is this match right for my level?</a> · <a href="#playtomic">Playtomic levels</a> · <a href="#scales">Scales compared</a> · <a href="#lv-sources">How we check</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="lvquiz">
 <div class="card">
 {"".join(lvq(*x) for x in LVQ)}
@@ -2185,6 +2194,25 @@ lvl = f'''<header class="hero"><div class="wrap"><h1>What is my padel level?</h1
 <aside class="result" id="lv-result" aria-live="polite"></aside>
 </div></section>
 {AD.format("level-mid")}
+<section id="how"><div class="wrap"><div class="sh"><h2>How do I use the padel level calculator?</h2><p class="muted">Three steps, about one minute. Answer for a normal day of padel, not your best day.</p></div>
+<div class="grid">
+<div class="card"><span class="pill b">Step 1</span><h3 style="margin-top:10px">Answer the six skill questions</h3><p>Rallies, serve and return, the back glass, the net, overheads and teamwork. Each answer has a value between 1 and 5.</p></div>
+<div class="card"><span class="pill b">Step 2</span><h3 style="margin-top:10px">Say what kind of padel you play</h3><p>Friendly games, club nights, tournaments or ranked play. This sets a ceiling, because a high number should come from matches, not only from a quiz.</p></div>
+<div class="card"><span class="pill i">Step 3</span><h3 style="margin-top:10px">Use the result</h3><p>You get a level, your strongest area, the one area to work on next and the range of players to look for. Then check a real game with the <a href="#match">match level checker</a> below.</p></div>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">Worked example: a player in their first year who plays club Americano nights</caption><thead><tr><th scope="col">Question</th><th scope="col">Answer picked</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>Rallies</td><td>Long rallies at a medium pace</td><td>3</td></tr>
+<tr><td>Serve and return</td><td>I aim my serve and return low or with a lob</td><td>3.5</td></tr>
+<tr><td>Back glass</td><td>I can return easy balls off the back glass</td><td>2.5</td></tr>
+<tr><td>Net</td><td>I volley deep or at an angle on purpose</td><td>3.5</td></tr>
+<tr><td>Overheads</td><td>A basic flat overhead or smash</td><td>2.5</td></tr>
+<tr><td>Teamwork</td><td>We lob to win the net and target the weaker side</td><td>3.5</td></tr>
+<tr><td>Type of padel</td><td>Club leagues or Americano nights</td><td>Ceiling 4.5</td></tr>
+<tr><td><b>Result</b></td><td>Average 18.5 / 6 = 3.08, rounded to the nearest half</td><td><b>3.0, Improver</b></td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">What it tells this player: the back glass is the weak spot (the lowest answer, so "Work on next"), serve and return is the strongest area, and the best games are with players from 2.5 to 3.5. If the same player answered "Regular tournaments" the result would not change, because 3.0 is below every ceiling.</p>
+<div class="card" style="margin-top:14px"><h3>How the number is worked out</h3><p>Your level is the average of the six skill answers, rounded to the nearest 0.5. The type of play caps it: friendly games only 3.5, club play 4.5, regular tournaments 5.5, nationally ranked 6 and professional 7. Nationally ranked players start at 5.5 at least and professionals at 6.5. This is our own simple model, written by the Padel Glass Box team. It is not the Playtomic, LTA or MATCHi formula.</p></div>
+</div></section>
 <section><div class="wrap"><div class="sh"><h2>What do padel levels 1 to 7 mean?</h2><p class="muted">A general guide. Each club or app words it a little differently.</p></div><div class="grid">
 <div class="card"><span class="pill b">1 to 2.5</span><h3 style="margin-top:10px">Beginner</h3><p>You are learning the serve, the scoring and how the ball comes off the glass. Rallies are short. Most new players move up quickly here.</p></div>
 <div class="card"><span class="pill b">3 to 3.5</span><h3 style="margin-top:10px">Improver</h3><p>You can rally, use the back glass on easy balls and move with your partner. Many tennis and squash players start around here.</p></div>
@@ -2192,14 +2220,37 @@ lvl = f'''<header class="hero"><div class="wrap"><h1>What is my padel level?</h1
 <div class="card"><span class="pill a">5 to 5.5</span><h3 style="margin-top:10px">Advanced</h3><p>You play tournaments, build points on purpose and rarely give away easy errors. Ranked players often sit at 5.5 and up.</p></div>
 <div class="card"><span class="pill a">6 to 7</span><h3 style="margin-top:10px">Elite</h3><p>Semi-professional and professional players. Pros are rated by the FIP world ranking instead: see the <a href="{href("padel-rankings.html")}">padel rankings and how pro points work</a>.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="match"><div class="wrap"><div class="sh"><h2>Is this match right for my level? Match level checker</h2><p class="muted">Quick answer: a match is usually even when the two teams' average levels are within about 0.5 of each other. Enter the four levels from your booking app or open match to see both team averages, the gap and the fairest way to pair up.</p></div>
+<div class="quiz" id="lvm"><div class="card" style="min-width:0">
+<div class="gen-nums">
+<div class="q"><h3><label for="lvm-a">You</label></h3><input class="search" id="lvm-a" type="number" min="0" max="7" step="0.1" value="3" inputmode="decimal"></div>
+<div class="q"><h3><label for="lvm-b">Your partner</label></h3><input class="search" id="lvm-b" type="number" min="0" max="7" step="0.1" value="2.5" inputmode="decimal"></div>
+<div class="q"><h3><label for="lvm-c">Opponent 1</label></h3><input class="search" id="lvm-c" type="number" min="0" max="7" step="0.1" value="3.5" inputmode="decimal"></div>
+<div class="q"><h3><label for="lvm-d">Opponent 2</label></h3><input class="search" id="lvm-d" type="number" min="0" max="7" step="0.1" value="3" inputmode="decimal"></div>
+</div>
+<p class="muted" style="margin:6px 0 0">Levels from 0 to 7, as on Playtomic, the LTA scale or this calculator. Use one scale for all four players.</p></div>
+<aside class="result" id="lvm-out" aria-live="polite"></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption class="muted" style="text-align:left;padding:10px 0">How we read the gap between the two team averages (our guide, not an app rule)</caption><thead><tr><th scope="col">Gap between team averages</th><th scope="col">What to expect</th><th scope="col">Good for</th></tr></thead><tbody>
+<tr><td>0 to 0.25</td><td>Even match, either pair can win</td><td>Competitive and rated matches</td></tr>
+<tr><td>0.3 to 0.5</td><td>Close; the higher pair is a small favourite</td><td>Rated matches, league nights</td></tr>
+<tr><td>0.6 to 1.0</td><td>A stretch; the lower pair needs a good day</td><td>Learning from stronger players, friendly games</td></tr>
+<tr><td>More than 1.0</td><td>Likely one-sided</td><td>Coaching-style games; swap partners to even it out</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Why team averages?</h3><p>Playtomic compares the average level of each team with the result to move levels after a competitive match. Beating a stronger pair moves you up more, and losing to a weaker pair moves you down more.</p></div>
+<div class="card"><h3>Mixed levels in one team</h3><p>Two teams can have the same average but very different players, such as 2 + 4 against 3 + 3. The rally will often go to the weaker player, so the checker also flags a big spread.</p></div>
+<div class="card"><h3>Swap partners</h3><p>For a friendly game, the fairest split is usually the strongest player with the weakest. The checker tries all three ways to pair four players and shows the most even one.</p></div>
+</div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Why does your padel level matter?</h2></div><div class="grid">
 <div class="card"><h3>Better matches</h3><p>Games are most fun when all four players are close in level. Booking apps use levels to suggest open matches for you.</p></div>
 <div class="card"><h3>Different scales</h3><p>Not every system is the same. Playtomic uses 0 to 7 and moves your level after each rated match. The LTA in the UK uses 1.0 to 7.0. A 3 in one place may not be a 3 in another.</p></div>
 <div class="card"><h3>Your real level comes from results</h3><p>A quiz gives you a starting point. Rated matches, or a coach watching you play, give a truer number over time.</p></div>
 <div class="card"><h3>Running a social night?</h3><p>Ask players for a rough level, then use our <a href="{href("americano.html")}">Mexicano generator</a>: it pairs people with similar scores as the night goes on.</p></div>
 </div></div></section>
-<section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How does the Playtomic level work?</h2><p class="muted">From Playtomic's help pages, checked {e(UPDATED)}. Apps change their rules, so check the app if something looks different.</p></div><div class="grid">
-<div class="card"><span class="pill b">Start</span><h3 style="margin-top:10px">One questionnaire</h3><p>When you join, a short set of questions about your experience gives your starting level on a 0 to 7 scale. You can only do it once.</p></div>
+<section style="padding-top:0" id="playtomic"><div class="wrap"><div class="sh"><h2>How does the Playtomic level work?</h2><p class="muted">From Playtomic's help pages (updated 9 June and 1 December 2026), checked 28 Dec 2026. Apps change their rules, so check the app if something looks different.</p></div><div class="grid">
+<div class="card"><span class="pill b">Start</span><h3 style="margin-top:10px">One questionnaire</h3><p>When you join, a short set of questions about your experience gives your starting level on a 0 to 7 scale. You can only do it once. For padel you can move the result up or down by 0.5 at the end, and a starting level is never lower than 0.5 or higher than 5.7.</p></div>
+<div class="card"><span class="pill b">Counts</span><h3 style="margin-top:10px">What makes a valid result</h3><p>Each set needs a winner: one side on 6 or 7 games, with a two-game lead unless a side has 7. Even a drawn match (one set each, no decider) changes levels.</p></div>
+<div class="card"><span class="pill i">Feedback</span><h3 style="margin-top:10px">Self-upgrade</h3><p>Feedback from your partners and opponents after matches can unlock a self-upgrade of up to 0.5. Feedback does not change the match calculation itself.</p></div>
 <div class="card"><span class="pill b">Moves</span><h3 style="margin-top:10px">Results against expectations</h3><p>After a competitive match, the app compares each team's average level with the result. Beat a stronger pair and you go up more; lose to a weaker pair and you go down more. Even a draw can move levels.</p></div>
 <div class="card"><span class="pill i">Reliability</span><h3 style="margin-top:10px">Big jumps at first</h3><p>Each level has a reliability figure. When it is low, your level moves a lot after each match. As you play more competitive matches it rises and the changes get smaller. You can't change it yourself.</p></div>
 <div class="card"><span class="pill i">Casual</span><h3 style="margin-top:10px">Not every match counts</h3><p>Only competitive matches with an accepted, valid score count. Pick "casual" when you book if you just want a friendly game that won't touch your level.</p></div>
@@ -2220,6 +2271,7 @@ lvl = f'''<header class="hero"><div class="wrap"><h1>What is my padel level?</h1
 <tr><td>6 to 7</td><td>Semi-pro and pro play</td><td>You know already</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">A general guide in our own words. Playtomic, the LTA and other systems each describe their levels a little differently.</p></div></section>
+<section style="padding-top:0" id="lv-sources"><div class="wrap"><div class="card"><h3>How we check this page</h3><p>Last checked 28 Dec 2026 by the Padel Glass Box team. Facts about other systems come from their own pages: Playtomic "How the Playtomic level system works" (updated 1 Dec 2026) and "The Playtomic Levels: ups and downs" (updated 9 Jun 2026); LTA "What is my padel rating?"; MATCHi "Skill level system"; Bounce "Padel levels" (21 Jul 2026), which also notes that padel has no single worldwide level system. The quiz, the worked example, the match gap guide and the MATCHi-to-LTA match are our own work and are labelled as estimates. Spotted something out of date? Tell us via the <a href="{href("about.html")}">About page</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>What to work on next</h3><p>Three priorities for your level, plus the tools to use: <a href="{href("padel-improvement-guide.html")}">level-by-level improvement guide</a>.</p></div>
 <div class="card"><h3>Practise your weak spot</h3><p>Turn your "work on next" into a timed session with the <a href="{href("drills.html")}">drills planner</a>.</p></div>
@@ -2232,7 +2284,11 @@ lvl_faq = [
     ("How does the Playtomic level work?", "Playtomic uses a 0 to 7 scale. You start with a level from a short questionnaire, then it goes up or down after each competitive match, based on the result and the average level of each team. Beating stronger players moves you up more."),
     ("Why did my Playtomic level change so much?", "When your level's reliability is low, usually because you haven't played many competitive matches, each result moves it a lot. The changes get smaller as reliability rises."),
     ("Do friendly matches change my Playtomic level?", "Not if you choose a casual match. Only competitive matches with an accepted, valid score change your level."),
-    ("Can I change my Playtomic level?", "You can't edit reliability yourself. Options are a levelling session at a certified club, which sets your level, or the 10-Match Challenge if your reliability is 85% or higher."),
+    ("Can I change my Playtomic level?", "You can't edit reliability yourself. You can move your starting level by 0.5 at the end of the questionnaire, unlock a self-upgrade of up to 0.5 through feedback from other players, book a levelling session at a certified club, or join the 10-Match Challenge if your reliability is 85% or higher."),
+    ("What level difference is OK for a padel match?", "As a rough guide, teams whose average levels are within 0.5 of each other usually have a close match. A gap of 0.6 to 1.0 is a stretch for the lower pair, and more than 1.0 is often one-sided. Use the match level checker on this page."),
+    ("What is the highest starting level on Playtomic?", "5.7. Playtomic's help pages say a starting level can't be lower than 0.5 or higher than 5.7. Higher levels have to be earned in competitive matches."),
+    ("Does a draw change my Playtomic level?", "Yes. Playtomic says levels change even in tied matches, because the result is compared with what the team averages expected."),
+    ("How does this padel level calculator work out my level?", "It averages your six skill answers, rounds to the nearest 0.5 and caps the result by the type of padel you play, for example 3.5 for friendly games only and 4.5 for club play. The worked example on this page shows each step."),
     ("How do MATCHi levels compare to the LTA padel rating?", "There is no official conversion. Matched by their descriptions, MATCHi 1 to 4 is roughly LTA 1.0 to 3.0, MATCHi 5 is about 3.5 to 4.0, MATCHi 6 is about 4.5, MATCHi 7 about 5.0, MATCHi 8 about 5.5 and MATCHi 9 to 10 is semi-pro to pro (6.0 to 7.0). Use the converter on this page."),
     ("What is the LTA padel rating?", "A self-rating from 1.0 to 7.0 in half steps, grouped into Beginner (1.0 to 3.0), Intermediate (3.5 to 5.0) and Advanced (5.5 to 7.0). You pick the statement that fits your game; 6.0 and up is semi-professional or professional."),
     ("What is MATCHi level 5 in padel?", "Intermediate: your serve, return, groundstrokes and volleys work well, but overheads still need work and tactics are just starting. That is roughly 3.5 to 4.0 on the LTA scale."),
@@ -2241,7 +2297,7 @@ lvl_faq = [
     ("How do I move up a level?", "Fix the weakest part of your game first, as it costs you the most points. For most players that means getting comfortable with the back glass and learning the bandeja."),
 ]
 page("level-calculator.html", "Padel Level Calculator: What Is My Padel Level (1 to 7)? | Padel Glass Box",
-     "What is my padel level? Answer 7 quick questions for an estimated level from 1 to 7, what each level means, how Playtomic levels work and what to practise.", lvl, lvl_faq, "Level calculator")
+     "What is my padel level? Answer 7 questions for a level from 1 to 7, see a worked example, check if an open match suits your level and how Playtomic levels work.", lvl, lvl_faq, "Level calculator")
 
 # ---------------- GOLDEN POINT vs STAR POINT ----------------
 # 28 Dec 2026 striking distance: /golden-point-star-point first pass - Star Point odds calculator + rules at a glance
