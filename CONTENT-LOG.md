@@ -1547,3 +1547,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Checks: node --check OK; preview build 133 pages, sitemap 132 URLs (+0 -0); Playwright 1280 + 390 px on 5 pages: no page errors, no overflow; decoder tested on examples (no false "let" match in the examples).
 - IndexNow pending https://padelglassbox.com/glossary https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-etiquette https://padelglassbox.com/junior-padel https://padelglassbox.com/history-of-padel
 - Still pending from 28 Dec: https://padelglassbox.com/fix-my-padel https://padelglassbox.com/padel-elbow https://padelglassbox.com/padel-cost https://padelglassbox.com/level-calculator https://padelglassbox.com/premier-padel-2027 https://padelglassbox.com/racket-finder https://padelglassbox.com/americano https://padelglassbox.com/padel-court-revenue-calculator
+
+## 2026-12-29 AUDIT (daily technical SEO pass, 09:11 PKT)
+- Found (135 files / 132 indexable, sitemap 132 URLs): 2 issues: /glossary meta description 174 chars (seo_audit.py + extra check), /premier-padel-2027 description 164 chars (over 160). Checked: seo_audit.py (https:// domain) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQ JSON-LD vs visible FAQs, BreadcrumbList, robots.txt, sitemap.xml (parses; every URL indexable; every indexable page listed; loc = canonical), noindex on ranking pages, canonical = clean URL.
+- Fixed: /glossary description shortened to 151 chars in build.py ("...with Spanish pronunciation, a coach-talk decoder and flashcards."); /premier-padel-2027 to 159 chars in demand17.py (dropped "from"). og:description + WebPage JSON-LD follow via page(). Rebuild: only those 2 pages + sitemap lastmod changed.
+- Remaining: none.
+- Checks: re-audit clean (seo_audit 0, extra checks 0); Playwright 390px /glossary and /premier-padel-2027 (local HTTP): 0 page errors, no overflow (scrollWidth 390).
+- IndexNow pending https://padelglassbox.com/glossary https://padelglassbox.com/premier-padel-2027

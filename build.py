@@ -1965,7 +1965,7 @@ glos_faq = [
     ("Wat betekent bandeja bij padel?", "Bandeja betekent dienblad. Het is een rustige smash met slice die je slaat om bij het net te blijven, niet om het punt meteen te winnen."),
 ]
 page("glossary.html", f"Padel Terms Glossary: {len(D['glossary'])} Words + How to Say Them | Padel Glass Box",
-     f"{len(D['glossary'])} padel terms in plain English: bandeja, víbora, chiquita, x3, golden point and more, with Spanish pronunciation, a term decoder for coach talk, flashcards and a Dutch list.", glos, glos_faq, "Glossary")
+     f"{len(D['glossary'])} padel terms in plain English: bandeja, víbora, chiquita, x3, golden point and more, with Spanish pronunciation, a coach-talk decoder and flashcards.", glos, glos_faq, "Glossary")
 
 # ---------------- AMERICANO / MEXICANO GENERATOR ----------------
 def pts_opts():

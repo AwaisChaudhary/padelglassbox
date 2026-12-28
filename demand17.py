@@ -126,7 +126,7 @@ pp_faq = [
     ("Where can I watch Premier Padel?", "In 2026, Red Bull TV showed every event from the quarter-finals on, and earlier rounds were on Premier Padel's YouTube channel. In Latin America, ESPN says the 2027 Majors are live on Disney+. See our how-to-watch page for the latest."),
 ]
 page("premier-padel-2027.html", "Premier Padel 2027 Calendar: All 25 Tournaments and Dates",
-     "Premier Padel 2027 calendar: all 25 events in 16 countries, from Abu Dhabi (15 Feb) to the Barcelona Finals (6-12 Dec), with the 4 Majors and how sure each date is.",
+     "Premier Padel 2027 calendar: all 25 events in 16 countries, Abu Dhabi (15 Feb) to the Barcelona Finals (6-12 Dec), with the 4 Majors and how sure each date is.",
      pp, pp_faq, "Premier Padel 2027")
 DEMAND_PAGES += ["premier-padel-2027.html"]
 exec((ROOT / "demand18.py").read_text())
