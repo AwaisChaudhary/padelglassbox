@@ -71,10 +71,19 @@
       core = A.arm === "yes" || A.level === "new" ? "Soft foam (comfortable, easy power)" : A.level === "advanced" && A.style === "attack" ? "Harder foam (more control at high speed)" : "Medium foam";
       face = A.arm === "yes" || A.level === "new" ? "Fiberglass (softer, more forgiving)" : A.level === "advanced" ? "Carbon (stiffer, more precise)" : "Fiberglass or a carbon mix";
       ctrl = { round: 90, teardrop: 65, diamond: 40 }[shape]; pow = { round: 45, teardrop: 70, diamond: 92 }[shape];
+      // 28 Dec 2026: next-step line (upgrade path), same rules as the #upgrade table
+      var nxt;
+      if (A.arm === "yes") nxt = "Stay light, head-light and soft until your arm is pain-free; do not move up in weight yet.";
+      else if (shape === "round" && A.level === "new") nxt = "After 6 months or more, when you hit cleanly from the middle of the face, try a teardrop at a similar weight.";
+      else if (shape === "round") nxt = "Happy with control? Stay round. Want more punch on volleys and smashes? Try a teardrop at a similar weight.";
+      else if (shape === "teardrop" && A.style === "attack") nxt = "After 2 or more years, if you finish most points at the net, try a diamond.";
+      else if (shape === "teardrop") nxt = "A teardrop suits most club players for years. Change only when it is worn out.";
+      else nxt = "If your arm hurts or you miss more off-centre shots, step back to a teardrop or a lighter racket.";
+      var upg = '<p style="font-size:.95rem"><strong>Your next step:</strong> ' + nxt + ' <a href="#upgrade">When to upgrade</a></p>';
       out.innerHTML = RS[shape] + '<span class="pill b">Your match</span><h2 style="margin-top:10px">' + shape.charAt(0).toUpperCase() + shape.slice(1) + ' racket</h2>' +
         '<dl class="spec"><dt>Balance</dt><dd>' + bal + "</dd><dt>Weight</dt><dd>" + wt + "</dd><dt>Core</dt><dd>" + core + "</dd><dt>Face</dt><dd>" + face + "</dd></dl>" +
         '<div style="clear:both"></div><div style="display:grid;gap:8px;margin:8px 0 14px"><div><small>Control</small><div class="meter"><i style="width:' + ctrl + '%"></i></div></div><div><small>Power</small><div class="meter"><i style="width:' + pow + '%"></i></div></div></div>' +
-        "<p>" + why.join(" ") + "</p>" + '<p class="aff-disclosure-inline" role="note"><strong>Affiliate disclosure:</strong> the shop link below is an affiliate link. If you buy through it we may earn a small commission, at no extra cost to you. It does not change your result.</p><div class="btns"><button class="btn lime sm" type="button" id="copy-fit">Copy my racket profile</button><a class="btn sm" href="/go/padel-' + shape + '-rackets" rel="sponsored nofollow noopener" target="_blank">Shop ' + shape + ' rackets</a></div>';
+        "<p>" + why.join(" ") + "</p>" + upg + '<p class="aff-disclosure-inline" role="note"><strong>Affiliate disclosure:</strong> the shop link below is an affiliate link. If you buy through it we may earn a small commission, at no extra cost to you. It does not change your result.</p><div class="btns"><button class="btn lime sm" type="button" id="copy-fit">Copy my racket profile</button><a class="btn sm" href="/go/padel-' + shape + '-rackets" rel="sponsored nofollow noopener" target="_blank">Shop ' + shape + ' rackets</a></div>';
       $("#copy-fit").addEventListener("click", function () {
         var txt = "My padel racket profile: " + shape + " shape, " + bal.toLowerCase() + " balance, " + wt + ", " + core.toLowerCase() + ", " + face.toLowerCase() + ".";
         navigator.clipboard.writeText(txt).then(function () { toast("Profile copied"); }, function () { toast("Copy blocked here"); });

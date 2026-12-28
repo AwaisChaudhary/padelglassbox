@@ -537,6 +537,14 @@ for _f, _row in [
     ("padel-back-glass.html", ("net-rules.html", "Ball spinning back over the net?", "When you may reach over to play it: {a}.", "can your racket go over the net in padel")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 28 Dec 2026 striking distance 1st pass: /racket-finder links in
+for _f, _row in [
+    ("padel-racket-shapes.html", ("racket-finder.html#all-answers", "Which shape is yours?", "All 18 finder results by level, style and arm in one table: {a}.", "padel racket finder")),
+    ("padel-racket-weight.html", ("racket-finder.html#experts", "What weight for a beginner?", "LTA Padel, HEAD, Playtomic and Padel Warehouse side by side: {a}.", "which padel racket should I buy")),
+    ("intermediate-padel-racket.html", ("racket-finder.html#upgrade", "Round, teardrop or diamond next?", "Signs you are ready for a new shape: {a}.", "when to upgrade your padel racket")),
+    ("control-vs-power-padel-racket.html", ("racket-finder.html", "Get the full spec", "Shape, weight, balance, core and face for your level in three questions: {a}.", "padel racket finder")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 28 Dec 2026 striking distance 1st pass: /padel-cost#by-country links in
 for _f, _row in [
     ("padel-booking-apps.html", ("padel-cost.html#by-country", "What should a court cost?", "Court prices per hour in the UK, US, Spain, Dubai and Qatar: {a}.", "how much does padel cost")),
@@ -1029,7 +1037,8 @@ def q(name, title, opts):
 
 finder = f'''<header class="hero"><div class="wrap"><h1>Find your padel racket.</h1>
 <p class="lead">Three questions. You'll get the racket shape, balance, weight, core and face material that suit your game, and why.</p>
-{quick("Most beginners do best with a round padel racket: low balance (under about 260 mm), a weight of about 345 to 360 g, a soft foam core and a fibreglass face. Improving players often move to a teardrop shape, and experienced attacking players to a diamond. If your elbow or shoulder gets sore, stay light, low-balance and soft.")}</div></header>
+{quick("Which padel racket should you buy? If you are new, pick a round racket with a low (head-light) balance, about 345 to 360 g, a soft core and a fibreglass face. After 6 months to 2 years most players move to a teardrop, and experienced attackers to a diamond. If your elbow or shoulder gets sore, stay light, head-light and soft.", "28 December 2026")}
+<p class="muted" style="margin-top:10px"><a href="#how">How the finder works</a> · <a href="#all-answers">Every answer at a glance</a> · <a href="#experts">What the experts say</a> · <a href="#upgrade">When to upgrade</a> · <a href="#rf-sources">How we check</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="quiz">
 <div class="card">
 {q("level", "1. How long have you played?", [("new", "Under 6 months"), ("improving", "6 months to 2 years"), ("advanced", "2 years or more")])}
@@ -1064,12 +1073,54 @@ finder = f'''<header class="hero"><div class="wrap"><h1>Find your padel racket.<
 <tr><td>2 years or more, attacking</td><td>Teardrop or diamond</td><td>Medium to high</td><td>Harder core, carbon face</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">A guide, not a rule: try a friend's racket or a demo racket at your club before you buy. Moving on from your first racket? Use the <a href="{href("intermediate-padel-racket.html")}">intermediate upgrade check</a>. Buying for a child? See the <a href="{href("padel-racket-for-kids.html")}">junior racket size finder</a>. Not sure of your level? Use the <a href="{href("level-calculator.html")}">level calculator</a>.</p></div></section>
+<section style="padding-top:0" id="how"><div class="wrap"><div class="sh"><h2>How does the padel racket finder work?</h2><p class="muted">It takes under a minute and you can change any answer to compare.</p></div><div class="grid">
+<div class="card"><h3>1. Your level</h3><p>How long you have played decides the shape. New players get a round racket for its big, central sweet spot. Players with 2 or more years can choose by style.</p></div>
+<div class="card"><h3>2. Your style</h3><p>Steady players stay round. All-round players get a teardrop. Attacking players with 2 or more years get a diamond and a slightly heavier racket (360 to 375 g).</p></div>
+<div class="card"><h3>3. Your arm</h3><p>Answer "Sometimes" to sore elbows or shoulders and we take 10 g off the weight range and keep the core soft and the face fibreglass, whatever your level.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>A worked example</h3><p>Sam has played for a year, likes a bit of everything and has no arm pain. The finder gives a <strong>teardrop</strong> racket, medium balance, <strong>355 to 365 g</strong>, medium foam and a fibreglass or carbon mix face. If Sam's elbow starts to hurt, the same answers with "Sometimes" give 345 to 355 g, a soft core and fibreglass. Sam then takes the result to a shop or a club demo day and tries two or three rackets that match it.</p></div></div></section>
+<section style="padding-top:0" id="all-answers"><div class="wrap"><div class="sh"><h2>Every answer at a glance</h2><p class="muted">All 18 finder results in one table. The sore-arm column shows the weight if you get sore elbows or shoulders; with a sore arm the core is always soft and the face fibreglass.</p></div>
+<div class="card" style="padding:8px 16px;overflow-x:auto"><table class="mt mt-plain" style="min-width:640px"><thead><tr><th scope="col">Played for</th><th scope="col">Style</th><th scope="col">Shape</th><th scope="col">Weight</th><th scope="col">With a sore arm</th><th scope="col">Core</th><th scope="col">Face</th></tr></thead><tbody>
+<tr><td>Under 6 months</td><td>Steady</td><td>Round</td><td style="white-space:nowrap">345-360 g</td><td style="white-space:nowrap">335-350 g</td><td>Soft</td><td>Fibreglass</td></tr>
+<tr><td>Under 6 months</td><td>A bit of everything</td><td>Round</td><td style="white-space:nowrap">345-360 g</td><td style="white-space:nowrap">335-350 g</td><td>Soft</td><td>Fibreglass</td></tr>
+<tr><td>Under 6 months</td><td>Attack</td><td>Round</td><td style="white-space:nowrap">345-360 g</td><td style="white-space:nowrap">335-350 g</td><td>Soft</td><td>Fibreglass</td></tr>
+<tr><td>6 months to 2 years</td><td>Steady</td><td>Round</td><td style="white-space:nowrap">355-365 g</td><td style="white-space:nowrap">345-355 g</td><td>Medium</td><td>Fibreglass or carbon mix</td></tr>
+<tr><td>6 months to 2 years</td><td>A bit of everything</td><td>Teardrop</td><td style="white-space:nowrap">355-365 g</td><td style="white-space:nowrap">345-355 g</td><td>Medium</td><td>Fibreglass or carbon mix</td></tr>
+<tr><td>6 months to 2 years</td><td>Attack</td><td>Teardrop</td><td style="white-space:nowrap">355-365 g</td><td style="white-space:nowrap">345-355 g</td><td>Medium</td><td>Fibreglass or carbon mix</td></tr>
+<tr><td>2 years or more</td><td>Steady</td><td>Round</td><td style="white-space:nowrap">355-365 g</td><td style="white-space:nowrap">345-355 g</td><td>Medium</td><td>Carbon</td></tr>
+<tr><td>2 years or more</td><td>A bit of everything</td><td>Teardrop</td><td style="white-space:nowrap">355-365 g</td><td style="white-space:nowrap">345-355 g</td><td>Medium</td><td>Carbon</td></tr>
+<tr><td>2 years or more</td><td>Attack</td><td>Diamond</td><td style="white-space:nowrap">360-375 g</td><td style="white-space:nowrap">350-365 g</td><td>Harder</td><td>Carbon</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Balance follows the shape: round is low (towards the handle), teardrop is medium and diamond is high (towards the head). Want a number in grams for your own height and strength? Use the <a href="{href("padel-racket-weight.html")}">racket weight calculator</a>. See the three shapes side by side in <a href="{href("padel-racket-shapes.html")}">padel racket shapes</a>.</p></div></section>
+<section style="padding-top:0" id="experts"><div class="wrap"><div class="sh"><h2>What do the experts say about a first racket?</h2><p class="muted">Four guides from a federation, a racket maker, a booking app and a racket shop. They agree on the shape and differ a little on weight.</p></div>
+<div class="card" style="padding:8px 16px;overflow-x:auto"><table class="mt mt-plain" style="min-width:560px"><thead><tr><th scope="col">Source</th><th scope="col">Shape for beginners</th><th scope="col">Weight for beginners</th><th scope="col">Sore arm</th></tr></thead><tbody>
+<tr><td>LTA Padel (British federation)</td><td>Round or teardrop</td><td>Mid weight, 360-370 g</td><td>A lighter, softer racket</td></tr>
+<tr><td>HEAD (racket maker)</td><td>Round</td><td>340-360 g (beginners and intermediates)</td><td>Not covered</td></tr>
+<tr><td>Playtomic (booking app)</td><td>Round</td><td>340-365 g</td><td>Soft rackets take more vibration</td></tr>
+<tr><td>Padel Warehouse (racket shop)</td><td>Round</td><td>Under about 370 g</td><td>Under about 370 g</td></tr>
+<tr><td>This finder</td><td>Round</td><td>345-360 g</td><td>335-350 g, soft, fibreglass</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Our range sits in the middle of theirs. The LTA range is a little heavier: if you are strong or come from tennis, the top of our range or the LTA's is fine. All the guides say the heaviest rackets (about 370 to 390 g) are for advanced players.</p></div></section>
+<section style="padding-top:0" id="upgrade"><div class="wrap"><div class="sh"><h2>When should you move to a teardrop or diamond racket?</h2><p class="muted">Change shape when your game changes, not because a racket is new. The finder result also shows your next step.</p></div>
+<div class="card" style="padding:8px 16px;overflow-x:auto"><table class="mt mt-plain" style="min-width:0"><thead><tr><th scope="col">You have now</th><th scope="col">Signs you are ready</th><th scope="col">Next racket</th></tr></thead><tbody>
+<tr><td>Round</td><td>You hit cleanly from the middle of the face most of the time, rallies feel easy, and you want more punch on volleys and smashes.</td><td>Teardrop, medium balance, a similar weight</td></tr>
+<tr><td>Teardrop</td><td>You play 2 or more years, finish points at the net, and your smash is reliable.</td><td>Diamond, if you attack a lot. Otherwise stay with the teardrop</td></tr>
+<tr><td>Diamond</td><td>Your arm hurts, or you miss more off-centre shots than before.</td><td>Back to a teardrop or a lighter racket</td></tr>
+<tr><td>Any shape</td><td>Elbow or shoulder pain after playing.</td><td>Lighter, head-light, soft core. Do not move up in weight until the pain is gone</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">This table is our own guide, built from the shape advice in the sources below. Before you buy, try the racket: HEAD's own guide says to always take the chance to test one, and many venues hire rackets. Check which specs to keep with the <a href="{href("intermediate-padel-racket.html")}">intermediate upgrade check</a>, or see if your old racket is worn out with the <a href="{href("how-long-does-a-padel-racket-last.html")}">racket lifespan checker</a>.</p></div></section>
+<section style="padding-top:0" id="rf-sources"><div class="wrap"><div class="card"><h3>How we check this page</h3><p>Last checked 28 Dec 2026 by the Padel Glass Box team. We read: LTA Padel "Padel rackets" equipment guide (weights 340-390 g, light 340-360 g, beginners round or teardrop and 360-370 g, lighter and softer for arm pain, foam softer and EVA firmer, fibreglass softer than carbon); HEAD "How to choose a padel racquet" (round for beginners, diamond for advanced players, 340-360 g for beginners and intermediates, 360-375 g for advanced, low balance towards the handle); Playtomic "How to choose a padel racket" (edited 27 Jun 2025: 340-390 g, 340-365 g for beginners, low balance less strain on the wrist); Padel Warehouse "How to choose a padel racket" (round for beginners, under about 370 g for beginners and injured arms, balance bands about 265 and 275 mm). The finder rules, the worked example, the 18-row table and the upgrade table are our own work and a guide, not a rule. No brand pays for a place on this page. Spotted something out of date? Tell us via the <a href="{href("about.html")}">About page</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Compare two rackets</h3><p>Type in the weight and balance from the label and see what they mean in the <a href="{href("racket-balance.html")}">balance decoder</a>.</p></div>
 <div class="card"><h3>Hold it right</h3><p>One grip does almost everything. Learn it with the <a href="{href("padel-grip.html")}">padel grip guide</a> and grip check.</p></div>
 <div class="card"><h3>Make it last</h3><p>Keep it out of the hot car and check it for cracks with the <a href="{href("racket-care.html")}">racket health check</a>.</p></div>
 </div></div></section>'''
 finder_faq = [
+    ("Which padel racket should I buy?", "Start from your level. New players: a round racket, head-light, about 345 to 360 g, soft core, fibreglass face. 6 months to 2 years: round or teardrop. 2 years or more: teardrop, or a diamond if you attack a lot. Lighter and softer if your arm gets sore."),
+    ("How heavy should a beginner padel racket be?", "Most guides give 340 to 370 g. HEAD says 340 to 360 g, Playtomic 340 to 365 g and LTA Padel 360 to 370 g. We suggest 345 to 360 g, or 335 to 350 g if your elbow or shoulder gets sore."),
+    ("When should I change from a round to a teardrop racket?", "When you hit cleanly from the middle of the face most of the time and want more punch on volleys and smashes, usually after 6 months to 2 years. Keep a similar weight when you change shape."),
+    ("Is a diamond padel racket bad for beginners?", "It is harder to use. The sweet spot is smaller and higher and the weight sits in the head, so off-centre hits lose control and load the arm more. HEAD, Playtomic and Padel Warehouse all point beginners to a round racket."),
+    ("Can I try a padel racket before I buy it?", "Often, yes. Many clubs hire rackets and some shops and brands run demo days. Try two or three rackets that match your finder result and pick the one you still swing easily late in a match."),
     ("How do I hold a padel racket?", "Use the continental grip: stand the racket on its edge and shake hands with the handle, so the V between your thumb and first finger sits on the top edge. It works for almost every shot."),
     ("What padel racket should a beginner buy?", "Most beginners do best with a round racket: low balance, a lighter weight, soft foam and a fiberglass face. It's forgiving and easy to control."),
     ("Round, teardrop or diamond: which is best?", "Round gives the most control, diamond the most power, and teardrop sits in between. Many players start round, move to teardrop, then try diamond."),
