@@ -93,52 +93,94 @@
     draw();
   }
 
-  /* ---------- score keeper ---------- */
+  /* ---------- score keeper (30 Dec: match format, super tie-break, tie-break serve order, ends + break point prompts, copy result) ---------- */
   var sc = $("#score");
   if (sc) {
     var L = ["0", "15", "30", "40"];
     var S = store.get("pp-score", null) || { p: [0, 0], g: [0, 0], sets: [], srv: 0, mode: "adv", tb: false, done: false, names: ["Team A", "Team B"] };
+    if (!S.fmt) S.fmt = "3";
     var hist = [];
     var save = function () { store.set("pp-score", S); };
+    var setsWon = function (i) { return S.sets.filter(function (s) { return s[i] > s[1 - i]; }).length; };
+    var need = function () { return S.fmt === "1" ? 1 : 2; };
+    var tbTo = function () { return S.stb ? 10 : 7; };
+    var setStr = function (s) {
+      if (s.length > 3) return "[" + s[3] + "-" + s[4] + "]";
+      return s[0] + "-" + s[1] + (s.length > 2 && s[2] !== null ? "(" + s[2] + ")" : "");
+    };
     var label = function (i) {
       var me = S.p[i], them = S.p[1 - i];
       if (S.tb) return String(me);
       if (me >= 3 && them >= 3) { if (S.mode === "golden" || me === them) return "40"; return me > them ? "AD" : "40"; }
       return L[Math.min(me, 3)];
     };
+    // who serves now: in a tie-break the first server serves 1 point, then 2 each (FIP tie-break point 3)
+    var server = function () {
+      if (!S.tb) return S.srv;
+      var n = S.p[0] + S.p[1];
+      return ((n + 1) >> 1) % 2 ? 1 - S.tbs : S.tbs;
+    };
+    var resultText = function () {
+      var parts = S.sets.map(setStr);
+      if (!S.done && (S.g[0] || S.g[1] || S.p[0] || S.p[1])) parts.push("(in play " + S.g[0] + "-" + S.g[1] + ")");
+      var w = S.done ? S.names[setsWon(0) >= need() ? 0 : 1] + " won " : S.names[0] + " v " + S.names[1] + ": ";
+      return w + parts.join(" ");
+    };
     var render = function () {
+      var sv = server();
       [0, 1].forEach(function (i) {
         var b = $('.team[data-i="' + i + '"]', sc);
         $(".pts", b).textContent = label(i);
-        $(".gs", b).textContent = "Games " + S.g[i] + (S.sets.length ? " · Sets " + S.sets.filter(function (s) { return s[i] > s[1 - i]; }).length : "");
-        $(".srv", b).style.visibility = S.srv === i ? "visible" : "hidden";
+        $(".gs", b).textContent = "Games " + S.g[i] + (S.sets.length ? " · Sets " + setsWon(i) : "");
+        $(".srv", b).style.visibility = (!S.done && sv === i) ? "visible" : "hidden";
         $(".tname", b).textContent = S.names[i];
       });
-      $("#sets").innerHTML = S.sets.map(function (s, n) { return "<span>Set " + (n + 1) + ": " + s[0] + "-" + s[1] + "</span>"; }).join("") + (S.done ? "" : "<span>Now: " + S.g[0] + "-" + S.g[1] + (S.tb ? " (tie-break)" : "") + "</span>");
-      var m = "";
-      if (S.done) m = S.names[S.sets.filter(function (s) { return s[0] > s[1]; }).length >= 2 ? 0 : 1] + " win the match!";
-      else if (!S.tb && S.p[0] >= 3 && S.p[1] >= 3 && S.p[0] === S.p[1]) m = S.mode === "golden" ? "Golden point! The receiving pair picks the side." : S.mode === "star" ? ((S.dc || 1) >= 3 ? "Star Point! Next point wins. The receiving pair picks the side." : (S.dc || 1) === 2 ? "Second deuce. Lose the next advantage and it goes to Star Point." : "Deuce (Star Point format: advantage twice, then a deciding point)") : "Deuce";
-      else if (S.tb) m = "Tie-break: first to 7, two clear.";
+      $("#sets").innerHTML = S.sets.map(function (s, n) { return "<span>" + (s.length > 3 ? "Super tie-break" : "Set " + (n + 1)) + ": " + setStr(s) + "</span>"; }).join("") + (S.done ? "" : "<span>Now: " + (S.stb ? "super tie-break" : S.g[0] + "-" + S.g[1] + (S.tb ? " (tie-break)" : "")) + "</span>");
+      var m = "", r = 1 - S.srv;
+      if (S.done) m = S.names[setsWon(0) >= need() ? 0 : 1] + " win the match! Copy the result below.";
+      else if (S.tb) m = (S.stb ? "Super tie-break: first to 10, two clear." : "Tie-break: first to 7, two clear.") + " " + S.names[sv] + " serve" + ((S.p[0] + S.p[1]) % 2 ? " (1st of 2)" : (S.p[0] + S.p[1]) ? " (2nd of 2)" : " 1 point") + ".";
+      else if (S.p[0] >= 3 && S.p[1] >= 3 && S.p[0] === S.p[1]) m = S.mode === "golden" ? "Golden point! The receiving pair picks the side." : S.mode === "star" ? ((S.dc || 1) >= 3 ? "Star Point! Next point wins. The receiving pair picks the side." : (S.dc || 1) === 2 ? "Second deuce. Lose the next advantage and it goes to Star Point." : "Deuce (Star Point format: advantage twice, then a deciding point)") : "Deuce";
+      else if (S.p[r] >= 3 && S.p[r] > S.p[S.srv]) m = "Break point to " + S.names[r] + ".";
+      if (S.note && !S.done) m = S.note + (m ? " " + m : "");
       $("#msg").textContent = m;
       $$("#mode button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === S.mode); });
+      var f = $("#fmt"); if (f) $$("button", f).forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === S.fmt); });
+      var cp = $("#copy-res"); if (cp) cp.hidden = !S.sets.length;
       save();
     };
+    var startDecider = function () {
+      if (!S.done && S.fmt === "stb" && S.sets.length === 2 && setsWon(0) === 1) { S.tb = true; S.stb = true; S.tbs = S.srv; }
+    };
     var winGame = function (i) {
-      S.g[i]++; S.p = [0, 0]; S.dc = 0; S.srv = 1 - S.srv;
+      var wasTb = S.tb, tp = S.p.slice();
+      S.g[i]++; S.p = [0, 0]; S.dc = 0;
       var a = S.g[i], b = S.g[1 - i];
-      if (S.tb || (a >= 6 && a - b >= 2)) {
-        S.sets.push(S.g.slice()); S.g = [0, 0]; S.tb = false;
-        var won = S.sets.filter(function (s) { return s[i] > s[1 - i]; }).length;
-        if (won >= 2) S.done = true;
-      } else if (S.g[0] === 6 && S.g[1] === 6) { S.tb = true; }
+      if (wasTb) {
+        if (S.stb) { S.sets.push([i === 0 ? 1 : 0, i === 0 ? 0 : 1, null, tp[0], tp[1]]); }
+        else S.sets.push([S.g[0], S.g[1], Math.min(tp[0], tp[1])]);
+        S.srv = 1 - S.tbs; S.g = [0, 0]; S.tb = false; S.stb = false;
+        S.note = "Set over. The FIP rules do not say if you change ends after a tie-break: agree it.";
+      } else {
+        S.srv = 1 - S.srv;
+        var odd = (S.g[0] + S.g[1]) % 2 === 1;
+        if (a >= 6 && a - b >= 2) { S.sets.push(S.g.slice()); S.g = [0, 0]; S.note = odd ? "Set over. Change ends." : "Set over. Stay on this side for the first game."; }
+        else if (S.g[0] === 6 && S.g[1] === 6) { S.tb = true; S.tbs = S.srv; S.note = "6-6: tie-break."; }
+        else S.note = odd ? "Change ends." : "";
+      }
+      if (setsWon(i) >= need()) S.done = true;
+      startDecider();
     };
     var point = function (i) {
       if (S.done) return;
       hist.push(JSON.stringify(S));
+      S.note = "";
       var gBefore = S.g.join();
       S.p[i]++;
       var me = S.p[i], them = S.p[1 - i];
-      if (S.tb) { if (me >= 7 && me - them >= 2) winGame(i); }
+      if (S.tb) {
+        if (me >= tbTo() && me - them >= 2) winGame(i);
+        else if ((S.p[0] + S.p[1]) % 6 === 0) S.note = "Change ends (every 6 points).";
+      }
       else if (S.mode === "golden") { if (me >= 4) winGame(i); }
       else if (S.mode === "star" && (S.dc || 0) >= 3) winGame(i);
       else if (me >= 4 && me - them >= 2) winGame(i);
@@ -149,14 +191,22 @@
     };
     $$(".team", sc).forEach(function (b) { b.addEventListener("click", function () { point(+b.dataset.i); }); });
     $("#undo").addEventListener("click", function () { if (hist.length) { S = JSON.parse(hist.pop()); render(); } else toast("Nothing to undo"); });
-    $("#reset").addEventListener("click", function () { hist.push(JSON.stringify(S)); S = { p: [0, 0], g: [0, 0], dc: 0, sets: [], srv: 0, mode: S.mode, tb: false, done: false, names: S.names }; render(); toast("New match"); });
-    $("#swap-srv").addEventListener("click", function () { S.srv = 1 - S.srv; render(); });
+    $("#reset").addEventListener("click", function () { hist.push(JSON.stringify(S)); S = { p: [0, 0], g: [0, 0], dc: 0, sets: [], srv: 0, mode: S.mode, fmt: S.fmt, tb: false, done: false, names: S.names }; render(); toast("New match"); });
+    $("#swap-srv").addEventListener("click", function () { if (S.tb) S.tbs = 1 - S.tbs; else S.srv = 1 - S.srv; render(); });
     $("#rename").addEventListener("click", function () {
       var box = $("#names"); box.hidden = !box.hidden;
       if (!box.hidden) { $("#n0").value = S.names[0]; $("#n1").value = S.names[1]; $("#n0").focus(); }
     });
     $("#names").addEventListener("submit", function (e) { e.preventDefault(); S.names = [$("#n0").value.trim() || "Team A", $("#n1").value.trim() || "Team B"]; $("#names").hidden = true; render(); });
     choose($("#mode"), function (v) { S.mode = v; render(); });
+    if ($("#fmt")) choose($("#fmt"), function (v) {
+      if (S.stb && v !== "stb") { toast("Super tie-break already started: undo or start a new match"); render(); return; }
+      S.fmt = v; S.done = false; if (setsWon(0) >= need() || setsWon(1) >= need()) S.done = true; startDecider(); render();
+    });
+    if ($("#copy-res")) $("#copy-res").addEventListener("click", function () {
+      var txt = resultText();
+      try { navigator.clipboard.writeText(txt).then(function () { toast("Copied: " + txt); }, function () { toast(txt); }); } catch (e) { toast(txt); }
+    });
     render();
   }
 
