@@ -957,6 +957,14 @@ for _f, _row in [
     ("americano.html", ("padel-match-length.html#units", "How long is each round?", "Points, games, sets and tie-breaks timed: {a}.", "how long is a padel match")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 29 Dec 2026 striking distance: /is-padel-an-olympic-sport links in (IOC Brisbane 2032 update + Mediterranean Games)
+for _f, _row in [
+    ("history-of-padel.html", ("is-padel-an-olympic-sport.html#brisbane", "From Acapulco to the Olympics?", "What the IOC decided for Brisbane 2032 in December 2026 and padel's last route in: {a}.", "padel and the Olympics")),
+    ("padel-world-cup.html", ("is-padel-an-olympic-sport.html#games", "Padel at multi-sport games", "Medals at the European, Mediterranean and Asian Games, and the Olympic bid: {a}.", "is padel an Olympic sport?")),
+    ("padel-statistics.html", ("is-padel-an-olympic-sport.html#brisbane", "Big enough for the Olympics?", "40 million players, but no IOC shortlist place for Brisbane 2032 yet: {a}.", "padel Olympics update")),
+    ("padel-trivia.html", ("is-padel-an-olympic-sport.html#games", "Quiz bonus: padel's big-games medals", "Who won padel gold at the Asian and Mediterranean Games 2026: {a}.", "padel at the Asian and Mediterranean Games")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""

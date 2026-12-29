@@ -6899,7 +6899,7 @@
   (function () {
     var root = $("#og"), out = $("#og-out"); if (!root || !out || !window.OG) return;
     var g = $("[data-og]", root); if (!g) return;
-    var lab = { yes: "Yes", no: "No", tbc: "Not decided yet" };
+    var lab = { yes: "Yes", no: "No", tbc: "Not decided yet", long: "Long shot: decision in April 2027" };
     function show(id) {
       var r = window.OG.filter(function (x) { return x.id === id; })[0]; if (!r) return;
       out.innerHTML = '<span class="pill b">' + lab[r.s] + '</span><h2 style="margin-top:10px">' + r.n + '</h2><p><strong>' + r.h + '</strong> (' + r.w + ')</p><p>' + r.d + '</p>';
