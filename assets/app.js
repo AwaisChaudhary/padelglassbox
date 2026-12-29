@@ -2644,6 +2644,48 @@
     ["#tbw-a", "#tbw-b", "#tbw-p"].forEach(function (id) { $(id).addEventListener("input", tbwRun); });
     tbwRun();
   }
+  /* ---------- tie-break: serve-aware win chance (30 Dec 2026, #serve-edge) ---------- */
+  var tbs = $("#tbs"), tbsOut = $("#tbs-out");
+  if (tbs && tbsOut) {
+    var tbsT = 7, tbsF = 1;
+    var tbsWin = function (a, b, T, ps, pr, youFirst) {
+      var memo = {};
+      var youSrv = function (n) { var first = n === 0 || Math.floor((n + 1) / 2) % 2 === 0; return first ? youFirst : !youFirst; };
+      var f = function (x, y) {
+        if (x >= T && x - y >= 2) return 1;
+        if (y >= T && y - x >= 2) return 0;
+        if (x + y > 300) return 0.5;
+        var k = x + "-" + y;
+        if (!(k in memo)) { var p = youSrv(x + y) ? ps : pr; memo[k] = p * f(x + 1, y) + (1 - p) * f(x, y + 1); }
+        return memo[k];
+      };
+      return { w: f(a, b), next: youSrv(a + b) };
+    };
+    var tbsFmt = function (v) { var r = v * 100; return r > 0 && r < 1 ? "under 1" : r > 99 && r < 100 ? "over 99" : String(Math.round(r)); };
+    var tbsRun = function () {
+      var a = Math.max(0, Math.min(40, Math.floor(+$("#tbs-a").value || 0))), b = Math.max(0, Math.min(40, Math.floor(+$("#tbs-b").value || 0)));
+      var sc = +$("#tbs-s").value || 60, rc = +$("#tbs-r").value || 40, hi = Math.max(a, b), lo = Math.min(a, b), h, t;
+      $("#tbs-sv").textContent = sc; $("#tbs-rv").textContent = rc;
+      $$("#tbs-t button").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.dataset.v === tbsT)); });
+      $$("#tbs-f button").forEach(function (x) { x.setAttribute("aria-pressed", String(+x.dataset.v === tbsF)); });
+      if (hi > tbsT && hi - lo > 2) { h = "Check the score"; t = "A tie-break to " + tbsT + " ends as soon as one pair has " + tbsT + " or more points and leads by 2, so " + a + "-" + b + " can't happen."; }
+      else if (hi >= tbsT && hi - lo >= 2) { h = a > b ? "You won it" : "They won it"; t = "The tie-break is over at " + a + "-" + b + "."; }
+      else {
+        var r = tbsWin(a, b, tbsT, sc / 100, rc / 100, tbsF === 1), n = a + b;
+        var left = n === 0 ? 1 : (n % 2 === 1 ? 2 : 1);
+        var ifWin = tbsWin(a + 1, b, tbsT, sc / 100, rc / 100, tbsF === 1).w, ifLose = tbsWin(a, b + 1, tbsT, sc / 100, rc / 100, tbsF === 1).w;
+        h = tbsFmt(r.w) + "% chance";
+        t = "At " + a + "-" + b + ", " + (r.next ? "you serve" : "they serve") + " the next point" + (left === 2 ? " (the first of two)" : "") + ". You take this " + (tbsT === 7 ? "set" : "match") + " tie-break about " + tbsFmt(r.w) + "% of the time. Win the next point: " + tbsFmt(ifWin) + "%. Lose it: " + tbsFmt(ifLose) + "%.";
+        if (!r.next) t += " A point won here is a mini-break.";
+        else if (sc > 50) t += " Hold your serve and you keep the edge.";
+      }
+      tbsOut.innerHTML = "<h2></h2><p></p>"; $("h2", tbsOut).textContent = h; $("p", tbsOut).textContent = t;
+    };
+    $$("#tbs-t button").forEach(function (x) { x.addEventListener("click", function () { tbsT = +x.dataset.v; tbsRun(); }); });
+    $$("#tbs-f button").forEach(function (x) { x.addEventListener("click", function () { tbsF = +x.dataset.v; tbsRun(); }); });
+    ["#tbs-a", "#tbs-b", "#tbs-s", "#tbs-r"].forEach(function (id) { $(id).addEventListener("input", tbsRun); });
+    tbsRun();
+  }
   /* ---------- tie-break: mistake fixer (18 Dec 2026, FIP rules 5.3, 6.7, 6.9, 8.3, 8.4) ---------- */
   var tbfix = $("#tbfix"), tbfixOut = $("#tbfix-out");
   if (tbfix && tbfixOut) {

@@ -731,6 +731,14 @@ for _f, _row in [
     ("junior-padel.html", ("padel-world-cup.html", "Country v country", "Follow any of 20 countries through the 2026 World Cup in Doha: {a}.", "Padel World Cup 2026 results")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 30 Dec 2026 striking distance: /tie-break 5th pass (serve-aware win chance, #serve-edge) links in with query wording
+for _f, _row in [
+    ("how-to-serve-padel.html", ("tie-break.html#serve-edge", "Serving in a tie-break", "Servers win about 60% of points. What a set point on your own serve is worth: {a}.", "padel tie break serve")),
+    ("golden-point-star-point.html", ("tie-break.html#serve-edge", "Pressure points: golden point and tie-break", "A 2026 study found no more errors on big points. Win chance by who serves: {a}.", "padel tie break rules")),
+    ("padel-statistics.html", ("tie-break.html#serve-edge", "How often does the server win?", "About 60 to 62% of points in two studies, and what that means at 6-5 in a tie-break: {a}.", "padel tie break statistics")),
+    ("padel-return-of-serve.html", ("tie-break.html#serve-edge", "Win one return in the tie-break", "One point won on their serve, a mini-break, often decides it: {a}.", "padel tie break mini-break")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 18 Dec 2026 striking distance: /tie-break 3rd pass (tie-break mistakes fixer) links in with query wording
 for _f, _row in [
     ("padel-etiquette.html", ("tie-break.html", "Arguing over the tie-break?", "Wrong server, wrong side or forgot to swap ends: how the rules fix each one in the {a}.", "padel tie break rules")),
@@ -4570,9 +4578,66 @@ TB_COURT = '''<svg viewBox="0 0 440 240" id="tb-court" role="img" aria-label="To
 <path id="tb-arrow" d="M60 170 L290 70" fill="none" stroke="#e8f84a" stroke-width="2.5" stroke-dasharray="6 6"/>
 <circle id="tb-srv" cx="60" cy="170" r="10" fill="#e8f84a" stroke="#0b1530" stroke-width="2"/>
 </svg>'''
+# 30 Dec 2026 striking distance 5th pass: serve-aware tie-break win chance (#serve-edge).
+# Serve share: Mauro et al. 2026 (Perceptual and Motor Skills 133(3)): 62.09% of 3,537 Premier Padel men's points (2023) won by the serving pair;
+# Conde-Ripoll et al. 2026 (Biology of Sport 43:1303-1313): 4,521 points, 38 Finnish top-60 men's matches 2022-23: serving pair 60.4% regular vs 59.2% important
+# (break 55.5%, p=0.075); winners 37.2/37.1%, forced errors 23.0/22.7%, unforced 39.7/40.0%; 647 important points (344 break, 199 golden, 104 tie-break).
+def _tbs_win(a, b, T, ps, pr, you_first):
+    """Chance to win from a-b if you win ps of points on your serve and pr on theirs; tie-break serve order (1 point, then 2 each)."""
+    memo = {}
+    def you_srv(n):
+        first = n == 0 or ((n + 1) // 2) % 2 == 0
+        return you_first if first else not you_first
+    def f(x, y):
+        if x >= T and x - y >= 2: return 1.0
+        if y >= T and y - x >= 2: return 0.0
+        if x + y > 300: return 0.5
+        if (x, y) not in memo:
+            p = ps if you_srv(x + y) else pr
+            memo[(x, y)] = p * f(x + 1, y) + (1 - p) * f(x, y + 1)
+        return memo[(x, y)]
+    return f(a, b)
+def _tbs_row(a, b):
+    n = a + b; first_type = n == 0 or ((n + 1) // 2) % 2 == 0
+    you_next = _tbs_win(a, b, 7, .6, .4, first_type)
+    them_next = _tbs_win(a, b, 7, .6, .4, not first_type)
+    return f"<tr><td>{a}-{b}</td><td>{round(100 * you_next)}%</td><td>{round(100 * them_next)}%</td><td>{round(100 * _tb_win(a, b, 7, .5))}%</td></tr>"
+TB_SERVE = f'''<section style="padding-top:0" id="serve-edge"><div class="wrap"><div class="sh"><h2>Does the serve matter in a padel tie-break?</h2><p>Yes, a little. In two studies the serving pair won about 60 to 62% of points. In a tie-break each pair serves 2 points in a row, so the edge evens out over the tie-break, but it changes how much a single point is worth. Winning a point on the other pair's serve is called a mini-break.</p></div>
+<div class="gen">
+<div class="gen-main"><div class="card" id="tbs">
+<div class="q"><h3>Type of tie-break</h3><div class="opts" id="tbs-t" role="group" aria-label="Type of tie-break"><button class="opt" type="button" data-v="7" aria-pressed="true">Set tie-break (to 7)</button><button class="opt" type="button" data-v="10" aria-pressed="false">Match tie-break (to 10)</button></div></div>
+<div class="q"><h3>Who served point 1 of the tie-break?</h3><div class="opts" id="tbs-f" role="group" aria-label="Who served point 1"><button class="opt" type="button" data-v="1" aria-pressed="true">We did</button><button class="opt" type="button" data-v="0" aria-pressed="false">They did</button></div></div>
+<div class="gen-nums"><div class="q"><h3><label for="tbs-a">Our points</label></h3><input class="search" id="tbs-a" type="number" min="0" max="40" value="0" inputmode="numeric"></div>
+<div class="q"><h3><label for="tbs-b">Their points</label></h3><input class="search" id="tbs-b" type="number" min="0" max="40" value="0" inputmode="numeric"></div></div>
+<div class="q"><h3><label for="tbs-s">We win <span id="tbs-sv">60</span>% of points on our serve</label></h3><input id="tbs-s" type="range" min="35" max="85" step="1" value="60" style="width:100%;accent-color:#1d55e6"></div>
+<div class="q"><h3><label for="tbs-r">We win <span id="tbs-rv">40</span>% of points on their serve</label></h3><input id="tbs-r" type="range" min="15" max="65" step="1" value="40" style="width:100%;accent-color:#1d55e6"></div>
+<p class="muted" style="margin:6px 0 0">Not sure? 60% on serve and 40% on return is two even pairs, close to what the studies below measured. A pair that holds serve easily and rarely breaks might be 65% and 35%.</p>
+</div></div>
+<div class="gen-side"><div class="result" id="tbs-out" aria-live="polite"><h2>50% chance</h2><p>Level at 0-0 between even pairs.</p></div></div>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt"><caption style="text-align:left;padding:10px 0;font-weight:700">Your chance to win a 7-point tie-break between even pairs (each wins 60% of points on its own serve)</caption><thead><tr><th scope="col">Your score first</th><th scope="col">You serve the next point</th><th scope="col">They serve the next point</th><th scope="col">Serve ignored (50% of every point)</th></tr></thead><tbody>
+{"".join(_tbs_row(a, b) for a, b in [(1, 0), (2, 1), (4, 3), (5, 4), (6, 5), (0, 1), (3, 4), (3, 5), (5, 6)])}
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Set point on your serve</h3><p>At 6-5 between even pairs you win about {round(100 * _tbs_win(6, 5, 7, .6, .4, True))}% of the time if you serve the next point, but about {round(100 * _tbs_win(6, 5, 7, .6, .4, False))}% if they serve it. A set point on your own serve is worth more.</p></div>
+<div class="card"><h3>An early mini-break counts</h3><p>Win point 1 on their serve and you are about {round(100 * _tbs_win(1, 0, 7, .6, .4, False))}% to take the tie-break. Win it on your own serve and it is about {round(100 * _tbs_win(1, 0, 7, .6, .4, True))}%: you only did what servers usually do.</p></div>
+<div class="card"><h3>Pressure did not change how points ended</h3><p>In a 2026 study of 4,521 points, tie-break, break and golden points ended in winners and errors at almost exactly the same rates as normal points. Play your normal game.</p></div>
+</div>
+<h3 style="margin:26px 0 10px">Do players play differently on tie-break points? What one study found</h3>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">How the point ended</th><th scope="col">Normal points</th><th scope="col">Important points (tie-break, break and golden points)</th></tr></thead><tbody>
+<tr><td>Winner</td><td>37.2%</td><td>37.1%</td></tr>
+<tr><td>Forced error</td><td>23.0%</td><td>22.7%</td></tr>
+<tr><td>Unforced error</td><td>39.7%</td><td>40.0%</td></tr>
+<tr><td>Serving pair won the point</td><td>60.4%</td><td>59.2% (break points only: 55.5%)</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Study: Conde-Ripoll, Escudero-Tena, Ramón-Llin and Bustamante-Sánchez, Biology of Sport 43 (2026), pages 1303-1313. 38 men's matches in Finland in 2022-2023 between players ranked in the national top 60; 647 of the 4,521 points were important (104 tie-break points). None of the differences was statistically significant. It is one study of good club and national players, not pros or women. For pros, Mauro and others (Perceptual and Motor Skills, 2026) found the serving pair won 62% of 3,537 Premier Padel men's points in 2023.</p>
+<div class="card" id="tbs-sources" style="margin-top:14px"><h3>How we check</h3><p>The rules on this page come from the FIP Rules of Padel in force from 1 January 2026. The serve figures come from the two peer-reviewed studies named above, read on 30 December 2026. The calculator and table are our own maths: each point is won with the chance you set for whoever is serving, using the official tie-break serve order (1 point, then 2 each). It ignores nerves, tiredness and momentum, so treat it as a guide.</p></div>
+</div></section>
+'''
 tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules: how a tie-break works, point by point.</h1>
 <p class="lead">Not sure who serves next in a tie-break, or when to change ends? Enter the four players, tap who wins each point, and the tracker shows the next server, the side to serve from and when to swap ends.</p>
-{quick("At 6-6 padel plays a tie-break: first to 7 points with a 2-point lead wins, and the set ends 7-6. The next server in the set's order serves point 1 from the right. After that each player serves two points in turn (first from the left, then the right), keeping the same order. Change ends after every 6 points. A match tie-break (super tie-break) at one set all is the same, but first to 10 with 2 clear; it follows the normal end-of-set rest of up to 120 seconds, and there is no golden point or Star Point in it. Served out of turn or forgot to swap ends? Fix it as soon as you notice: the points already played count.", "24 December 2026")}</div></header>
+<p class="muted" style="margin-top:10px">Jump to: <a href="#win-chance">win chance calculator</a> · <a href="#serve-edge">does the serve matter?</a> · <a href="#super-tie-break">super tie-break rules</a> · <a href="#tbs-sources">how we check</a></p>
+{quick("At 6-6 padel plays a tie-break: first to 7 points with a 2-point lead wins, and the set ends 7-6. The next server in the set's order serves point 1 from the right. After that each player serves two points in turn (first from the left, then the right), keeping the same order. Change ends after every 6 points. A match tie-break (super tie-break) at one set all is the same, but first to 10 with 2 clear; it follows the normal end-of-set rest of up to 120 seconds, and there is no golden point or Star Point in it. Served out of turn or forgot to swap ends? Fix it as soon as you notice: the points already played count. Serving pairs win about 60% of points, so a point won on the other pair's serve (a mini-break) is the one that counts most.", "30 December 2026")}</div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="score" id="tb">
 <div class="score-top"><div class="seg" id="tb-type" role="group" aria-label="Tie-break type"><button type="button" data-v="7" aria-pressed="true">Set tie-break (to 7)</button><button type="button" data-v="10" aria-pressed="false">Match tie-break (to 10)</button></div>
 <div class="btns" style="margin:0"><button class="btn sm" type="button" id="tb-undo">Undo</button><button class="btn sm" type="button" id="tb-reset">Start again</button></div></div>
@@ -4661,6 +4726,7 @@ tb = f'''<header class="hero"><div class="wrap"><h1>Padel tie break rules: how a
 <div class="card"><h3>Longer helps the better pair</h3><p>If you win 55% of points, you take a 7-point tie-break about 65% of the time and a 10-point super tie-break about 68% of the time. More points means less luck.</p></div>
 </div>
 <p class="muted" style="margin-top:12px">Our own maths, not an official statistic. It treats every point the same, so it ignores who is serving, nerves and tiredness. Use it as a guide, not a prediction.</p></div></section>
+{TB_SERVE}
 <section style="padding-top:0" id="where-tie-breaks"><div class="wrap"><div class="sh"><h2>Where can a tie-break happen in padel?</h2><p>The rules for serving and changing ends stay the same. Only the moment it starts and the points needed change.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Format</th><th scope="col">Tie-break starts</th><th scope="col">Points to win</th><th scope="col">Result written as</th></tr></thead><tbody>
 <tr><td>Normal set</td><td>6-6 in games</td><td>7, 2 clear</td><td>7-6 to the winners</td></tr>
@@ -4766,6 +4832,9 @@ tb_faq = [
  ("What if you forget to change ends in a padel tie-break?", "Change ends as soon as you notice and carry on in the normal order. The points already played stand. If the server had already missed a first serve on that point, they have one serve left (FIP rule 5.3)."),
  ("What if the wrong player receives in a padel tie-break?", "Keep that receiving order until the tie-break ends. The FIP rules (8.4) say a changed receiving order stays until the end of the game or tie-break where it happened. You can choose again at the start of the next set."),
  ("Do you change ends after a tie-break in padel?", "Inside the tie-break you change ends every 6 points. After a set that ends 7-6 the FIP rules do not say, so agree it with the other pair or ask the organiser. The next set starts with the pair that did not serve first in the tie-break."),
+    ("Does the serve matter in a padel tie-break?", "A little. Studies found the serving pair wins about 60 to 62% of points. Each pair serves 2 points in a row in a tie-break, so neither pair gets more serves, but a set point on your own serve is worth more: at 6-5 between even pairs it is about 80% if you serve the next point and about 70% if they do."),
+    ("What is a mini-break in padel?", "A point won on the other pair's serve during a tie-break. Because servers win most points, one mini-break usually decides the tie-break unless the other pair wins one back."),
+    ("Do players make more mistakes in a tie-break?", "One 2026 study of 4,521 points found no real difference: tie-break, break and golden points ended in unforced errors 40.0% of the time against 39.7% for normal points, and winners were 37.1% against 37.2%. It looked at good men's club and national players in Finland, so it may differ for beginners or pros."),
  ("How do I know who serves at 4-3 in a tie-break?", "Count the points played (4 + 3 = 7), so the next point is point 8. Point 1 is player 1, points 2-3 player 2, 4-5 player 3, 6-7 player 4, so point 8 goes back to player 1, from the left. Or enter the score in the checker on this page."),
 ]
 page("tie-break.html", "Padel Tie Break Rules: How It Works, Who Serves + Tracker",
