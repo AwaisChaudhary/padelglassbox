@@ -91,7 +91,7 @@ og_faq = [
     ("Who runs padel worldwide?", "The International Padel Federation (FIP). It runs the world championships and, with Premier Padel, the pro tour, and leads the push for Olympic inclusion."),
 ]
 page("is-padel-an-olympic-sport.html", "Is Padel an Olympic Sport? Brisbane 2032 Update (Dec 2026)",
-     "Is padel an Olympic sport? No: not at LA 2028 and left off the IOC's Brisbane 2032 list in Dec 2026, with one route left. Plus Asian and Mediterranean Games results.",
+     "Is padel an Olympic sport? No: not at LA 2028 and left off the IOC's Brisbane 2032 list in Dec 2026; one route left. Plus Asian and Mediterranean Games results.",
      og, og_faq, "Is padel an Olympic sport?")
 DEMAND_PAGES += ["is-padel-an-olympic-sport.html"]
 

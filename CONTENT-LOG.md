@@ -1620,3 +1620,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /padel-match-tracker, /padel-league, /round-robin, /padel-tournament-bracket (related cards to #sk-how).
 - Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on the 5 changed pages: no page errors, no overflow; screenshots of the board (390) and worked example (1280) look right.
 - IndexNow pending https://padelglassbox.com/score https://padelglassbox.com/padel-match-tracker https://padelglassbox.com/padel-league https://padelglassbox.com/round-robin https://padelglassbox.com/padel-tournament-bracket
+
+## 2026-12-30 AUDIT (daily technical SEO pass)
+- Found (135 files / 132 indexable, sitemap 132 URLs): 1 issue: /is-padel-an-olympic-sport meta description 165 chars (over 160; came in with the 29 Dec 19:44 run). Checked: seo_audit.py (https:// domain, 0 issues) plus duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQ JSON-LD vs visible FAQs, BreadcrumbList, robots.txt, sitemap.xml (parses; every URL indexable; every indexable page listed; loc = canonical clean URL), noindex on ranking pages, canonical/hreflang = clean URL.
+- Fixed: /is-padel-an-olympic-sport description trimmed to 160 chars in demand26.py (", with one route left." -> "; one route left."); title unchanged. og:description + WebPage JSON-LD follow via page(). Rebuild: only that page + sitemap lastmod changed.
+- Remaining: none.
+- Checks: re-audit clean (seo_audit 0, extra checks 0); Playwright 390px /is-padel-an-olympic-sport and /score (local HTTP): 0 page errors, scrollWidth 390 (only console errors are third-party GA/AdSense/fonts requests blocked by the cloud sandbox).
+- IndexNow pending https://padelglassbox.com/is-padel-an-olympic-sport
