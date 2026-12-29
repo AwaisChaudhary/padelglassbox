@@ -561,6 +561,15 @@ for _f, _row in [
     ("padel-back-glass.html", ("net-rules.html", "Ball spinning back over the net?", "When you may reach over to play it: {a}.", "can your racket go over the net in padel")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 29 Dec 2026 striking distance 1st pass: /padel-racket-shapes links in (#real, #hybrid, #spot)
+for _f, _row in [
+    ("padel-racket-database.html", ("padel-racket-shapes.html#real", "Round, teardrop or diamond?", "What the 29 rackets here show about shape, balance and level: {a}.", "padel racket shapes compared")),
+    ("best-padel-racket-for-beginners.html", ("padel-racket-shapes.html#real", "Why beginners start round", "Every beginner-rated racket in our database is round: {a}.", "padel racket shapes")),
+    ("racket-balance.html", ("padel-racket-shapes.html#real", "Balance by shape", "Why 'high balance' means 254 mm at one brand and 272 mm at another: {a}.", "round vs teardrop vs diamond")),
+    ("padel-racket-for-spin.html", ("padel-racket-shapes.html#spot", "Does shape change spin?", "How to tell a racket's shape and what it really changes: {a}.", "padel racket shapes")),
+    ("intermediate-padel-racket.html", ("padel-racket-shapes.html#hybrid", "What is a hybrid racket?", "The in-between shape many intermediate rackets use: {a}.", "hybrid padel racket")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 28 Dec 2026 striking distance 1st pass: /racket-finder links in
 for _f, _row in [
     ("padel-racket-shapes.html", ("racket-finder.html#all-answers", "Which shape is yours?", "All 18 finder results by level, style and arm in one table: {a}.", "padel racket finder")),

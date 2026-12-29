@@ -147,4 +147,57 @@ page("padel-racket-database.html", "Padel Racket Database 2026: Specs for 29 Rac
      "Padel racket database: weight, balance, shape, core, face and price for 29 current rackets, checked on two sources. Filter by level and find a similar racket.",
      rdb, rdb_faq, "Padel racket database")
 DEMAND_PAGES += ["padel-racket-database.html"]
+# ---------- 29 Dec 2026 striking distance: /padel-racket-shapes 1st pass (shapes in real rackets, hybrid, how to tell the shape) ----------
+# Built here (not in demand16.py) because it reads the database rows _R above. Same checked data as /padel-racket-database.
+_rs_lab = {"round": "Round", "teardrop": "Teardrop", "hybrid": "Hybrid", "diamond": "Diamond"}
+_rs_cnt = {k: sum(1 for r in _R if r[4] == k) for k in _rs_lab}
+_rs_rows = "".join(
+    f'<tr data-rs="{r[4]}"><td>{e(r[1])} {e(r[2])}</td><td>{_rs_lab[r[4]]}</td><td>{e(r[5])}</td><td>{e(r[8])}</td><td>{e(r[14])}</td><td>{e(r[16] or "not stated")}</td></tr>'
+    for r in sorted(_R, key=lambda r: ({"round": 0, "teardrop": 1, "hybrid": 2, "diamond": 3}[r[4]], r[9], r[1], r[2])))
+_rs_beg = [r for r in _R if "beginner" in r[14].lower()]
+assert all(r[4] == "round" for r in _rs_beg), "shapes page text says every beginner racket is round"
+_rs_dia = [r for r in _R if r[4] == "diamond"]
+assert all(r[9] == 2 for r in _rs_dia) and not any(r[14].lower().startswith("beginner") for r in _rs_dia)
+rs_real = f'''<section id="real" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Shapes in real rackets: what 29 current models show</h2></div>
+<p>The table above is the textbook pattern. To check it, we sorted the {len(_R)} rackets in our <a href="{href("padel-racket-database.html")}">padel racket database</a> by shape. Each one has its shape and weight confirmed on two sources (the maker and/or independent shops).</p>
+<div class="grid">{_cards([
+    (f"{_rs_cnt['diamond']} diamond", f"The most common shape in the list. Every diamond is listed with a high balance, and none is rated for beginners."),
+    (f"{_rs_cnt['teardrop'] + _rs_cnt['hybrid']} teardrop or hybrid", "Mostly rated advanced, usually with a medium balance. The widest mix of styles: control, all-round and power."),
+    (f"{_rs_cnt['round']} round", f"All {len(_rs_beg)} rackets rated for beginners are round. Round is not only for beginners, though: some are rated intermediate to advanced or advanced."),
+])}</div>
+<div class="card" style="margin-top:14px;padding:16px 18px">
+<div class="seg" id="rsr" role="group" aria-label="Show rackets by shape"><button type="button" data-v="all" aria-pressed="true">All ({len(_R)})</button><button type="button" data-v="round" aria-pressed="false">Round ({_rs_cnt['round']})</button><button type="button" data-v="teardrop" aria-pressed="false">Teardrop ({_rs_cnt['teardrop']})</button><button type="button" data-v="hybrid" aria-pressed="false">Hybrid ({_rs_cnt['hybrid']})</button><button type="button" data-v="diamond" aria-pressed="false">Diamond ({_rs_cnt['diamond']})</button></div>
+<p class="muted" id="rsr-n" aria-live="polite" style="margin:10px 0">Showing all {len(_R)} rackets, round first, low balance first.</p>
+<div class="tbl"><table id="rsr-t"><thead><tr><th>Racket</th><th>Shape</th><th>Weight</th><th>Balance</th><th>Level</th><th>Style</th></tr></thead><tbody>{_rs_rows}</tbody></table></div></div>
+<div class="sh" style="margin-top:22px"><h3>What the real rackets tell you</h3></div>
+<div class="grid">{_cards([
+    ("Balance numbers are not comparable across brands", "The high-balance Bullpadel diamonds in the list are quoted at about 254 to 264 mm, while the Head and Babolat diamonds are quoted at 270 to 272 mm, and Head's teardrop Radical Pro is 260 mm. Brands measure in different ways, so compare millimetres only within one brand, and trust the low / medium / high label more than the number."),
+    ("Shape is a strong hint, not a rule", "The Siux Pegasus Pro is a teardrop with a high balance. The Babolat Counter Viper is round but medium to high. Two sources disagree on the balance of the Bullpadel Ionic Control. Always read the balance as well as the shape."),
+    ("Weight barely follows shape", "Round, teardrop and diamond rackets in the list all sit mostly between about 345 and 380 g. The lightest racket is a round budget model (about 320 g). Choose the weight for your body, not your shape."),
+    ("Makers and shops use different names", "Bullpadel calls the Neuron 02 a hybrid; Tennis Warehouse Europe calls it a teardrop. If a shop filter hides a racket you like, check the other shape too."),
+], pill="Finding")}</div>
+<p class="muted" style="margin-top:12px">Our own count from the database rows, checked 29 Dec 2026. Levels and styles are the makers' or shops' labels. We have not play-tested these rackets.</p></div></section>
+<section id="hybrid" style="padding-top:0"><div class="wrap"><div class="sh"><h2>What is a hybrid padel racket?</h2></div>
+<p>"Hybrid" is a name some makers and shops use for a racket that mixes two shapes, usually a teardrop with a rounder head (more control) or a teardrop with a higher, wider top (more power). It is not a fourth official shape: LTA Padel and most guides still describe three shapes. Padel USA describes hybrid moulds as giving a bit more power than a soft control racket while staying quick at the net. Treat a hybrid like a teardrop, then check the balance to see which way it leans.</p></div></section>
+<section id="spot" style="padding-top:0"><div class="wrap"><div class="sh"><h2>How to tell a racket's shape by looking at it</h2></div>
+<div class="grid">{_cards([
+    ("Find the widest point", "Lay the racket face up. Round: the widest point is near the middle of the head and the edge is one even curve. Teardrop: the widest point is a little above the middle and the head narrows towards the handle. Diamond: the widest point is high, near the top."),
+    ("Look at the top corners", "A diamond has clear, rounded corners at the top of the head and straighter sides below them. Round and teardrop heads have no corners."),
+    ("Check the balance", "Shape only hints at the balance. Find the point where the racket balances level on one finger and measure from the bottom of the handle in millimetres, then compare it with the maker\'s figure. The balance decoder shows how."),
+], pill="Step")}</div>
+<p style="margin-top:12px">Does shape change spin? Not much. Spin comes mainly from a rough face and your swing; LTA Padel links spin to surface texture and hole size, not shape. More on <a href="{href("padel-racket-for-spin.html")}">rackets for spin</a> and the <a href="{href("racket-balance.html")}">balance decoder</a>, which also shows how to measure balance at home.</p>
+<p class="muted" style="margin-top:12px;font-size:.9rem">Added sources, checked 29 Dec 2026: LTA Padel "Padel rackets" equipment guide (three shapes: round for control, teardrop the all-rounder, diamond for power; round or teardrop for beginners; rough surface and larger holes for spin); All For Padel "The different shapes of padel rackets" (23 Nov 2022: diamond widest at the top with marked upper corners, round a near-circular frame, balance near the handle on round and furthest from it on diamond); Padel USA "Why are hybrid padel rackets so popular" (19 Aug 2024: hybrid usually describes a blended shape). Database rows: maker pages and shops listed on the <a href="{href("padel-racket-database.html")}">database</a>.</p></div></section>'''
+rs = rs.replace("<!--RS_REAL-->", rs_real)
+assert "<!--RS_REAL-->" not in rs and 'id="real"' in rs
+rs_faq += [
+    ("What is a hybrid padel racket?", "A racket whose head mixes two shapes, usually a teardrop leaning towards round or towards diamond. It is a maker's label, not a fourth official shape, so check its balance to see whether it plays more for control or power."),
+    ("How can I tell what shape my padel racket is?", "Look at where the head is widest. Round rackets are widest near the middle with one even curve, teardrops a little above the middle, and diamonds near the top with clear upper corners."),
+    ("Does every diamond padel racket have a high balance?", "In our database of 29 current rackets, yes: all 12 diamonds are listed as high balance. But some teardrop and round rackets are also medium to high, so always check the balance, not just the shape."),
+    ("Does racket shape affect spin in padel?", "Only a little. Spin comes mainly from a rough face and your swing; LTA Padel links spin to surface texture and hole size rather than shape."),
+    ("Why do two rackets with 'high balance' show different millimetres?", "Brands measure balance in different ways. In our list, Bullpadel quotes its high-balance diamonds at about 254 to 264 mm and Head and Babolat quote theirs at 270 to 272 mm. Compare millimetres only within one brand."),
+]
+page("padel-racket-shapes.html", "Padel Racket Shapes: Round vs Teardrop vs Diamond + Picker",
+     "Padel racket shapes compared: round vs teardrop vs diamond sweet spot, balance in mm, control, power and arm comfort, drawn to scale, with a free shape picker.",
+     rs, rs_faq, "Racket shapes")
+
 exec((ROOT / "demand35.py").read_text())

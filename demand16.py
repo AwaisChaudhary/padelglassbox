@@ -180,7 +180,8 @@ rs_shapes = "".join(f'<div class="card" style="text-align:center">{_rs_svg(k, n)
 ))
 rs = f'''<header class="hero"><div class="wrap"><h1>Padel racket shapes: round, teardrop or diamond?</h1>
 <p class="lead">The shape of a padel racket decides where the sweet spot sits and where the weight is, and that changes control, power and how kind it is to your arm. See the three shapes to scale, compare them side by side, and answer five questions to find the shape that suits you.</p>
-{quick("Round padel rackets have a large sweet spot in the middle and a low balance, so they give the most control and suit beginners and defensive players. Diamond rackets have a small sweet spot near the top and a high balance, so they give the most power and suit experienced attacking players. Teardrop rackets sit in between and suit most improving and all-round players. If your elbow or shoulder gets sore, stay with round or a low-balance teardrop.", "2026-11-28")}</div></header>
+{quick("Round padel rackets have a large sweet spot in the middle and a low balance, so they give the most control and suit beginners and defensive players. Diamond rackets have a small sweet spot near the top and a high balance, so they give the most power and suit experienced attacking players. Teardrop rackets sit in between and suit most improving and all-round players. If your elbow or shoulder gets sore, stay with round or a low-balance teardrop. A hybrid is a maker's label for a blend of two shapes, not a fourth standard shape.", "2026-12-29")}
+<p class="muted" style="margin-top:10px">Jump to: <a href="#rsh-out">shape picker</a> · <a href="#real">shapes in 29 real rackets</a> · <a href="#hybrid">hybrid rackets</a> · <a href="#spot">how to tell the shape</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="grid">{rs_shapes}</div>
 <p class="muted" style="margin-top:10px">Our own drawings. The yellow dashed area shows roughly where the sweet spot is on each shape.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="quiz">
@@ -210,6 +211,7 @@ rs = f'''<header class="hero"><div class="wrap"><h1>Padel racket shapes: round, 
 <tr><td>Usually suits</td><td>Beginners, defensive and steady players</td><td>Improving and all-round players</td><td>Experienced attackers, often on the left side</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Balance is measured from the bottom of the handle. Ranges are from the Tennis Warehouse racket guide; brands measure slightly differently, so treat them as a guide. Check any racket's numbers with the <a href="{href("racket-balance.html")}">balance decoder</a>.</p></div></section>
+<!--RS_REAL-->
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Does shape matter more than weight?</h2></div>
 <p>Shape, balance and weight work together. Most rackets weigh about 350 to 380 g; HEAD says beginners and intermediates usually prefer about 340 to 360 g and tournament players about 360 to 375 g. A light diamond can feel easier than a heavy round racket, and a teardrop with a low balance plays closer to a round one. Pick the shape for your game, then the weight for your body: the <a href="{href("padel-racket-weight.html")}">racket weight calculator</a> gives a number in grams.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>When should you change racket shape?</h2></div><div class="grid">{_cards([
@@ -229,9 +231,7 @@ rs_faq = [
     ("What balance does a round padel racket have?", "Usually low, about 250 to 260 mm from the bottom of the handle. Teardrops are about 265 to 270 mm and diamonds about 270 to 280 mm or more."),
     ("Do professionals use diamond rackets?", "Many attacking pros do, but plenty use teardrop or even round rackets. Shape is a personal choice, not a sign of level."),
 ]
-page("padel-racket-shapes.html", "Padel Racket Shapes: Round vs Teardrop vs Diamond + Picker",
-     "Padel racket shapes compared: round vs teardrop vs diamond sweet spot, balance in mm, control, power and arm comfort, drawn to scale, with a free shape picker.",
-     rs, rs_faq, "Racket shapes")
+# 29 Dec 2026: page() call moved to the end of demand34.py so the shapes page can use the racket database rows (_R).
 
 DEMAND_PAGES += ["padel-forehand.html", "padel-racket-shapes.html"]
 exec((ROOT / "demand17.py").read_text())

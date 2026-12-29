@@ -8755,3 +8755,19 @@
   inp.addEventListener("input", render);
   render();
 })();
+
+// 29 Dec 2026: /padel-racket-shapes "shapes in real rackets" filter (#rsr)
+(function () {
+  var seg = document.getElementById("rsr"), tb = document.getElementById("rsr-t"), n = document.getElementById("rsr-n");
+  if (!seg || !tb || !n) return;
+  var names = { all: "all", round: "round", teardrop: "teardrop", hybrid: "hybrid", diamond: "diamond" };
+  seg.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-v]"); if (!b) return;
+    var v = b.getAttribute("data-v"), c = 0;
+    Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    Array.prototype.forEach.call(tb.querySelectorAll("tbody tr"), function (r) {
+      var show = v === "all" || r.getAttribute("data-rs") === v; r.style.display = show ? "" : "none"; if (show) c++;
+    });
+    n.textContent = v === "all" ? "Showing all " + c + " rackets, round first, low balance first." : "Showing " + c + " " + names[v] + " racket" + (c === 1 ? "" : "s") + ", low balance first.";
+  });
+})();
