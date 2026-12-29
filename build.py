@@ -933,6 +933,14 @@ for _f, _row in [
     ("padel-back-glass.html", ("padel-backhand.html#from-tennis", "Tennis habits off the glass", "Let it pass, turn and move forward: the tennis-to-padel switch helper: {a}.", "tennis to padel backhand")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 29 Dec 2026 striking distance 1st pass: /which-side-padel ("which side should I play padel", "padel left or right side", "can you swap sides in padel") pair map (#pair-map) + returns (#returns)
+for _f, _row in [
+    ("padel-return-of-serve.html", ("which-side-padel.html#returns", "Which points do you return?", "Right side, left side, deuce, advantage and golden point, point by point: {a}.", "which points each side returns in padel")),
+    ("golden-point-star-point.html", ("which-side-padel.html#returns", "Who should receive the deciding point?", "See which side returns every other point, then choose well: {a}.", "padel sides and returns")),
+    ("padel-communication.html", ("which-side-padel.html#pair-map", "Lefty in your pair?", "See where both forehands reach and who takes the middle: {a}.", "padel pair set-up map")),
+    ("positioning.html", ("which-side-padel.html#pair-map", "Left or right with a lefty?", "Pick both players' hands and see the middle covered: {a}.", "which side should a lefty play in padel")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""

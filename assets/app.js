@@ -8771,3 +8771,31 @@
     n.textContent = v === "all" ? "Showing all " + c + " rackets, round first, low balance first." : "Showing " + c + " " + names[v] + " racket" + (c === 1 ? "" : "s") + ", low balance first.";
   });
 })();
+
+// 29 Dec 2026: /which-side-padel pair set-up map (#pair-map)
+(function () {
+  var gl = document.getElementById("pm-l"), gr = document.getElementById("pm-r");
+  if (!gl || !gr || !document.getElementById("pm-svg")) return;
+  var T = {
+    rr: ["Middle: left-side forehand", "Two right-handers: the left-side player has the forehand in the middle, so they take most middle balls and middle lobs. The right-side player's forehand covers the side glass.", "The usual set-up. Decide the sides by overhead, movement and consistency (quiz above)."],
+    rl: ["Middle: two forehands", "Right-hander on the left, left-hander on the right: both forehands and both overheads face the middle. This is the set-up coaches recommend for a mixed-hand pair.", "Agree who takes the middle: for example the player the ball is moving towards, or the one with the better overhead. Call it every time."],
+    ll: ["Middle: right-side forehand", "Two left-handers: everything is mirrored. The right-side player has the forehand in the middle and takes most middle balls and lobs.", "Put the finisher (better overhead, faster mover) on the right."],
+    lr: ["Middle: two backhands", "Left-hander on the left, right-hander on the right: both forehands face the side glass and the middle is backhands only. Lobs down the middle are hard for both of you.", "Try swapping sides so the left-hander plays the right. Keep this only if it clearly works better for you."]
+  };
+  var get = function (g) { var b = g.querySelector('button[aria-pressed="true"]'); return b ? b.getAttribute("data-v") : "r"; };
+  var render = function () {
+    var l = get(gl), r = get(gr), t = T[l + r];
+    var fl = document.getElementById("pm-fl"), fr = document.getElementById("pm-fr");
+    fl.setAttribute("x", l === "r" ? 55 : 10); fr.setAttribute("x", r === "r" ? 145 : 100);
+    document.getElementById("pm-tl").textContent = l.toUpperCase(); document.getElementById("pm-tr").textContent = r.toUpperCase();
+    document.getElementById("pm-h").textContent = t[0]; document.getElementById("pm-t").textContent = t[1]; document.getElementById("pm-n").textContent = t[2];
+  };
+  [gl, gr].forEach(function (g) {
+    g.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-v]"); if (!b) return;
+      Array.prototype.forEach.call(g.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      render();
+    });
+  });
+  render();
+})();

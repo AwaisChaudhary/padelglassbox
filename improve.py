@@ -199,7 +199,8 @@ def sdq(name, title, opts, on):
 sd = f'''<header class="hero"><div class="wrap"><h1>Which side should I play in padel: left or right?</h1>
 <p class="lead">Answer 8 quick questions about you and your partner. Get a side, the reasons, what your job is on that side, and a drill to practise it.</p>
 {quick("In a pair of right-handers, the left side (revés) usually suits the player with the stronger overhead and faster movement, because middle balls and lobs down the middle are their forehand. The right side (drive) suits the more patient, consistent player who builds the point. A left-hander with a right-handed partner usually plays the right side, so both forehands cover the middle. New players should try both sides first.")}
-<p class="muted" style="margin-top:8px;font-size:.9rem">Last updated 26 Nov 2026.</p></div></header>
+<p class="muted" style="margin-top:8px;font-size:.9rem">Last checked 29 Dec 2026 against the FIP Rules of Padel (in force from 1 Jan 2026). Can partners swap sides mid-set? No: the receiving order is fixed for the whole set and can only change when a new set starts (FIP rule 8.3).</p>
+<p class="muted" style="font-size:.92rem">Jump to: <a href="#sd">side quiz</a> · <a href="#pair-map">pair set-up map</a> · <a href="#returns">which points each side returns</a> · <a href="#against-a-lefty">playing a lefty</a> · <a href="#sd-sources">how we check</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="sd">
 <div class="card">
 <h2 style="font-size:1.3rem;margin-bottom:4px">Left or right side quiz</h2>
@@ -220,6 +221,30 @@ sd = f'''<header class="hero"><div class="wrap"><h1>Which side should I play in 
 <tr><td>Serve and return</td><td>Receives the first point of each game (the deuce side)</td><td>Receives the 15-0, 30-15 and advantage points</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Both sides attack and defend in modern padel. These are tendencies, not fixed rules. Where to stand in each situation: <a href="{href("positioning.html")}">positioning guide</a>.</p></div></section>
+<section style="padding-top:0" id="pair-map"><div class="wrap"><div class="sh"><h2>Where are your forehands? Pair set-up map</h2><p class="muted">Pick the hand of the player on each side. The map shows where each forehand reaches and who should take the middle. Seen from your own back glass, looking at the net.</p></div>
+<div class="grid" style="align-items:start">
+<div class="card"><div class="q"><h3>Left-side player (revés) plays with</h3><div class="opts" id="pm-l" role="group" aria-label="Left-side player's hand"><button type="button" class="opt" data-v="r" aria-pressed="true">Right hand</button><button type="button" class="opt" data-v="l" aria-pressed="false">Left hand</button></div></div>
+<div class="q"><h3>Right-side player (drive) plays with</h3><div class="opts" id="pm-r" role="group" aria-label="Right-side player's hand"><button type="button" class="opt" data-v="r" aria-pressed="true">Right hand</button><button type="button" class="opt" data-v="l" aria-pressed="false">Left hand</button></div></div>
+<div class="result" aria-live="polite" style="margin-top:6px"><h3 id="pm-h" style="margin-top:0">Middle: left-side forehand</h3><p id="pm-t">Two right-handers: the left-side player has the forehand in the middle, so they take most middle balls and middle lobs. The right-side player's forehand covers the side glass.</p><p id="pm-n" class="muted" style="font-size:.9rem">The usual set-up. Decide the sides by overhead, movement and consistency (quiz above).</p></div></div>
+<div class="card" style="padding:14px"><svg id="pm-svg" viewBox="0 0 200 230" role="img" aria-label="One half of a padel court from behind, with each player's forehand zone shaded" style="width:100%;max-width:420px;display:block;margin:0 auto">
+<rect x="2" y="12" width="196" height="214" rx="4" fill="#1f4bc4" stroke="#0b1b3f" stroke-width="1.5"/>
+<line x1="2" y1="12" x2="198" y2="12" stroke="#fff" stroke-width="3"/><text x="100" y="9" fill="#0b1b3f" font-size="8" text-anchor="middle">net</text>
+<line x1="2" y1="152" x2="198" y2="152" stroke="#cfe0ff" stroke-width="1"/><line x1="100" y1="152" x2="100" y2="226" stroke="#cfe0ff" stroke-width="1"/>
+<rect x="85" y="12" width="30" height="214" fill="#fff" fill-opacity=".14"/><text x="100" y="40" fill="#fff" font-size="8" text-anchor="middle">middle</text>
+<rect id="pm-fl" x="55" y="60" width="45" height="130" rx="6" fill="#f4ff5f" fill-opacity=".6"/>
+<rect id="pm-fr" x="145" y="60" width="45" height="130" rx="6" fill="#f4ff5f" fill-opacity=".6"/>
+<circle cx="55" cy="125" r="9" fill="#0b1b3f" stroke="#fff" stroke-width="2"/><text x="55" y="128" fill="#fff" font-size="8" text-anchor="middle" id="pm-tl">R</text>
+<circle cx="145" cy="125" r="9" fill="#0b1b3f" stroke="#fff" stroke-width="2"/><text x="145" y="128" fill="#fff" font-size="8" text-anchor="middle" id="pm-tr">R</text>
+<text x="50" y="218" fill="#fff" font-size="8" text-anchor="middle">left (revés)</text><text x="150" y="218" fill="#fff" font-size="8" text-anchor="middle">right (drive)</text>
+</svg><p class="muted" style="font-size:.85rem;margin:6px 0 0;text-align:center">Yellow = forehand side of each player. Our own drawing, not to scale.</p></div>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:16px"><table class="mt mt-plain"><thead><tr><th scope="col">Left side + right side</th><th scope="col">Forehands in the middle</th><th scope="col">Who usually takes middle balls and lobs</th></tr></thead><tbody>
+<tr><td>Right-hander + right-hander</td><td>1 (left-side player)</td><td>Left-side player</td></tr>
+<tr><td>Right-hander + left-hander</td><td>2</td><td>Both can: agree a rule, e.g. the player the ball is moving towards, or the better overhead</td></tr>
+<tr><td>Left-hander + left-hander</td><td>1 (right-side player)</td><td>Right-side player</td></tr>
+<tr><td>Left-hander + right-hander</td><td>0: both backhands in the middle</td><td>Rare set-up. Coaches advise swapping so the lefty plays the right</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">In one study of nine men's matches at Spanish national level, the left-side player hit 53% of all shots and more smashes (6.3% of their shots, against 3.8% on the right; Ramón-Llin et al., 2020). That fits the left player's job of covering the middle. Agree your middle calls out loud: <a href="{href("padel-communication.html")}">partner calls and the middle ball</a>.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Which side should a left-handed padel player play?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Pair</th><th scope="col">Usual set-up</th><th scope="col">Why</th></tr></thead><tbody>
 <tr><td>Right-hander + right-hander</td><td>Either way: decide by overhead, movement and consistency</td><td>The left player has the forehand in the middle</td></tr>
@@ -235,6 +260,27 @@ sd = f'''<header class="hero"><div class="wrap"><h1>Which side should I play in 
 <tr><td>Never using the middle</td><td>Sometimes hit right between them on purpose</td><td>If they haven't agreed who takes it, both can hesitate; agree your own middle calls too (<a href="{href("padel-communication.html")}">partner calls</a>)</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Are you the lefty? Your forehand covers the middle from the right side, so you will see many balls there: take the middle forehands and middle lobs your partner can't reach, and talk about who goes on every one.</p></div></section>
+<section style="padding-top:0" id="returns"><div class="wrap"><div class="sh"><h2>Which points does each side return in padel?</h2><p class="muted">Quick answer: the right-side player returns the first point of every game and every point after an even number of points (15-15, 30-30, deuce). The left-side player returns the odd ones (15-0, 30-15, advantage). At golden point, the receiving pair chooses.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Score before the point (server first)</th><th scope="col">Serve goes to</th></tr></thead><tbody>
+<tr><td>0-0, 15-15, 30-0, 0-30, 30-30, 40-15, 15-40</td><td>Right side (drive)</td></tr>
+<tr><td>15-0, 0-15, 30-15, 15-30, 40-0, 0-40, 40-30, 30-40</td><td>Left side (revés)</td></tr>
+<tr><td>40-40 with advantage scoring (deuce)</td><td>Right side</td></tr>
+<tr><td>Advantage server or advantage receiver</td><td>Left side</td></tr>
+<tr><td>Golden point, or the deciding Star Point</td><td>Receiving pair chooses: right or left (FIP rule 1)</td></tr>
+<tr><td>Tie-break</td><td>Same idea: the serve alternates right, left, right as the points go on</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Order fixed for the set</h3><p>In the first game of each set, the receiving pair decides who receives first. That player receives the first point of every game in the set (FIP rules 8.2 and 8.3).</p></div>
+<div class="card"><h3>Swap at a new set only</h3><p>You may change the receiving order at the start of a new set, not in the middle of one. Received in the wrong order by mistake? Finish that game or tie-break that way, then go back to your sides (rule 8.4).</p></div>
+<div class="card"><h3>Ends, not sides</h3><p>Changing ends after games 1, 3, 5 and so on (rule 5.1) does not change your side. You stay the left or right player for the whole set.</p></div>
+</div>
+<p class="muted" style="margin-top:12px">Who serves from where, and how to return well from each side: <a href="{href("padel-return-of-serve.html")}">return of serve</a> · <a href="{href("golden-point-star-point.html")}">golden point and Star Point</a> · <a href="{href("serve-rules.html")}">serve rules</a>.</p></div></section>
+<section style="padding-top:0" id="specialise"><div class="wrap"><div class="sh"><h2>When should you pick one side for good?</h2></div><div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Stage</th><th scope="col">What to do with sides</th></tr></thead><tbody>
+<tr><td>First months</td><td>Swap often. Learn both jobs and both corners</td></tr>
+<tr><td>Playing weekly with the same partner</td><td>Use the quiz, then stay on one side for a few weeks so you both build habits</td></tr>
+<tr><td>Club leagues and tournaments</td><td>Keep your main side, but practise the other one now and then: some partners will need you to swap</td></tr>
+<tr><td>Two left-handers or two strong finishers</td><td>One player has to adapt. Pick by who covers the middle forehand best</td></tr>
+</tbody></table></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>Should beginners pick a side?</h2></div><div class="grid">
 <div class="card"><h3>Play both at first</h3><p>In your first months, swap sides often. You learn both roles, and you find out which one feels natural. Moving well with your partner matters more than the side.</p></div>
 <div class="card"><h3>Then settle in</h3><p>Once you play regularly with the same partner, pick sides with the quiz above and stick with them for a few weeks so you both learn the patterns.</p></div>
@@ -245,7 +291,7 @@ sd = f'''<header class="hero"><div class="wrap"><h1>Which side should I play in 
 <div class="card"><h3>Fix a problem</h3><p>Losing at the net or confused in the middle? Try the <a href="{href("fix-my-padel.html")}">padel problem fixer</a>.</p></div>
 <div class="card"><h3>Practise as a pair</h3><p>Build a session for two in the <a href="{href("drills.html")}">drills planner</a>.</p></div>
 </div></div></section>
-<section><div class="wrap"><p class="muted" style="font-size:.9rem">Sources, checked 26 Nov 2026: The Padel School "How to choose your side in padel" (right side usually more consistent and sets up the point; left side usually more aggressive and athletic and covers lobs into the middle; left-handers almost always play the right; don't choose a side too early as a beginner) and Padel Browser "Left side vs right side in padel" (14 Sep 2026: right side builds the point and takes most first balls; left side finishes, owns the middle forehand and middle lobs, needs a reliable bandeja, usually the more mobile player; lefty on the right with a righty on the left puts both forehands in the middle; two lefties mirror the roles; play both sides early, play a set each way if still unsure). Padel Browser also notes a 2024 study of Premier Padel lobs found no link between side and how often a player is lobbed. Serve-order row from FIP rules (first point of each game served to the right). Playing against a left-hander: Padel Addict "How to defend a left-handed player in padel" (5 Feb 2026: their middle is strong, avoid central lobs, play to the sides and glass, smashes come from wider, be ready to move) and Padel USA "How to play against a lefty in padel" (5 Aug 2025: don't feed the middle, the middle is where unsettled pairs hesitate, read the lefty's spin off the glass, go deep to the backhand). Quiz scoring and drills are our own general advice.</p></div></section>'''
+<section id="sd-sources"><div class="wrap"><div class="card"><h2 style="font-size:1.15rem;margin-top:0">How we check this page</h2><p class="muted" style="font-size:.9rem">Rules (receiving order, sides at golden point, changing ends) come from the FIP Rules of Padel, in force from 1 Jan 2026, rules 1, 5.1, 6.5, 8.2-8.4, read 29 Dec 2026. Side roles come from coaching guides that agree with each other: All For Padel with adidas coach Alberto Pulido (1 Mar 2023: right side controls, left side keeps the strong hand in the centre; lefty + righty can cover the middle with both forehands; pick the side where you miss fewer balls) and Padel USA "When should you specialize on one side" (21 May 2025: beginners play both sides, specialise with experience, two lefties means one adapts). The quiz scoring, pair map and stage table are our own advice built on these. Sources, checked 26 Nov 2026: The Padel School "How to choose your side in padel" (right side usually more consistent and sets up the point; left side usually more aggressive and athletic and covers lobs into the middle; left-handers almost always play the right; don't choose a side too early as a beginner) and Padel Browser "Left side vs right side in padel" (14 Sep 2026: right side builds the point and takes most first balls; left side finishes, owns the middle forehand and middle lobs, needs a reliable bandeja, usually the more mobile player; lefty on the right with a righty on the left puts both forehands in the middle; two lefties mirror the roles; play both sides early, play a set each way if still unsure). Padel Browser also notes a 2024 study of Premier Padel lobs found no link between side and how often a player is lobbed. Serve-order row from FIP rules (first point of each game served to the right). Playing against a left-hander: Padel Addict "How to defend a left-handed player in padel" (5 Feb 2026: their middle is strong, avoid central lobs, play to the sides and glass, smashes come from wider, be ready to move) and Padel USA "How to play against a lefty in padel" (5 Aug 2025: don't feed the middle, the middle is where unsettled pairs hesitate, read the lefty's spin off the glass, go deep to the backhand). Quiz scoring and drills are our own general advice.</p></div></div></section>'''
 sd_faq = [
     ("Which side is better in padel, left or right?", "Neither is better. The right side (drive) builds the point with consistent, low balls. The left side (revés) usually finishes the point with overheads and takes the middle forehand. Pick the side that fits your strengths and your partner's."),
     ("Which side should a left-handed padel player play?", "With a right-handed partner, a left-hander usually plays the right side, so both forehands and overheads cover the middle. Two left-handers mirror the usual roles."),
@@ -254,10 +300,14 @@ sd_faq = [
     ("How do you beat a left-handed padel player?", "Against a left-hander on the right and a right-hander on the left, avoid feeding the middle, where both forehands and overheads are. Play deeper and nearer the side glass, lob towards the corners rather than the centre, and be ready for unusual spin off the glass."),
     ("Who takes the middle ball in padel?", "Usually the player whose forehand is in the middle: the left-side player in a pair of right-handers. Agree it before you play and call every middle ball."),
     ("Should beginners play both sides in padel?", "Yes. Swap sides often in your first months, then settle on one side once you play regularly with the same partner."),
+    ("Can you swap sides in the middle of a padel set?", "No. The receiving order is chosen in the first game of each set and stays for the whole set, including its tie-break (FIP rule 8.3). You can change it when a new set starts."),
+    ("Who receives the golden point in padel?", "The receiving pair chooses whether the right-side or the left-side player receives the golden point. Both players stay on their usual sides: the pair only chooses who receives (FIP rule 1). The deciding Star Point works the same way."),
+    ("Which side returns at deuce in padel?", "With advantage scoring, the right-side player returns at deuce (40-40) and the left-side player returns on advantage. With golden point, the receiving pair chooses."),
+    ("What happens if the wrong player returns serve in padel?", "Points already played stand. Keep the wrong order until the end of that game or tie-break, then go back to your usual sides for the rest of the set (FIP rule 8.4)."),
     ("What is the drive and revés side in padel?", "Drive is the right side and revés is the left side, seen from your own back glass. The names come from Spanish for forehand (drive) and backhand (revés)."),
 ]
 page("which-side-padel.html", "Which Side Should I Play in Padel? Left or Right Side Quiz | Padel Glass Box",
-     "Left (revés) or right (drive) side in padel? Take the free 8-question quiz with your partner to get your side, your job on court and a drill to practise.",
+     "Left (revés) or right (drive) side in padel? Free quiz, pair set-up map for lefties, and which points each side returns, from the FIP rules.",
      sd, sd_faq, "Which side to play")
 
 # ---------------- MATCH TRACKER (I3, 26 Nov 2026) ----------------
