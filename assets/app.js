@@ -6564,7 +6564,18 @@
       var f60 = fit(60), f90 = fit(90), f120 = fit(120);
       var tip = f90 >= 85 ? "A 90-minute booking is plenty." : f120 >= 85 ? "Book 2 hours, or play a super tie-break instead of a third set to fit 90 minutes." : "Long match: book 2 hours or more, or switch to golden point and a super tie-break.";
       out.innerHTML = "<h2>About " + Math.round(avg) + " minutes</h2><p>Most matches like this take <strong>" + Math.round(lo) + " to " + Math.round(hi) + " minutes</strong>" + (warm ? " including the " + warm + "-minute warm-up" : "") + ".</p>" +
-        '<dl class="spec"><dt>Points played</dt><dd>About ' + Math.round(pts / N) + '</dd><dt>Games played</dt><dd>About ' + Math.round(games / N) + '</dd><dt>Fits 60 min</dt><dd>' + f60 + '% of matches</dd><dt>Fits 90 min</dt><dd>' + f90 + '% of matches</dd><dt>Fits 120 min</dt><dd>' + f120 + '% of matches</dd></dl><p>' + tip + "</p>";
+        '<dl class="spec"><dt>Points played</dt><dd>About ' + Math.round(pts / N) + '</dd><dt>Games played</dt><dd>About ' + Math.round(games / N) + '</dd><dt>Fits 60 min</dt><dd>' + f60 + '% of matches</dd><dt>Fits 90 min</dt><dd>' + f90 + '% of matches</dd><dt>Fits 120 min</dt><dd>' + f120 + '% of matches</dd></dl><p>' + tip + "</p>" + others(L, edge, warm);
+    }
+    /* same level, every format: which one fits the booking (29 Dec 2026) */
+    function others(L, edge, warm) {
+      var F = [["1", "gp", "One set"], ["stb", "gp", "2 sets + super TB, golden point"], ["stb", "adv", "2 sets + super TB, advantage"], ["3", "gp", "Best of 3, golden point"], ["3", "adv", "Best of 3, advantage"]];
+      var rows = F.map(function (f) {
+        seed = 11; var n = 600, c60 = 0, c90 = 0, sum = 0;
+        for (var i = 0; i < n; i++) { var t = match(f[0], f[1], L[0] + edge, L[0] - edge, L[1])[0] + warm; sum += t; if (t <= 60) c60++; if (t <= 90) c90++; }
+        var on = f[0] === cfg.fmt && f[1] === cfg.deuce;
+        return "<tr" + (on ? ' style="font-weight:700"' : "") + "><td>" + f[2] + "</td><td>" + Math.round(sum / n) + " min</td><td>" + Math.round(c60 / n * 100) + "%</td><td>" + Math.round(c90 / n * 100) + "%</td></tr>";
+      }).join("");
+      return '<h3 style="margin-top:14px">Same players, other formats</h3><div class="tbl"><table class="mt mt-plain" style="min-width:0"><thead><tr><th scope="col">Format</th><th scope="col">Average</th><th scope="col">Fits 60</th><th scope="col">Fits 90</th></tr></thead><tbody>' + rows + '</tbody></table></div><p class="muted">More: <a href="#booking">how long to book</a> · <a href="#units">game and tie-break times</a></p>';
     }
     calc();
   })();

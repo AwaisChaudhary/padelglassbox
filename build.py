@@ -949,6 +949,14 @@ for _f, _row in [
     ("first-padel-tournament.html", ("padel-balls.html#official", "How many balls in a match?", "2 or 3, and when they are changed: {a}.", "padel ball rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 29 Dec 2026 striking distance 1st pass: /padel-match-length ("how long is a padel match", "how long is a padel tie-break", "how long to book a padel court")
+for _f, _row in [
+    ("tie-break.html", ("padel-match-length.html#units", "How long is a tie-break?", "About 4 minutes to 7 and 6 minutes to 10 for club players: {a}.", "game, set and tie-break times")),
+    ("padel-booking-apps.html", ("padel-match-length.html#booking", "60, 90 or 120 minutes?", "How often each format finishes inside your booking: {a}.", "how long to book a padel court")),
+    ("padel-cost.html", ("padel-match-length.html#booking", "How long should you book?", "Pick the slot that fits your format before you pay: {a}.", "padel court booking length")),
+    ("americano.html", ("padel-match-length.html#units", "How long is each round?", "Points, games, sets and tie-breaks timed: {a}.", "how long is a padel match")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""

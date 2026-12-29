@@ -1588,3 +1588,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in (Related guides): /padel-equipment (#types), /padel-weather (#bounce), /padel-court-surfaces (#official), /first-padel-tournament (#official).
 - Checks: node --check OK; preview build 133 pages, sitemap 132 URLs (+0 -0); Playwright 1280 + 390 px on 5 pages: no page errors, no horizontal overflow; calculator tested (254/128 standard -> Played, 254/100 -> Tired, high-altitude 254/125 -> Like new).
 - IndexNow pending https://padelglassbox.com/padel-balls https://padelglassbox.com/padel-equipment https://padelglassbox.com/padel-weather https://padelglassbox.com/padel-court-surfaces https://padelglassbox.com/first-padel-tournament
+
+## 2026-12-29 (16:45 PKT run) Striking distance: /padel-match-length 1st pass
+- Targets: "how long is a padel match", "how long does a padel match last", "how long is a padel tie-break", "how long should I book a padel court", "how long is a premier padel match", "padel rest between sets".
+- Changes: quick answer (game/tie-break times, dated 29 Dec) + jump links; H2 #units game/set/tie-break table + 3 cards; H2 #booking 6-format fit table (60/90/120 min); calculator result adds "Same players, other formats" table; H2 #pro Premier Padel figures; H2 #rest FIP rest-time table; warm-up fixed to FIP Rule 2.2 3-minute courtesy rally; "How we check" box; meta; 5 new FAQs (11 total). Title kept (safety rule 4). Page changes today: 7 of 8.
+- Own analysis: Python model mirroring app.js (4,000 matches per row) for the #units and #booking tables.
+- Sources: FIP Rules of Padel (from 1 Jan 2026) Rules 2.1-2.10, 5.1-5.2; Martín-Miguel et al., E-balonmano.com 22(1) 2026 (Premier Padel 2024); Escudero-Tena, Antona, Muñoz, Aspetar Sports Medicine Journal 2023; existing Ungureanu 2022, Courel-Ibáñez 2017, Martín-Miguel 2024.
+- Links in: /tie-break, /padel-booking-apps, /padel-cost, /americano (related cards).
+- IndexNow pending https://padelglassbox.com/padel-match-length https://padelglassbox.com/tie-break https://padelglassbox.com/padel-booking-apps https://padelglassbox.com/padel-cost https://padelglassbox.com/americano
