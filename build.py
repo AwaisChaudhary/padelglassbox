@@ -941,6 +941,14 @@ for _f, _row in [
     ("positioning.html", ("which-side-padel.html#pair-map", "Left or right with a lefty?", "Pick both players' hands and see the middle covered: {a}.", "which side should a lefty play in padel")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 29 Dec 2026 striking distance 1st pass: /padel-balls ("padel balls", "how long do padel balls last", "padel ball rules", "padel ball bounce test")
+for _f, _row in [
+    ("padel-equipment.html", ("padel-balls.html#types", "Which balls to buy?", "Standard, speed, control, pressureless and high-altitude balls compared: {a}.", "which padel balls to buy")),
+    ("padel-weather.html", ("padel-balls.html#bounce", "Balls feel flat today?", "Drop one on a hard floor and check it in the {a}.", "padel ball bounce test")),
+    ("padel-court-surfaces.html", ("padel-balls.html#official", "The ball the courts are built for", "Size, weight, bounce and the high-altitude ball: {a}.", "official padel ball rules")),
+    ("first-padel-tournament.html", ("padel-balls.html#official", "How many balls in a match?", "2 or 3, and when they are changed: {a}.", "padel ball rules")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""
@@ -2922,7 +2930,8 @@ def _bq(qid, label, opts):
     return f'<div class="q bq" data-q="{qid}"><h3>{label}</h3><div class="opts">' + "".join(f'<button class="opt" type="button" data-v="{v}" aria-pressed="false">{t}</button>' for v, t in opts) + '</div></div>'
 balls = f'''<header class="hero"><div class="wrap"><h1>Are your padel balls dead?</h1>
 <p class="lead">Six quick checks tell you if a ball is still good for a match, fine for practice, or ready for the bin. Then learn how long padel balls last and how to keep them lively.</p>
-{quick("For relaxed social games, a can of padel balls (usually 3 balls) stays playable for about 3 to 5 sessions. For a match that matters, open a new can. A ball is dead when it squashes easily, bounces lower than a new ball, sounds dull and dies off the back glass. Padel balls have less pressure than tennis balls (about 11 psi vs 14 psi), so don't swap one for the other.")}</div></header>
+{quick("A can of padel balls (usually 3 balls) stays playable for about 3 to 5 relaxed sessions, or about 2 to 4 hard matches. A new ball must bounce 135 to 145 cm when dropped from 2.54 m onto a hard floor (FIP rules), so if yours now bounces clearly lower than that, or squashes easily and dies off the back glass, keep it for drills and open a new can for your next match.", "29 Dec 2026")}
+<p class="muted" style="margin-top:10px"><a href="#bchk">Dead ball checker</a> · <a href="#bounce">Bounce test calculator</a> · <a href="#official">Official ball rules</a> · <a href="#types">Which balls to buy</a> · <a href="#ball-compare">Padel vs tennis vs pickleball ball</a> · <a href="#pb-sources">How we check</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="bchk">
 <div>
 {_bq("use", "How many times have you played with this can?", [("0", "Just opened"), ("1", "Once or twice"), ("2", "3 to 5 times"), ("3", "More than 5")])}
@@ -2944,13 +2953,57 @@ balls = f'''<header class="hero"><div class="wrap"><h1>Are your padel balls dead
 <div class="card"><h3>Heat and cold change the feel</h3><p>On a cold day even new balls feel flat. Keep opened cans away from hot cars and cold garages; a cool, dry cupboard is best. Rain, cold, wind or heat today? Try the <a href="{href("padel-weather.html")}">padel weather checker</a>.</p></div>
 <div class="card"><h3>Pressurisers help a little</h3><p>A ball saver tube keeps air in for longer, but it can't fix worn felt or bring a dead ball back to life.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="bounce"><div class="wrap"><div class="sh"><h2>Bounce test: is my padel ball still good?</h2><p class="muted">The rules test a new ball by dropping it from 2.54 m onto a hard floor. You can do a home version from any height. Drop the ball onto a hard, flat floor (concrete or tiles, not turf), measure from the floor to the bottom of the ball at the top of its first bounce, and enter both numbers.</p></div>
+<div class="card" id="pbt">
+<div class="gen-nums" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="q"><h3><label for="pbt-d">Drop height (cm)</label></h3><input class="search" id="pbt-d" type="number" min="50" max="400" value="254" inputmode="numeric"></div>
+<div class="q"><h3><label for="pbt-b">Bounce height (cm)</label></h3><input class="search" id="pbt-b" type="number" min="1" max="300" value="128" inputmode="numeric"></div></div>
+<div class="q"><h3>Ball type</h3><div class="opts" id="pbt-t"><button class="opt" type="button" data-v="std" aria-pressed="true">Standard ball</button><button class="opt" type="button" data-v="alt" aria-pressed="false">High-altitude ball</button></div></div>
+<div class="tbl"><table class="mt mt-plain" style="min-width:0"><tbody id="pbt-out"></tbody></table></div>
+<p class="muted" id="pbt-note" aria-live="polite" style="margin:10px 0 0"></p></div>
+<p class="muted" style="margin:16px 0 8px">Worked example: what a standard ball should bounce from common drop heights (FIP new-ball range scaled to the drop; our verdict bands).</p>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Drop from</th><th scope="col">New ball (FIP range)</th><th scope="col">Played, fine for practice</th><th scope="col">Tired: drills only</th></tr></thead><tbody>
+<tr><td>1.00 m (table height plus a bit)</td><td>54 to 57 cm</td><td>48 to 53 cm</td><td>under 48 cm</td></tr>
+<tr><td>1.50 m (about shoulder height)</td><td>80 to 85 cm</td><td>71 to 79 cm</td><td>under 71 cm</td></tr>
+<tr><td>2.00 m (arm stretched up)</td><td>107 to 114 cm</td><td>95 to 106 cm</td><td>under 95 cm</td></tr>
+<tr><td>2.54 m (the official test)</td><td>135 to 145 cm</td><td>121 to 134 cm</td><td>under 121 cm</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Why the floor matters</h3><p>The official test uses a hard surface. Artificial grass with sand soaks up energy, so the same ball bounces much lower on court. Test at home on a hard floor, or compare with a new ball on the same spot.</p></div>
+<div class="card"><h3>New balls lose very little at first</h3><p>For FIP approval, a ball may lose at most 4 cm of bounce after a test that copies nine matches. Club balls are not tested like this, so many fade faster.</p></div>
+<div class="card"><h3>Our verdict bands</h3><p>"Played" means up to about 11% below the new-ball minimum; below that we call it tired. These bands are our own guide from the rule range, not an FIP rule.</p></div>
+</div></div></section>
+<section style="padding-top:0" id="official"><div class="wrap"><div class="sh"><h2>What are the official padel ball rules?</h2><p class="muted">Quick answer: under the FIP Rules of Padel (in force from 1 January 2026), a padel ball is a felt-covered rubber ball 6.35 to 6.77 cm across, weighing 56.0 to 59.4 g, that bounces 135 to 145 cm from a 2.54 m drop. A match uses 2 or 3 balls.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Rule</th><th scope="col">Standard ball</th><th scope="col">High-altitude ball</th></tr></thead><tbody>
+<tr><td>Diameter</td><td>6.35 to 6.77 cm</td><td>6.35 to 6.77 cm</td></tr>
+<tr><td>Weight</td><td>56.0 to 59.4 g</td><td>56.0 to 59.4 g</td></tr>
+<tr><td>Bounce from 2.54 m onto a hard floor</td><td>135 to 145 cm</td><td>121.92 to 135 cm</td></tr>
+<tr><td>Pressure inside</td><td>4.6 to 5.2 kg per square inch (about 10 to 11.5 psi); FIP approval also allows pressureless balls</td><td>Pressurised, with a lower bounce</td></tr>
+<tr><td>Squash test (forward deformation)</td><td>0.56 to 0.74 cm</td><td>0.56 to 0.74 cm</td></tr>
+<tr><td>Colour</td><td>White, yellow or another colour that contrasts clearly with the court</td><td>Same</td></tr>
+<tr><td>When it is used</td><td>Everywhere else</td><td>High courts: the Rules say above 1,000 m; FIP's ball approval paper names 1,219 m</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>How many balls in a match?</h3><p>The organiser announces the ball brand and type and whether the match uses 2 or 3 balls (FIP Rule 17). Play never goes on with only one ball: a lost or broken ball is replaced as soon as possible.</p></div>
+<div class="card"><h3>When are balls changed in a match?</h3><p>If the event changes balls, it happens after an odd number of games (the warm-up counts as two games, a tie-break as one) or at the start of a set, never at the start of a tie-break (FIP Rule 17).</p></div>
+<div class="card"><h3>What does "FIP approved" mean?</h3><p>The maker paid for lab tests of size, weight, bounce, squash and wear on balls picked at random from a box of 24 cans. Approval lasts two calendar years. Approved balls are listed on padelfip.com.</p></div>
+</div></div></section>
+<section style="padding-top:0" id="types"><div class="wrap"><div class="sh"><h2>Which padel balls should I buy?</h2><p class="muted">Quick answer: for most club players, a standard pressurised padel ball (3 per can) is right. Pick a "speed" type for cold or slow courts, a "control" type for hot, fast or high courts, and pressureless balls only for practice or ball machines.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Type</th><th scope="col">How it plays</th><th scope="col">Best for</th><th scope="col">How long it stays lively</th></tr></thead><tbody>
+<tr><td>Standard pressurised</td><td>The normal padel bounce and speed</td><td>Club matches, leagues, most players</td><td>About 3 to 5 relaxed sessions, or 2 to 4 hard matches</td></tr>
+<tr><td>Speed (faster) pressurised</td><td>Livelier, more bounce off floor and glass</td><td>Cold days, slow or sandy courts, strong hitters</td><td>Loses its extra speed sooner</td></tr>
+<tr><td>Control (slower) pressurised</td><td>A little less bounce and pace, easier to place</td><td>Hot days, fast courts, high places</td><td>Often lasts a bit longer</td></tr>
+<tr><td>Pressureless</td><td>Bounce comes from a soft, springy core, not air, so it feels heavier</td><td>Ball machines, baskets for coaching, solo practice</td><td>Keeps the same bounce for months</td></tr>
+<tr><td>High-altitude (official type)</td><td>Made to bounce lower (121.92 to 135 cm)</td><td>Courts high above sea level, where normal balls fly fast</td><td>Like a standard ball</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:14px">Shops and makers label speed in different ways, so read the can, not only the name. We do not rank ball brands: lab tests are not published for most balls, and reviews do not agree. Cold weather slows every ball, so in winter a fresh can or a faster type helps more than any brand change. Playing in the cold? See the <a href="{href("padel-weather.html")}">padel weather checker</a>.</p>
+</div></section>
 <section style="padding-top:0" id="ball-compare"><div class="wrap"><div class="sh"><h2>Padel ball vs tennis ball vs pickleball ball: what is the difference?</h2><p class="muted">Quick answer: a padel ball is a felt ball almost the same size and weight as a tennis ball, but with less pressure inside (about 11 psi against 14 psi), so it bounces lower. A pickleball ball is a different thing: a bigger, much lighter hollow plastic ball with 26 to 40 holes.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col"></th><th scope="col">Padel ball</th><th scope="col">Tennis ball</th><th scope="col">Pickleball ball</th></tr></thead><tbody>
 <tr><td>Diameter</td><td>6.35 to 6.77 cm</td><td>6.54 to 6.86 cm</td><td>7.29 to 7.54 cm</td></tr>
 <tr><td>Weight</td><td>56.0 to 59.4 g</td><td>56.0 to 59.4 g</td><td>22.1 to 26.5 g</td></tr>
 <tr><td>Made of</td><td>Rubber core with felt cover</td><td>Rubber core with felt cover</td><td>Hard plastic, no felt</td></tr>
 <tr><td>Pressure inside (new)</td><td>About 11 psi</td><td>About 14 psi</td><td>None: it has 26 to 40 holes</td></tr>
-<tr><td>Rule bounce test</td><td>135 to 145 cm when dropped from 2.54 m</td><td>Bounces higher</td><td>76 to 86 cm when dropped from 1.98 m</td></tr>
+<tr><td>Rule bounce test</td><td>135 to 145 cm when dropped from 2.54 m</td><td>Its own test under the tennis rules (ITF)</td><td>76 to 86 cm when dropped from 1.98 m</td></tr>
 <tr><td>How it plays</td><td>Slower, softer, made to come off the glass</td><td>Faster and bouncier</td><td>Slow and low; indoor balls (about 26 big holes) are softer than outdoor balls (about 40 small holes)</td></tr>
 </tbody></table></div>
 <div class="card" style="margin-top:14px;text-align:center"><svg viewBox="0 0 360 130" role="img" aria-label="The three balls drawn to scale: padel ball 6.6 cm, tennis ball 6.7 cm, pickleball ball 7.4 cm." style="max-width:520px;width:100%;height:auto">
@@ -2967,6 +3020,7 @@ balls = f'''<header class="hero"><div class="wrap"><h1>Are your padel balls dead
 <div class="card"><h3>Mark your cans</h3><p>Write the date or a tally on the lid each time you play. Then you know which can is fresh and which is for drills.</p></div>
 <div class="card"><h3>Use old balls well</h3><p>Old balls are fine for <a href="{href("warm-up.html")}">warming up</a>, drills and practice serves. Just not for your next match. Check if a <a href="{href("serve-rules.html")}">serve is legal</a> while you practise.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="pb-sources"><div class="wrap"><div class="card"><h3>How we check this page</h3><p>Last checked 29 Dec 2026 by the Padel Glass Box team. Ball rules come from the FIP Rules of Padel (version in force from 1 January 2026: the ball section and Rule 17, change of balls) and FIP's ball certification paper (standard and high-altitude ball table, wear limits, approval steps). The two FIP papers give different heights for the high-altitude ball (1,000 m and 1,219 m), so we show both. Padel and tennis ball pressure in psi is from LTA Padel. Ball types and how long balls last are from the Decathlon padel ball buying guide and Tienda Padel Point's fast vs slow ball guide; where they disagree (humidity) we leave it out. The dead ball checker, the bounce test bands and the worked example are our own work, built from the FIP range. Spotted something out of date? Tell us via the <a href="{href("about.html")}">About page</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Check your racket too</h3><p>Dead balls and a dead racket feel alike. Run the <a href="{href("racket-care.html")}">racket health check</a>.</p></div>
 <div class="card"><h3>Use old balls for drills</h3><p>Plan a short practice with the <a href="{href("drills.html")}">padel drills planner</a>.</p></div>
@@ -2983,10 +3037,15 @@ balls_faq = [
     ("Can you use a pickleball ball for padel?", "No. It is far too light, has no felt and bounces only about 76 to 86 cm from a 1.98 m drop, so it dies off the glass. Use padel balls, or tennis balls only as a last resort for a casual hit."),
     ("Do ball pressurisers work?", "They can slow down the loss of pressure, but they can't repair worn felt or make a dead ball lively again."),
     ("How many balls come in a can of padel balls?", "Most cans or tubes hold 3 padel balls. Shops also sell multi-packs of several cans, which work out cheaper if you play every week."),
+    ("What are the official padel ball rules?", "Under the FIP Rules of Padel, a ball must be 6.35 to 6.77 cm across, weigh 56.0 to 59.4 g and bounce 135 to 145 cm when dropped from 2.54 m onto a hard floor. Its colour must contrast clearly with the court."),
+    ("How many balls are used in a padel match?", "2 or 3. The organiser announces the number, the ball brand and type, and when balls will be changed. Play never continues with only one ball."),
+    ("How do I test the bounce of a padel ball?", "Drop it onto a hard floor from a measured height and see how high it comes back. A new ball comes back to about 53 to 57% of the drop height, which is 135 to 145 cm from 2.54 m. Well below that, it is time for a new can."),
+    ("What is a high-altitude padel ball?", "An official ball type for courts high above sea level, where normal balls fly too fast. It must bounce lower: 121.92 to 135 cm from a 2.54 m drop. FIP papers place the switch at 1,000 m or 1,219 m."),
+    ("What is the difference between fast and control padel balls?", "Fast (speed) balls usually have more pressure and bounce more, so they suit cold days and slow courts. Control balls bounce a little less, so they suit hot days, fast courts and high places."),
     ("Can I play padel with old balls?", "Yes, for warm-ups, drills and relaxed practice. For a match, open a fresh can: old balls bounce low and die off the glass, which changes how the game plays."),
 ]
 page("padel-balls.html", "When to Change Padel Balls: Free Dead Ball Checker | Padel Glass Box",
-     "How long do padel balls last? About 3 to 5 social sessions per can. Free 6-step dead ball checker, plus padel vs tennis vs pickleball balls.", balls, balls_faq, "Padel balls")
+     "How long do padel balls last? About 3 to 5 social sessions per can. Dead ball checker, bounce test calculator, FIP ball rules and which balls to buy.", balls, balls_faq, "Padel balls")
 
 # ---------------- ABOUT / PRIVACY / 404 ----------------
 # ---------------- WALL AND FENCE RULES ----------------

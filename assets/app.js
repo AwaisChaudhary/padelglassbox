@@ -1507,6 +1507,33 @@
     brender();
   }
 
+  /* ---------- padel ball bounce test (29 Dec 2026) ---------- */
+  var pbt = $("#pbt");
+  if (pbt) {
+    var pbType = "std", pbOut = $("#pbt-out"), pbNote = $("#pbt-note");
+    var pbRender = function () {
+      var d = +$("#pbt-d").value, b = +$("#pbt-b").value;
+      $$("#pbt-t .opt").forEach(function (o) { o.setAttribute("aria-pressed", o.dataset.v === pbType ? "true" : "false"); });
+      if (!(d >= 50 && d <= 400) || !(b > 0 && b < d)) { pbOut.innerHTML = ""; pbNote.textContent = "Enter a drop height of 50 to 400 cm and a bounce lower than the drop."; return; }
+      var lo = pbType === "std" ? 135 : 121.92, hi = pbType === "std" ? 145 : 135;
+      var nLo = d * lo / 254, nHi = d * hi / 254, pl = nLo * 0.89, pct = b / d * 100;
+      var v;
+      if (b > nHi * 1.03) v = "Higher than a new ball should go. Check you measured to the bottom of the ball, and that this is a padel ball, not a tennis ball.";
+      else if (b >= nLo) v = "Like new: inside the FIP new-ball range. Good for a match.";
+      else if (b >= pl) v = "Played: a little below a new ball. Fine for social games and practice.";
+      else v = "Tired: well below a new ball. Keep it for drills and open a new can for matches.";
+      var row = function (k, x) { return "<tr><th scope=\"row\">" + k + "</th><td>" + x + "</td></tr>"; };
+      pbOut.innerHTML = row("Your ball comes back", Math.round(pct) + "% of the drop") +
+        row("A new ball should bounce", Math.ceil(nLo - 1e-9) + " to " + Math.floor(nHi + 1e-9) + " cm from " + d + " cm") +
+        row("Below the new-ball minimum", b >= nLo ? "0 cm" : (Math.round((nLo - b) * 10) / 10) + " cm") +
+        row("Verdict", v);
+      pbNote.textContent = "Hard floor only: on artificial grass every ball bounces lower. Verdict bands are our own guide built from the FIP range.";
+    };
+    $$("#pbt-t .opt").forEach(function (o) { o.addEventListener("click", function () { pbType = o.dataset.v; pbRender(); }); });
+    ["#pbt-d", "#pbt-b"].forEach(function (id) { $(id).addEventListener("input", pbRender); });
+    pbRender();
+  }
+
   /* ---------- wall and fence checker ---------- */
   var wr = $("#wr");
   if (wr && window.WR) {
