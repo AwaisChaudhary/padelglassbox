@@ -8982,3 +8982,64 @@
   });
   render();
 })();
+
+// 30 Dec 2026: /rules one rally shot by shot (#op)
+(function () {
+  var box = document.getElementById("op"), list = document.getElementById("op-list");
+  if (!box || !list) return;
+  var items = list.querySelectorAll("li");
+  var P = { // players A1 A2 B1 B2 [x,y], path points, bounce marks b, wall hits w, hitter
+    serve: { p: [[62, 165], [170, 60], [350, 55], [300, 160]], path: [[66, 160], [285, 62], [378, 40], [352, 52]], b: [[285, 62]], w: [[378, 40]], h: 0 },
+    return: { p: [[62, 165], [170, 60], [350, 55], [300, 160]], path: [[350, 55], [175, 72]], b: [], w: [], h: 2 },
+    volley: { p: [[70, 150], [170, 60], [345, 55], [300, 160]], path: [[172, 66], [300, 150]], b: [[300, 150]], w: [], h: 1 },
+    lob: { p: [[70, 150], [170, 70], [330, 55], [305, 160]], path: [[303, 156], [120, 40], [50, 75], [22, 82], [48, 88]], b: [[50, 75]], w: [[22, 82]], h: 3 },
+    contra: { p: [[42, 92], [165, 120], [330, 70], [320, 160]], path: [[44, 94], [22, 104], [290, 118]], b: [[290, 118]], w: [[22, 104]], h: 0 },
+    end: { p: [[90, 100], [165, 120], [300, 115], [320, 160]], path: [[298, 113], [70, 18]], b: [], w: [[70, 18]], h: 2 }
+  };
+  var NS = "http://www.w3.org/2000/svg", names = ["A1", "A2", "B1", "B2"];
+  var i = 0, guess = false, answered = {}, right = 0;
+  var $ = function (id) { return document.getElementById(id); };
+  var mk = function (tag, at) { var n = document.createElementNS(NS, tag); for (var k in at) n.setAttribute(k, at[k]); return n; };
+  var draw = function (d) {
+    var pl = $("op-players"), mks = $("op-marks");
+    pl.innerHTML = ""; mks.innerHTML = "";
+    $("op-path").setAttribute("points", d.path.map(function (q) { return q.join(","); }).join(" "));
+    d.p.forEach(function (q, k) {
+      var c = k < 2 ? "#e8f84a" : "#fff", g = mk("g", {});
+      g.appendChild(mk("circle", { cx: q[0], cy: q[1], r: 11, fill: c, stroke: k === d.h ? "#ff5a5f" : "#0e2468", "stroke-width": k === d.h ? 3 : 1.5 }));
+      var t = mk("text", { x: q[0], y: q[1] + 3, fill: "#0e2468" }); t.textContent = names[k]; g.appendChild(t);
+      pl.appendChild(g);
+    });
+    d.b.forEach(function (q) { mks.appendChild(mk("circle", { cx: q[0], cy: q[1], r: 5, fill: "none", stroke: "#e8f84a", "stroke-width": 2 })); });
+    d.w.forEach(function (q) { mks.appendChild(mk("path", { d: "M" + (q[0] - 5) + " " + (q[1] - 5) + "l10 10m0 -10l-10 10", stroke: "#ff5a5f", "stroke-width": 3 })); });
+    var s = d.path[0]; mks.appendChild(mk("circle", { cx: s[0], cy: s[1], r: 4, fill: "#e8f84a" }));
+  };
+  var render = function () {
+    var li = items[i], key = li.getAttribute("data-s"), call = li.querySelector(".op-call").textContent;
+    var txt = li.cloneNode(true); txt.querySelector("strong").remove(); txt.querySelector(".op-call").remove(); var rr = txt.querySelector(".muted"); var rule = rr ? rr.textContent : ""; if (rr) rr.remove();
+    $("op-h").textContent = li.querySelector("strong").textContent.replace(/\.$/, "");
+    $("op-t").textContent = txt.textContent.trim();
+    $("op-n").textContent = "Shot " + (i + 1) + " of " + items.length;
+    draw(P[key]);
+    Array.prototype.forEach.call(items, function (x, k) { x.classList.toggle("on", k === i); });
+    var show = !guess || answered[i] !== undefined;
+    $("op-ask").hidden = !guess || answered[i] !== undefined;
+    $("op-c").textContent = show ? (guess && answered[i] !== undefined ? (answered[i] ? "Right: " : "Not quite: ") + call : call) : "";
+    $("op-c").className = "op-res" + (show ? (li.getAttribute("data-call") === "end" ? " end" : " on") : "");
+    $("op-r").textContent = show ? "FIP " + rule.replace(/[()]/g, "").replace(/^FIP /, "") : "";
+    $("op-prev").disabled = i === 0; $("op-next").disabled = i === items.length - 1;
+    $("op-score").textContent = guess ? "Your calls: " + right + " right out of " + Object.keys(answered).length + "." : "";
+    Array.prototype.forEach.call($("op-ask").querySelectorAll("button"), function (b) { b.setAttribute("aria-pressed", "false"); });
+  };
+  $("op-ask").addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-g]"); if (!b || answered[i] !== undefined) return;
+    var ok = b.getAttribute("data-g") === items[i].getAttribute("data-call");
+    answered[i] = ok; if (ok) right++; render();
+  });
+  $("op-next").addEventListener("click", function () { if (i < items.length - 1) { i++; render(); } });
+  $("op-prev").addEventListener("click", function () { if (i > 0) { i--; render(); } });
+  $("op-reset").addEventListener("click", function () { i = 0; answered = {}; right = 0; render(); });
+  $("op-guess").addEventListener("change", function () { guess = this.checked; answered = {}; right = 0; render(); });
+  Array.prototype.forEach.call(items, function (x, k) { x.addEventListener("click", function () { i = k; render(); }); });
+  render();
+})();

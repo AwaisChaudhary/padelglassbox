@@ -1027,3 +1027,17 @@ table { font-variant-numeric: tabular-nums; }
 .gdec-mark { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: var(--glass-2); line-height: 1.7; overflow-wrap: anywhere; }
 .gdec-mark mark { background: var(--ball, #e8ff3a); color: #0b1b2b; border-radius: 4px; padding: 0 3px; }
 #gdec textarea { width: 100%; box-sizing: border-box; font: inherit; }
+
+/* 30 Dec 2026: /rules one rally shot by shot */
+#op .op-top { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+#op .op-court svg { width: 100%; max-width: 720px; margin-inline: auto; height: auto; display: block; border-radius: 12px; }
+#op .op-panel { margin-top: 14px; min-height: 120px; }
+#op .op-res { font-weight: 700; margin: 0 0 4px; }
+#op .op-res.on { color: var(--turf); }
+#op .op-res.end { color: #b3261e; }
+#op button:disabled { opacity: .45; cursor: default; }
+.op-list { margin: 14px 0 0; padding-left: 1.3em; line-height: 1.6; }
+.op-list li { padding: 6px 8px; border-radius: 10px; cursor: pointer; list-style-position: outside; }
+.op-list li.on { background: #fff; box-shadow: 0 0 0 2px var(--turf) inset; }
+.op-list li strong { display: inline; }
+.op-list .op-call { font-weight: 700; }
