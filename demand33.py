@@ -162,10 +162,59 @@ def _wc_bars():
         out += f'<text x="{136 + v * 30}" y="{yy + 16}" font-size="12" fill="currentColor">{v}</text>'
     return f'<svg viewBox="0 0 530 120" role="img" aria-label="World titles: Argentina men 12, Spain women 10, Argentina women 8, Spain men 5" style="width:100%;height:auto;max-width:640px;color:inherit">{out}</svg>'
 
+# 30 Dec 2026 striking distance 5th pass: who played in the 2026 finals, with FIP ranks (our 14 Dec 2026 table on /padel-rankings)
+# Men's pairs + scores: The Peninsula, Kuwait Times/KUNA, Qatar Tribune, News of Bahrain (read 30 Nov). Women's pairs + scores also
+# FIP "Spain, here you go again: seventh title in a row" (8 Nov 2026) and Padel Addict (7 Nov 2026), read 30 Dec 2026.
+_WCF_PL = [  # name, country, event, match, partner, opponents, result, FIP rank 14 Dec 2026 (None = outside top 20)
+    ("Aimar Goñi", "Spain", "Men", 1, "Juan Lebrón", "Di Nenno / Augsburger", "Won 5-7 7-5 6-2", None),
+    ("Juan Lebrón", "Spain", "Men", 1, "Aimar Goñi", "Di Nenno / Augsburger", "Won 5-7 7-5 6-2", "5"),
+    ("Paquito Navarro", "Spain", "Men", 2, "Jon Sanz", "Tapia / Chingotto", "Lost 1-6 2-6", "10"),
+    ("Jon Sanz", "Spain", "Men", 2, "Paquito Navarro", "Tapia / Chingotto", "Lost 1-6 2-6", "9"),
+    ("Arturo Coello", "Spain", "Men", 3, "Coki Nieto", "Alfonso / Libaak", "Won 6-3 6-2", "1"),
+    ("Coki Nieto", "Spain", "Men", 3, "Arturo Coello", "Alfonso / Libaak", "Won 6-3 6-2", None),
+    ("Martín Di Nenno", "Argentina", "Men", 1, "Leo Augsburger", "Goñi / Lebrón", "Lost 7-5 5-7 2-6", "11"),
+    ("Leo Augsburger", "Argentina", "Men", 1, "Martín Di Nenno", "Goñi / Lebrón", "Lost 7-5 5-7 2-6", "5"),
+    ("Agustín Tapia", "Argentina", "Men", 2, "Federico Chingotto", "Navarro / Sanz", "Won 6-1 6-2", "1"),
+    ("Federico Chingotto", "Argentina", "Men", 2, "Agustín Tapia", "Navarro / Sanz", "Won 6-1 6-2", "3"),
+    ("Gonzalo Alfonso", "Argentina", "Men", 3, "Tino Libaak", "Coello / Nieto", "Lost 3-6 2-6", "13"),
+    ("Tino Libaak", "Argentina", "Men", 3, "Gonzalo Alfonso", "Coello / Nieto", "Lost 3-6 2-6", "14"),
+    ("Ari Sánchez", "Spain", "Women", 1, "Andrea Ustero", "Osoro / Fassio", "Won 6-3 6-3", "5"),
+    ("Andrea Ustero", "Spain", "Women", 1, "Ari Sánchez", "Osoro / Fassio", "Won 6-3 6-3", "5"),
+    ("Gemma Triay", "Spain", "Women", 2, "Paula Josemaría", "Brea / Jensen", "Won 6-2 6-7 6-3", "1"),
+    ("Paula Josemaría", "Spain", "Women", 2, "Gemma Triay", "Brea / Jensen", "Won 6-2 6-7 6-3", "3"),
+    ("Aranzazu Osoro", "Argentina", "Women", 1, "Martina Fassio", "Sánchez / Ustero", "Lost 3-6 3-6", "16*"),
+    ("Martina Fassio", "Argentina", "Women", 1, "Aranzazu Osoro", "Sánchez / Ustero", "Lost 3-6 3-6", None),
+    ("Delfi Brea", "Argentina", "Women", 2, "Claudia Jensen", "Triay / Josemaría", "Lost 2-6 7-6 3-6", "2"),
+    ("Claudia Jensen", "Argentina", "Women", 2, "Delfi Brea", "Triay / Josemaría", "Lost 2-6 7-6 3-6", "10"),
+]
+def _wcf_rows():
+    out = ""
+    for n, c, ev, m, pa, op, r, rk in _WCF_PL:
+        out += f'<tr><td>{e(ev)}</td><td>{e(c)}</td><td>{m}</td><td>{e(n)}</td><td>{e(rk or "Outside top 20")}</td><td>{e(r)}</td></tr>'
+    return out
+def _wcf_opts():
+    return "".join(f'<option value="{i}">{e(n)} ({e(c)}, {e(ev).lower()})</option>' for i, (n, c, ev, *_r) in enumerate(_WCF_PL))
+import json as _json
+_WCF_JSON = e(_json.dumps([list(x) for x in _WCF_PL], ensure_ascii=False))
+_WCF_SEC = f'''<section style="padding-top:0" id="players"><div class="wrap"><div class="sh"><h2>Who played in the 2026 Padel World Cup finals?</h2><p class="muted">Twenty players took part in the two finals in Doha on 7 November 2026: six for each country in the men's tie and four for each in the women's, where the third match was not needed. Next to each name is the player's place in the FIP world ranking of 14 December 2026, five weeks after the final.</p></div>
+<div id="wcpl" class="card" style="padding:16px 18px;margin-bottom:14px" data-wcpl="{_WCF_JSON}">
+<h3 style="margin-bottom:8px"><label for="wcpl-s">Find a player in the finals</label></h3>
+<p class="muted" style="margin:0 0 10px">Pick a player to see their partner, who they played, the score and how their ranking compared with the other side of the net.</p>
+<select class="search" id="wcpl-s" style="max-width:360px"><option value="">Choose a player</option>{_wcf_opts()}</select>
+<div id="wcpl-out" aria-live="polite" style="margin-top:12px"><p class="muted" style="margin:0">Choose a player to see their World Cup final.</p></div></div>
+<div class="tbl"><table><thead><tr><th scope="col">Event</th><th scope="col">Country</th><th scope="col">Match</th><th scope="col">Player</th><th scope="col">FIP rank (14 Dec 2026)</th><th scope="col">Result in the final</th></tr></thead><tbody>{_wcf_rows()}</tbody></table></div>
+<div class="grid" style="margin-top:14px">{_cards([
+    ("Rankings did not decide the men's final", "All six Argentine players were in the world top 14. Spain had two players outside the top 20, Aimar Goñi and Coki Nieto, and still won 2-1: both of them won their match."),
+    ("Tour partners on opposite sides", "Arturo Coello and Agustín Tapia, the joint world No.1 pair on the tour, play for different countries. In Doha Coello played with Nieto and won; Tapia played with Chingotto and won. Only one of them could lift the trophy."),
+    ("Spain's women: the top of the ranking", "All four Spanish players in the women's final were in the world top 6. Argentina's best pair, Delfi Brea (No.2) and Claudia Jensen (No.10), took a set off Triay and Josemaría but lost the third 6-3."),
+], pill="Final")}</div>
+<p class="muted" style="margin-top:12px">Pairs and scores: The Peninsula, Kuwait Times / KUNA, Qatar Tribune and News of Bahrain (men and women), plus the FIP report "Spain, here you go again: seventh title in a row" (8 Nov 2026) and Padel Addict (7 Nov 2026) for the women's final. Ranks: the FIP ranking of 14 December 2026 as published on our <a href="{href("padel-rankings.html")}">padel rankings</a> page (Padel Addict, Tennis Tonic, StudyPadel). *Women's places 11 to 20 come from one source (Padel Addict). "Outside top 20" means the player was not in that top 20, not that they are unranked. Rankings move every week, so a player's rank on the day of the final was a little different.</p></div></section>
+'''
+
 wc = f'''<header class="hero"><div class="wrap"><h1>Padel World Cup 2026: results, winners and the next edition.</h1>
 <p class="lead">Spain won both titles at the 2026 FIP Padel World Cup in Doha. Here are the final scores pair by pair, every group and quarter-final, a tool to follow any country through Doha, the medal places, how the 16-team event works, how every team qualified, the full winners list since 1992 with a country record finder, the 2028 edition and a tie scorer for your own club team matches.</p>
 {quick("Spain won the men's and women's FIP Padel World Cup 2026 in Doha (2-7 November 2026): the men beat Argentina 2-1 and the women beat Argentina 2-0. The next Padel World Cup is in Doha again in 2028, with a €1.35 million prize fund. Argentina has the most men's titles (12 of the 17 finals played since 1992, Spain the other 5); Spain's women have won 10, the last 7 in a row. Spain beat Portugal (men) and France (women) in the semi-finals. Each event had 16 teams: the top nine from 2024 got in automatically, plus host Qatar's men, and the rest came through four regional qualifiers (Toronto, Asunción, Madrid, Kuwait City).", "2026-12-24")}
-<p class="muted" style="margin-top:10px">Jump to: <a href="#results">2026 results</a> · <a href="#road">groups, quarter-finals, semis</a> · <a href="#how-it-works">format</a> · <a href="#qualify">how teams qualify</a> · <a href="#records">titles by country</a> · <a href="#past-winners">winners list since 1992</a> · <a href="#next">2028</a> · <a href="#tie-scorer">tie scorer</a></p></div></header>
+<p class="muted" style="margin-top:10px">Jump to: <a href="#results">2026 results</a> · <a href="#players">who played in the finals</a> · <a href="#road">groups, quarter-finals, semis</a> · <a href="#how-it-works">format</a> · <a href="#qualify">how teams qualify</a> · <a href="#records">titles by country</a> · <a href="#past-winners">winners list since 1992</a> · <a href="#next">2028</a> · <a href="#tie-scorer">tie scorer</a> · <a href="#wc-sources">how we check</a></p></div></header>
 <section style="padding-top:10px" id="results"><div class="wrap"><div class="sh"><h2>Who won the Padel World Cup 2026?</h2><p class="muted">Finals on Saturday 7 November 2026 at the Khalifa International Tennis and Squash Complex, Doha, Qatar. The men's final went past midnight.</p></div>
 <h3>Men's final: Spain 2-1 Argentina</h3>
 <div class="tbl"><table><thead><tr><th>Match</th><th>Spain</th><th>Argentina</th><th>Score (Spain first)</th><th>Point to</th></tr></thead><tbody>{_wc_rows(_wc_m)}</tbody></table></div>
@@ -183,7 +232,7 @@ wc = f'''<header class="hero"><div class="wrap"><h1>Padel World Cup 2026: result
 <tr><td>9th</td><td>France (beat Paraguay 2-0)</td><td>-</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Places 3 to 9 come from one source, The Peninsula (9 Nov 2026); we did not find a second report of them, and no source we read listed the women's places below 4th.</p></div></section>
-<section style="padding-top:0" id="road"><div class="wrap"><div class="sh"><h2>Padel World Cup 2026: groups, quarter-finals and semi-finals</h2><p class="muted">How every team got on in Doha, from the four groups to the medal ties. Group places and quarter-final scores are from the FIP's own day reports (4 and 5 November 2026).</p></div>
+{_WCF_SEC}<section style="padding-top:0" id="road"><div class="wrap"><div class="sh"><h2>Padel World Cup 2026: groups, quarter-finals and semi-finals</h2><p class="muted">How every team got on in Doha, from the four groups to the medal ties. Group places and quarter-final scores are from the FIP's own day reports (4 and 5 November 2026).</p></div>
 <div id="wcp" class="card" style="padding:16px 18px;margin-bottom:14px" data-wcp='{_WCP_JSON}'>
 <h3 style="margin-bottom:8px"><label for="wcp-c">Follow a country from the qualifiers to the final</label></h3>
 <p class="muted" style="margin:0 0 10px">Pick any of the 20 countries that played, or one of 6 more that just missed out. You get how it qualified, its group, where it finished, every knockout tie we could confirm and its final place, for the men's and women's events.</p>
@@ -293,6 +342,7 @@ wc = f'''<header class="hero"><div class="wrap"><h1>Padel World Cup 2026: result
 <tr><td>Women</td><td>Ariana Sánchez / Paula Josemaría (Spain)</td><td>Beat Brea / Triay 6-3 6-3</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Sources: Wikipedia "Padel World Championship" and Red Bull "Best padel players of all time" (updated 12 Nov 2026).</p></div></section>
+<section style="padding-top:0" id="wc-sources"><div class="wrap"><div class="card"><h3>How we check this page</h3><p>Last checked 30 Dec 2026 by the Padel Glass Box team. Results and places come from the FIP's own reports on padelfip.com (day reports 4-5 Nov 2026, final report 8 Nov 2026, qualifier reports July to October 2026) and the FIP roll of honour for the men's winners since 1992, checked against at least one news report (The Peninsula, Qatar Tribune, Kuwait Times / KUNA, News of Bahrain, Gulf Times, Padel Addict). Where sources disagree we say which one we follow; where only one source reports something we say so or leave it out. We do not print a women's winners list by year: the FIP's women's team list is not readable on its site and the other lists we found do not agree. Still open: the 2028 dates and qualifying rules, which the FIP has not published. The tie scorer, the country and player finders and the medal counts are our own work. Spotted something out of date? Tell us via the <a href="{href("about.html")}">About page</a>.</p></div></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">{_cards([
     ("The greatest players", f'Belasteguín, Lebrón, Navarro, Triay and the world No.1 timeline: <a href="{href("best-padel-players.html")}">best padel players of all time</a>.'),
     ("World rankings now", f'Men\'s and women\'s top 20 and how ranking points work: <a href="{href("padel-rankings.html")}">padel rankings</a>.'),
@@ -320,6 +370,10 @@ wc_faq = [
     ("How many teams qualify automatically for the Padel World Cup?", "In 2026, ten per event: the nine best-placed teams from the 2024 World Cup plus host Qatar. The remaining six places in each 16-team event came from the four regional qualifiers."),
     ("Which countries came through the qualifiers for the 2026 Padel World Cup?", "Men: USA and Mexico (Toronto), Paraguay (Asunción), Germany and the Netherlands (Madrid) and Australia (Kuwait City). Women: USA (Toronto), Paraguay and Chile (Asunción), Germany and Great Britain (Madrid), and Indonesia and Egypt (Kuwait City)."),
     ("Did the USA qualify for the Padel World Cup 2026?", "Yes, in both events. The USA won places at the North and Central America qualifier in Toronto (31 July to 2 August 2026), alongside Mexico's men. In Doha the US men played in Group D with Italy, Brazil and Mexico, and the US women in Group D with the Netherlands, Portugal and Paraguay."),
+    ("Who played for Spain in the 2026 Padel World Cup final?", "Men: Aimar Goñi and Juan Lebrón, Paquito Navarro and Jon Sanz, and Arturo Coello and Coki Nieto. Goñi / Lebrón and Coello / Nieto won their matches, so Spain won 2-1. Women: Ari Sánchez and Andrea Ustero, and Gemma Triay and Paula Josemaría, who both won for a 2-0 victory."),
+    ("Who played for Argentina in the 2026 Padel World Cup final?", "Men: Martín Di Nenno and Leo Augsburger, Agustín Tapia and Federico Chingotto, and Gonzalo Alfonso and Tino Libaak; only Tapia / Chingotto won. Women: Aranzazu Osoro and Martina Fassio, and Delfi Brea and Claudia Jensen, who lost 2-6 7-6 3-6 to Triay / Josemaría."),
+    ("Did Coello and Tapia play together at the Padel World Cup?", "No. They are the world No.1 pair on the Premier Padel tour, but Coello is Spanish and Tapia is Argentine, so they played against each other's country. In the 2026 final Coello won with Coki Nieto and Tapia won with Federico Chingotto; Spain took the tie 2-1."),
+    ("Do the best-ranked players always win the Padel World Cup?", "No. In the 2026 men's final all six Argentine players were in the FIP top 14, while two of Spain's six, Aimar Goñi and Coki Nieto, were outside the top 20 (FIP ranking, 14 Dec 2026). Both won their matches and Spain won the title."),
     ("What is the difference between the World Cup and the World Cup Pairs?", "The World Cup is for national teams. The World Cup Pairs, first played in Kuwait in 2025, is for pairs, who can come from different countries."),
 ]
 page("padel-world-cup.html", "Padel World Cup 2026: Results, Winners List and Next Edition",

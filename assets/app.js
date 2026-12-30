@@ -7428,6 +7428,40 @@
     run();
   })();
 
+  /* ---------- world cup 2026 finals player finder (#wcpl) ---------- */
+  (function () {
+    var root = $("#wcpl"), sel = $("#wcpl-s"), out = $("#wcpl-out"); if (!root || !sel || !out) return;
+    var data; try { data = JSON.parse(root.getAttribute("data-wcpl")); } catch (err) { return; }
+    function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+    function rk(r) { return r ? "No." + String(r).replace("*", "") : "outside the top 20"; }
+    function num(r) { return r ? parseInt(r, 10) : 21; }
+    function run() {
+      var i = sel.value;
+      if (i === "" || !data[+i]) { out.innerHTML = "<p class=\"muted\" style=\"margin:0\">Choose a player to see their World Cup final.</p>"; return; }
+      var d = data[+i], name = d[0], c = d[1], ev = d[2], m = d[3], pa = d[4], op = d[5], res = d[6], r = d[7];
+      var mate = null, opp = [];
+      data.forEach(function (x) {
+        if (x[0] === pa && x[2] === ev) mate = x;
+        if (x[2] === ev && x[3] === m && x[1] !== c) opp.push(x);
+      });
+      var mine = num(r) + (mate ? num(mate[7]) : 21), theirs = opp.reduce(function (t, x) { return t + num(x[7]); }, 0);
+      var won = res.indexOf("Won") === 0, note;
+      if (opp.length !== 2 || !mate) note = "";
+      else if (mine === theirs) note = "The two pairs were level on our ranking count.";
+      else if ((mine < theirs) === won) note = won ? "As expected on paper: this was the higher-ranked pair." : "As expected on paper: the opponents were the higher-ranked pair.";
+      else note = won ? "An upset on paper: this pair was lower-ranked than the opponents and still won." : "An upset on paper: this pair was higher-ranked but lost.";
+      out.innerHTML = "<div class=\"card\" style=\"padding:12px 14px\"><h3 style=\"margin:0 0 6px\">" + esc(name) + " (" + esc(c) + ")</h3>" +
+        "<p style=\"margin:0 0 6px\"><span class=\"pill\">" + esc(ev) + "'s final, match " + m + "</span> " + "<strong>" + esc(res) + "</strong></p>" +
+        "<p style=\"margin:0\">Partner: " + esc(pa) + (mate ? " (" + rk(mate[7]) + ")" : "") + ". Opponents: " + esc(op) + (opp.length === 2 ? " (" + rk(opp[0][7]) + " and " + rk(opp[1][7]) + ")" : "") + ".</p>" +
+        "<p style=\"margin:6px 0 0\">" + esc(name) + " was " + rk(r) + " in the FIP ranking of 14 Dec 2026." + (note ? " " + note : "") + "</p>" +
+        "<p class=\"muted\" style=\"margin:6px 0 0;font-size:.85rem\">How we compare: we add the two players' ranks (outside the top 20 counts as 21). Lower total = higher-ranked pair. It is a rough guide, not an official seeding.</p></div>";
+      try { localStorage.setItem("pgb-wcpl", i); } catch (err) {}
+    }
+    sel.addEventListener("change", run);
+    try { var saved = localStorage.getItem("pgb-wcpl"); if (saved && data[+saved]) sel.value = saved; } catch (err) {}
+    run();
+  })();
+
   /* ---------- senior age group finder (#sag) ---------- */
   (function () {
     var root = $("#sag"), y = $("#sag-y"), out = $("#sag-out"); if (!root || !y || !out) return;

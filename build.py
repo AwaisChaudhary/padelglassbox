@@ -716,6 +716,13 @@ for _f, _row in [
     ("padel-tournament-bracket.html", ("tie-break.html", "Deciding matches with a tie-break?", "Set tie-break, super tie-break or 4-4 in a short set: {a}.", "padel tie break rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 30 Dec 2026 striking distance: /padel-world-cup 5th pass (who played in the finals, player finder #wcpl) links in with query wording
+for _f, _row in [
+    ("padel-rankings.html", ("padel-world-cup.html#players", "Ranks v results in Doha", "Two Spaniards outside the top 20 helped beat a top-14 Argentina side: {a}.", "Padel World Cup 2026 final players")),
+    ("best-padel-players.html", ("padel-world-cup.html#players", "Coello v Tapia, for their countries", "The world No.1 pair split by nationality in the 2026 World Cup final: {a}.", "who played in the Padel World Cup final")),
+    ("premier-padel-finals.html", ("padel-world-cup.html#players", "The other big final of 2026", "Who played for Spain and Argentina in Doha, with world ranks: {a}.", "Padel World Cup 2026 Spain team")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 24 Dec 2026 striking distance: /padel-world-cup 4th pass (how teams qualify, route-to-Doha tool) links in with query wording
 for _f, _row in [
     ("first-padel-tournament.html", ("padel-world-cup.html#qualify", "Dream of playing for your country?", "How national teams win a World Cup place through regional qualifiers: {a}.", "how teams qualify for the Padel World Cup")),
