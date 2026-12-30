@@ -1680,3 +1680,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /positioning, /which-side-padel, /padel-communication, /padel-return-of-serve (related cards to #sv-form).
 - Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 5 changed pages: no page errors, no overflow; viewer and picker clicked through; screenshots checked; live build.
 - IndexNow pending https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/positioning https://padelglassbox.com/which-side-padel https://padelglassbox.com/padel-communication https://padelglassbox.com/padel-return-of-serve
+
+## 2026-12-30 (22:44 PKT run) Daily cap reached: checks only (no page changed)
+- 8 page changes were already made today (PKT): /score, SEO audit (/is-padel-an-olympic-sport meta), /tie-break, /padel-world-cup, /padel-calories, /rules, /padel-for-seniors, /how-to-serve-padel. SAFETY RULE 2 (max 8 pages per site per day, audit counted as on 29 Dec) overrides the "improve one page every run" brief, so this run changed no page. No new pages (safety rule 1, until 31 Dec).
+- Checks: node --check assets/app.js OK; preview build 133 pages, sitemap 132 URLs (+0 -0); Playwright 1280 + 390 px on today's 8 changed pages + home: no page errors, no horizontal overflow; screenshot of /how-to-serve-padel at 390 px looks right; live build leaves the repo unchanged.
+- IndexNow NOT sent: the api.indexnow.org fetch was refused again (permission prompt unanswered in this unattended run). Awais: approve WebFetch for api.indexnow.org (or allow that domain) so later runs can send the backlog.
+- NEXT RUN (31 Dec PKT): /padel-volley ("padel volley" pos ~55, item 5) or /shots (last 26-27 Dec, both free under the 3-day rule).
+- IndexNow pending https://padelglassbox.com/score https://padelglassbox.com/tie-break https://padelglassbox.com/padel-world-cup https://padelglassbox.com/padel-calories https://padelglassbox.com/rules https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/is-padel-an-olympic-sport (plus the 28-29 Dec backlog above)
