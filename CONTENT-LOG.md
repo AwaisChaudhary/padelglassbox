@@ -1697,3 +1697,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /padel-vs-squash (to #other-sports), /padel-vs-tennis-vs-pickleball, /history-of-padel, /beginners.
 - Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 5 changed pages: no page errors, no overflow; picker clicked; screenshot checked; live build.
 - IndexNow pending https://padelglassbox.com/wall-rules https://padelglassbox.com/padel-vs-squash https://padelglassbox.com/padel-vs-tennis-vs-pickleball https://padelglassbox.com/history-of-padel https://padelglassbox.com/beginners
+
+## 2026-12-31 AUDIT (daily technical SEO pass, 04:25 PKT)
+- Found (135 files / 132 indexable, sitemap 132 URLs): 0 issues. Checked: seo_audit.py (https:// domain: titles, descriptions, canonicals, H1, JSON-LD, broken internal links, orphans, sitemap gaps, thin pages) plus own script: duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height and src exists, og:image exists, FAQPage JSON-LD questions vs visible FAQs (both directions), BreadcrumbList, JSON-LD parses, robots.txt (Sitemap line, no Disallow: /), sitemap.xml (parses, no duplicates, every loc indexable and = canonical, every indexable page listed, image:loc files exist), noindex only where intended, canonical = clean URL, hreflang (none used).
+- Fixed: nothing needed; no page edited. Rebuild changed only a tools/__pycache__ file; reverted.
+- Remaining / acceptable: /fix-my-padel problem-fixer cards use <details><summary> with questions but are not FAQs (the 11 visible FAQs match the 11 JSON-LD questions); 3 noindex pages (404 etc.) by design.
+- Checks: Playwright 390px /wall-rules and /fix-my-padel (local HTTP, external requests blocked): 0 page errors, scrollWidth 390, no overflow. Live robots/sitemap fetch not possible from this cloud run (proxy blocks the domains); repo copies checked instead.
+- IndexNow pending: none (no page changed).
