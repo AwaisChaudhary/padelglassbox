@@ -1645,3 +1645,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /padel-rankings, /best-padel-players, /premier-padel-finals (related cards to #players).
 - Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 4 changed pages: no page errors, no overflow; player finder tested (Goñi = upset, Navarro = expected loss, Fassio); live build.
 - IndexNow pending https://padelglassbox.com/padel-world-cup https://padelglassbox.com/padel-rankings https://padelglassbox.com/best-padel-players https://padelglassbox.com/premier-padel-finals
+
+## 2026-12-30 (10:44 run) Striking distance: /padel-calories 4th pass (weight loss)
+- Improved https://padelglassbox.com/padel-calories : new H2 "Can you lose weight playing padel?" (#lose-weight) with short answer, padel weight-loss planner (#cal-wl: calculator inputs + eat 0/300/600 kcal a day less -> weekly gap, share of the NHS 600 kcal-a-day plan, sessions needed by padel alone, activity target), matches-per-week table at 60/75/90 kg, 4 cards, sources note. Quick answer adds weight loss and is dated 30 Dec. FAQ "Is padel good for weight loss?" rewritten + 3 new FAQs (21 total). Title/meta kept (page has clicks, safety rule 4).
+- Target searches: padel weight loss, can you lose weight playing padel, how many times a week should I play padel to lose weight, how much weight can you lose playing padel (page pos ~7 for "padel calories").
+- Links in to #lose-weight from /padel-benefits, /padel-nutrition, /padel-workout, /padel-beginner-plan.
+- Sources: NHS "Tips to help you lose weight" (0.5-1 kg a week; 150 min a week), NHS "Calorie counting" (about 600 kcal a day less; 2,000/2,500 kcal; 60-90 min a day to keep weight off; start with 15 min a day), CDC "Physical Activity and Your Weight and Health" (7 Apr 2026: most weight loss from fewer calories; activity alone needs a high amount; activity keeps it off). Padel METs = existing tennis-based estimate (2024 Compendium).
+- No new page (no new pages until 31 Dec).
+- IndexNow pending https://padelglassbox.com/padel-calories https://padelglassbox.com/padel-benefits https://padelglassbox.com/padel-nutrition https://padelglassbox.com/padel-workout https://padelglassbox.com/padel-beginner-plan

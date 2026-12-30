@@ -1993,10 +1993,29 @@
         '<p class="wr-src">Total calories, 2024 Compendium of Physical Activities METs; padel uses our tennis-based estimate. Rounded to 5 minutes.</p>';
     };
     $$("#cal-swap-g button").forEach(function (b) { b.addEventListener("click", function () { swG = b.dataset.v; swapR(); }); });
+    var wlOut = $("#cal-wl-out"), wlF = +(S.wlf || 0);
+    var wlR = function () {
+      if (!wlOut) return;
+      var w = +S.w, kg = S.unit === "lb" ? w / 2.20462 : w, met = C[S.lv][1];
+      $$("#cal-wl-f button").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.v === wlF)); });
+      if (!(kg >= 25 && kg <= 200)) { wlOut.innerHTML = "<p>Enter your weight in the calculator above.</p>"; return; }
+      var r50 = function (x) { return (Math.round(x / 50) * 50).toLocaleString("en-GB"); };
+      var one = kcal(met - 1, kg, S.t), pad = one * S.s, food = wlF * 7, tot = pad + food, plan = 4200;
+      var pct = Math.round(tot / plan * 100), padPct = Math.round(pad / plan * 100), need = Math.ceil(plan / one);
+      var mins = S.t * S.s, vig = met >= 6, eq = vig ? mins * 2 : mins;
+      wlOut.innerHTML = "<h2>About " + r50(tot) + " kcal a week</h2>" +
+        '<dl class="spec"><dt>From padel (' + S.s + " × " + S.t + " min, " + C[S.lv][0].toLowerCase() + ")</dt><dd>about " + r50(pad) + ' extra kcal<div class="meter"><i style="width:' + Math.min(100, padPct) + '%"></i></div></dd>' +
+        "<dt>From eating less</dt><dd>" + (food ? "about " + food.toLocaleString("en-GB") + " kcal" : "nothing yet: pick an option above") + '<div class="meter"><i style="width:' + Math.min(100, Math.round(food / plan * 100)) + '%"></i></div></dd></dl>' +
+        "<p><b>Against the NHS plan</b> of about 600 kcal a day less (4,200 a week): you cover about <b>" + pct + "%</b>" + (pct >= 100 ? ", the full gap." : ". Padel alone covers " + padPct + "%.") + "</p>" +
+        "<p>To cover the whole gap with padel alone you would need about <b>" + need + " sessions a week</b> like this one" + (need > 7 ? ", which is more than one a day: eating a little less is the realistic part" : "") + ".</p>" +
+        "<p><b>Activity target:</b> " + mins + " min a week = " + Math.round(eq / 150 * 100) + "% of the NHS and WHO minimum" + (vig ? " (vigorous minutes count double)" : "") + ".</p>" +
+        '<p class="wr-src">Active calories (total minus resting), padel at our tennis-based METs. General NHS advice: a safe pace is 0.5 to 1 kg a week. An estimate, not medical advice.</p>';
+    };
+    $$("#cal-wl-f button").forEach(function (b) { b.addEventListener("click", function () { wlF = +b.dataset.v; S.wlf = wlF; store.set("pp-cal", S); wlR(); }); });
     var ageEl = $("#cal-age"), hEl = $("#cal-h");
     if (ageEl) { if (S.age) ageEl.value = S.age; ageEl.addEventListener("input", function () { S.age = ageEl.value; save(); }); }
     if (hEl) { if (S.h) hEl.value = S.h; hEl.addEventListener("input", function () { S.h = hEl.value; save(); }); }
-    var save = function () { store.set("pp-cal", S); render(); goalR(); swapR(); };
+    var save = function () { store.set("pp-cal", S); render(); goalR(); swapR(); wlR(); };
     $$("[data-cal]", cal).forEach(function (g) { $$("button", g).forEach(function (b) { b.addEventListener("click", function () {
       var k = g.dataset.cal, v = b.dataset.v;
       if (k === "unit" && v !== S.unit && +S.w) { S.w = Math.round(v === "lb" ? S.w * 2.20462 : S.w / 2.20462); wEl.value = S.w; }
@@ -2005,7 +2024,7 @@
     tEl.addEventListener("input", function () { S.t = +tEl.value; save(); });
     sEl.addEventListener("input", function () { S.s = +sEl.value; save(); });
     if (S.sex === undefined) S.sex = "";
-    render(); goalR(); swapR();
+    render(); goalR(); swapR(); wlR();
   })();
 
   /* ---------- padel ladder tracker ---------- */

@@ -594,6 +594,14 @@ for _f, _row in [
     ("padel-equipment.html", ("padel-cost.html#by-country", "Hire or buy a racket?", "Racket hire prices by country and when buying pays off: {a}.", "padel racket hire cost")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 30 Dec 2026 striking distance 4th pass: /padel-calories#lose-weight links in
+for _f, _row in [
+    ("padel-benefits.html", ("padel-calories.html#lose-weight", "Can padel help you lose weight?", "Extra calories per match and how much of a 600 kcal-a-day plan your padel covers: {a}.", "padel weight loss")),
+    ("padel-nutrition.html", ("padel-calories.html#lose-weight", "Playing padel to lose weight?", "Plan your matches and food together with the weight-loss planner: {a}.", "padel for weight loss")),
+    ("padel-workout.html", ("padel-calories.html#lose-weight", "Padel and weight loss", "How many matches a week, and why food matters more: {a}.", "lose weight playing padel")),
+    ("padel-beginner-plan.html", ("padel-calories.html#lose-weight", "Starting padel to get fit?", "What your first weeks of padel burn and how it helps weight loss: {a}.", "padel weight loss for beginners")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 24 Dec 2026 striking distance 3rd pass: /padel-calories#vs-everyday links in
 for _f, _row in [
     ("padel-cost.html", ("padel-calories.html#vs-everyday", "Padel or the gym?", "Calories in padel vs running, walking, cycling and gym sessions: {a}.", "padel vs running calories")),
@@ -3779,6 +3787,8 @@ CAL_EV = [("Yoga (hatha)", "02150", 2.3, "gym"), ("Weight training, 8-15 reps", 
           ("Jogging, own pace", "12020", 7.5, "cardio"), ("Circuit training, vigorous", "02040", 7.5, "gym"),
           ("Running, 6 mph (about 10 km/h)", "12050", 9.3, "cardio"), ("HIIT, vigorous (burpees, Tabata)", "02214", 11.0, "gym")]
 def _ev_mins(met, pmet=6.8): return round(pmet / met * 60 / 5) * 5
+def _wl(kg, n): return round((6.8 - 1) * 3.5 * kg / 200 * 90 * n / 10) * 10
+def _wlp(kg, n): return round(_wl(kg, n) / 4200 * 100)
 def _fm(m): return (f"{m // 60} h" + (f" {m % 60} min" if m % 60 else "")) if m >= 60 else f"{m} min"
 def _ev_row(name, code, met, _g):
     return f"<tr><td>{name}</td><td>{met:g}</td><td>{code}</td><td>{_kcal(met, 75, 60)}</td><td>{_fm(_ev_mins(met))}</td></tr>"
@@ -3789,8 +3799,8 @@ def _cal_row(kg):
     return f"<tr><td>{kg} kg ({round(kg * 2.20462)} lb)</td>" + "".join(f"<td>{_kcal(m, kg, 60)}</td>" for _, _, m, _ in CAL_LV) + f"<td>{_kcal(6.8, kg, 90)}</td><td>{_kcal(6.8, kg, 120)}</td></tr>"
 cal = f'''<header class="hero"><div class="wrap"><h1>How many calories does padel burn?</h1>
 <p class="lead">Use the padel calories calculator: enter your weight, how long you play and how hard, and get an estimate per session, per hour and per week, how it compares with tennis, squash and badminton, and how much of the weekly activity target it covers.</p>
-{quick("An hour of padel burns roughly 390 to 630 kcal for a 75 kg (165 lb) adult: about 390 kcal for a relaxed social game, 535 kcal for a normal club match and 630 kcal for a hard, competitive match. A fitness watch's \"active calories\" leave out what your body burns at rest, so it shows about 75 kcal an hour less at 75 kg. A club match burns more than brisk walking and about the same as cycling, but less than running at 10 km/h. Heavier players burn more, lighter players less. These are estimates, not measurements (checked 24 Dec 2026).")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#cal">calculator</a> · <a href="#cal-goal-tool">time to reach a goal</a> · <a href="#active-total">active vs total calories</a> · <a href="#vs-sports">padel vs tennis and squash</a> · <a href="#vs-everyday">padel vs running, walking and the gym</a> · <a href="#heart-rate">heart rate</a></p></div></header>
+{quick("An hour of padel burns roughly 390 to 630 kcal for a 75 kg (165 lb) adult: about 390 kcal for a relaxed social game, 535 kcal for a normal club match and 630 kcal for a hard, competitive match. A fitness watch's \"active calories\" leave out what your body burns at rest, so it shows about 75 kcal an hour less at 75 kg. A club match burns more than brisk walking and about the same as cycling, but less than running at 10 km/h. Heavier players burn more, lighter players less. For weight loss, two club matches a week cover about a third of the NHS plan of eating 600 kcal a day less. These are estimates, not measurements (checked 30 Dec 2026).")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#cal">calculator</a> · <a href="#cal-goal-tool">time to reach a goal</a> · <a href="#active-total">active vs total calories</a> · <a href="#vs-sports">padel vs tennis and squash</a> · <a href="#vs-everyday">padel vs running, walking and the gym</a> · <a href="#lose-weight">weight loss</a> · <a href="#heart-rate">heart rate</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="cal">
 <div class="card">
 <h2 style="font-size:1.6rem">Your game</h2>
@@ -3862,6 +3872,23 @@ cal = f'''<header class="hero"><div class="wrap"><h1>How many calories does pade
 <div class="card"><h3>Padel does not replace strength work</h3><p>The NHS and WHO advise strength exercises on at least 2 days a week as well as aerobic activity. Padel counts toward the aerobic minutes, not the strength days. Build a short routine with the <a href="{href("padel-workout.html")}">padel workout builder</a>.</p></div>
 <div class="card"><h3>The best one is the one you keep doing</h3><p>An hour a week you actually play is worth more than a running plan you drop. Padel is social and easy to book, which helps many people keep going. Find a game with the <a href="{href("padel-booking-apps.html")}">padel booking apps</a>.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="lose-weight"><div class="wrap"><div class="sh"><h2>Can you lose weight playing padel?</h2><p class="muted">Last checked 30 Dec 2026.</p></div>
+<div class="card"><p style="margin:0"><strong>Short answer:</strong> yes, padel can help, but what you eat matters more. Two normal 90-minute club matches a week burn about <strong>{_wl(75, 2):,} extra (active) kcal</strong> at 75 kg. The NHS suggests eating about <strong>600 kcal a day less</strong> (4,200 a week) as a safe way to lose weight, and a pace of <strong>0.5 to 1 kg (1 to 2 lb) a week</strong>. So two matches cover about <strong>{_wlp(75, 2)}%</strong> of that weekly gap. To cover all of it with padel alone you would need six or seven 90-minute club matches a week.</p></div>
+<div class="tool card" style="margin-top:14px" id="cal-wl-tool"><h3 style="margin-top:0">Padel weight-loss planner: how much does your padel add?</h3><p class="muted">Uses your weight, match length, effort and sessions a week from the <a href="#cal">calculator</a> above. Then pick how much less you plan to eat each day.</p>
+<div class="opts" id="cal-wl-f" role="group" aria-label="Eat less each day"><button class="opt" type="button" data-v="0" aria-pressed="true">Padel only</button><button class="opt" type="button" data-v="300" aria-pressed="false">Eat 300 kcal a day less</button><button class="opt" type="button" data-v="600" aria-pressed="false">Eat 600 kcal a day less</button></div>
+<div class="result" id="cal-wl-out" aria-live="polite" style="margin-top:14px"></div></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><table class="mt"><thead><tr><th scope="col">Club matches a week (90 min, normal effort)</th><th scope="col">Extra kcal a week at 60 kg</th><th scope="col">At 75 kg</th><th scope="col">At 90 kg</th><th scope="col">Share of a 600 kcal-a-day plan at 75 kg</th></tr></thead><tbody>
+{"".join(f"<tr><td>{n}</td><td>{_wl(60, n):,}</td><td>{_wl(75, n):,}</td><td>{_wl(90, n):,}</td><td>{_wlp(75, n)}%</td></tr>" for n in (1, 2, 3, 4))}
+</tbody></table></div>
+<p class="muted" style="margin-top:12px">Extra kcal = active calories: total calories minus what your body burns at rest anyway (1 MET). Rounded. Padel uses our estimate of 6.8 METs from the Compendium's tennis values. The 600 kcal and 0.5 to 1 kg figures are general NHS advice for adults, not a personal plan.</p>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Most weight loss comes from food</h3><p>The US CDC says most weight loss comes from eating fewer calories, and that losing weight with exercise alone takes a high amount of activity. Padel makes the food side easier, not unnecessary.</p></div>
+<div class="card"><h3>Padel helps keep it off</h3><p>The CDC says regular activity is the way to keep lost weight off. The NHS suggests 60 to 90 minutes of activity a day for that, and it does not need to be intense. A weekly game is a good part of it.</p></div>
+<div class="card"><h3>Watch the after-match drink</h3><p>A sugary drink, a beer or a snack at the club bar can put back a big part of what you burned. Check the label against your number above. Ideas for food before and after: <a href="{href("padel-nutrition.html")}">what to eat before padel</a>.</p></div>
+<div class="card"><h3>Build up slowly</h3><p>The NHS suggests starting with about 15 minutes of activity a day and building up. New or returning players: start with relaxed games and follow the <a href="{href("padel-beginner-plan.html")}">30-day beginner plan</a>. Over 50? See <a href="{href("padel-for-seniors.html")}">padel for seniors</a>.</p></div>
+</div>
+<p class="muted" style="margin-top:12px">How we check this section: NHS "Tips to help you lose weight" (0.5 to 1 kg a week, 150 minutes of activity a week) and "Calorie counting" (about 600 kcal a day less; 2,000 kcal a day for women and 2,500 for men to stay the same weight; 60 to 90 minutes a day to keep weight off); CDC "Physical Activity and Your Weight and Health" (dated 7 Apr 2026). The planner and table are our own estimates. If you have a health condition, talk to your doctor before you change how you eat or train.</p>
+</div></section>
 <section style="padding-top:0" id="heart-rate"><div class="wrap"><div class="sh"><h2>How hard is padel on your heart? What studies measured</h2></div>
 <div class="card"><p style="margin:0"><strong>Short answer:</strong> in published studies, average heart rate during padel matches was roughly <strong>125 to 160 bpm</strong>, about <strong>70 to 77% of maximum</strong>, with short peaks near maximum. That is moderate to vigorous exercise, done in bursts: the ball is in play for well under half the match.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><table class="mt mt-plain"><thead><tr><th scope="col">Study</th><th scope="col">Who played</th><th scope="col">Average heart rate</th><th scope="col">Other findings</th></tr></thead><tbody>
@@ -3894,7 +3921,10 @@ cal_faq = [
     ("How many calories does 1 hour of padel burn?", "Roughly 390 to 630 kcal for a 75 kg adult: about 390 for a relaxed game, 535 for a normal club match and 630 for a hard match. Lighter players burn less, heavier players more."),
     ("How many calories does 90 minutes of padel burn?", "A normal 90-minute club match burns about 800 kcal for a 75 kg player, and about 640 kcal for a 60 kg player. A relaxed game burns about a quarter less."),
     ("Does padel burn more calories than tennis?", "There is no official calorie value for padel yet, so nobody can say for sure. Padel is almost always doubles with short rallies, so it is likely close to tennis doubles for relaxed games and close to general tennis for hard matches."),
-    ("Is padel good for weight loss?", "Padel can help as part of regular activity, because it burns a fair amount of energy and is fun enough to keep doing. Weight loss also depends on diet and sleep; for personal advice, talk to your doctor."),
+    ("Is padel good for weight loss?", f"It can help. A normal 90-minute club match burns about {_wl(75, 1)} extra (active) kcal for a 75 kg player, and padel is fun enough that many people keep playing. But most weight loss comes from eating less, as the CDC says. For personal advice, talk to your doctor."),
+    ("Can you lose weight just by playing padel?", "It is hard. The NHS suggests a gap of about 600 kcal a day (4,200 a week) to lose weight safely. At 75 kg that takes six or seven 90-minute club matches a week from padel alone. The CDC says losing weight with activity alone needs a high amount of exercise, so most people combine padel with eating a little less."),
+    ("How many times a week should I play padel to lose weight?", f"There is no official number. Two or three 90-minute club matches a week (about {_wl(75, 2):,} to {_wl(75, 3):,} extra kcal at 75 kg) meet the NHS and WHO activity target and cover about a third to a half of a 600 kcal-a-day plan. The rest comes from food. Build up slowly if you are new."),
+    ("How much weight can you lose playing padel?", "That depends mostly on what you eat. The NHS says a safe pace is 0.5 to 1 kg (1 to 2 lb) a week. Padel twice a week covers about a third of the NHS daily gap of 600 kcal; eating less covers the rest. Use the weight-loss planner on this page for your own numbers."),
     ("Is padel moderate or vigorous exercise?", "A relaxed game is about 5 METs, which is moderate. A normal or hard match is about 7 to 8 METs, which counts as vigorous under the CDC definition (6 METs or more)."),
     ("How many calories does 2 hours of padel burn?", "About 1,070 kcal for a 75 kg (165 lb) player in a normal club match, about 860 kcal at 60 kg and about 1,290 kcal at 90 kg. Over two hours most people rest more between games, so the real figure is often a little lower."),
     ("Does padel burn more calories than pickleball?", "Nobody can say for sure: neither sport has an official MET value in the Compendium of Physical Activities, and no trusted study has measured both side by side. Both are mostly doubles on a small court. Padel rallies often last longer because the ball stays in play off the walls."),
