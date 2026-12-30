@@ -3495,6 +3495,44 @@
     rcDraw();
   }
 
+  /* ---------- padel rankings: 2026 winners finder (31 Dec 2026) ---------- */
+  var rktP = document.getElementById("rkt-p"), rktOut = document.getElementById("rkt-out");
+  if (rktP && rktOut && window.RKT) {
+    var rts = { g: 3, t: "all", p: "" };
+    var rtFill = function () {
+      var names = {};
+      window.RKT.ev.forEach(function (ev) { names[ev[rts.g]] = (names[ev[rts.g]] || 0) + 1; });
+      var list = Object.keys(names).sort(function (a, b) { return names[b] - names[a]; });
+      rktP.innerHTML = '<option value="">All pairs</option>' + list.map(function (n) { return '<option value="' + n + '">' + n + " (" + names[n] + ")</option>"; }).join("");
+      rts.p = "";
+    };
+    var rtDraw = function () {
+      var rows = window.RKT.ev.filter(function (ev) { return (rts.t === "all" || ev[1] === rts.t) && (!rts.p || ev[rts.g] === rts.p); });
+      var pts = rows.reduce(function (a, ev) { return a + window.RKT.win[ev[1]]; }, 0);
+      var who = rts.p || (rts.g === 3 ? "All men's pairs" : "All women's pairs");
+      var lvl = rts.t === "all" ? "events" : (rts.t === "Finals" ? "Finals" : rts.t + " events");
+      var h = '<p style="margin:0 0 10px"><strong>' + who + ": " + rows.length + (rows.length === 1 ? " title" : " titles") + "</strong> in 2026 " + lvl + (rts.p ? ", worth " + pts.toLocaleString("en-GB") + " winner points." : ".") + "</p>";
+      if (!rows.length) h += '<p class="muted" style="margin:0">No titles at this level. Try another level or "All".</p>';
+      else h += '<div style="overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Month</th><th scope="col">Event</th><th scope="col">Level</th><th scope="col">Winners</th></tr></thead><tbody>' + rows.map(function (ev) { return "<tr><td>" + ev[2] + "</td><td>" + ev[0] + "</td><td>" + ev[1] + "</td><td>" + ev[rts.g] + "</td></tr>"; }).join("") + "</tbody></table></div>";
+      rktOut.innerHTML = h;
+    };
+    [["rkt-g", "g"], ["rkt-t", "t"]].forEach(function (p) {
+      var box = document.getElementById(p[0]);
+      if (!box) return;
+      box.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button");
+        if (!b) return;
+        var v = b.getAttribute("data-v");
+        rts[p[1]] = p[1] === "g" ? parseInt(v, 10) : v;
+        box.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        if (p[1] === "g") rtFill();
+        rtDraw();
+      });
+    });
+    rktP.addEventListener("change", function () { rts.p = rktP.value; rtDraw(); });
+    rtFill(); rtDraw();
+  }
+
   /* ---------- padel rankings: gap between two players (14 Dec 2026) ---------- */
   var rkgA = document.getElementById("rkg-a"), rkgB = document.getElementById("rkg-b");
   if (rkgA && rkgB && window.RK) {

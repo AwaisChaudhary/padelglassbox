@@ -782,6 +782,14 @@ for _f, _row in [
     ("glossary.html", ("tie-break.html", "Tie-break, super tie-break, match tie-break", "How each one works, point by point: {a}.", "padel tie break rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 31 Dec 2026 striking distance 5th pass: /padel-rankings 2026 titles (#titles-2026) links in
+for _f, _row in [
+    ("padel-statistics.html", ("padel-rankings.html#titles-2026", "Who won the most titles in 2026?", "All 24 Premier Padel winners with titles by level and points: {a}.", "most padel titles 2026")),
+    ("best-padel-players.html", ("padel-rankings.html#titles-2026", "The 2026 season in titles", "Coello and Tapia's 14 titles and all four Majors, plus the women's five winning pairs: {a}.", "Premier Padel 2026 winners")),
+    ("premier-padel-finals.html", ("padel-rankings.html#titles-2026", "Every 2026 title, not just Barcelona", "Event-by-event winners and a finder for each pair: {a}.", "Premier Padel 2026 winners list")),
+    ("premier-padel-2027.html", ("padel-rankings.html#titles-2026", "Who won last year?", "The 2026 winner of every event, before the 2027 season starts: {a}.", "Premier Padel 2026 results")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 26 Dec 2026 striking distance 4th pass: /padel-rankings 2027 pairs (#pairs-2027) links in with query wording
 for _f, _row in [
     ("premier-padel-2027.html", ("padel-rankings.html#pairs-2027", "Who plays with whom in 2027?", "Every new and continuing pair we could confirm, with their combined ranking points: {a}.", "Premier Padel pairs 2027")),
@@ -6551,10 +6559,62 @@ def _rk_pairs_tbl(rows, cap):
     return (f'<div class="card" style="padding:8px 16px;overflow-x:auto"><h3 style="margin:10px 0 4px">{cap}</h3><table class="mt"><thead><tr><th scope="col">Pair for 2027</th><th scope="col">New?</th><th scope="col">Status (26 Dec)</th><th scope="col">Combined points</th></tr></thead><tbody>'
             + "".join(f'<tr><td>{e(n)}</td><td>{e(k)}</td><td>{e(st)}</td><td>{p:,}{fl}</td></tr>' for n, k, st, p, fl in rows) + '</tbody></table></div>')
 RK_JS = {"pts": RK_PTS, "men": [[r, n, p] for r, n, c, p, m in RK_MEN], "women": [[r, n, p] for r, n, c, p, m in RK_WOMEN], "date": RK_DATE, "prevDate": RK_PREV, "prev": RK_PREV_PTS, "pairs": {"men": [[n, p] for n, k, st, p, fl in RK_PAIRS_MEN], "women": [[n, p] for n, k, st, p, fl in RK_PAIRS_WOMEN]}}
+# 31 Dec 2026 striking distance 5th pass: 2026 title winners (#titles-2026). Event winners agree in StudyPadel
+# "Premier Padel 2026 Review" (25 Dec 2026) and Wikipedia "Premier Padel 2026" (event table); months from Wikipedia.
+RKT_EVENTS = [
+    ("Riyadh", "P1", "Feb", "Coello / Tapia", "Sánchez / Ustero"),
+    ("Gijón", "P2", "Mar", "Galán / Chingotto", "Triay / Brea"),
+    ("Cancún", "P2", "Mar", "Coello / Tapia", "Triay / Brea"),
+    ("Miami", "P1", "Mar", "Galán / Chingotto", "González / Josemaría"),
+    ("NewGiza", "P2", "Apr", "Galán / Chingotto", "González / Josemaría"),
+    ("Brussels", "P2", "Apr", "Lebrón / Augsburger", "González / Josemaría"),
+    ("Asunción", "P2", "May", "Galán / Chingotto", "González / Josemaría"),
+    ("Buenos Aires", "P1", "May", "Galán / Chingotto", "González / Josemaría"),
+    ("Italy (Rome)", "Major", "Jun", "Coello / Tapia", "Triay / Brea"),
+    ("Valencia", "P1", "Jun", "Coello / Tapia", "Sánchez / Ustero"),
+    ("Valladolid", "P2", "Jun", "Coello / Tapia", "González / Josemaría"),
+    ("Bordeaux", "P2", "Jul", "Coello / Tapia", "Jensen / Icardo"),
+    ("Málaga", "P1", "Jul", "Coello / Tapia", "Triay / Brea"),
+    ("Pretoria", "P1", "Aug", "Galán / Chingotto", "Triay / Brea"),
+    ("London", "P1", "Aug", "Coello / Tapia", "Fernández / Calvo"),
+    ("Madrid", "P1", "Sep", "Galán / Chingotto", "Triay / Brea"),
+    ("Paris", "Major", "Sep", "Coello / Tapia", "Sánchez / Ustero"),
+    ("Rotterdam", "P2", "Oct", "Coello / Tapia", "Sánchez / Ustero"),
+    ("Germany", "P2", "Oct", "Coello / Tapia", "Fernández / Calvo"),
+    ("Milan", "P1", "Oct", "Coello / Tapia", "Sánchez / Ustero"),
+    ("Kuwait", "Major", "Oct", "Coello / Tapia", "Triay / Brea"),
+    ("Dubai", "P1", "Nov", "Lebrón / Augsburger", "Fernández / Calvo"),
+    ("Mexico (Acapulco)", "Major", "Nov", "Coello / Tapia", "González / Josemaría"),
+    ("Barcelona", "Finals", "Dec", "Lebrón / Augsburger", "González / Josemaría"),
+]
+RKT_WIN = {"Major": 2000, "Finals": 1500, "P1": 1000, "P2": 600}
+RKT_TIERS = ["Major", "Finals", "P1", "P2"]
+def _rkt_board(col):
+    c = {}
+    for ev in RKT_EVENTS:
+        d = c.setdefault(ev[col], {t: 0 for t in RKT_TIERS})
+        d[ev[1]] += 1
+    rows = sorted(c.items(), key=lambda kv: (-sum(kv[1].values()), -sum(RKT_WIN[t] * n for t, n in kv[1].items())))
+    return [(n, d, sum(d.values()), sum(RKT_WIN[t] * k for t, k in d.items())) for n, d in rows]
+RKT_MEN, RKT_WOMEN = _rkt_board(3), _rkt_board(4)
+assert sum(r[2] for r in RKT_MEN) == 24 and sum(r[2] for r in RKT_WOMEN) == 24
+def _rkt_tbl(rows, cap):
+    return (f'<div class="card" style="padding:8px 16px;overflow-x:auto"><h3 style="margin:10px 0 4px">{cap}</h3><table class="mt"><thead><tr><th scope="col">Pair</th><th scope="col">Titles</th><th scope="col">Majors</th><th scope="col">Finals</th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">Winner points</th></tr></thead><tbody>'
+            + "".join(f'<tr><td>{e(n)}</td><td><strong>{t}</strong></td><td>{d["Major"]}</td><td>{d["Finals"]}</td><td>{d["P1"]}</td><td>{d["P2"]}</td><td>{p:,}</td></tr>' for n, d, t, p in rows) + '</tbody></table></div>')
+def _rkt_streak(col):
+    best, cur, who, prev = 0, 0, "", None
+    for ev in RKT_EVENTS:
+        cur = cur + 1 if ev[col] == prev else 1
+        prev = ev[col]
+        if cur > best: best, who = cur, ev[col]
+    return best, who
+RKT_SM, RKT_SW = _rkt_streak(3), _rkt_streak(4)
+RKT_JS = {"ev": [list(x) for x in RKT_EVENTS], "win": RKT_WIN}
+
 rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP world ranking top 20</h1>
 <p class="lead">The men's and women's FIP padel world ranking, with points, places moved this week and the gap to number 1. Then learn how FIP ranking points work and test a season in the points calculator.</p>
 {quick(f"In the first FIP ranking after the Premier Padel Finals ({RK_DATE}), Arturo Coello and Agustín Tapia are joint men's world number 1 with 19,720 points, 7,140 ahead of Galán and Chingotto, and Gemma Triay is the women's number 1 with 14,830 points, only 90 ahead of Delfina Brea. Juan Lebrón and Leo Augsburger won the Finals in Barcelona (7-5, 6-7, 7-6 over Coello and Tapia) and gained 1,230 points; Paula Josemaría and Bea González won the women's title. The FIP ranking adds each player's best 22 results from the last 52 weeks: a Major win is worth 2,000 points, the Finals 1,500, a P1 1,000 and a P2 600. For 2027, the top six men's pairs are set to stay together, while Ari Sánchez and Paula Josemaría (reported) and Bea González and Andrea Ustero (expected) lead the women's partner changes.", "2026-12-26")}
-<p class="muted" style="margin:10px 0 0">Jump to: <a href="#pairs-2027">new pairs for 2027</a> · <a href="#after-finals">points won and lost after the Finals</a> · <a href="#finals-2026">Finals 2026 results</a> · <a href="#year-end">year-end number 1</a> · <a href="#rk-gap">compare two players</a> · <a href="#rk">points calculator</a>. The tables below are the FIP ranking of {RK_DATE}, the first after the Finals, checked in three sources on 20 Dec 2026.</p></div></header>
+<p class="muted" style="margin:10px 0 0">Jump to: <a href="#pairs-2027">new pairs for 2027</a> · <a href="#titles-2026">most titles in 2026</a> · <a href="#after-finals">points won and lost after the Finals</a> · <a href="#finals-2026">Finals 2026 results</a> · <a href="#year-end">year-end number 1</a> · <a href="#rk-gap">compare two players</a> · <a href="#rk">points calculator</a>. The tables below are the FIP ranking of {RK_DATE}, the first after the Finals, checked in three sources on 20 Dec 2026.</p></div></header>
 <script>window.RK={json.dumps(RK_JS, ensure_ascii=False)};</script>
 <section style="padding-top:10px"><div class="wrap"><div class="sh"><h2>Who is number 1 in padel right now?</h2><p class="muted">FIP world ranking of {RK_DATE}, the first ranking after the Premier Padel Finals. "Move" shows places gained or lost since the ranking of {RK_PREV} (before the Finals); "New" means not in that top 20.</p></div>
 <div class="card rk-find"><label for="rk-q"><strong>Find a player</strong></label> <input id="rk-q" class="ag-q" type="search" placeholder="Type a name, e.g. Galán or Brea" autocomplete="off"> <span id="rk-qn" class="muted" aria-live="polite"></span></div>
@@ -6601,6 +6661,30 @@ rk = f'''<header class="hero"><div class="wrap"><h1>Padel rankings 2026: the FIP
 <tr><td>Season in short</td><td>All four 2026 Majors won</td><td>7 titles and 15 finals in 23 tour events; number 1 for the second year in a row</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px;font-size:.9rem">Women: FIP news "Triay and Brea end 2026 on the throne" (30 Nov 2026). Men: Padel Addict (14 Dec 2026) says Coello and Tapia end the year as number 1s; our own check is the maths above using the {RK_PREV} ranking (Padel Addict + Actu Padel), and the {RK_DATE} ranking keeps them on top. Every past men's number 1: <a href="{href("best-padel-players.html")}">best padel players of all time</a>.</p></div></section>
+<section style="padding-top:0" id="titles-2026"><div class="wrap"><div class="sh"><h2>Who won the most padel titles in 2026?</h2><p class="muted">Every Premier Padel title of the 2026 season: 24 events (4 Majors, 10 P1, 9 P2 and the Finals) after the Qatar Major was cancelled in April.</p></div>
+<p><strong>Quick answer:</strong> Arturo Coello and Agustín Tapia won the most men's titles in 2026: {RKT_MEN[0][2]} of the 24, including all four Majors. In the women's game Bea González and Paula Josemaría won the most, {RKT_WOMEN[0][2]}, one more than Gemma Triay and Delfina Brea ({RKT_WOMEN[1][2]}). Triay and Brea still finished as number 1, because two of their titles were Majors (2,000 points each) and González and Josemaría won more of the smaller P2 events (600 points).</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));margin-top:14px">
+{_rkt_tbl(RKT_MEN, "Men's titles 2026")}
+{_rkt_tbl(RKT_WOMEN, "Women's titles 2026")}
+</div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><span class="pill i">Men</span><h3 style="margin-top:10px">Three pairs shared all 24 titles</h3><p>Coello and Tapia ({RKT_MEN[0][2]}), Galán and Chingotto ({RKT_MEN[1][2]}) and Lebrón and Augsburger ({RKT_MEN[2][2]}) won every men's event. Galán and Chingotto won 7 titles but no Major, a big part of why they finished 7,140 points behind.</p></div>
+<div class="card"><span class="pill i">Women</span><h3 style="margin-top:10px">Five different winning pairs</h3><p>The women's tour was more open: five pairs won titles. González and Josemaría won {RKT_SW[0]} events in a row (Miami to Buenos Aires), the longest run of the season.</p></div>
+<div class="card"><span class="pill b">Ranking</span><h3 style="margin-top:10px">More titles is not more points</h3><p>The winner points column adds only the points for each title. Triay and Brea's 7 titles are worth {RKT_WOMEN[1][3]:,}; González and Josemaría's 8 are worth {RKT_WOMEN[0][3]:,}. Finals, semi-finals and quarter-finals add the rest of the ranking total.</p></div>
+</div>
+<div class="card" id="rkt" style="margin-top:16px">
+<h3 style="margin:0 0 4px">2026 winners finder</h3>
+<p class="muted" style="margin:0 0 12px;font-size:.92rem">Choose men or women, a tournament level and a pair to see which events they won and how many winner points that was.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px"><div class="seg" id="rkt-g" role="group" aria-label="Men or women"><button type="button" data-v="3" aria-pressed="true">Men</button><button type="button" data-v="4" aria-pressed="false">Women</button></div>
+<div class="seg" id="rkt-t" role="group" aria-label="Tournament level"><button type="button" data-v="all" aria-pressed="true">All</button><button type="button" data-v="Major" aria-pressed="false">Majors</button><button type="button" data-v="Finals" aria-pressed="false">Finals</button><button type="button" data-v="P1" aria-pressed="false">P1</button><button type="button" data-v="P2" aria-pressed="false">P2</button></div></div>
+<label for="rkt-p"><strong>Pair</strong></label> <select class="search" id="rkt-p" style="margin-top:6px;max-width:320px"></select>
+<div id="rkt-out" aria-live="polite" style="margin-top:14px"></div>
+</div>
+<script>window.RKT={json.dumps(RKT_JS, ensure_ascii=False)};</script>
+<details class="card" style="margin-top:16px"><summary><strong>All 24 Premier Padel 2026 winners, event by event</strong></summary><div style="overflow-x:auto"><table class="mt"><thead><tr><th scope="col">Month</th><th scope="col">Event</th><th scope="col">Level</th><th scope="col">Men</th><th scope="col">Women</th></tr></thead><tbody>
+{"".join(f'<tr><td>{m}</td><td>{e(n)}</td><td>{t}</td><td>{e(a)}</td><td>{e(b)}</td></tr>' for n, t, m, a, b in RKT_EVENTS)}
+</tbody></table></div></details>
+<p class="muted" style="margin-top:12px;font-size:.9rem">How we checked: the winner of every event is the same in StudyPadel's "Premier Padel 2026 Review" (25 Dec 2026) and Wikipedia's "Premier Padel 2026" results table (checked 31 Dec 2026); months are from Wikipedia. One Wikipedia summary row gives González and Josemaría no Major, but its own event table and StudyPadel both list them as Mexico Major winners, so we count it. Title counts, winner points (2026 FIP points: Major 2,000, Finals 1,500, P1 1,000, P2 600) and the longest winning run are worked out by us from the event list. 2027 events: <a href="{href("premier-padel-2027.html")}">Premier Padel 2027 calendar</a>.</p></div></section>
 <section style="padding-top:0" id="pairs-2027"><div class="wrap"><div class="sh"><h2>Padel pairs 2027: who plays with whom, and where do they start?</h2><p class="muted">The off-season is when pros change partners. This is what was known on 26 December 2026, with each pair's combined points in the FIP ranking of {RK_DATE}.</p></div>
 <p><strong>Quick answer:</strong> the top six men's pairs, led by Coello and Tapia, are set to stay together for 2027. The big changes are in the women's game: Ari Sánchez and Paula Josemaría are reported to be reuniting and Bea González and Andrea Ustero to be teaming up, but neither pair had been announced by 26 December. Number 1s Triay and Brea have made no decision while both recover from injuries.</p>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));margin-top:14px">
@@ -6721,6 +6805,10 @@ rk_faq = [
     ("How many points is the Premier Padel Finals worth?", "The Premier Padel Finals winners get 1,500 FIP ranking points each. Those points replace the points the player won at the previous year's Finals."),
     ("What changes in the padel ranking in 2027?", "From 2027 the ranking counts the best 21 results instead of 22, and quarter-finals and earlier rounds give more points. Titles and finals keep the same points."),
     ("How are LTA Padel rankings calculated?", "In Great Britain, LTA Padel rankings add up your best 6 results from LTA Padel Tour or Senior Tour events in the previous 52 weeks. Points depend on the grade and type of tournament and how far you get, with one set of points per event."),
+    ("Who won the most padel titles in 2026?", "Arturo Coello and Agustín Tapia won 14 of the 24 Premier Padel events in 2026, including all four Majors. Bea González and Paula Josemaría won the most women's titles with 8, one more than Gemma Triay and Delfina Brea."),
+    ("How many Premier Padel tournaments were there in 2026?", "24 were played: 4 Majors (Italy, Paris, Kuwait and Mexico), 10 P1, 9 P2 and the Finals in Barcelona. The Qatar Major was on the calendar but was cancelled in April."),
+    ("Why are Triay and Brea number 1 with fewer titles than González and Josemaría?", "Ranking points depend on the level of each event, not the number of titles. Triay and Brea won 2 Majors (2,000 points each) among their 7 titles, worth 8,200 winner points. González and Josemaría won 8 titles, but 4 were P2 events worth 600 each, for 7,900 winner points."),
+    ("Did Coello and Tapia win every Major in 2026?", "Yes. They won all four 2026 Majors: Italy, Paris, Kuwait and Mexico. They lost the season Finals in Barcelona to Juan Lebrón and Leo Augsburger 7-5, 6-7, 7-6."),
     ("Who are the new padel pairs for 2027?", "As of 26 December 2026, the new men's pairs include Miguel Yanguas with Aimar Goñi and Maxi Arce with Javier Leal (both announced), plus reported pairs Guerrero / Nieto, Tello / Campagnolo and Momo González / Edu Alonso. In the women's game, Ari Sánchez and Paula Josemaría are reported to be reuniting and Bea González and Andrea Ustero are expected to team up, but neither was announced yet."),
     ("Are Coello and Tapia still playing together in 2027?", "Yes, as far as anyone has reported. No split has been announced and every outlet we checked on 26 December 2026 lists Arturo Coello and Agustín Tapia as a pair for 2027. Together they start the year on 39,440 points, far ahead of Galán and Chingotto (25,160)."),
     ("Who will Ari Sánchez play with in 2027?", "Ari Sánchez is reported in the Spanish press to be reuniting with Paula Josemaría, her partner for 44 titles. It had not been officially announced by 26 December 2026. Her 2026 partner Andrea Ustero is expected to play with Bea González."),

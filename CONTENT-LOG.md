@@ -1704,3 +1704,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Remaining / acceptable: /fix-my-padel problem-fixer cards use <details><summary> with questions but are not FAQs (the 11 visible FAQs match the 11 JSON-LD questions); 3 noindex pages (404 etc.) by design.
 - Checks: Playwright 390px /wall-rules and /fix-my-padel (local HTTP, external requests blocked): 0 page errors, scrollWidth 390, no overflow. Live robots/sitemap fetch not possible from this cloud run (proxy blocks the domains); repo copies checked instead.
 - IndexNow pending: none (no page changed).
+
+## 2026-12-31 05:xx - Striking distance: /padel-rankings 5th pass (2026 titles)
+- Improved https://padelglassbox.com/padel-rankings : new H2 #titles-2026 "Who won the most padel titles in 2026?" with men's and women's title tables by level (Majors/Finals/P1/P2) and winner points, 3 cards, 2026 winners finder tool (#rkt), full 24-event winners table, 4 new FAQs (FAQPage JSON-LD, 29 total), jump link. Title/meta kept (page has clicks).
+- Targets: "fip ranking" (pos ~27), "padel ranking", "premier padel 2026 winners", "who won the most padel titles in 2026", "how many premier padel tournaments 2026".
+- Links in: /padel-statistics, /best-padel-players, /premier-padel-finals, /premier-padel-2027 (related cards).
+- Sources: StudyPadel "Premier Padel 2026 Review" (25 Dec 2026); Wikipedia "Premier Padel 2026" event table (checked 31 Dec 2026). Both agree on all 24 winners; Wikipedia summary row's "0 Majors" for González/Josemaría contradicts its own table and StudyPadel, so the Mexico Major is counted. Counts/points/streak computed by build.py.
+- No new pages. Daily count 31 Dec: 2 page improvements.
+- IndexNow pending https://padelglassbox.com/padel-rankings https://padelglassbox.com/padel-statistics https://padelglassbox.com/best-padel-players https://padelglassbox.com/premier-padel-finals https://padelglassbox.com/premier-padel-2027
