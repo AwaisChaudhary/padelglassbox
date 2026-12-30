@@ -842,6 +842,14 @@ for _f, _row in [
     ("padel-backhand.html", ("how-to-serve-padel.html#sv-spin", "Backhand slice serve", "Some players control a backhand slice serve better. How each serve spin works: {a}.", "padel slice serve")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 30 Dec 2026 striking distance 5th pass: /how-to-serve-padel ("padel serve" pos ~56) conventional vs Australian formation (#sv-form)
+for _f, _row in [
+    ("positioning.html", ("how-to-serve-padel.html#sv-form", "Where does the server's partner stand?", "Conventional or Australian formation, drawn to scale, with a 3-question picker: {a}.", "padel serve formation")),
+    ("which-side-padel.html", ("how-to-serve-padel.html#sv-form", "Keep your side when you serve", "The Australian formation lets the server finish on their best side. When it is worth the extra run: {a}.", "australian formation padel")),
+    ("padel-communication.html", ("how-to-serve-padel.html#sv-form", "Call the formation before the serve", "Conventional or Australian? Who covers which return in each: {a}.", "padel serve formation")),
+    ("padel-return-of-serve.html", ("how-to-serve-padel.html#sv-form", "Server's partner on your line?", "How the Australian formation changes which return is open: {a}.", "padel australian formation")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 25 Dec 2026 striking distance 3rd pass: /score ("padel scoring", "is padel scoring the same as tennis") padel vs tennis scoring (#vs-tennis)
 for _f, _row in [
     ("padel-vs-tennis-vs-pickleball.html", ("score.html#vs-tennis", "Scoring: padel vs tennis", "What is the same, what changes at 40-40 and one set all: {a}.", "is padel scoring the same as tennis")),

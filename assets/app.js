@@ -9072,3 +9072,97 @@
   Array.prototype.forEach.call(items, function (x, k) { x.addEventListener("click", function () { i = k; render(); }); });
   render();
 })();
+
+/* ---------- serve page: conventional vs Australian formation viewer + picker (30 Dec 2026) ---------- */
+(function () {
+  var box = document.getElementById("svf");
+  if (!box) return;
+  var svg = document.getElementById("svf-svg"), out = document.getElementById("svf-out");
+  var st = { f: "conv", s: "r" };
+  // x = metres along the court (0 = our back glass, 10 = net, 20 = far glass); y = metres across, 0..10 (right box = y > 5 seen from our server)
+  var X = function (m) { return 20 + m * 28; }, Y = function (m) { return 10 + m * 28; };
+  function el(t, a) { var n = '<' + t; for (var k in a) n += ' ' + k + '="' + a[k] + '"'; return n + '/>'; }
+  function txt(x, y, s, c) { return '<text x="' + x + '" y="' + y + '" font-size="13" font-weight="700" fill="' + (c || "#0b1530") + '" text-anchor="middle">' + s + '</text>'; }
+  function dot(p, lab, fill) { return el("circle", { cx: X(p[0]), cy: Y(p[1]), r: 11, fill: fill, stroke: "#0b1530", "stroke-width": 1.5 }) + txt(X(p[0]), Y(p[1]) + 4.5, lab); }
+  var T = {
+    conv: { n: "Conventional formation",
+      who: "Your partner waits at the net in the other half of the court. You serve from behind the service line, then run forward into your own half.",
+      srv: "You cover the cross-court return: it comes back to your half.",
+      par: "Your partner covers the down-the-line return and any easy ball in front of the net.",
+      why: "The simple, default set-up. Each player ends the serve in the half they started in, so the server runs the least." },
+    aus: { n: "Australian formation",
+      who: "Your partner stands at the net in the same half as you. You start next to the centre line (the T), serve, then run across to the empty half.",
+      srv: "You cover the down-the-line return in the half that was empty.",
+      par: "Your partner is already in front of the cross-court return.",
+      why: "Lets a player reach the side they prefer after serving, and shows the receiver a different picture. The cost is a longer, faster run for the server." }
+  };
+  function draw() {
+    var r = st.s === "r", m = function (y) { return r ? y : 10 - y; };
+    var aus = st.f === "aus";
+    var S0 = aus ? [1.8, m(5.6)] : [1.8, m(7.3)], S1 = aus ? [5, m(3.2)] : [5, m(6.6)];
+    var P = aus ? [7.5, m(7.2)] : [7.5, m(2.8)];
+    var R = [18.2, m(2.8)], RP = [12.6, m(7.2)];
+    var h = el("rect", { x: 0, y: 0, width: 600, height: 316, rx: 12, fill: "#132e80" });
+    h += el("rect", { x: X(10), y: Y(Math.min(m(0), m(5))), width: 28 * 6.95, height: 28 * 5, fill: "#e8f84a", opacity: 0.14 });
+    h += el("rect", { x: X(0), y: Y(0), width: 560, height: 280, fill: "none", stroke: "#8fd3ff", "stroke-width": 3 });
+    h += el("line", { x1: X(10), y1: Y(0), x2: X(10), y2: Y(10), stroke: "#e4eef6", "stroke-width": 3 });
+    [3.05, 16.95].forEach(function (v) { h += el("line", { x1: X(v), y1: Y(0), x2: X(v), y2: Y(10), stroke: "#fff", "stroke-width": 1.5, opacity: 0.7 }); });
+    h += el("line", { x1: X(3.05), y1: Y(5), x2: X(16.95), y2: Y(5), stroke: "#fff", "stroke-width": 1.5, opacity: 0.7 });
+    // returns
+    h += el("line", { x1: X(R[0]), y1: Y(R[1]), x2: X(4), y2: Y(m(7.6)), stroke: "#ff9b78", "stroke-width": 2, "stroke-dasharray": "6 5" });
+    h += el("line", { x1: X(R[0]), y1: Y(R[1]), x2: X(4), y2: Y(m(2.4)), stroke: "#ff9b78", "stroke-width": 2, "stroke-dasharray": "6 5" });
+    h += '<text x="' + X(6.2) + '" y="' + (Y(m(7.6)) + (r ? 22 : -12)) + '" font-size="12" fill="#ffd2c2" text-anchor="middle">cross-court return</text>';
+    h += '<text x="' + X(6.2) + '" y="' + (Y(m(2.4)) + (r ? -12 : 22)) + '" font-size="12" fill="#ffd2c2" text-anchor="middle">down the line</text>';
+    // serve + server run
+    h += el("line", { x1: X(S0[0]), y1: Y(S0[1]), x2: X(15.8), y2: Y(m(2.6)), stroke: "#fff", "stroke-width": 1.5, opacity: 0.55 });
+    h += '<path d="M' + X(S0[0]) + ' ' + Y(S0[1]) + ' L' + X(S1[0]) + ' ' + Y(S1[1]) + '" fill="none" stroke="#e8f84a" stroke-width="3.5"/>';
+    h += el("circle", { cx: X(S1[0]), cy: Y(S1[1]), r: 6, fill: "#e8f84a" });
+    h += el("circle", { cx: X(S1[0]), cy: Y(S1[1]), r: 11, fill: "none", stroke: "#e8f84a", "stroke-width": 1.5, "stroke-dasharray": "3 3" });
+    h += dot(S0, "S", "#e8f84a") + dot(P, "P", "#fff") + dot(R, "R", "#ff9b78") + dot(RP, "", "#ff9b78");
+    h += '<text x="' + X(5) + '" y="307" font-size="12" fill="#cfe0ff" text-anchor="middle">your side</text><text x="' + X(15) + '" y="307" font-size="12" fill="#cfe0ff" text-anchor="middle">their side</text>';
+    svg.innerHTML = h;
+    svg.setAttribute("aria-label", T[st.f].n + ", serving from the " + (r ? "right" : "left") + " box");
+    var d = T[st.f];
+    out.innerHTML = '<h3 style="margin:0 0 6px">' + d.n + ', serving from the ' + (r ? "right" : "left") + ' box</h3><p style="margin:0 0 6px"><strong>Who stands where:</strong> ' + d.who + '</p><p style="margin:0 0 6px"><strong>Server:</strong> ' + d.srv + '</p><p style="margin:0 0 6px"><strong>Partner:</strong> ' + d.par + '</p><p style="margin:0"><strong>Why use it:</strong> ' + d.why + '</p>';
+  }
+  function group(id, key, fn) {
+    var bs = document.querySelectorAll("#" + id + " button");
+    Array.prototype.forEach.call(bs, function (b) {
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(bs, function (x) { x.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true"); fn(b.dataset.v);
+      });
+    });
+  }
+  group("svf-f", "f", function (v) { st.f = v; draw(); });
+  group("svf-s", "s", function (v) { st.s = v; draw(); });
+  draw();
+  // picker
+  var res = document.getElementById("svf-res");
+  if (!res) return;
+  var q = { a: "n", b: "b", c: "n" };
+  function pick() {
+    var h, p;
+    if (q.b === "b") {
+      h = "Stay conventional for now";
+      p = "Beginners in the 2021 study used the conventional formation on 83.5% of points, and the Australian run was about 0.8 m longer. First make your serve land 8 in 10 and get to the net in your own half." + (q.a === "y" ? " Once that is easy, try the Australian formation on the games where it puts your stronger-side player back on their side." : "");
+    } else if (q.a === "y" && q.c === "y") {
+      h = "Use the Australian formation on some serves";
+      p = "Use it when the server is serving from the box on their weaker side, so they finish the run on the side they play best. On the other points, the conventional formation already leaves each player on their own side. Tell your partner before the point, then switch back.";
+    } else if (q.a === "y") {
+      h = "Mostly conventional; try Australian in practice first";
+      p = "It would help you get to your better side, but it only works if the server can reach the empty half before the return. Practise the run in a drill first: serve, then reach the far half in time for the first volley.";
+    } else if (q.c === "y") {
+      h = "Conventional, with the Australian as a change now and then";
+      p = "You have no side to protect, so the conventional formation is the simple choice. Pros serve in the Australian formation on about half of points; using it now and then makes the receiver look at a different gap.";
+    } else {
+      h = "Conventional formation";
+      p = "With no clear side preference and a server who cannot cross quickly, the conventional formation keeps the server's run short and the court covered.";
+    }
+    res.innerHTML = '<h3 style="margin:0 0 6px">' + h + '</h3><p style="margin:0">' + p + '</p>';
+  }
+  group("svf-q1", "a", function (v) { q.a = v; pick(); });
+  group("svf-q2", "b", function (v) { q.b = v; pick(); });
+  group("svf-q3", "c", function (v) { q.c = v; pick(); });
+  pick();
+})();
