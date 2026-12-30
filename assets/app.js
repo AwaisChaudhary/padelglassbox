@@ -7603,6 +7603,35 @@
     run();
   })();
 
+  /* ---------- padel with arthritis: next-session adjuster (#oa) ---------- */
+  (function () {
+    var root = $("#oa"), out = $("#oa-out"); if (!root || !out) return;
+    var v = { during: "fine", next: "same", now: "60" };
+    var shorter = { "30": "20 to 30 minutes of easy rallies", "60": "about 40 minutes", "90": "about 60 minutes" };
+    var longer = { "30": "about 45 minutes", "60": "up to 75 to 90 minutes if you enjoy it", "90": "the same 90 minutes; no need for more" };
+    function run() {
+      var h, steps;
+      if (v.next === "swell") {
+        h = "<h2>Rest it and get it checked</h2><p>A swollen or hot joint, or a knee that gives way, is not normal post-game ache. Hospital sports doctors say to get care if this happens.</p>";
+        steps = ["No padel until it has been looked at", "Call your GP or physio and say it happened after padel", "Gentle movement and a cold pack wrapped in a cloth (up to about 15 to 20 minutes) can ease it meanwhile"];
+      } else if (v.next === "worse" || v.during === "sharp") {
+        h = "<h2>Ease off for now</h2><p>" + (v.during === "sharp" ? "Sharp or rising pain while you play means back off, not push on." : "Pain that is still worse after 2 days means the last game was too much for now.") + " Flare-ups usually settle in a few days.</p>";
+        steps = ["Skip padel until the joint is back to its usual self", "Keep moving gently: walks, a bike and your strength exercises", "Next game: " + shorter[v.now] + ", doubles, no sprinting for lobs", "If it is still worse after a week, ask your GP or physio"];
+      } else if (v.during === "ache" || v.next === "stiff") {
+        h = "<h2>Normal: keep the same amount</h2><p>Some ache or stiffness that settles within a day or two is normal with arthritis and is not a sign of damage. Stay at this level until it feels easy.</p>";
+        steps = ["Next game: the same length, with a rest day before it", "Warm up longer: 10 minutes of mini squats, calf raises and hip swings", "Strength work 2 to 3 times a week (sit-to-stand, bridges, heel raises)", "Add time only after 2 or 3 games with no extra ache"];
+      } else {
+        h = "<h2>Going well: build up slowly</h2><p>No pain during play and nothing the next day. You can add a little, one step at a time.</p>";
+        steps = ["Next game: " + longer[v.now] + ", or one extra game a week, not both", "Keep a rest day between games", "Keep up the warm-up and leg strength work"];
+      }
+      h += "<ol style=\"margin:8px 0 10px 1.1em;padding:0\">" + steps.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ol>";
+      h += "<p class=\"muted\" style=\"margin:0\">A general guide, not medical advice. Next: " + pgbLk("padel-knee-pain", "knee pain checker") + " &middot; " + pgbLk("warm-up", "warm-up timer") + "</p>";
+      out.innerHTML = h;
+    }
+    $$("[data-oa]", root).forEach(function (g) { var k = g.getAttribute("data-oa"); choose(g, function (x) { v[k] = x; run(); }); });
+    run();
+  })();
+
   /* ---------- best players filter ---------- */
   (function () {
     var root = $("#bpl"), t = $("#bpl-t"); if (!root || !t) return;

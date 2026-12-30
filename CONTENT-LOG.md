@@ -1662,3 +1662,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /beginners, /wall-rules, /padel-back-glass, /padel-rules-quiz (related cards to #one-point).
 - Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 5 changed pages: no page errors, no overflow; stepper tested in guess mode (6 of 6 calls, final call 13.1g); screenshots checked; live build.
 - IndexNow pending https://padelglassbox.com/rules https://padelglassbox.com/beginners https://padelglassbox.com/wall-rules https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-rules-quiz
+
+## 2026-12-30 (16:44 run) - Striking distance: /padel-for-seniors 5th pass (padel with arthritis)
+- Improved https://padelglassbox.com/padel-for-seniors : new H2 "Can you play padel with arthritis?" (#arthritis) with a next-session adjuster tool (#oa in app.js), a padel-move joint-load table with easier options, 4 practical cards, a dated sources box, 3 new FAQs in FAQPage JSON-LD (25 total), jump link and quick answer updated (dated 30 Dec). Title/meta kept (safety rule 4).
+- Target searches: "padel for seniors" (pos ~26), "can you play padel with arthritis", "padel with knee osteoarthritis", "knee ache after padel arthritis", "padel with arthritis in hands".
+- Links in (related rows): /padel-knee-pain, /padel-wrist-pain, /padel-injuries, /padel-shoes -> /padel-for-seniors#arthritis.
+- Sources: NHS "Osteoarthritis: treatment" and "Living with osteoarthritis"; HSS "Is pickleball good for the knees?" (22 May 2023); Baptist Health "Pickleball and osteoarthritis" (25 Sep 2025); Hinge Health "Pickleball knee pain" (22 Aug 2025); Berkshire Healthcare NHS "Knee osteoarthritis"; Royal Orthopaedic Hospital NHS "Osteoarthritis exercise and physiotherapy"; Sherwood Forest Hospitals NHS "Osteoarthritis care plan". NICE NG226 page could not be fetched, so not cited. No numeric pain scale used (no source gave one).
+- Daily count: 6th page improvement on 30 Dec (cap 8).
+- IndexNow pending https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/padel-knee-pain https://padelglassbox.com/padel-wrist-pain https://padelglassbox.com/padel-injuries https://padelglassbox.com/padel-shoes

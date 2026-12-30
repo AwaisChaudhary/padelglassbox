@@ -287,6 +287,11 @@ for _f, _row in [
     ("padel-injuries.html", ("padel-for-seniors.html#joint", "Back after a hip or knee replacement?", "What hospitals advise for racket sports and how to start padel gently: {a}.", "padel after a hip or knee replacement")),
     ("padel-back-pain.html", ("padel-for-seniors.html#joint", "New hip?", "Typical timing and the groundwork before your first game: {a}.", "padel after a hip replacement")),
     ("padel-vs-tennis-vs-pickleball.html", ("padel-for-seniors.html#joint", "Choosing a sport after a joint replacement?", "What hospitals say about doubles pickleball and tennis, and how padel compares: {a}.", "padel after joint replacement")),
+    # 30 Dec 2026 fifth pass: padel with arthritis (#arthritis)
+    ("padel-knee-pain.html", ("padel-for-seniors.html#arthritis", "Knee arthritis?", "What ache is normal after a game, and how to adjust your next session: {a}.", "padel with arthritis")),
+    ("padel-wrist-pain.html", ("padel-for-seniors.html#arthritis", "Arthritis in your hands?", "A softer racket, a thicker grip and the moves that load joints least: {a}.", "padel with arthritis")),
+    ("padel-injuries.html", ("padel-for-seniors.html#arthritis", "Playing with osteoarthritis?", "NHS and hospital advice turned into a next-session checker: {a}.", "can you play padel with arthritis")),
+    ("padel-shoes.html", ("padel-for-seniors.html#arthritis", "Sore joints?", "Why cushioned soles help and which padel moves to ease into: {a}.", "padel with arthritis"))
 ]:
     RELATED.setdefault(_f, []).append(_row)
 # 28 Dec 2026 striking distance: /golden-point-star-point links in
