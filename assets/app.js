@@ -9166,3 +9166,17 @@
   group("svf-q3", "c", function (v) { q.c = v; pick(); });
   pick();
 })();
+/* Wall rules: padel vs squash vs platform tennis (#ows on /wall-rules) */
+(function () {
+  var g = document.getElementById("ows-q"), out = document.getElementById("ows-out");
+  if (!g || !out || !window.WO) return;
+  g.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-v]"); if (!b) return;
+    var k = b.getAttribute("data-v"), row = null;
+    window.WO.forEach(function (r) { if (r[0] === k) row = r; });
+    if (!row) return;
+    g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    var names = ["Padel", "Squash", "Platform tennis"];
+    out.innerHTML = names.map(function (n, i) { return '<div class="tile"><h3>' + n + "</h3><p>" + row[i + 2] + "</p></div>"; }).join("");
+  });
+})();

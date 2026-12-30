@@ -1687,3 +1687,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - IndexNow NOT sent: the api.indexnow.org fetch was refused again (permission prompt unanswered in this unattended run). Awais: approve WebFetch for api.indexnow.org (or allow that domain) so later runs can send the backlog.
 - NEXT RUN (31 Dec PKT): /padel-volley ("padel volley" pos ~55, item 5) or /shots (last 26-27 Dec, both free under the 3-day rule).
 - IndexNow pending https://padelglassbox.com/score https://padelglassbox.com/tie-break https://padelglassbox.com/padel-world-cup https://padelglassbox.com/padel-calories https://padelglassbox.com/rules https://padelglassbox.com/padel-for-seniors https://padelglassbox.com/how-to-serve-padel https://padelglassbox.com/is-padel-an-olympic-sport (plus the 28-29 Dec backlog above)
+
+## 2026-12-31 (06:44 PKT run) Striking distance: /wall-rules 4th pass (padel walls vs squash and platform tennis)
+- Page improved: https://padelglassbox.com/wall-rules (no new page: safety rule 1 runs until 31 Dec). Pages changed today: 1 of 8.
+- Target searches: "padel wall rules", "padel vs squash walls", "is padel like squash", "can you hit the wall in padel like squash", "padel vs platform tennis".
+- Added: H2 #other-sports with situation picker #ows (7 situations: wall before bounce, bounce then wall, own wall, volley, serve, ball leaves court, court size -> padel / squash / platform tennis call with rule numbers), 7-row comparison table, 3 "coming from squash / platform tennis / tennis" cards, how-we-check box; jump link; 3 FAQs (25 total). Title/meta kept (safety rule 4).
+- Sources (read 31 Dec 2026): FIP Rules of Padel 2026 (as already cited on the page); World Squash Rules of Singles Squash 2025 (squash.nl PDF: 5.7.3, 5.7.4, 5.8, 6.2.1-6.2.4, Appendix 1); Olympics.com "Squash rules: how to play" (court size, out-line height); APTA platform tennis rules at platformtennis.org (1a, 9g, 9j, 10d, 11, 14m, 14s).
+- Left out: who wins a platform tennis point when the ball hits the screen on the fly (rule excerpt names no side), squash ceiling rule (not explicit), platform tennis indoor/outdoor and paddle details (one retail source only).
+- Links in: /padel-vs-squash (to #other-sports), /padel-vs-tennis-vs-pickleball, /history-of-padel, /beginners.
+- Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 5 changed pages: no page errors, no overflow; picker clicked; screenshot checked; live build.
+- IndexNow pending https://padelglassbox.com/wall-rules https://padelglassbox.com/padel-vs-squash https://padelglassbox.com/padel-vs-tennis-vs-pickleball https://padelglassbox.com/history-of-padel https://padelglassbox.com/beginners

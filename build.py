@@ -657,12 +657,19 @@ for _f, _row in [
     ("padel-match-length.html", ("score.html", "New to the score?", "15, 30, 40, deuce and the official match formats: {a}.", "padel scoring guide")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 31 Dec 2026 striking distance: /wall-rules 4th pass links in (padel vs squash / platform tennis walls)
+for _f, _row in [
+    ("padel-vs-tennis-vs-pickleball.html", ("wall-rules.html#other-sports", "What about sports with walls?", "Padel, squash and platform tennis wall rules side by side: {a}.", "padel wall rules vs squash")),
+    ("history-of-padel.html", ("wall-rules.html#other-sports", "Padel and its walled cousins", "How padel's wall calls differ from squash and platform tennis: {a}.", "padel vs platform tennis rules")),
+    ("beginners.html", ("wall-rules.html", "Which walls can you use?", "Your own glass yes, your own fence no, and every other wall call: {a}.", "padel wall rules")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 9 Dec 2026 striking distance: /wall-rules ("padel wall rules", "can you hit the wall in padel") links in with query wording
 for _f, _row in [
     ("padel-back-glass.html", ("wall-rules.html", "Glass or fence: is it still in?", "Every wall call with its FIP rule, and a tap-a-wall court: {a}.", "padel wall rules")),
     ("padel-lob.html", ("wall-rules.html", "When the lob hits the fence or ceiling", "Glass, fence, ceiling and stuck balls, called by the FIP rules: {a}.", "padel wall and fence rules")),
     ("padel-defence.html", ("wall-rules.html", "Which walls can you use?", "Your own glass yes, your own fence no, and every other wall call: {a}.", "padel wall rules explained")),
-    ("padel-vs-squash.html", ("wall-rules.html", "Walls work differently in padel", "In padel the ball must bounce before it hits their wall. All the calls: {a}.", "padel wall rules")),
+    ("padel-vs-squash.html", ("wall-rules.html#other-sports", "Walls work differently in padel", "In padel the ball must bounce before it hits their wall. Squash and padel wall calls side by side: {a}.", "padel vs squash wall rules")),
     ("court-dimensions.html", ("wall-rules.html", "What the walls are for", "Which glass and fence you may play off, and when: {a}.", "padel glass and fence rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
@@ -3278,10 +3285,57 @@ WZ_SVG = """<svg viewBox="0 0 700 215" id="wz-svg" role="img" aria-label="Two fl
 </g>
 <defs><pattern id="wzmesh" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#13307e"/><path d="M0 0v8" stroke="#7a8ba8" stroke-width="1.2"/></pattern></defs>
 </svg>"""
+# 31 Dec 2026 striking distance: /wall-rules 4th pass - padel walls vs squash and platform tennis
+WO = [
+    ("fly", "My shot hits a wall before it bounces",
+     "Your point is lost if it hits their glass or fence first (FIP 13.1g). Going off your own glass first is fine; your own fence is not.",
+     "Normal play. The ball may hit the side or back walls on the way, as long as it reaches the front wall before it touches the floor (rule 6.2.2).",
+     "The rally is over. The ball has to bounce in court before it touches a screen; a ball that hits a screen on the fly is out of play (APTA rules 11 and 14s)."),
+    ("after", "The ball bounces, then hits a wall",
+     "Still in play off the glass or the fence. Return it before it bounces a second time.",
+     "Still in play. Hit it before its second bounce on the floor (rule 6.2.1).",
+     "Still in play off the side or back screens. Hit it before its second bounce on the deck (APTA 14s)."),
+    ("own", "I hit the ball into my own wall to send it back",
+     "Allowed off your own glass, never off your own metal fence (FIP 13.1, 14.1). It must then bounce in their court before it touches their walls.",
+     "This is how squash works: off any wall, then the front wall, before a floor bounce (rule 6.2.2).",
+     "Not allowed. You may not return the ball paddle to screen into the other court (APTA 14s)."),
+    ("volley", "I hit the ball before it bounces",
+     "Allowed in the rally. The receiver must let the serve bounce first (FIP 8.1, 8.5).",
+     "Allowed, and the receiver may even volley the serve (rule 5.7.4).",
+     "Allowed in the rally. The receiver may not volley the serve and loses the point if they do (APTA 10d)."),
+    ("serve", "Walls on the serve",
+     "The serve must bounce in the box. Glass after that bounce is fine; the metal fence before the second bounce is a fault (FIP 7.1e). Two serves.",
+     "The serve must go straight to the front wall between the service line and the out-line, then land in the opposite quarter (rules 5.7.3 and 5.7.4). One serve only (5.8).",
+     "A serve that touches a screen before it lands in the box is a fault (APTA 9j). After it lands it may be played off the screens (14s). One serve in doubles (9g)."),
+    ("over", "The ball leaves the court",
+     "If it bounced on their side first, it was a good shot. Where out-of-court play is allowed they may run out and play it; otherwise the hitter wins the point.",
+     "Out: a ball that goes over a wall, or hits the out-line or anything above it, loses the rally (Appendix 1).",
+     "The rally ends when the ball is bounced over the screen and out of the enclosure (APTA 14m). There is no running outside to chase it."),
+    ("size", "Court and walls",
+     "20 x 10 m, closed by glass and metal fence. Back walls 4 m high: 3 m of glass with 1 m of fence on top.",
+     "About 9.75 x 6.4 m with walls all round; the front-wall out-line is 4.57 m high (Olympics.com guide; exact specifications are in the rulebook appendix).",
+     "Court 44 x 20 ft (13.4 x 6.1 m) on a 60 x 30 ft deck, inside screens 12 ft (3.66 m) high (APTA 1a)."),
+]
+WO_ROWS = "".join(f'<tr><th scope="row">{l}</th><td>{p}</td><td>{q}</td><td>{t}</td></tr>' for k, l, p, q, t in WO)
+WO_SEC = f'''<section id="other-sports" style="padding-top:0"><div class="wrap"><div class="sh"><h2>Padel wall rules vs squash and platform tennis</h2><p class="muted">Three sports with walls, three different rules. The short answer: in squash you aim at the walls, in platform tennis you may only use the screens after a bounce, and padel sits in between, with your own glass allowed but the other side's walls only after a bounce.</p></div>
+<div class="card" id="ows">
+<h3>Pick a situation</h3>
+<div class="opts" id="ows-q" role="group" aria-label="Situation">''' + "".join(f'<button class="opt" type="button" data-v="{k}" aria-pressed="{"true" if i == 0 else "false"}">{l}</button>' for i, (k, l, p, q, t) in enumerate(WO)) + f'''</div>
+<div class="grid" id="ows-out" aria-live="polite" style="margin-top:14px"><div class="tile"><h3>Padel</h3><p>{WO[0][2]}</p></div><div class="tile"><h3>Squash</h3><p>{WO[0][3]}</p></div><div class="tile"><h3>Platform tennis</h3><p>{WO[0][4]}</p></div></div>
+</div>
+<div class="card" style="padding:8px 16px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:720px"><thead><tr><th scope="col">Situation</th><th scope="col">Padel (FIP 2026)</th><th scope="col">Squash (World Squash 2025)</th><th scope="col">Platform tennis (APTA)</th></tr></thead><tbody>{WO_ROWS}</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Coming from squash?</h3><p>Unlearn two habits. Never aim your shot at the other team's walls before a bounce; it loses the point. And only use your own glass as an escape shot, not your own fence. Your feel for balls coming off the back wall is a real head start.</p></div>
+<div class="card"><h3>Coming from platform tennis?</h3><p>The net height feels familiar (88 cm in the middle in padel, 34 in in platform tennis), but the padel court is bigger, you may send the ball back off your own glass, and you get two serves.</p></div>
+<div class="card"><h3>Coming from tennis or pickleball?</h3><p>There are no lines past the service boxes: the walls replace them. Let more balls go past you and come off the glass; see <a href="{href("padel-back-glass.html")}">how to play off the back glass</a>.</p></div>
+</div>
+<div class="card" id="ows-sources" style="margin-top:18px"><h3>How we check this comparison</h3><p>Last checked 31 Dec 2026. Padel: FIP Rules of Padel in force from 1 January 2026 (rule numbers as on the rest of this page). Squash: World Squash Rules of Singles Squash 2025 (in force from 1 September 2025), rules 5.7, 5.8, 6.2 and Appendix 1; the court size comes from the Olympics.com squash rules guide. Platform tennis: the American Platform Tennis Association (APTA) rules, 1a, 9g, 9j, 10d, 11, 14m and 14s. Where a rulebook does not say something outright, we left it out rather than guess. The situation picker and table are our own summary, not official wording.</p></div>
+</div></section>
+'''
 wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass and fence calls explained</h1>
 <p class="lead">Can you hit the wall in padel? Yes, but only in the right order. Tap what your shot touched and see the call with the ball path, or tap any wall on the court diagram to see its rule for the rally and the serve.</p>
 {quick("In padel your shot must bounce on the other team's ground before it touches their glass or metal fence; after that bounce it may hit any wall and stays in play. On your own side you may hit the ball into your own glass to send it back, but never into your own metal fence (FIP rules 13.1 and 14.1). The metal frame around the mesh counts as fence, not glass (12.4).", "25 Dec 2026")}
-<p class="muted" style="margin-top:10px">Jump to: <a href="#tap-a-wall">tap a wall</a> · <a href="#wall-path">check a whole rally, touch by touch</a> · <a href="#glass-or-fence">frame, joints and edges</a> · <a href="#at-a-glance">all wall calls with FIP rule numbers</a> · <a href="#before-the-wall">hit it before the wall?</a> · <a href="#touch-the-glass">can you touch the glass?</a> · <a href="#serve-walls">walls on the serve</a> · <a href="#hits-player">ball hits a player: leave it or play it?</a> · <a href="#wall-height">wall heights</a></p></div></header>
+<p class="muted" style="margin-top:10px">Jump to: <a href="#tap-a-wall">tap a wall</a> · <a href="#wall-path">check a whole rally, touch by touch</a> · <a href="#glass-or-fence">frame, joints and edges</a> · <a href="#at-a-glance">all wall calls with FIP rule numbers</a> · <a href="#before-the-wall">hit it before the wall?</a> · <a href="#touch-the-glass">can you touch the glass?</a> · <a href="#serve-walls">walls on the serve</a> · <a href="#hits-player">ball hits a player: leave it or play it?</a> · <a href="#wall-height">wall heights</a> · <a href="#other-sports">padel vs squash walls</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="wr">
 <div>
 {_wq("first", "1. After you hit it, what did the ball touch first?", [("a", "Their ground (it bounced on their side)"), ("b", "Their glass or fence"), ("c", "My own glass"), ("d", "My own metal fence"), ("e", "The net"), ("f", "The ceiling or a light"), ("h", "An opponent"), ("g", "Me or my partner")])}
@@ -3415,6 +3469,7 @@ wall = f'''<header class="hero"><div class="wrap"><h1>Padel wall rules: glass an
 <div class="card"><h3>Fence after the bounce: fault</h3><p>A serve that bounces in the box and then hits the metal fence before a second bounce is a fault (FIP 7.1e). In a rally the fence would be fine, so this catches many new players out. It is still a fault if the ball touches the glass first and the fence second. On a court with no space outside, a serve that bounces in and goes straight out through the door is also a fault (7.1f).</p></div>
 <div class="card"><h3>Net, then in: let</h3><p>A serve that clips the net and lands in the right box is a let and is played again, unless it then hits the fence. All serve calls are on the <a href="{href("serve-rules.html")}">serve rules checker</a>.</p></div>
 </div></div></section>
+{WO_SEC}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Learn to play off the glass</h3><p>Letting the ball come off the back glass is the big new skill. Practise it with the <a href="{href("drills.html")}">drills planner</a>.</p></div>
 <div class="card"><h3>Other calls</h3><p>Net touches and reaching over: the <a href="{href("net-rules.html")}">net rules checker</a>. Who serves and when: the <a href="{href("serve-rules.html")}">serve rules</a>.</p></div>
@@ -3442,10 +3497,13 @@ wall_faq = [
     ("The ball was going straight into my back glass but hit me first. Whose point is it?", "Theirs. The ball stays in play until it touches something, and it touched you before the glass, so rule 13.1(k) applies. If you had stepped out of the way, it would have hit your glass without bouncing and you would have won the point (13.1(g))."),
     ("Can you volley a ball that is going out in padel?", "Yes. You do not have to wait to see if it hits your glass. But once your racket touches it, it is your shot: it has to go over the net and bounce in their court, or you lose the point. If you can clearly see it will hit your glass on the full, leaving it is the safer choice."),
     ("What if the serve hits the receiver before it bounces in padel?", "The point goes to the server. FIP rule 8.5 says a serve that hits either receiving player or their rackets before it bounces is a point for the server. The receiver must let the serve bounce in the box first."),
+    ("Is padel like squash with the walls?", "Only partly. In squash you play the ball off any wall on purpose, as long as it reaches the front wall before it bounces. In padel your shot must bounce on the other team's ground before it touches their glass or fence, or you lose the point. Both sports let you play a ball after it has bounced and come off a wall."),
+    ("Can you hit the ball off the wall in padel like in squash?", "Off your own glass, yes: you may send it into your own glass so it rebounds over the net, as long as it then bounces in their court before touching their walls. Off your own metal fence, no. And the other team's walls only count after the ball has bounced on their ground."),
+    ("What is the difference between padel and platform tennis?", "Both are doubles games on a small court inside walls, but platform tennis is played on a 44 x 20 ft court inside 12 ft wire screens, with a paddle and one serve in doubles. In platform tennis you may not hit the ball into your own screen to send it back; in padel you may use your own glass. Padel has a bigger 20 x 10 m court, glass walls and two serves."),
     ("Can a serve hit the glass and then the fence in padel?", "No, that is a fault. A serve may bounce in the box and hit the glass, but if it touches the metal fence at any time before its second bounce it is a fault (FIP rule 7.1(e))."),
 ]
 page("wall-rules.html", "Padel Wall Rules: Glass and Fence Rules Explained (FIP 2026)",
-     "Padel wall rules in plain English: the ball must bounce before it hits their glass or fence; use your own glass, never your fence. Check any shot by touch.", wall + f'<script>window.WR={json.dumps(WR)};window.WZ={json.dumps(WZ)};</script>', wall_faq, "Wall and fence rules")
+     "Padel wall rules in plain English: the ball must bounce before it hits their glass or fence; use your own glass, never your fence. Check any shot by touch.", wall + f'<script>window.WR={json.dumps(WR)};window.WZ={json.dumps(WZ)};window.WO={json.dumps(WO)};</script>', wall_faq, "Wall and fence rules")
 
 # ---------------- PADEL VS TENNIS VS PICKLEBALL ----------------
 # Courts drawn to scale, 10 px per metre, centred on the net.
