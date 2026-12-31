@@ -657,6 +657,14 @@ for _f, _row in [
     ("padel-match-length.html", ("score.html", "New to the score?", "15, 30, 40, deuce and the official match formats: {a}.", "padel scoring guide")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 31 Dec 2026 striking distance: /padel-volley 5th pass links in (do volleys win points? pro data + scorecard)
+for _f, _row in [
+    ("shots.html", ("padel-volley.html#vws-s", "Which shots actually win points?", "Pro data on volley winners vs errors, and a scorecard for your own volleys: {a}.", "do volleys win points in padel")),
+    ("padel-match-tracker.html", ("padel-volley.html#vws-s", "Counted your volleys?", "Compare your volley winners and errors with the pro tour: {a}.", "padel volley stats")),
+    ("bandeja-vs-vibora.html", ("padel-volley.html#vws-s", "Why the overhead finishes and the volley sets up", "In pro padel the volley gives more errors than winners. The numbers: {a}.", "padel volley winners and errors")),
+    ("padel-tactics.html", ("padel-volley.html#vws-s", "Keep the net, don't force the volley", "Backhand volleys give about 1 winner per 3 errors, even for pros: {a}.", "hardest volley in padel")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 31 Dec 2026 striking distance: /wall-rules 4th pass links in (padel vs squash / platform tennis walls)
 for _f, _row in [
     ("padel-vs-tennis-vs-pickleball.html", ("wall-rules.html#other-sports", "What about sports with walls?", "Padel, squash and platform tennis wall rules side by side: {a}.", "padel wall rules vs squash")),

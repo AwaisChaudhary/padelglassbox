@@ -9218,3 +9218,39 @@
     out.innerHTML = names.map(function (n, i) { return '<div class="tile"><h3>' + n + "</h3><p>" + row[i + 2] + "</p></div>"; }).join("");
   });
 })();
+/* Volley scorecard: your volley winners/errors vs pro data (#vws on /padel-volley) */
+(function () {
+  var box = document.getElementById("vws"), out = document.getElementById("vws-p");
+  if (!box || !out) return;
+  var B = {}; try { B = JSON.parse(box.getAttribute("data-b") || "{}"); } catch (err) { B = {}; }
+  var tour = "men";
+  var num = function (id) { var el = document.getElementById(id); var v = el ? parseInt(el.value, 10) : 0; return isNaN(v) || v < 0 ? 0 : v; };
+  var fmt = function (x) { return (Math.round(x * 100) / 100).toFixed(2); };
+  var side = function (name, w, er, b) {
+    var pro = b[0] / b[1];
+    if (w + er < 3) return name + ": only " + (w + er) + " volleys counted. Count at least three points that ended on this volley.";
+    if (er === 0) return name + ": " + w + " winners and no errors. Better than the pros (" + fmt(pro) + " winners per error), keep it up.";
+    var r = w / er;
+    if (r >= pro) return name + ": " + fmt(r) + " winners per error, at or above the pro rate of " + fmt(pro) + ". Your finishing is fine here.";
+    if (r >= pro / 2) return name + ": " + fmt(r) + " winners per error, a little below the pros (" + fmt(pro) + "). Normal for club level: aim deeper and through the middle to cut errors.";
+    return name + ": " + fmt(r) + " winners per error, well below the pros (" + fmt(pro) + "). You are probably going for too much. Block it deep and wait for a higher ball.";
+  };
+  var run = function () {
+    var b = B[tour]; if (!b) return;
+    var fw = num("vws-fw"), fe = num("vws-fe"), bw = num("vws-bw"), be = num("vws-be");
+    out.textContent = side("Forehand volley", fw, fe, b.fh) + " " + side("Backhand volley", bw, be, b.bh);
+    var tot = fe + be, x = "";
+    if (tot > 0) x = "Your backhand volley gave " + Math.round(be / tot * 100) + "% of your volley errors. ";
+    x += "Pro " + (tour === "men" ? "men" : "women") + ": volleys ended " + b.end + "% of points (WPT 2021, golden-point games).";
+    document.getElementById("vws-x").textContent = x;
+  };
+  ["vws-fw", "vws-fe", "vws-bw", "vws-be"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", run); });
+  box.querySelectorAll("[data-vws] button").forEach(function (bt) {
+    bt.addEventListener("click", function () {
+      tour = bt.getAttribute("data-v");
+      box.querySelectorAll("[data-vws] button").forEach(function (o) { o.setAttribute("aria-pressed", o === bt ? "true" : "false"); });
+      run();
+    });
+  });
+  run();
+})();
