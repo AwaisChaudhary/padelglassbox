@@ -9254,3 +9254,37 @@
   });
   run();
 })();
+/* Out-of-court play: which courts allow it (#oct on /out-of-court-play) */
+(function () {
+  var box = document.getElementById("oct");
+  if (!box) return;
+  var h = document.getElementById("oct-h"), p = document.getElementById("oct-p"), l = document.getElementById("oct-l");
+  var st = { d: "2", w: "3", o: "n", c: "y" };
+  var run = function () {
+    var no = [], maybe = [];
+    if (st.d === "1") no.push("One opening per side: FIP needs two access points on each side for out-of-court play.");
+    if (st.d === "s") no.push("Openings on one side only: FIP needs two access points on each side.");
+    if (st.w === "0") no.push("Under 2 m of clear width: too little under both the 2017 (2 m) and 2026 (3 m) rules.");
+    if (st.w === "2") maybe.push("2 m to under 3 m: enough in the 2017 text, short of the 3 m in the 2026 FIP rules. Only the organiser can allow it.");
+    if (st.o === "p") no.push("A light pole in the clear area: FIP says out-of-court play is then not allowed.");
+    if (st.o === "b") no.push("Something stands in the clear area: FIP says there may be no obstacles there. Move it or keep play inside.");
+    if (st.c === "n") no.push("The club or organiser has switched it off. Their call stands.");
+    if (st.c === "q") maybe.push("Nobody has said yet. Agree it with the other pair (or ask the referee) before the first point.");
+    var title, text;
+    if (no.length) { title = "No: keep play inside the court"; text = "Here a ball that bounces and leaves over the side wall or through the door is a winner for the team that hit it. You may not run out for it."; }
+    else if (maybe.length) { title = "Maybe: ask before you play"; text = "The court nearly fits the FIP conditions, but one point needs a decision first. Until then, play every ball that leaves the court as a winner."; }
+    else { title = "Yes: you may play outside"; text = "Two openings per side, a clear area of 3 m or more and nothing in it: this court meets the FIP conditions, and the organiser has said yes. A ball over the back wall still ends the point."; }
+    h.textContent = title; p.textContent = text;
+    l.innerHTML = "";
+    no.concat(maybe).forEach(function (t) { var li = document.createElement("li"); li.textContent = t; l.appendChild(li); });
+  };
+  box.querySelectorAll("[data-g]").forEach(function (g) {
+    g.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-v]"); if (!b) return;
+      st[g.getAttribute("data-g")] = b.getAttribute("data-v");
+      g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      run();
+    });
+  });
+  run();
+})();

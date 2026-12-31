@@ -849,6 +849,14 @@ for _f, _row in [
     ("positioning.html", ("out-of-court-play.html", "Ready to chase the big smash", "Why a step forward makes the run to the door possible: {a}.", "can you play outside the court in padel")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 31 Dec 2026 striking distance 4th pass: /out-of-court-play ("padel out of court rules") which courts allow it (#court-types)
+for _f, _row in [
+    ("court-dimensions.html", ("out-of-court-play.html#court-types", "One door or two?", "Which door layouts and how much clear space allow out-of-court play: {a}.", "padel out of court play court layout")),
+    ("padel-smash.html", ("out-of-court-play.html#court-types", "Will your x3 come back?", "Only on courts with two openings per side and a clear area outside. Check yours: {a}.", "padel out of court rules")),
+    ("padel-court-surfaces.html", ("out-of-court-play.html#court-types", "Building a court for out-of-court play?", "Door sizes, clear area and light poles, rule by rule: {a}.", "can you play outside the court in padel")),
+    ("first-padel-tournament.html", ("out-of-court-play.html#court-types", "Is outside on at this venue?", "A quick checker for the court in front of you: {a}.", "padel out of court rules")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 25 Dec 2026 striking distance 3rd pass: /out-of-court-play ("padel out of court rules") pro courts: Premier Padel vs club rules (#pro)
 for _f, _row in [
     ("premier-padel-finals.html", ("out-of-court-play.html#pro", "Why the pros run out of the court", "Tour courts must allow out-of-court play. What the rulebook asks for, next to club rules: {a}.", "padel out of court rules at Premier Padel")),
@@ -5057,7 +5065,7 @@ OC_COURT = [
 ocp = f'''<header class="hero"><div class="wrap"><h1>Padel out-of-court rules: can you play outside the court?</h1>
 <p class="lead">The ball bounced and flew out through the door. Can you chase it? Choose the type of court, tap what happened, and get the call with the FIP rule number.</p>
 {quick("Yes, you can play outside the court in padel, but only where out-of-court play is allowed: if the ball bounces in your court and leaves over the side wall or through the door, run out and hit it back before it bounces again. If it leaves over the back wall, or the court is not set up for out-of-court play, the team that hit it wins the point (FIP rules 13.1 and 16).", "2026-12-25")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#exit">where the ball leaves</a> · <a href="#outside">what you can do outside</a> · <a href="#reach">can you reach it?</a> · <a href="#por3">por 3 and por 4</a> · <a href="#specs">court specs</a> · <a href="#pro">pro courts</a> · <a href="#changed">what changed in 2026</a></p></div></header>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#exit">where the ball leaves</a> · <a href="#outside">what you can do outside</a> · <a href="#reach">can you reach it?</a> · <a href="#por3">por 3 and por 4</a> · <a href="#specs">court specs</a> · <a href="#pro">pro courts</a> · <a href="#changed">what changed in 2026</a> · <a href="#court-types">which courts allow it</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="oc">
 <div>
 <div class="q"><h3>What kind of court are you on?</h3><div class="seg" id="oc-mode" role="group" aria-label="Is out-of-court play allowed?"><button type="button" data-v="y" aria-pressed="true">Out-of-court play allowed</button><button type="button" data-v="n" aria-pressed="false">Not allowed</button></div>
@@ -5156,6 +5164,29 @@ ocp = f'''<header class="hero"><div class="wrap"><h1>Padel out-of-court rules: c
 <tr><td>Ball over the back wall</td><td>Point to the hitter</td><td>No change</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">Many guides online still give the old 2 m. We compared the 2017 rules on the LTA website with the FIP text in force now. We found nothing in the new text about older courts with only 2 m of space, so ask the club or the organiser if yours still counts.</p></div></section>
+<section style="padding-top:0" id="court-types"><div class="wrap"><div class="sh"><h2>Which padel courts allow out-of-court play? Doors, space and layout</h2><p class="muted">Short answer: only a court with two openings on each side and a clear, empty area outside them at least 3 m wide, 4 m long and 3 m high (FIP 2026). A court with one door per side, or a light pole in that area, is still a normal padel court, but every ball that leaves it ends the point.</p></div>
+<div class="quiz" id="oct"><div>
+<div class="q"><h3>Openings in the side walls</h3><div class="opts" data-g="d" role="group" aria-label="Openings"><button class="opt" type="button" data-v="2" aria-pressed="true">Two on each side</button><button class="opt" type="button" data-v="1" aria-pressed="false">One on each side</button><button class="opt" type="button" data-v="s" aria-pressed="false">Only on one side</button></div></div>
+<div class="q"><h3>Clear width outside the openings</h3><div class="opts" data-g="w" role="group" aria-label="Clear width"><button class="opt" type="button" data-v="3" aria-pressed="true">3 m or more</button><button class="opt" type="button" data-v="2" aria-pressed="false">2 m to under 3 m</button><button class="opt" type="button" data-v="0" aria-pressed="false">Under 2 m</button></div></div>
+<div class="q"><h3>Anything standing in that area?</h3><div class="opts" data-g="o" role="group" aria-label="Obstacles"><button class="opt" type="button" data-v="n" aria-pressed="true">Nothing</button><button class="opt" type="button" data-v="p" aria-pressed="false">A light pole</button><button class="opt" type="button" data-v="b" aria-pressed="false">Bench, wall or fence</button></div></div>
+<div class="q"><h3>What does the club or organiser say?</h3><div class="opts" data-g="c" role="group" aria-label="Organiser"><button class="opt" type="button" data-v="y" aria-pressed="true">Outside is on</button><button class="opt" type="button" data-v="q" aria-pressed="false">Nothing said</button><button class="opt" type="button" data-v="n" aria-pressed="false">Outside is off</button></div></div>
+</div>
+<aside class="result" id="oct-out" aria-live="polite"><h2 id="oct-h">Yes: you may play outside</h2><p id="oct-p">Two openings per side, a clear area of 3 m or more and nothing in it: this court meets the FIP conditions, and the organiser has said yes.</p><ul id="oct-l" style="margin:10px 0 0;padding-left:18px"></ul></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:640px"><thead><tr><th scope="col">Court layout</th><th scope="col">Door size allowed (FIP)</th><th scope="col">Out-of-court play?</th><th scope="col">A smash out the door...</th></tr></thead><tbody>
+<tr><td>Two openings on each side, clear area 3 m+ wide, 4 m long, 3 m high</td><td>0.72 to 1.10 m wide, 2.00 to 2.20 m high</td><td>Yes</td><td>can be chased before its second bounce</td></tr>
+<tr><td>Two openings on each side, clear area under 3 m wide</td><td>0.72 to 1.10 m wide</td><td>Not under the 2026 text (2 m was enough in the 2017 text)</td><td>ask the organiser; if it is off, ends the point</td></tr>
+<tr><td>One opening on each side</td><td>1.05 to 2.20 m wide, 2.00 to 2.20 m high</td><td>No: FIP needs 2 access points per side</td><td>ends the point</td></tr>
+<tr><td>Openings on one side only</td><td>as above</td><td>No</td><td>ends the point</td></tr>
+<tr><td>Light pole inside the clear area</td><td>any</td><td>No (FIP lighting section)</td><td>ends the point</td></tr>
+<tr><td>Premier Padel main-draw court</td><td>tour spec</td><td>Must be allowed (rulebook 11.6)</td><td>can be chased</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Count the gaps, not the doors</h3><p>FIP counts openings, with or without a door in them. Many club courts have one wide opening on each side: that is a legal court, but not one for out-of-court play.</p></div>
+<div class="card"><h3>Who says yes?</h3><p>FIP rule 16 links out-of-court play to the court meeting the conditions, not to a vote. In practice the club or the referee tells you, and in LTA events the referee is the final on-site authority. Agree it before the first point.</p></div>
+<div class="card"><h3>Old courts with 2 m</h3><p>The 2017 rules (still on the LTA website) asked for 2 m of clear width. The 2026 FIP text asks for 3 m. Older courts with 2 to 3 m may still be used for it locally, but that is the organiser's call.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>How we check this section</h3><p class="muted">Last checked 31 Dec 2026 by the Padel Glass Box team. We read the FIP Rules of Padel in force from 1 January 2026 (court sections Access, Safety area and out-of-court play, Illumination; rules 7(f), 13(d) and 16), the 2017 IPF Regulations of the Padel Game hosted by the LTA, the LTA Competition Regulations 2027 (reg. 10.4: referee is the final on-site authority) and the Premier Padel men's rulebook of March 2025 (11.6). The checker only puts these rules together; it does not measure your court.</p></div>
+</div></section>
 <section style="padding-top:0" id="court-check"><div class="wrap"><div class="sh"><h2>Is your court built for out-of-court play?</h2></div>
 <div class="quiz" id="occ"><div><div class="q"><h3>Tick what is true at your court</h3><ul class="check" id="occ-list">{"".join(f'<li><label><input type="checkbox" data-k="{k}"><span>{t}</span></label></li>' for k, t in OC_COURT)}</ul></div>
 <button class="btn sm" type="button" id="occ-reset">Clear</button></div>
@@ -5200,6 +5231,10 @@ ocp_faq = [
     ("How much space does a Premier Padel court need for out-of-court play?", "The March 2025 Premier Padel rulebook asks for a safety area free of obstacles at least 2 m wide, 8 m long and 3 m high, and at least 3 m wide on the two main courts. Benches, the umpire's chair, cameras and cables must stay out of it. Club courts follow the FIP rules: at least 3 m wide (4 m recommended), 4 m long and 3 m high."),
     ("What happens if the ball hits a camera or the umpire's chair outside the court?", "The team chasing the ball loses the point. Under FIP rule 13.1(e), a ball played outside the court must not touch anything that is not part of the court before it is hit back. Pro events keep chairs and cameras out of the clear area so this does not happen."),
     ("Can you play outside the court if there is a light pole by the door?", "No. The FIP court rules say light poles must be outside the clear area, and if one stands inside it, out-of-court play is not allowed on that court. Treat a ball that leaves over the side wall or through the door as the other team's point."),
+    ("Can you play outside the court with one door per side?", "No. A padel court may have one or two openings on each side, but the FIP rules need two access points on each side for out-of-court play. On a court with one opening per side, a ball that bounces and goes out through the door ends the point for the team that hit it."),
+    ("Why can't we play outside the court at my club?", "Usually because the court lacks one of the FIP conditions: two openings on each side, a clear area outside at least 3 m wide, 4 m long and 3 m high, and nothing in it. A light pole inside that area alone rules it out. Some clubs also switch it off for safety."),
+    ("Do all padel courts allow out-of-court play?", "No. Many club courts are built with one opening per side or little space outside, and then every ball that leaves the court ends the point. Premier Padel main-draw courts must allow it."),
+    ("Who decides if out-of-court play is allowed in a padel match?", "FIP rule 16 allows it whenever the court meets the conditions in the court section. In practice the club, organiser or referee tells you before the match, and in LTA competitions the referee is the final on-site authority on the rules."),
     ("Is it a let if a ball from another court rolls onto ours?", "Yes. If an object such as another ball comes onto your court during the point, it's a let and you replay the point. Call it straight away, or you lose the right to the let."),
 ]
 page("out-of-court-play.html", "Padel Out of Court Rules: Can You Play Outside? (FIP 2026)",

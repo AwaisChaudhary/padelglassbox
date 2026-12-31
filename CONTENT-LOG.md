@@ -1722,3 +1722,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /shots, /padel-match-tracker, /bandeja-vs-vibora, /padel-tactics (related cards to #vws-s).
 - Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 5 changed pages: no page errors, no overflow; scorecard filled and tour switched; screenshots checked; live build.
 - IndexNow pending https://padelglassbox.com/padel-volley https://padelglassbox.com/shots https://padelglassbox.com/padel-match-tracker https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/padel-tactics
+
+## 2026-12-31 (15:44 PKT run) Striking distance: /out-of-court-play 4th pass (which courts allow out-of-court play)
+- Page improved: https://padelglassbox.com/out-of-court-play (no new page: safety rule 1 runs until 31 Dec). Pages changed today: 4 of 8 (plus audit).
+- Target searches: "padel out of court rules", "can you play outside the court with one door per side", "why can't we play outside the court at my club", "do all padel courts allow out-of-court play", "who decides out-of-court play padel".
+- Added: H2 #court-types with court layout checker #oct (openings per side / clear width / obstacles / organiser -> yes, maybe or no with reasons), 6-row layout table with FIP door sizes, 3 cards (count the gaps, who says yes, old 2 m courts), how-we-check box; jump link; 4 FAQs (24 total). Title/meta kept (safety rule 4).
+- Sources (read 31 Dec 2026): FIP Rules of Padel in force 1 Jan 2026 (padelfip.com PDF: Access, Safety area & out-of-court play, Illumination, rules 7(f), 13(d), 16); IPF Regulations of the Padel Game rev. 01.01.2017 (LTA-hosted PDF: 2 m safety width); LTA Competition Regulations 2027 (reg. 10.4(a), referee final on-site authority); Premier Padel men's rulebook Mar 2025 (11.6, already cited on page).
+- Looked for but left out: tactics for returning from outside / defending it (no 2 trusted sources found: padelwithoutborders, minterdial, padelplay, thepadelbrief give nothing concrete); LTA Padel referee guide 2027 and FIP Promises/Beyond rulebooks (nothing on out-of-court play in the parts read).
+- Links in: /court-dimensions, /padel-smash, /padel-court-surfaces, /first-padel-tournament (related cards to #court-types).
+- Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 5 changed pages: no page errors, no overflow; checker clicked (no / maybe states); screenshot checked (result list contrast fixed); live build.
+- IndexNow pending https://padelglassbox.com/out-of-court-play https://padelglassbox.com/court-dimensions https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-court-surfaces https://padelglassbox.com/first-padel-tournament
