@@ -657,6 +657,14 @@ for _f, _row in [
     ("padel-match-length.html", ("score.html", "New to the score?", "15, 30, 40, deuce and the official match formats: {a}.", "padel scoring guide")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 31 Dec 2026 striking distance: /padel-lob 3rd pass links in (does the lob work? pro lob data + scorecard)
+for _f, _row in [
+    ("padel-defence.html", ("padel-lob.html#lob-data", "Does your defensive lob work?", "Only about 1 in 4 pro lobs gets past the net pair. The data and a lob scorecard: {a}.", "does the lob work in padel")),
+    ("padel-tactics.html", ("padel-lob.html#lob-data", "Lob to win the net, not the point", "Pro lobs almost never win the point directly. What they do instead: {a}.", "padel lob statistics")),
+    ("padel-statistics.html", ("padel-lob.html#lob-data", "Pro lob numbers", "296 pro lobs: how many got past, where they were hit from, line or cross: {a}.", "padel lob statistics")),
+    ("padel-return-of-serve.html", ("padel-lob.html#lob-data", "Lobbing the return?", "Compare your lobs with the pro tour in the lob scorecard: {a}.", "how often does a lob work in padel")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 31 Dec 2026 striking distance: /padel-volley 5th pass links in (do volleys win points? pro data + scorecard)
 for _f, _row in [
     ("shots.html", ("padel-volley.html#vws-s", "Which shots actually win points?", "Pro data on volley winners vs errors, and a scorecard for your own volleys: {a}.", "do volleys win points in padel")),

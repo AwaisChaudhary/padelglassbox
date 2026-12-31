@@ -74,10 +74,48 @@ lb_height = f'''<section style="padding-top:0" id="height"><div class="wrap"><di
 <tr><td>5. Two up, two back</td><td>One pair at the net, one at the back. The net pair feed, the back pair lob to win the net, and the point is played out.</td><td>First to 10 points, swap every 2 points</td><td>The lob in a real point</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px;font-size:.9rem">Drill ideas checked 25 Dec 2026 against LTA Padel "Tips to play and improve padel lobs" (two up, two back, first to 10), The Padel School "Mastering the padel lob" (cones past the service line, two-on-two games with more lobs; too high can go out in wind) and PadelPoint lob exercise guides (lob on the move, a height marker to clear, lob vs attack with roles swapped every five shots). Set sizes and the height line are our own suggestions. More sessions in the <a href="{href("drills.html")}">drills planner</a>.</p></div></section>'''
+
+# 31 Dec 2026 striking distance 3rd pass: do lobs work? pro lob data + lob scorecard (#lob-data / #lbs)
+import json as _lbj
+LBS = {"men": {"pass": 24.5, "reach": 69.8, "err": 5.7}, "women": {"pass": 30.5, "reach": 62.1, "err": 7.4}, "all": {"pass": 28.3, "reach": 64.6, "err": 6.7}}
+def _lbs_in(id_, lab, v):
+    return f'<div class="q"><h3><label for="{id_}">{lab}</label></h3><input class="search" id="{id_}" type="number" min="0" max="300" value="{v}" inputmode="numeric"></div>'
+LBS_SEC = f'''<section style="padding-top:0" id="lob-data"><div class="wrap"><div class="sh"><h2>Does the lob work? What pro match data says</h2><p class="muted">Short answer: yes, but not the way most players think. In a study of the 2021 World Padel Tour Master Final, only about 1 in 4 men's lobs and 3 in 10 women's lobs got past the pair at the net, and fewer than 1 in 10 lobs was an error. The rest were reached with a smash, bandeja or volley. The lob almost never wins the point by itself: its job is to push the other pair back and win you the net.</p></div>
+<div class="gen" id="lbs" data-b="{e(_lbj.dumps(LBS))}">
+<div class="gen-main"><div class="card">
+<p class="muted" style="margin-top:0"><b>Your lob scorecard.</b> In a match or a two-up-two-back game, count every lob you play in one of three groups. A friend can tally them, or count them in the <a href="{href("padel-match-tracker.html")}">match tracker</a> notes.</p>
+<div class="grid" style="gap:12px">
+{_lbs_in("lbs-p", "Got past them (they had to turn and run back)", 6)}
+{_lbs_in("lbs-r", "They reached it (smash, bandeja, víbora or volley)", 12)}
+{_lbs_in("lbs-e", "Errors (out, net, too short to stay in play)", 2)}
+</div>
+{_bq2("lbs", "t", "Compare with", [("men", "Men's pro tour"), ("women", "Women's pro tour")], "men")}
+</div></div>
+<aside class="gen-side"><div class="result" id="lbs-out" aria-live="polite"><h2 id="lbs-h">Your lobs vs the pros</h2><p id="lbs-pr"></p><p id="lbs-x" class="wr-src"></p></div></aside>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:600px"><caption style="text-align:left;padding:10px 0;font-weight:700">How pro lobs turned out, and where they were hit from (296 lobs, WPT Master Final 2021)</caption><thead><tr><th scope="col">What we look at</th><th scope="col">Men (106 lobs)</th><th scope="col">Women (190 lobs)</th><th scope="col">All</th></tr></thead><tbody>
+<tr><th scope="row">Got past the net pair</th><td>24.5%</td><td>30.5%</td><td>28.3%</td></tr>
+<tr><th scope="row">Reached by the net pair</th><td>69.8%</td><td>62.1%</td><td>64.6%</td></tr>
+<tr><th scope="row">Error</th><td>5.7%</td><td>7.4%</td><td>6.7%</td></tr>
+<tr><th scope="row">Hit from the back third of the court</th><td>67.9%</td><td>90.5%</td><td>82.2%</td></tr>
+<tr><th scope="row">Hit from the middle third</th><td>30.2%</td><td>9.5%</td><td>16.8%</td></tr>
+<tr><th scope="row">Down the line</th><td>55.7%</td><td>54.2%</td><td>54.5%</td></tr>
+<tr><th scope="row">Cross-court</th><td>44.3%</td><td>45.8%</td><td>45.1%</td></tr>
+<tr><th scope="row">Hit with the forehand (dominant side)</th><td>58.5%</td><td>54.2%</td><td>55.6%</td></tr>
+<tr><th scope="row">Played on a key point</th><td>32.1%</td><td>25.8%</td><td>27.9%</td></tr>
+</tbody></table><p class="muted" style="font-size:.85rem">Source: Sánchez-Alcaraz and others (2023), Padel Scientific Journal, tables 3 and 4. For all 296 lobs: 48.5% were hit straight after the bounce, 32.3% after the back glass, 9.4% after a double wall, 5.4% after the side glass and 4.0% as a volley. Shares are rounded, so some rows do not add up to exactly 100%.</p></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>A reached lob is not a failed lob</h3><p>Even the best players see two out of three lobs taken by the net pair. What matters is how they take it: a deep lob forces a careful bandeja from near the back, not a winning smash. If your lobs get smashed away, they are too short, not too few.</p></div>
+<div class="card"><h3>Lobs win the net, not the point</h3><p>In a second study of the same event (1,927 points), only 2 points ended with a lob winner, while 189 ended with a lob error. Another study of the 2018 women's finals found the lob was the shot most linked with winning the attacking position, and that the rally usually went on after it. Play the lob, then move up.</p></div>
+<div class="card"><h3>Pros lob from the back, and use the line</h3><p>Most pro lobs come from deep in the court, after the bounce or off the back glass. Pros go down the line slightly more than cross-court. For club players, cross-court still gives more room for error, so make it your default and use the line when the net player is close or leaning.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>How we check these numbers</h3><p>Last checked 31 Dec 2026. Main source: Sánchez-Alcaraz, Llin, González-Moreno, Martínez-Gallego and Sánchez-Pay, "Análisis de la acción del globo en pádel masculino y femenino profesional: estudio piloto" (analysis of the lob in men's and women's professional padel: a pilot study), Padel Scientific Journal vol. 1, pp. 39-54 (2023): 296 lobs from the men's and women's finals of the World Padel Tour Master Final, Madrid 2021. It is a pilot study of two matches, so read the numbers as a guide, not a law. Second source: Sánchez-Alcaraz, Muñoz, Sánchez-Pay, Martín-Miguel, Piedra and Barriocanal, "Análisis de los golpes ganadores y errores en pádel profesional", RICCAFD 11(3), pp. 85-97 (2022): 1,927 points from 14 matches of the same event (lob: 2 winners, 189 errors). Third: Escudero-Tena, Fernández-Cortés, García-Rubio and Ibáñez, "Use and Efficacy of the Lob to Achieve the Offensive Position in Women's Professional Padel", International Journal of Environmental Research and Public Health 17(11) 4061 (2020), 2018 WPT women's finals. The scorecard verdicts are our own advice. Club matches look different from the pro tour, so compare your own numbers over time.</p></div>
+</div></section>
+'''
 lb = f'''<header class="hero"><div class="wrap"><h1>Padel lob: how to hit a lob in padel, where to aim it and how to answer one.</h1>
 <p class="lead">The lob is the shot that wins the net back, and the most common way to answer a pair at the net. Below: which lob to play, a lob tracker to log where your lobs land in practice, the two lob types, the technique, the lob rules with FIP rule numbers, and what to do when the lob comes at you.</p>
-{quick("A padel lob is a high, soft shot over the opponents at the net, hit from low to high with an open racket face so it bounces past their service line and dies before their back glass. To pass a club net player at 2 to 3 m it needs to peak at about 3.5 to 4.5 m (our calculator below). Play a high lob to defend and buy time, or a lower, faster lob over a player who is too close to the net to attack, and aim it cross-court for the most room.", "2026-12-25")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#lbp">lob picker</a> · <a href="#lbt">lob tracker</a> · <a href="#types">types of lob</a> · <a href="#height">how high?</a> · <a href="#lb-drills">lob drills</a> · <a href="#how">how to hit it</a> · <a href="#rules">lob rules</a> · <a href="#lbd">facing a lob</a></p></div></header>
+{quick("A padel lob is a high, soft shot over the opponents at the net, hit from low to high with an open racket face so it bounces past their service line and dies before their back glass. To pass a club net player at 2 to 3 m it needs to peak at about 3.5 to 4.5 m (our calculator below). Play a high lob to defend and buy time, or a lower, faster lob over a player who is too close to the net to attack, and aim it cross-court for the most room. In pro padel only about 1 in 4 lobs gets past the net pair, and lobs almost never win the point directly: use the lob to win the net, then move up.", "2026-12-31")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#lbp">lob picker</a> · <a href="#lbt">lob tracker</a> · <a href="#types">types of lob</a> · <a href="#height">how high?</a> · <a href="#lb-drills">lob drills</a> · <a href="#how">how to hit it</a> · <a href="#rules">lob rules</a> · <a href="#lbd">facing a lob</a> · <a href="#lob-data">does the lob work?</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="lbp">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Which lob should I play?</h2><p class="muted" style="margin-top:0">Three quick questions about the ball you are hitting.</p>
 {_bq2("lbp", "opp", "Where are your opponents?", [("net", "Both at the net"), ("mid", "One at the net, one back"), ("back", "Both at the back")], "net")}
@@ -148,6 +186,7 @@ lb = f'''<header class="hero"><div class="wrap"><h1>Padel lob: how to hit a lob 
 {_bq2("lbd", "side", "Which side is it on? (right-hander)", [("fh", "Forehand side"), ("bh", "Backhand side")], "fh")}</div>
 <aside class="result" id="lbd-out" aria-live="polite"><h2 id="lbd-h"></h2><p id="lbd-p"></p><p id="lbd-t" class="wr-src"></p></aside>
 </div></section>
+{LBS_SEC}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>How to beat a pair that lobs a lot</h2></div><div class="grid">
 <div class="card"><h3>Read it early</h3><p>When an opponent gets low with an open face, a lob is coming. Turn sideways and take your first step back before they hit, not after.</p></div>
 <div class="card"><h3>Do not crowd the net</h3><p>Standing too close makes every lob a winner. Stay about 2 to 2.5 metres from the net, as in <a href="{href("positioning.html")}">where to stand</a>.</p></div>
@@ -180,7 +219,10 @@ lb_faq += [
     ("Is it a point if a lob bounces and goes over the back wall?", "Yes. If your lob bounces on their side and then leaves the court over the back wall, you win the point on every court, even where out-of-court play is allowed (FIP rule 13.1(e))."),
     ("Can a lob hit the ceiling in padel?", "Not before it bounces. A lob that touches the ceiling, a light or anything above the court before bouncing on the other side loses the point. If it bounces on their side first and then touches the ceiling, it is a good shot."),
     ("When should you lob the return of serve?", "Lob high when the serve comes down the middle, because a fast return gives the server's pair an easy angle. Play a faster, attacking lob off an easy serve that does not reach the side glass, and follow it to the net with your partner."),
-    ("How high should a padel lob be?", "High enough that the net player cannot reach it, even with a jump, and slow enough to die near the back glass. The landing spot matters more than the exact height: past their service line and before the back glass."),
+    ("Do lobs win points in padel?", "Very rarely by themselves. In a study of 1,927 points from the 2021 World Padel Tour Master Final, only 2 points ended with a lob winner and 189 with a lob error. The lob's value comes after it: it pushes the net pair back so your pair can take the net and win the point from there."),
+    ("How often does a lob get past the net players in pro padel?", "About 28% of the time. In 296 lobs from the 2021 Master Final, 24.5% of men's and 30.5% of women's lobs got past the pair at the net, about two in three were reached and played back, and 6.7% were errors."),
+    ("Do pro padel players lob a lot?", "Yes. Studies of World Padel Tour finals found the lob was the most used shot to take the net back, and in the 2018 women's finals it was the shot most linked with winning the attacking position. Most pro lobs are hit from the back of the court, after the bounce or off the back glass."),
+    ("Do pros lob cross-court or down the line?", "Both, with the line slightly ahead: 54.5% down the line and 45.1% cross-court in 296 lobs from the 2021 Master Final. Club players get more margin cross-court, so use it as the default and keep the line for when the net player stands close."),
 ]
 page("padel-lob.html", "Padel Lob: How to Hit a Lob in Padel (Types, Rules, Tracker)",
      "Padel lob explained: how to hit a lob in padel, where it should land, high vs fast lob, the lob rules (FIP 2026) and a free tracker for your practice.",

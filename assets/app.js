@@ -9254,6 +9254,38 @@
   });
   run();
 })();
+/* Lob scorecard: your lobs vs pro lob data (#lbs on /padel-lob) */
+(function () {
+  var box = document.getElementById("lbs"), out = document.getElementById("lbs-pr");
+  if (!box || !out) return;
+  var B = {}; try { B = JSON.parse(box.getAttribute("data-b") || "{}"); } catch (err) { B = {}; }
+  var tour = "men";
+  var num = function (id) { var el = document.getElementById(id); var v = el ? parseInt(el.value, 10) : 0; return isNaN(v) || v < 0 ? 0 : v; };
+  var pc = function (x) { return Math.round(x * 10) / 10; };
+  var run = function () {
+    var b = B[tour]; if (!b) return;
+    var p = num("lbs-p"), r = num("lbs-r"), er = num("lbs-e"), n = p + r + er;
+    var h = document.getElementById("lbs-h"), x = document.getElementById("lbs-x");
+    var who = tour === "men" ? "men" : "women";
+    if (n < 5) { h.textContent = "Count a few more lobs"; out.textContent = "You have " + n + " lobs so far. Count at least 5, ideally 20 or more, for a fair comparison."; x.textContent = "Pro " + who + ": " + b.pass + "% got past, " + b.reach + "% reached, " + b.err + "% errors (WPT Master Final 2021)."; return; }
+    var pp = p / n * 100, rp = r / n * 100, ep = er / n * 100, msg;
+    if (ep > Math.max(15, b.err * 2.5)) { h.textContent = "Too many lob errors"; msg = "You lose the point on " + pc(ep) + "% of your lobs, against " + b.err + "% for pro " + who + ". Swing slower, stay low and aim higher rather than longer: a safe, deep lob that gets reached is better than one that goes out."; }
+    else if (pp < b.pass / 2) { h.textContent = "Your lobs are getting caught"; msg = "Only " + pc(pp) + "% of your lobs got past the net pair (pro " + who + ": " + b.pass + "%). They are probably too low or too short. Use the height calculator above, and lob when the net player is close to the net, not when they are already back."; }
+    else if (pp >= b.pass) { h.textContent = "Pro-level lobbing"; msg = pc(pp) + "% of your lobs got past the net pair, at or above pro " + who + " (" + b.pass + "%), with " + pc(ep) + "% errors. Now make sure you follow your lob to the net."; }
+    else { h.textContent = "Close to the pros"; msg = pc(pp) + "% of your lobs got past them (pro " + who + ": " + b.pass + "%) and " + pc(ep) + "% were errors (pros: " + b.err + "%). Normal for a good club player: a little more height and depth will move more lobs past them."; }
+    out.textContent = msg;
+    x.textContent = "Your split: " + pc(pp) + "% past, " + pc(rp) + "% reached, " + pc(ep) + "% errors from " + n + " lobs. A reached lob is fine if it lands deep: it forces a bandeja, not a winning smash.";
+  };
+  ["lbs-p", "lbs-r", "lbs-e"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", run); });
+  box.querySelectorAll("[data-lbs] button").forEach(function (bt) {
+    bt.addEventListener("click", function () {
+      tour = bt.getAttribute("data-v");
+      box.querySelectorAll("[data-lbs] button").forEach(function (o) { o.setAttribute("aria-pressed", o === bt ? "true" : "false"); });
+      run();
+    });
+  });
+  run();
+})();
 /* Out-of-court play: which courts allow it (#oct on /out-of-court-play) */
 (function () {
   var box = document.getElementById("oct");
