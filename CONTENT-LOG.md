@@ -1769,3 +1769,12 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Remaining / acceptable: 3 noindex pages (404, welcome, thanks) by design.
 - Checks: Playwright 390px /bandeja-vs-vibora and / (local HTTP, external requests blocked): 0 page errors, scrollWidth 390, no overflow. Live robots/sitemap fetch not possible from this cloud run (proxy blocks the domains); repo copies checked instead.
 - IndexNow pending: none (no page changed).
+
+## 2027-01-01 - Striking distance: /padel-return-of-serve 3rd pass (return of serve drills)
+- Page improved: https://padelglassbox.com/padel-return-of-serve (DEMAND STRIKING DISTANCE item 17; last pass 26 Dec).
+- Target searches: "padel return of serve", "padel return of serve drills", "how many return points should you win padel", "should you attack the second serve padel", "do pros return cross-court or down the line".
+- Added: H2 #ros-drills with return session builder #rsb (players, minutes, focus -> ordered drill plan, serves each, score to beat), 9-drill table with scoring and pass marks (our own), match benchmark table + 3 cards, how-we-check box; quick answer dated 1 Jan 2027 + jump link; meta updated (title kept); 4 new FAQs in FAQPage JSON-LD (19 total); old one-line return drill paragraph replaced by a link to the new section.
+- Links in: /drills, /padel-training-plan, /padel-statistics, /how-to-serve-padel (related cards to #ros-drills).
+- Fix: /drills threw "Cannot set properties of null" because the /net-rules checker (#dr) also matched the drills planner's #dr; guarded on #dr-out.
+- Sources: Mauro, Muñoz, Martín-Miguel, Toselli, García, Sánchez-Alcaraz, Perceptual and Motor Skills 133(3) 2026 (3,537 Premier Padel men's points 2023: serve won 62.09%, 2nd serve +21.57% chance of losing, 88.9% serves not reaching back wall); Conde-Ripoll et al., Frontiers in Sports and Active Living 7:1505817 2025 (4,417 points, receivers 39.6%/39.9%); Sánchez-Alcaraz et al. 2020 WPT serve/return study as summarised in PMC10694705 review table (600 returns, 60% straight, left-side >75% backhand); Ramón-Llin et al., Frontiers in Psychology 2019 (already on page); Padel Browser "How to return serve in padel" (5 May 2026) and Tienda Padel Point return drill pages for drill ideas.
+- IndexNow pending https://padelglassbox.com/padel-return-of-serve https://padelglassbox.com/drills https://padelglassbox.com/padel-training-plan https://padelglassbox.com/padel-statistics https://padelglassbox.com/how-to-serve-padel

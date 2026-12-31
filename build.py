@@ -945,6 +945,14 @@ for _f, _row in [
     ("padel-tactics.html", ("bandeja-vs-vibora.html#bandeja-data", "Keep the net with the bandeja", "Pros rarely win the point with a bandeja. Why that is the plan, with a scorecard: {a}.", "is the bandeja a winning shot")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 1 Jan 2027 striking distance 3rd pass: /padel-return-of-serve links in (return of serve drills + session builder, match benchmarks)
+for _f, _row in [
+    ("drills.html", ("padel-return-of-serve.html#ros-drills", "Return of serve drills", "9 scored return drills and a session builder for 2, 3 or 4 players: {a}.", "padel return of serve drills")),
+    ("padel-training-plan.html", ("padel-return-of-serve.html#ros-drills", "Add a return session", "A 20, 40 or 60-minute return practice in order, with scores to beat: {a}.", "return of serve practice plan")),
+    ("padel-statistics.html", ("padel-return-of-serve.html#ros-drills", "How many return points do pros win?", "About 38 to 40% when receiving, and more on second serves: {a}.", "padel return of serve statistics")),
+    ("how-to-serve-padel.html", ("padel-return-of-serve.html#ros-drills", "Practise with a returner", "Every serve drill is also a return drill. Scored sets of 20 for the receiver: {a}.", "padel return of serve drills")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 26 Dec 2026 striking distance 2nd pass: /bandeja-vs-vibora ("bandeja padel", "types of overhead in padel", "who takes the lob down the middle padel") all 6 overheads (#overhead-types) + middle-lob picker (#middle)
 for _f, _row in [
     ("shots.html", ("bandeja-vs-vibora.html#overhead-types", "Types of overhead in padel", "Bandeja, víbora, gancho, smash, rulo and bajada compared, with how often pros use each: {a}.", "all 6 padel overheads")),

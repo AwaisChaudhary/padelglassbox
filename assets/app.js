@@ -2175,7 +2175,7 @@
 
   /* ---------- dropped racket / cap / ball checker (/net-rules) ---------- */
   var dr = $("#dr");
-  if (dr) {
+  if (dr && $("#dr-out")) {
     var dst = { w: "rs", p: "own" };
     var ddraw = function () {
       var w = dst.w, pl = dst.p, c, h, t, r;
@@ -9363,6 +9363,51 @@
       box.querySelectorAll("[data-bjs] button").forEach(function (o) { o.setAttribute("aria-pressed", o === bt ? "true" : "false"); });
       run();
     });
+  });
+  run();
+})();
+/* Return session builder: players x minutes x focus -> ordered drill plan (#rsb on /padel-return-of-serve) */
+(function () {
+  var box = document.getElementById("rsb"), rows = document.getElementById("rsb-rows");
+  if (!box || !rows) return;
+  var D = {}, F = {};
+  try { D = JSON.parse(box.getAttribute("data-d") || "{}"); F = JSON.parse(box.getAttribute("data-f") || "{}"); } catch (err) { D = {}; F = {}; }
+  var st = { pl: "2", min: "40", foc: "steady" };
+  box.querySelectorAll("[data-rsb] button").forEach(function (b) {
+    if (b.getAttribute("aria-pressed") === "true") st[b.parentNode.getAttribute("data-rsb")] = b.getAttribute("data-v");
+  });
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var run = function () {
+    var pl = parseInt(st.pl, 10), min = parseInt(st.min, 10), list = F[st.foc] || [];
+    if (!list.length) return;
+    var nMain = min <= 20 ? 2 : (min <= 40 ? 3 : 4);
+    var warm = 5, end = (pl === 4 && min >= 40) ? 10 : 5;
+    var endKey = (pl === 4 && min >= 40) ? "game" : "test";
+    var left = min - warm - end, each = Math.floor(left / nMain), extra = left - each * nMain;
+    var share = pl === 3 ? 1 / 3 : 1 / 2;
+    var plan = [["split", warm]];
+    for (var i = 0; i < nMain; i++) plan.push([list[i], each + (i === 0 ? extra : 0)]);
+    plan.push([endKey, end]);
+    var html = "", serves = 0;
+    plan.forEach(function (p) {
+      var d = D[p[0]]; if (!d) return;
+      var sv = (p[0] === "split" || p[0] === "game") ? 0 : Math.round(p[1] * 3 * share);
+      serves += sv;
+      html += "<tr><td>" + p[1] + "</td><td><b>" + esc(d.n) + "</b><br><span class=\"muted\">" + esc(d.do) + (sv ? " About " + sv + " serves each." : "") + "</span></td><td>" + esc(d.pass) + "</td></tr>";
+    });
+    rows.innerHTML = html;
+    var focTxt = { steady: "fewer return errors", place: "better placement", moveup: "taking the net after the return", tough: "hard serves" }[st.foc];
+    document.getElementById("rsb-h").textContent = min + "-minute return session";
+    var who = pl === 2 ? "One serves, one returns; swap after every block." : (pl === 3 ? "Rotate server, receiver and net player after every block." : "Two receivers, two servers: serve to both boxes in turn, then swap pairs.");
+    document.getElementById("rsb-p").textContent = "Focus: " + focTxt + ". " + who;
+    document.getElementById("rsb-x").textContent = "About " + serves + " returns each, counting a serve every 20 seconds or so. Log the final test in the return tracker above and repeat the same session next week to see if the score goes up.";
+  };
+  box.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-rsb] button"); if (!b) return;
+    var g = b.parentNode;
+    g.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+    st[g.getAttribute("data-rsb")] = b.getAttribute("data-v");
+    run();
   });
   run();
 })();
