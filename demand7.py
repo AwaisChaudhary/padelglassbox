@@ -25,8 +25,8 @@ sm_err = [
 ]
 sm = f'''<header class="hero"><div class="wrap"><h1>Padel smash: how to smash in padel, and when not to.</h1>
 <p class="lead">The smash is the shot everyone wants to hit and the one that loses club players the most points. Use the lob picker to see if this ball is a smash at all, then the aim map to see where each smash (flat, kick, x3, x4) should bounce, plus the technique, the rules and the speed.</p>
-{quick("To smash in padel, turn side-on, move back with side steps, point at the ball and hit it high and a little in front of your head with a continental grip, then move forward to the net again. Only smash short lobs you can hit above your head while moving forward; on deeper lobs play a bandeja or víbora. A flat smash stays in the court and comes back off the glass, an x3 (por tres) bounces out over the 3 m side wall, and an x4 bounces out over the 4 m back wall. A hard club smash travels at about 120 to 135 km/h (75 to 84 mph).", "2026-12-09")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#smp">lob picker</a> · <a href="#sam">aim map</a> · <a href="#how">technique</a> · <a href="#types">smash types table</a> · <a href="#rules">smash rules</a> · <a href="#speed">smash speed</a> · <a href="#mistakes">mistakes</a> · <a href="#fix">why smashes fail</a> · <a href="#smt">smash tracker</a> · <a href="#drills">smash drills</a></p></div></header>
+{quick("To smash in padel, turn side-on, move back with side steps, point at the ball and hit it high and a little in front of your head with a continental grip, then move forward to the net again. Only smash short lobs you can hit above your head while moving forward; on deeper lobs play a bandeja or víbora. A flat smash stays in the court and comes back off the glass, an x3 (por tres) bounces out over the 3 m side wall, and an x4 bounces out over the 4 m back wall. A hard club smash travels at about 120 to 135 km/h (75 to 84 mph). Coming from tennis? Smash less, closer to the net and at their feet, because a deep smash comes back off the glass.", "2026-12-31")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#smp">lob picker</a> · <a href="#sam">aim map</a> · <a href="#how">technique</a> · <a href="#types">smash types table</a> · <a href="#rules">smash rules</a> · <a href="#speed">smash speed</a> · <a href="#mistakes">mistakes</a> · <a href="#fix">why smashes fail</a> · <a href="#smt">smash tracker</a> · <a href="#drills">smash drills</a> · <a href="#vs-tennis">padel vs tennis smash</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="smp">
 <div class="card"><h2 style="font-size:1.3rem;margin-bottom:4px">Smash or not? The lob picker</h2><p class="muted" style="margin-top:0">Four questions about the lob coming at you.</p>
 {_bq2("smp", "dep", "How deep is the lob?", [("short", "Short, near the net"), ("mid", "Around the service line"), ("deep", "Deep, near the back glass")], "mid")}
@@ -127,6 +127,57 @@ sm += f'''<section style="padding-top:0" id="fix"><div class="wrap"><div class="
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Use new balls for x3 practice; old balls bounce lower and hide your progress. Put the drills into a full session with the <a href="{href("drills.html")}">padel drills planner</a>, and warm up the shoulder first: <a href="{href("warm-up.html")}">padel warm-up</a>.</p>
 <p class="muted" style="margin-top:12px;font-size:.9rem">Sources, read 25 Dec 2026: TennisTonic "How to fix your failing padel smash" (25 Aug 2026: eastern grip, too much force, facing forward, contact to the side, x3 bounce too close to the glass, slow courts, start close and move back); PadelPoint guides on smash accuracy, the three-metre smash and the controlled smash (markers on court, 10 to 15 smashes per set, start near the net and move back, use new balls, power over technique as a common mistake, contact height); Padel Browser "Best padel drills" (8 Jun 2026: lob and smash or bandeja rotation, 15 lobs then rotate, recovery to the centre). Drill set-ups, the table and the tracker are our own; set sizes are a suggestion.</p></div></section>'''
+# 31 Dec 2026 striking distance 3rd pass: padel smash vs tennis smash (#vs-tennis) + tennis habit switcher (#tsm)
+TSM = {
+ "every": ("Smash only the short lobs", "In tennis almost every short ball in the air is a smash. In padel, smash only lobs you can meet well above your head while standing still or moving forward, usually near the net. On deeper lobs, or when you are moving back, play a bandeja or a víbora and keep the net.", "Call it before you hit: in practice, say 'smash' or 'bandeja' out loud before contact on every lob.", ("bandeja-vs-vibora.html", "bandeja vs víbora")),
+ "hard": ("Hit at about 70% and place it", "A flat smash that stays inside the court hits their back glass and comes back, often high enough for them to attack. A placed smash at the feet or into the gap usually does more than full power. Use full power only when you are close to the net and sure it ends the point.", "Smash at three-quarter pace at a marker by the feet of their net player, 10 times in a row.", ("#fix", "why padel smashes fail")),
+ "deep": ("Aim at their feet or the middle, not deep", "In tennis a deep smash into the corner is a winner because nothing stops the ball. In padel a deep, flat smash meets the glass and sits up. Aim down at the feet of the nearer player or through the middle, or bounce a kick smash or x3 on purpose.", "Use the aim map above and count how many smashes land in the target zones.", ("#sam", "padel smash aim map")),
+ "back": ("From the back, play it safe", "Tennis players often smash from far back and get away with it in friendly games. In padel a smash from deep gives their pair time to let it hit the glass and attack. From behind your service line, hit a controlled overhead deep, or play it low at their feet, and move forward.", "Close-to-far drill: step back after every few smashes and switch to a bandeja once you pass your service line.", ("#drills", "padel smash drills")),
+ "grip": ("Keep the continental grip", "Use the same continental grip as your volley and bandeja, so you never change grip between overheads. A forehand (eastern) grip blocks the forearm turn at contact and costs spin and control.", "Hold the racket like a hammer on its edge and hit 10 easy overheads without moving your hand.", ("padel-grip.html", "how to hold a padel racket")),
+ "stay": ("Move forward after the smash", "In tennis you can admire a smash that wins. In padel good players often get it back off the glass, so walk forward to the net as soon as you have hit, ready to volley.", "Smash and recover drill: touch the net with your racket after every smash before the next feed.", ("#drills", "padel smash drills")),
+}
+TSM_OPTS = [("every", "I smash every lob"), ("hard", "I hit flat, as hard as I can"), ("deep", "I aim deep into the corners"), ("back", "I smash from the back of the court"), ("grip", "I change to my forehand grip"), ("stay", "I watch it after I hit it")]
+sm += f'''<section style="padding-top:0" id="vs-tennis"><div class="wrap"><div class="sh"><h2>Padel smash vs tennis smash: what changes?</h2><p class="muted">Quick answer: the swing looks the same, but the result does not. In tennis a hard, deep smash is usually a winner because nothing stops the ball. In padel the back glass sends it back, so you smash less often, closer to the net, with more placement than power, and aim at the feet or the middle instead of the corners.</p></div>
+<div class="card" style="padding:14px 18px;overflow-x:auto"><svg viewBox="0 0 640 316" role="img" aria-labelledby="vt-t vt-d" style="width:100%;min-width:520px;height:auto;display:block">
+<title id="vt-t">Side view of a hard flat smash on a padel court and a tennis court, to scale</title><desc id="vt-d">On the padel court the ball bounces and hits the 3 m back glass 10 m behind the net, then comes back. On the tennis court the ball bounces and keeps going past the baseline, 11.9 m behind the net.</desc>
+<g font-family="Onest, sans-serif" font-size="13" fill="currentColor">
+<text x="20" y="22" font-weight="700">Padel</text>
+<line x1="40" y1="130" x2="340" y2="130" stroke="currentColor" stroke-width="2"/>
+<rect x="38" y="104" width="4" height="26" fill="currentColor"/><text x="46" y="100">net 0.88 m</text>
+<rect x="338" y="40" width="6" height="90" fill="#7fb3e6"/><rect x="338" y="10" width="6" height="30" fill="none" stroke="currentColor" stroke-dasharray="3 3"/>
+<text x="352" y="70">back glass 3 m</text><text x="352" y="30">mesh to 4 m</text>
+<path d="M70 46 L235 130 L338 72" fill="none" stroke="#e7d24a" stroke-width="3"/>
+<path d="M338 72 Q300 40 250 70" fill="none" stroke="#e7d24a" stroke-width="3" stroke-dasharray="6 5"/>
+<circle cx="70" cy="46" r="5" fill="#e7d24a"/>
+<text x="130" y="152">10 m from net to glass: the ball comes back</text>
+<text x="20" y="182" font-weight="700">Tennis</text>
+<line x1="40" y1="285" x2="397" y2="285" stroke="currentColor" stroke-width="2"/><line x1="397" y1="285" x2="620" y2="285" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="38" y="258" width="4" height="27" fill="currentColor"/><text x="46" y="254">net 0.914 m</text>
+<rect x="395" y="277" width="4" height="8" fill="currentColor"/><text x="400" y="272">baseline</text>
+<path d="M70 201 L270 285 L470 214" fill="none" stroke="#e7d24a" stroke-width="3"/>
+<circle cx="70" cy="201" r="5" fill="#e7d24a"/>
+<text x="130" y="308">11.9 m to the baseline, then open space: winner</text>
+</g></svg>
+<p class="muted" style="margin:6px 0 0;font-size:.9rem">Our own drawing, lengths to scale (30 px per metre). Ball paths are a sketch, not measured.</p></div>
+<div class="tbl" style="margin-top:18px"><table><thead><tr><th scope="col"></th><th scope="col">Tennis smash</th><th scope="col">Padel smash</th></tr></thead><tbody>
+<tr><td>Net height in the middle</td><td>0.914 m (3 ft)</td><td>0.88 m (2 ft 10.6 in)</td></tr>
+<tr><td>Net height at the side</td><td>1.07 m at the posts</td><td>0.92 m at the posts</td></tr>
+<tr><td>Net to the end of the court</td><td>11.89 m to the baseline, then open run-off</td><td>10 m to the back glass</td></tr>
+<tr><td>What a hard, deep smash does</td><td>Usually a winner if it lands in</td><td>Hits the glass and comes back, often high, unless it leaves the court (x3, x4)</td></tr>
+<tr><td>When to smash</td><td>Almost any short ball in the air</td><td>Only short lobs you meet high, standing still or moving forward; otherwise a bandeja or víbora</td></tr>
+<tr><td>Best target</td><td>Open court, deep corners</td><td>Feet of the nearer player, the middle, or a kick, x3 or x4 bounce</td></tr>
+<tr><td>Power</td><td>Pace wins the point</td><td>Placement wins: about 70% pace, full power only close to the net</td></tr>
+<tr><td>After the smash</td><td>Point is often over</td><td>Move forward to the net: good pairs get it back off the glass</td></tr>
+</tbody></table></div>
+<div class="quiz" id="tsm" style="margin-top:18px">
+<div class="card">
+<h3 style="font-size:1.25rem;margin-bottom:4px">Tennis to padel smash: habit switcher</h3><p class="muted" style="margin-top:0">Pick the tennis habit that costs you points on the padel court. You get the padel version, why it works, and one drill.</p>
+{_bq2("tsm", "h", "Your tennis smash habit", TSM_OPTS, "every")}
+</div>
+<aside class="result" id="tsm-out" aria-live="polite"><span class="pill b">Padel version</span>{"".join(f'<div data-tsm-r="{k}"{"" if k == "every" else " hidden"}><h2 style="margin-top:10px">{e(v[0])}</h2><p>{e(v[1])}</p><p><strong>Drill:</strong> {e(v[2])}</p><p class="wr-src">More: <a href="{v[3][0] if v[3][0].startswith("#") else href(v[3][0])}">{e(v[3][1])}</a></p></div>' for k, v in TSM.items())}</aside>
+</div>
+<div class="card" style="margin-top:18px"><h3>How we check this section</h3><p class="muted">Last checked 31 Dec 2026 by the Padel Glass Box team. Net heights and court lengths: FIP Rules of Padel (2026) and the ITF Rules of Tennis, as on our <a href="{href("court-dimensions.html")}">padel court dimensions</a> and <a href="{href("tennis-court-dimensions.html")}">tennis court dimensions</a> pages. Coaching points, in our own words, where at least two of these agree: The Padel School "Why the tennis smash doesn't work in padel"; Padel Browser "How to hit a smash in padel" (27 May 2026: 70% pace, smash short lobs, continental grip, aim at the feet or middle); Padel USA "The most common padel mistakes" (Nov 2026: smashing every lob, hitting hard from the back); LTA Padel "Common beginner padel mistakes" (26 Nov 2026: a smash that rebounds high off the glass); TennisTonic on the failing smash (Aug 2026: eastern grip). The habit switcher and drills are our own coaching rules of thumb. Coming from tennis? Racket advice too: <a href="{href("padel-racket-for-tennis-players.html")}">padel racket for tennis players</a>.</p></div>
+</div></section>'''
 sm_faq = [
     ("How do you smash in padel?", "Turn side-on early, move back with side steps, point at the ball, hit it high and slightly in front of your head with a continental grip, snap the wrist over and finish across your body. Then move back to the net."),
     ("When should you smash in padel?", "Only on short lobs you can hit well above your head while moving forward or standing still. For deep lobs, or when you are moving backwards, play a bandeja or a víbora."),
@@ -144,6 +195,10 @@ sm_faq = [
     ("Why does my padel smash go into the net?", "Usually because you meet the ball too low or too far to the side of your body. Move back early with side steps so you can hit it above and a little in front of your head. If the ball has already dropped to head height, play a bandeja instead."),
     ("Why does my x3 not go out of the court?", "The bounce is too close to their back glass, so the ball has no room to climb, or there is too little topspin. Bounce it about 1 m before their service line towards the side. On slow courts or with old balls, even a good x3 may stay in."),
     ("What grip should I use to smash in padel?", "The continental grip, the same one you use for volleys and the bandeja. A forehand (eastern) grip blocks the forearm turn at contact, so you lose spin and control."),
+    ("Is a padel smash the same as a tennis smash?", "The swing is much the same, but the tactics are not. In tennis a hard, deep smash usually wins the point. In padel the back glass sends it back, so you smash less often, closer to the net, at about 70% pace, and aim at the feet or the middle instead of the corners."),
+    ("Why does my tennis smash come back in padel?", "Because a flat smash that stays in the court hits the back glass, 10 m behind the net, and bounces back towards the other pair, often at a height they can attack. Smash at their feet or into the gap, or use a kick smash or an x3 that leaves the court."),
+    ("Is the padel net lower than the tennis net?", "Yes, a little. A padel net is 0.88 m high in the middle and 0.92 m at the posts (FIP). A tennis net is 0.914 m in the middle and 1.07 m at the posts (ITF). The difference in the middle is only about 3 cm; at the sides it is about 15 cm."),
+    ("Should tennis players smash every lob in padel?", "No. Smash only short lobs you can hit well above your head while standing still or moving forward. On deeper lobs, or when you are moving back, a bandeja or víbora keeps you at the net. Smashing every lob is one of the most common mistakes of players coming from tennis."),
     ("Bandeja or smash: which is better?", "Neither is better; they do different jobs. The bandeja keeps you at the net safely on a deeper lob. The smash is for short, easy lobs you can finish."),
 ]
 page("padel-smash.html", "Padel Smash: How to Smash in Padel (x3, x4, Kick)",

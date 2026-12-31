@@ -9288,3 +9288,17 @@
   });
   run();
 })();
+
+/* Padel smash vs tennis smash: habit switcher (#tsm on /padel-smash) */
+(function () {
+  var box = document.getElementById("tsm");
+  if (!box) return;
+  var g = box.querySelector('[data-tsm="h"]');
+  if (!g) return;
+  g.addEventListener("click", function (ev) {
+    var b = ev.target.closest("button[data-v]"); if (!b) return;
+    var v = b.getAttribute("data-v");
+    g.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    box.querySelectorAll("[data-tsm-r]").forEach(function (r) { r.hidden = r.getAttribute("data-tsm-r") !== v; });
+  });
+})();

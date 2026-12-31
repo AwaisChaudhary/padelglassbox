@@ -849,6 +849,14 @@ for _f, _row in [
     ("positioning.html", ("out-of-court-play.html", "Ready to chase the big smash", "Why a step forward makes the run to the door possible: {a}.", "can you play outside the court in padel")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 31 Dec 2026 striking distance 3rd pass: /padel-smash ("padel smash vs tennis smash", "why does my tennis smash come back in padel") (#vs-tennis)
+for _f, _row in [
+    ("padel-racket-for-tennis-players.html", ("padel-smash.html#vs-tennis", "Your tennis smash in padel", "Why a deep smash comes back off the glass, and a habit switcher for tennis players: {a}.", "padel smash vs tennis smash")),
+    ("padel-vs-tennis-vs-pickleball.html", ("padel-smash.html#vs-tennis", "Smashing: padel vs tennis", "Net heights, court length and what a hard smash does in each sport: {a}.", "padel smash vs tennis smash")),
+    ("bandeja-vs-vibora.html", ("padel-smash.html#vs-tennis", "Coming from tennis?", "Why you smash less in padel, and when the bandeja is the better choice: {a}.", "tennis smash in padel")),
+    ("padel-forehand.html", ("padel-smash.html#vs-tennis", "Tennis overhead habits", "Smash every lob? Hit it deep? The padel version of each habit: {a}.", "padel smash vs tennis smash")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 31 Dec 2026 striking distance 4th pass: /out-of-court-play ("padel out of court rules") which courts allow it (#court-types)
 for _f, _row in [
     ("court-dimensions.html", ("out-of-court-play.html#court-types", "One door or two?", "Which door layouts and how much clear space allow out-of-court play: {a}.", "padel out of court play court layout")),
