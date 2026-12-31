@@ -9334,3 +9334,35 @@
     box.querySelectorAll("[data-tsm-r]").forEach(function (r) { r.hidden = r.getAttribute("data-tsm-r") !== v; });
   });
 })();
+/* Bandeja scorecard: your bandejas vs pro bandeja data (#bjs on /bandeja-vs-vibora) */
+(function () {
+  var box = document.getElementById("bjs"), out = document.getElementById("bjs-pr");
+  if (!box || !out) return;
+  var B = {}; try { B = JSON.parse(box.getAttribute("data-b") || "{}"); } catch (err) { B = {}; }
+  var tour = "men";
+  var num = function (id) { var el = document.getElementById(id); var v = el ? parseInt(el.value, 10) : 0; return isNaN(v) || v < 0 ? 0 : v; };
+  var pc = function (x) { return Math.round(x * 10) / 10; };
+  var run = function () {
+    var b = B[tour]; if (!b) return;
+    var w = num("bjs-w"), o = num("bjs-o"), er = num("bjs-e"), n = w + o + er;
+    var h = document.getElementById("bjs-h"), x = document.getElementById("bjs-x");
+    var who = tour === "men" ? "men" : "women";
+    if (n < 5) { h.textContent = "Count a few more bandejas"; out.textContent = "You have " + n + " bandejas so far. Count at least 5, ideally 20 or more, for a fair comparison."; x.textContent = "Pro " + who + ": " + b.win + "% won the point, " + b.on + "% rally went on, " + b.err + "% lost the point (2019 WPT finals)."; return; }
+    var wp = w / n * 100, op = o / n * 100, ep = er / n * 100, msg;
+    if (ep > Math.max(12, b.err * 2.5)) { h.textContent = "Too many bandeja errors"; msg = "You lose the point on " + pc(ep) + "% of your bandejas, against " + b.err + "% for pro " + who + ". Slow the swing down, meet the ball at eye height in front of you and aim deep to the middle with more height over the net. A bandeja that comes back is fine."; }
+    else if (wp > 20 && ep > b.err * 1.5) { h.textContent = "You are trying to win with it"; msg = pc(wp) + "% of your bandejas won the point (pros: " + b.win + "%), but " + pc(ep) + "% lost it. Pros win with the smash on easy balls and keep the bandeja safe. Smash the short lobs and keep the rest of your bandejas deep."; }
+    else if (ep <= b.err + 2) { h.textContent = "Pro-like bandeja: safe and steady"; msg = "Only " + pc(ep) + "% of your bandejas lost the point (pro " + who + ": " + b.err + "%) and " + pc(op) + "% kept the rally going. That is exactly the job. Next step: aim more of them at the backhand corner or add the víbora on shorter lobs."; }
+    else { h.textContent = "Close to the pros"; msg = pc(ep) + "% of your bandejas lost the point (pro " + who + ": " + b.err + "%). Normal for a good club player. Keep the pace down and the depth up, and the errors should drop."; }
+    out.textContent = msg;
+    x.textContent = "Your split: " + pc(wp) + "% won, " + pc(op) + "% rally went on, " + pc(ep) + "% lost, from " + n + " bandejas.";
+  };
+  ["bjs-w", "bjs-o", "bjs-e"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", run); });
+  box.querySelectorAll("[data-bjs] button").forEach(function (bt) {
+    bt.addEventListener("click", function () {
+      tour = bt.getAttribute("data-v");
+      box.querySelectorAll("[data-bjs] button").forEach(function (o) { o.setAttribute("aria-pressed", o === bt ? "true" : "false"); });
+      run();
+    });
+  });
+  run();
+})();

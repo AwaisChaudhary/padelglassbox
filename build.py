@@ -937,6 +937,14 @@ for _f, _row in [
     ("padel-tactics.html", ("padel-lob.html#height", "Fast lob or high lob?", "Height, time in the air and the ceiling, worked out for your court: {a}.", "padel lob height")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 31 Dec 2026 striking distance 3rd pass: /bandeja-vs-vibora links in (does the bandeja win points? pro data + scorecard)
+for _f, _row in [
+    ("shots.html", ("bandeja-vs-vibora.html#bandeja-data", "Does the bandeja win points?", "About 9 in 10 pro bandejas keep the rally going. The data and a bandeja scorecard: {a}.", "does the bandeja win points in padel")),
+    ("padel-statistics.html", ("bandeja-vs-vibora.html#bandeja-data", "Pro bandeja numbers", "Which shot ended 1,927 pro points, and how often a bandeja wins or loses one: {a}.", "padel bandeja statistics")),
+    ("padel-smash.html", ("bandeja-vs-vibora.html#bandeja-data", "Smash or bandeja?", "The smash wins points, the bandeja keeps the net. Pro numbers for both: {a}.", "bandeja vs smash statistics")),
+    ("padel-tactics.html", ("bandeja-vs-vibora.html#bandeja-data", "Keep the net with the bandeja", "Pros rarely win the point with a bandeja. Why that is the plan, with a scorecard: {a}.", "is the bandeja a winning shot")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 26 Dec 2026 striking distance 2nd pass: /bandeja-vs-vibora ("bandeja padel", "types of overhead in padel", "who takes the lob down the middle padel") all 6 overheads (#overhead-types) + middle-lob picker (#middle)
 for _f, _row in [
     ("shots.html", ("bandeja-vs-vibora.html#overhead-types", "Types of overhead in padel", "Bandeja, víbora, gancho, smash, rulo and bajada compared, with how often pros use each: {a}.", "all 6 padel overheads")),
@@ -5759,10 +5767,44 @@ OHC_SVG = '''<svg id="ohc-svg" viewBox="0 0 240 200" role="img" aria-label="Side
 <path id="ohc-fin" d="M150 62Q150 130 70 150" fill="none" stroke="#9fd8ff" stroke-width="2.5" stroke-dasharray="5 5"/>
 <circle id="ohc-ball" cx="156" cy="85" r="7" fill="#e8f84a" stroke="#0b1530" stroke-width="1.5"/>
 </svg>'''
+# 31 Dec 2026 striking distance 3rd pass: does the bandeja win points? pro data + bandeja scorecard (#bandeja-data / #bjs)
+import json as _bjj
+BJS = {"men": {"win": 7.2, "err": 3.1, "on": 89.7}, "women": {"win": 6.8, "err": 6.2, "on": 87.0}}
+def _bjs_in(id_, lab, v):
+    return f'<div class="q"><h3><label for="{id_}">{lab}</label></h3><input class="search" id="{id_}" type="number" min="0" max="300" value="{v}" inputmode="numeric"></div>'
+_bjs_t = "".join(f'<button type="button" class="opt" data-v="{v}" aria-pressed="{"true" if v == "men" else "false"}">{t}</button>' for v, t in (("men", "Men's pro tour"), ("women", "Women's pro tour")))
+_bjs_rows = [("Smash", "padel-smash.html", 281, 30), ("Bandeja", None, 83, 134), ("Volley", "padel-volley.html", 186, 385), ("Overhead after the back glass (bajada)", "padel-back-glass.html", 23, 25), ("Groundstrokes", "padel-forehand.html", 39, 384), ("Lob", "padel-lob.html", 2, 189)]
+_bjs_nm = lambda n, u: f'<a href="{href(u)}">{n}</a>' if u else f'<b>{n}</b>'
+_bjs_tr = "".join(f'<tr><th scope="row">{_bjs_nm(n, u)}</th><td>{w}</td><td>{er}</td><td>{w + er}</td><td>{w / er:.2f}</td></tr>' for n, u, w, er in _bjs_rows)
+BJS_SEC = f"""<section style="padding-top:0" id="bandeja-data"><div class="wrap"><div class="sh"><h2>Does the bandeja win points? What pro match data says</h2><p class="muted">Short answer: rarely, and that is the point. In pro finals about 9 in 10 bandejas simply keep the rally going, and only about 7 in 100 win the point at once. When a bandeja does end the point, it is more often an error than a winner. The bandeja is a shot to keep the net, not to finish. The smash is the finisher, and pros only hit it on easy balls.</p></div>
+<div class="gen" id="bjs" data-b="{e(_bjj.dumps(BJS))}">
+<div class="gen-main"><div class="card">
+<p class="muted" style="margin-top:0"><b>Your bandeja scorecard.</b> In a match or a practice game, count every bandeja you play in one of three groups. A friend can keep the tally, or use the notes in the <a href="{href("padel-match-tracker.html")}">match tracker</a>.</p>
+<div class="grid" style="gap:12px">
+{_bjs_in("bjs-w", "Won the point straight away", 2)}
+{_bjs_in("bjs-o", "The rally went on (they got it back)", 20)}
+{_bjs_in("bjs-e", "Lost the point (net, out, or hit the glass first)", 2)}
+</div>
+<div class="q"><h3>Compare with</h3><div class="opts" data-bjs="t" role="group" aria-label="Compare with">{_bjs_t}</div></div>
+</div></div>
+<aside class="gen-side"><div class="result" id="bjs-out" aria-live="polite"><h2 id="bjs-h">Your bandejas vs the pros</h2><p id="bjs-pr"></p><p id="bjs-x" class="wr-src"></p></div></aside>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:600px"><caption style="text-align:left;padding:10px 0;font-weight:700">Which shot ended the point? 1,927 points, World Padel Tour Master Final 2021 (men and women together)</caption><thead><tr><th scope="col">Last shot of the point</th><th scope="col">Winners</th><th scope="col">Errors</th><th scope="col">Points it ended</th><th scope="col">Winners per error</th></tr></thead><tbody>
+{_bjs_tr}
+</tbody></table><p class="muted" style="font-size:.85rem">Source: Sánchez-Alcaraz and others (2022), RICCAFD 11(3), table 2. "Winners per error" is our own sum: above 1 means the shot ended more points in your favour than against you. The study does not list every shot (its rows add up to 614 of 654 winners and 1,147 of 1,273 errors), does not split men and women here, and does not count the víbora on its own.</p></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>9 in 10 bandejas keep the rally going</h3><p>In a study of eight 2019 pro finals, about 90% of men's and 87% of women's bandejas (630 in all) neither won nor lost the point. That is the job: send the ball deep, stay at the net, and wait for an easier ball.</p></div>
+<div class="card"><h3>When it ends the point, it is often an error</h3><p>Of the points that ended on a bandeja at the 2021 Master Final, 134 were errors and 83 were winners. A 2025 study of 41 pro matches found the same pattern: the bandeja gives many winners, but also a large share of unforced errors. Most of those come from trying to do too much with it.</p></div>
+<div class="card"><h3>The smash wins, but only on easy balls</h3><p>The smash ended 281 points as a winner and only 30 as an error. That is because pros smash only the short, high lobs and play a bandeja on everything else. Copy the choice, not just the swing: use the <a href="#oh">overhead chooser</a> above.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>How we check these numbers</h3><p>Last checked 31 Dec 2026. Per-bandeja shares (win at once, lose the point, rally goes on): Sánchez-Alcaraz, Perez-Puche, Pradas, Ramón-Llín, Sánchez-Pay and Muñoz, "Analysis of Performance Parameters of the Smash in Male and Female Professional Padel", International Journal of Environmental Research and Public Health 17(19) 7027 (2020), table 1: 1,015 overheads in eight 2019 World Padel Tour finals, of which 291 men's and 339 women's bandejas (men: 21 winners, 9 errors, 261 rally went on; women: 23, 21 and 295). Points ended by each shot: Sánchez-Alcaraz, Muñoz, Sánchez-Pay, Martín-Miguel, Piedra and Barriocanal, "Análisis de los golpes ganadores y errores en pádel profesional", RICCAFD 11(3), pp. 85-97 (2022), 1,927 points from 14 matches of the World Padel Tour Master Final, Madrid 2021. Pattern check: Conde-Ripoll, Martín-Miguel, Sánchez-Alcaraz and Escudero-Tena, "Determining Shot Effectiveness in Padel", Applied Sciences 15(22) 11916 (2025), 41 matches; we use its written conclusions only, because we could not read its tables. The two older studies used different events and counted errors in different ways, so we show both instead of merging them. The scorecard verdicts are our own advice, not a rating.</p></div>
+</div></section>
+"""
+
 oh = f'''<header class="hero"><div class="wrap"><h1>Bandeja vs víbora: which padel overhead, and how to hit it</h1>
 <p class="lead">A lob is coming. Do you smash it, play a bandeja, try a víbora or let it go to the glass? Answer four quick questions and see the shot, how to hit it and where to aim, drawn on the court.</p>
-{quick("A bandeja is a slow, sliced padel overhead hit deep to keep your team at the net; a víbora is a faster overhead hit round the outside of the ball with side spin, to attack the corner. Play the bandeja when you are further back or off balance, the víbora when the lob is shorter and you are balanced, and smash only easy balls close to the net. If the lob will go over you, let it come off your back glass and lob back. The bandeja is the overhead pros use most: about 56% of men's and 69% of women's overheads in one study of pro finals.", "26 Dec 2026")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#oh">overhead chooser</a> · <a href="#overhead-types">all 6 overheads</a> · <a href="#contact">contact point</a> · <a href="#middle">who takes the middle lob</a> · <a href="#how-to-hit-a-bandeja">how to hit a bandeja</a> · <a href="#how-to-hit-a-vibora">how to hit a víbora</a> · <a href="#rules">overhead rules</a></p></div></header>
+{quick("A bandeja is a slow, sliced padel overhead hit deep to keep your team at the net; a víbora is a faster overhead hit round the outside of the ball with side spin, to attack the corner. Play the bandeja when you are further back or off balance, the víbora when the lob is shorter and you are balanced, and smash only easy balls close to the net. If the lob will go over you, let it come off your back glass and lob back. The bandeja is the overhead pros use most: about 56% of men's and 69% of women's overheads in one study of pro finals. It rarely wins the point (about 7 in 100 pro bandejas): about 9 in 10 keep the rally going, which is exactly its job.", "31 Dec 2026")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#oh">overhead chooser</a> · <a href="#overhead-types">all 6 overheads</a> · <a href="#contact">contact point</a> · <a href="#middle">who takes the middle lob</a> · <a href="#how-to-hit-a-bandeja">how to hit a bandeja</a> · <a href="#how-to-hit-a-vibora">how to hit a víbora</a> · <a href="#rules">overhead rules</a> · <a href="#bandeja-data">does the bandeja win points?</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap quiz" id="oh">
 <div class="card">
 {"".join(ohq(*x) for x in OHQ)}
@@ -5805,6 +5847,7 @@ oh = f'''<header class="hero"><div class="wrap"><h1>Bandeja vs víbora: which pa
 <div class="card"><h3>Not sure which to play?</h3><p>Use the <a href="#oh">overhead chooser</a> above, or see every shot drawn on court in the <a href="{href("shots.html")}">shot library</a>.</p></div>
 </div>
 <p class="muted" style="margin-top:12px;font-size:.9rem">Shares: Sánchez-Alcaraz et al., <i>International Journal of Environmental Research and Public Health</i>, 2020, 17(19), 7027 (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7579567/" rel="noopener">study</a>), professional finals, rounded; the study does not list the víbora or gancho on their own. Shot descriptions in our own words from Padel Browser "Complete guide to padel shots" (Jun 2026), Bounce "Padel shots" (Jul 2026), Minter Dial "The overhead in padel" (Mar 2026) and an LTA ClubSpark club article on the gancho (all read 26 Dec 2026). Full smash guide with x3 and x4: <a href="{href("padel-smash.html")}">how to smash in padel</a>.</p></div></section>
+{BJS_SEC}
 <section style="padding-top:0" id="contact"><div class="wrap"><div class="sh"><h2>Where do you hit the ball on a bandeja and a víbora?</h2><p class="muted">The biggest difference is the contact: under and behind the ball for a bandeja, round the outside of it for a víbora. Tap a shot to compare.</p></div>
 <div class="quiz"><div class="card">
 <div class="opts" data-ohc="shot" role="group" aria-label="Choose an overhead"><button type="button" class="opt" data-v="bandeja" aria-pressed="true">Bandeja</button><button type="button" class="opt" data-v="vibora" aria-pressed="false">Víbora</button><button type="button" class="opt" data-v="smash" aria-pressed="false">Flat smash</button></div>
@@ -5896,6 +5939,10 @@ oh = f'''<header class="hero"><div class="wrap"><h1>Bandeja vs víbora: which pa
 <div class="card"><h3>Watch the best</h3><p>See who plays these shots best right now in the <a href="{href("padel-rankings.html")}">padel world rankings</a>.</p></div>
 </div></div></section>'''
 oh_faq = [
+    ("Does the bandeja win points in padel?", "Not often. In a study of eight pro finals only about 7% of bandejas won the point at once, and about 9 in 10 kept the rally going. That is its job: keep your team at the net and wait for an easier ball to smash or volley."),
+    ("Is the bandeja or the smash better in padel?", "They do different jobs. The smash is the shot that wins points (281 winners and 30 errors at the 2021 Master Final), but pros only smash easy, short lobs. On deeper or harder lobs the bandeja is better, because it keeps the net with little risk."),
+    ("How often do pros make a mistake with the bandeja?", "In pro finals about 3% of men's and 6% of women's bandejas lost the point. But when a bandeja ends the point, it is more often an error than a winner: 134 errors against 83 winners in one study of 1,927 pro points."),
+    ("Why do I make so many errors with my bandeja?", "Usually because you try to win the point with it. Hit it slower, at eye height in front of you, and aim deep to the middle or the backhand corner with plenty of margin over the net. Count your bandejas with the scorecard on this page to see if your errors drop."),
     ("What is the difference between a bandeja and a víbora?", "A bandeja is a slow, sliced overhead hit deep to keep your place at the net. A víbora is firmer and hit with side spin into the side glass or corner to attack. The bandeja is safer; the víbora can win points but is riskier."),
     ("When should I use a bandeja in padel?", "When you are lobbed at the net and the ball is not easy enough to smash, especially if you are further back or a little off balance. Hit it slow and deep, then move back to the net."),
     ("When should I smash in padel?", "Only on an easy, high ball when you are close to the net. From the service line or deeper, a hard smash usually comes back off the glass and gives the other pair the attack."),
