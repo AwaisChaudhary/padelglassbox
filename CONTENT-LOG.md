@@ -1762,3 +1762,10 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /shots, /padel-statistics, /padel-smash, /padel-tactics (related cards to #bandeja-data).
 - Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 5 changed pages: no page errors, no overflow; scorecard filled and tour switched; 390 px screenshot checked; live build.
 - IndexNow pending https://padelglassbox.com/bandeja-vs-vibora https://padelglassbox.com/shots https://padelglassbox.com/padel-statistics https://padelglassbox.com/padel-smash https://padelglassbox.com/padel-tactics
+
+## 2027-01-01 AUDIT (daily technical SEO pass, 04:15 PKT)
+- Found (135 files / 132 indexable, sitemap 132 URLs): 0 issues. Checked: seo_audit.py (https:// domain: titles, descriptions, canonicals, H1, JSON-LD, broken internal links, orphans, sitemap gaps, thin pages) plus own script: duplicate titles/descriptions, title <=60 / description 120-160, 3+ internal links in from indexable pages, img alt/width/height, FAQPage JSON-LD questions vs visible text, BreadcrumbList, robots.txt (Sitemap line, no Disallow: /) + sitemap.xml (parses, every indexable page listed, no noindex URL listed, no dead loc), noindex only where intended, canonical/hreflang consistency.
+- Fixed: nothing needed; no page edited. Rebuild changed only a tools/__pycache__ file; reverted.
+- Remaining / acceptable: 3 noindex pages (404, welcome, thanks) by design.
+- Checks: Playwright 390px /bandeja-vs-vibora and / (local HTTP, external requests blocked): 0 page errors, scrollWidth 390, no overflow. Live robots/sitemap fetch not possible from this cloud run (proxy blocks the domains); repo copies checked instead.
+- IndexNow pending: none (no page changed).
