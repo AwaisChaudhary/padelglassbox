@@ -945,6 +945,14 @@ for _f, _row in [
     ("padel-tactics.html", ("bandeja-vs-vibora.html#bandeja-data", "Keep the net with the bandeja", "Pros rarely win the point with a bandeja. Why that is the plan, with a scorecard: {a}.", "is the bandeja a winning shot")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 1 Jan 2027 striking distance 3rd pass: /padel-back-glass links in (do you win points off the back glass? pro data + scorecard)
+for _f, _row in [
+    ("padel-statistics.html", ("padel-back-glass.html#glass-data", "How often do pros play off the glass?", "About 1 shot in 8 off the back glass, 1 in 4 off any wall, and what losing pairs do differently: {a}.", "padel back glass statistics")),
+    ("padel-defence.html", ("padel-back-glass.html#glass-data", "Defending off the glass: the numbers", "Losing pairs play twice as many contrapareds. Score your own wall balls: {a}.", "back glass scorecard")),
+    ("padel-match-tracker.html", ("padel-back-glass.html#glass-data", "Track your glass balls", "Count wall balls in play, errors and contrapareds and compare with pro pairs: {a}.", "padel back glass scorecard")),
+    ("padel-footwork.html", ("padel-back-glass.html#glass-data", "Late to the glass?", "If more than 1 in 10 wall balls end as a contrapared, you are moving too late: {a}.", "padel back glass footwork")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 1 Jan 2027 striking distance 3rd pass: /padel-return-of-serve links in (return of serve drills + session builder, match benchmarks)
 for _f, _row in [
     ("drills.html", ("padel-return-of-serve.html#ros-drills", "Return of serve drills", "9 scored return drills and a session builder for 2, 3 or 4 players: {a}.", "padel return of serve drills")),

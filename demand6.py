@@ -610,10 +610,64 @@ bg_err = [
     ("Back to the court", "Turning your back on the court means you lose track of the other pair. Stay side-on."),
     ("Flat feet", "Backing up flat-footed leaves you stuck. Stay on the balls of your feet and keep moving."),
 ]
+# 1 Jan 2027 striking distance 3rd pass: do you win points off the back glass? pro data + back glass scorecard (#glass-data / #bgsc)
+# Ramon-Llin et al. 2020 IJERPH 17(21):7838, table 1 (winning pair N, losing pair N; totals 4,225 / 4,216 shots)
+import json as _bgj
+BG_T1 = [("Back glass only", "padel-back-glass.html#steps", 528, 540), ("Side glass only", "padel-back-glass.html#side", 209, 272),
+         ("Side glass, then back glass", "padel-back-glass.html#side", 86, 112), ("Back glass, then side glass", "padel-back-glass.html#side", 79, 106),
+         ("Into your own wall (contrapared)", "padel-back-glass.html#contrapared", 53, 121)]
+_bgW, _bgL = 4225, 4216
+_bgw, _bgl = sum(r[2] for r in BG_T1), sum(r[3] for r in BG_T1)
+assert (_bgw, _bgl) == (955, 1151)
+_bg_t1 = "".join(f'<tr><th scope="row"><a href="{href(f)}">{e(n)}</a></th><td>{a}</td><td>{100*a/_bgW:.1f}%</td><td>{b}</td><td>{100*b/_bgL:.1f}%</td><td>{100*a/_bgw:.1f}% / {100*b/_bgl:.1f}%</td></tr>' for n, f, a, b in BG_T1)
+_bg_t1 += f'<tr><th scope="row"><b>All shots off a wall</b></th><td><b>{_bgw}</b></td><td><b>{100*_bgw/_bgW:.1f}%</b></td><td><b>{_bgl}</b></td><td><b>{100*_bgl/_bgL:.1f}%</b></td><td>100%</td></tr>'
+# RICCAFD 11(3) 2022, table 2: shot that ended the point (winners, errors), WPT Master Final 2021
+BG_T2 = [("Smash", "padel-smash.html", 281, 30), ("Overhead off the back glass (bajada)", None, 23, 25), ("Bandeja", "bandeja-vs-vibora.html", 83, 134),
+         ("Volley", "padel-volley.html", 186, 385), ("Groundstrokes (incl. off the glass)", "padel-forehand.html", 39, 384), ("Lob", "padel-lob.html", 2, 189)]
+def _bg_nm(n, f):
+    return f'<a href="{href(f)}">{e(n)}</a>' if f else e(n)
+_bg_t2 = "".join(f'<tr><th scope="row">{_bg_nm(n, f)}</th><td>{w}</td><td>{er}</td><td>{w/er:.2f}</td></tr>' for n, f, w, er in BG_T2)
+BGSC = {"err": {"win": 7.5, "lose": 8.1}, "boast": {"win": round(100*53/955, 1), "lose": round(100*121/1151, 1)}}
+def _bgsc_in(id_, lab, v):
+    return f'<div class="q"><h3><label for="{id_}">{lab}</label></h3><input class="search" id="{id_}" type="number" min="0" max="500" value="{v}" inputmode="numeric"></div>'
+BG_DATA = f'''<section style="padding-top:0" id="glass-data"><div class="wrap"><div class="sh"><h2>Do you win or lose points off the back glass? What pro match data says</h2><p class="muted">Short answer: in top-level matches about 1 shot in 8 is played after the back glass, and about 1 in 4 comes off some wall. Winning and losing pairs play the same share off the back glass alone, but losing pairs play more balls off the side glass, off two walls and into their own wall (contrapared). Shots from the back glass rarely win the point: their job is to get the ball back safely, usually with a lob or a low ball, so you can win the net later.</p></div>
+<div class="gen" id="bgsc" data-b="{e(_bgj.dumps(BGSC))}">
+<div class="gen-main"><div class="card">
+<p class="muted" style="margin-top:0"><b>Your back glass scorecard.</b> In one match or practice game, count the balls you play after they hit a wall on your side. A friend can tally them, or note them in the <a href="{href("padel-match-tracker.html")}">match tracker</a>.</p>
+<div class="grid" style="gap:12px">
+{_bgsc_in("bgsc-bi", "Back glass only: played back in play (or a winner)", 18)}
+{_bgsc_in("bgsc-be", "Back glass only: errors", 4)}
+{_bgsc_in("bgsc-si", "Side glass or two walls: played back in play", 7)}
+{_bgsc_in("bgsc-se", "Side glass or two walls: errors", 3)}
+{_bgsc_in("bgsc-c", "Contrapareds you had to play (into your own wall)", 2)}
+</div></div></div>
+<aside class="gen-side"><div class="result" id="bgsc-out" aria-live="polite"><h2 id="bgsc-h">Your glass game</h2><p id="bgsc-p"></p><p id="bgsc-x" class="wr-src"></p></div></aside>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:640px"><caption style="text-align:left;padding:10px 0;font-weight:700">Shots off a wall: pairs that won vs pairs that lost (8,441 shots, 9 top national finals and semi-finals)</caption><thead><tr><th scope="col">Shot played after</th><th scope="col">Winning pairs</th><th scope="col">% of their shots</th><th scope="col">Losing pairs</th><th scope="col">% of their shots</th><th scope="col">Share of wall balls (won / lost)</th></tr></thead><tbody>
+{_bg_t1}
+</tbody></table><p class="muted" style="font-size:.85rem">Source: Ramón-Llin and others (2020), <i>IJERPH</i> 17(21) 7838, table 1: 4,225 shots by the pairs that won and 4,216 by the pairs that lost. The two right-hand columns are our own sums from that table. The study found the side-glass, double-wall and contrapared differences were significant; the back-glass-only difference was not.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:520px"><caption style="text-align:left;padding:10px 0;font-weight:700">Which shot ended the point? (1,927 points, World Padel Tour Master Final 2021)</caption><thead><tr><th scope="col">Last shot of the point</th><th scope="col">Winners</th><th scope="col">Errors</th><th scope="col">Winners per error</th></tr></thead><tbody>
+{_bg_t2}
+</tbody></table><p class="muted" style="font-size:.85rem">Source: Sánchez-Alcaraz and others (2022), <i>RICCAFD</i> 11(3) 85-97, table 2. The study counts shots after the back glass inside "groundstrokes" and does not split them out. Its rows add up to 614 winners and 1,147 errors, less than the 654 and 1,273 it gives as totals, so treat the figures as a guide. The last column is our own.</p></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>The glass is for staying in the point</h3><p>A ball off the back glass is already moving towards the net, and the other pair is usually waiting there. That is why groundstrokes, which include shots off the glass, gave about 1 winner for every 10 errors in the 2021 finals. Aim for a safe lob or a low ball, not a winner.</p></div>
+<div class="card"><h3>Two walls and the contrapared cost points</h3><p>Pairs that lost played about 1 in 10 of their wall balls as a contrapared, against about 1 in 18 for pairs that won. A review of another study of 4,665 pro shots came to the same point: errors go up when the ball comes off the side glass or two walls. Move early so you rarely need the rescue shot.</p></div>
+<div class="card"><h3>The bajada is the one attacking option</h3><p>An overhead off the back glass ended 23 points as a winner and 25 as an error in the 2021 finals: about one for one. That beats any other shot from the back, but it is far behind the smash at the net. Play it only when the ball comes out high and you are balanced.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>How we check these numbers</h3><p>Last checked 1 Jan 2027. Main source: Ramón-Llin, Guzmán, Martínez-Gallego, Muñoz, Sánchez-Pay and Sánchez-Alcaraz, "Stroke Analysis in Padel According to Match Outcome and Game Side on Court", <i>International Journal of Environmental Research and Public Health</i> 17(21) 7838 (2020): 8,441 shots from 1,055 points in nine matches (three finals, six semi-finals) of three top national men's tournaments. By court side, the right-side players hit 13.3% of their shots off the back glass and the left-side players 12.1%. Second: Sánchez-Alcaraz, Muñoz, Sánchez-Pay, Martín-Miguel, Piedra and Barriocanal, "Análisis de los golpes ganadores y errores en pádel profesional", <i>RICCAFD</i> 11(3) 85-97 (2022): the last shot of 1,927 points from 14 matches of the World Padel Tour Master Final, Madrid 2021. Third: Conde-Ripoll and others (2021), 4,665 shots from 12 World Padel Tour matches, as summarised in the 2023 <i>Journal of Human Kinetics</i> review of padel studies (PMC10694705, table 4d): more errors after the side glass and double walls. The scorecard's levels are our own guide, not from a study. Pro figures cover all shots, not only shots off the glass, because no study we found gives error rates for glass shots on their own. Some of these are small samples from men's tournaments, so read them as a guide, not a law.</p></div>
+</div></section>
+'''
+bg_faq_data = [
+    ("How often do pro padel players play off the back glass?", "About 1 shot in 8. In a study of 8,441 shots from top national finals and semi-finals, 12.7% were hit after the back glass alone. Add the side glass, two-wall balls and contrapareds and it is about 1 shot in 4."),
+    ("Do you win or lose points playing off the back glass?", "Shots off the back glass rarely win the point; they keep you in it. Pairs that won and pairs that lost played the same share off the back glass alone (about 12.5%), but losing pairs played more balls off the side glass, two walls and into their own wall (27% of their shots came off a wall, against 23% for winners)."),
+    ("Is the bajada a good shot in padel?", "It is the best attacking shot from the back of the court, but not a big point winner. In the 2021 World Padel Tour Master Final the overhead off the back glass ended 23 points as a winner and 25 as an error. The smash at the net ended 281 as winners and 30 as errors. Play the bajada only on high balls when you are balanced."),
+    ("How many contrapareds is too many?", "As a rough guide, if more than 1 in 10 of the balls you play off a wall end up as a contrapared, you are reaching the ball too late. In the study, pairs that won played about 1 in 18 wall balls as a contrapared and pairs that lost about 1 in 10. Move away from the glass earlier and turn side-on."),
+]
+
 bg = f'''<header class="hero"><div class="wrap"><h1>How to play off the back glass (back wall) in padel</h1>
-{quick("To play off the back glass in padel, turn side-on as the ball passes you, move back and a little to the side so you have about 1 to 1.5 m of space, let the ball hit the glass and finish its rebound, then step forward and hit it in front of you before it bounces again. Read the speed first: a fast, flat ball comes out a long way, so stay further from the glass; a slow, high lob drops close to the wall, so move in. Off two walls, side glass first opens to the middle; back glass first runs along the side wall.", "2026-12-26")}
-<p class="lead" style="margin-top:12px">Letting the ball come off the back glass is the skill tennis players find hardest when they start padel. Below: a rebound viewer that shows where the ball comes out, a shot picker, which shot to play at each height, a two-wall path viewer for side glass and corner balls, the contrapared (hitting into your own glass), common mistakes, drills and the back glass rules with FIP rule numbers.</p>
-<p class="muted" style="margin-top:12px">Jump to: <a href="#rbv">rebound viewer</a> · <a href="#bgp">shot picker</a> · <a href="#steps">5 basics</a> · <a href="#height">which shot at which height</a> · <a href="#side">side glass and double walls</a> · <a href="#contrapared">contrapared</a> · <a href="#mistakes">mistakes and drills</a> · <a href="#rules">back glass rules</a></p></div></header>
+{quick("To play off the back glass in padel, turn side-on as the ball passes you, move back and a little to the side so you have about 1 to 1.5 m of space, let the ball hit the glass and finish its rebound, then step forward and hit it in front of you before it bounces again. Read the speed first: a fast, flat ball comes out a long way, so stay further from the glass; a slow, high lob drops close to the wall, so move in. Off two walls, side glass first opens to the middle; back glass first runs along the side wall. In top-level matches about 1 shot in 8 is played off the back glass, and those shots rarely win the point: play them back safely and win the net later.", "2027-01-01")}
+<p class="lead" style="margin-top:12px">Letting the ball come off the back glass is the skill tennis players find hardest when they start padel. Below: a rebound viewer that shows where the ball comes out, a shot picker, which shot to play at each height, a two-wall path viewer for side glass and corner balls, the contrapared (hitting into your own glass), common mistakes, drills, what pro match data says about points off the glass, and the back glass rules with FIP rule numbers.</p>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#rbv">rebound viewer</a> · <a href="#bgp">shot picker</a> · <a href="#steps">5 basics</a> · <a href="#height">which shot at which height</a> · <a href="#side">side glass and double walls</a> · <a href="#contrapared">contrapared</a> · <a href="#mistakes">mistakes and drills</a> · <a href="#glass-data">does it win points?</a> · <a href="#rules">back glass rules</a></p></div></header>
 <section style="padding-top:10px" id="rbv"><div class="wrap"><div class="sh"><h2>Back glass rebound viewer: where will the ball come out?</h2><p class="muted">Pick the ball you face. The drawing shows the court from the side: the ball bounces, hits your back glass and comes back out. Green is the best place to meet it.</p></div>
 <div class="quiz"><div class="card">
 <h3 style="margin-bottom:6px">How does the ball arrive?</h3>
@@ -682,6 +736,7 @@ bg = f'''<header class="hero"><div class="wrap"><h1>How to play off the back gla
 <tr><td>Bajada</td><td>The feeder sends waist-to-shoulder rebounds. Drive them low, then run to the net.</td><td>Intermediate+</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:14px">Build a full session in the <a href="{href("drills.html")}">drills planner</a>. Defending smashes and hard volleys: <a href="{href("padel-defence.html")}">defence picker</a>. Where to stand at the back: <a href="{href("positioning.html")}">positioning</a>.</p></div></section>
+{BG_DATA}
 <section style="padding-top:0" id="rules"><div class="wrap"><div class="sh"><h2>Back glass rules in padel</h2><p class="muted">From the FIP Rules of Padel (in force from 1 January 2026). Every wall call: <a href="{href("wall-rules.html")}">wall and fence rules checker</a>.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt"><thead><tr><th scope="col">What happened?</th><th scope="col">The call</th><th scope="col">FIP rule</th></tr></thead><tbody>
 <tr><td>Their shot bounces on your side, then hits your back glass</td><td>In play. Return it before it bounces a second time.</td><td style="white-space:nowrap">12.3, 14.1(c)</td></tr>
@@ -707,6 +762,7 @@ bg_faq = [
     ("Is it out if the ball hits the back glass without bouncing?", "Yes. If the other pair's shot hits your back glass before it bounces on your ground, it is out and you win the point (FIP rule 13.1(g)). Let it go."),
     ("Why does the ball come out so far off the back glass?", "Because it was hit fast and flat, often with topspin. A fast ball keeps a lot of its speed after the glass and comes a long way back towards the net, so stand further back and let it come to you."),
     *bg_faq_side,
+    *bg_faq_data,
     ("Is playing off the back glass hard for tennis players?", "It is the skill most tennis players find hardest at first, because in tennis you never wait for a ball to come back to you. Start with the throw-and-catch and extra-bounce drills, and use the glass as often as you can."),
 ]
 page("padel-back-glass.html", "Padel Back Glass: How to Play Off the Back Wall (Drills)",

@@ -9411,3 +9411,33 @@
   });
   run();
 })();
+/* Back glass scorecard: your wall balls vs pro match data (#bgsc on /padel-back-glass) */
+(function () {
+  var box = document.getElementById("bgsc"), out = document.getElementById("bgsc-p");
+  if (!box || !out) return;
+  var B = {}; try { B = JSON.parse(box.getAttribute("data-b") || "{}"); } catch (err) { B = {}; }
+  if (!B.err || !B.boast) return;
+  var num = function (id) { var el = document.getElementById(id); var v = el ? parseInt(el.value, 10) : 0; return isNaN(v) || v < 0 ? 0 : v; };
+  var pc = function (x) { return Math.round(x * 10) / 10; };
+  var run = function () {
+    var bi = num("bgsc-bi"), be = num("bgsc-be"), si = num("bgsc-si"), se = num("bgsc-se"), c = num("bgsc-c");
+    var n = bi + be + si + se + c;
+    var h = document.getElementById("bgsc-h"), x = document.getElementById("bgsc-x");
+    if (n < 5) { h.textContent = "Count a few more balls"; out.textContent = "You have " + n + " wall balls so far. Count at least 10, ideally 30 or more, for a fair picture."; x.textContent = "Pros lose about " + B.err.win + " to " + B.err.lose + "% of all their shots as errors, and winning pairs play about " + B.boast.win + "% of their wall balls as a contrapared."; return; }
+    var bn = bi + be, sn = si + se;
+    var bErr = bn ? be / bn * 100 : 0, sErr = sn ? se / sn * 100 : 0, cSh = c / n * 100;
+    var allErr = (be + se) / (n - c) * 100;
+    var msg, tip;
+    if (allErr <= 10) { h.textContent = "Pro-like safety off the glass"; msg = "You lost " + pc(allErr) + "% of your wall balls as errors. Pros lose about " + B.err.win + " to " + B.err.lose + "% of all their shots. Now work on where the ball goes: deep lobs and low balls at the net player's feet."; }
+    else if (allErr <= 20) { h.textContent = "Solid club level"; msg = "You lost " + pc(allErr) + "% of your wall balls as errors (pros: about " + B.err.win + "-" + B.err.lose + "% of all shots). Cut the power: a smooth lob back is worth more than a hard drive into the net."; }
+    else if (allErr <= 35) { h.textContent = "Getting there"; msg = pc(allErr) + "% of your wall balls were errors. Most come from standing too close to the glass. Leave 1 to 1.5 m, turn side-on early and let the ball come back to you."; }
+    else { h.textContent = "Back to the basics"; msg = pc(allErr) + "% of your wall balls were errors. Start with the throw-and-catch and extra-bounce drills below before you play glass balls in games."; }
+    if (sn >= 3 && bn >= 3 && sErr > bErr + 10) tip = "Side glass and two-wall balls are your weak spot (" + pc(sErr) + "% errors vs " + pc(bErr) + "% off the back glass only). Use the two-wall path viewer above.";
+    else if (cSh > B.boast.lose) tip = pc(cSh) + "% of your wall balls needed a contrapared, more than losing pro pairs (" + B.boast.lose + "%; winners " + B.boast.win + "%). You are reaching the ball late: move back earlier.";
+    else tip = "Contrapareds: " + pc(cSh) + "% of your wall balls (pro winning pairs " + B.boast.win + "%, losing pairs " + B.boast.lose + "%).";
+    out.textContent = msg;
+    x.textContent = tip + " Levels are our own guide.";
+  };
+  ["bgsc-bi", "bgsc-be", "bgsc-si", "bgsc-se", "bgsc-c"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", run); });
+  run();
+})();
