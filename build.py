@@ -179,6 +179,7 @@ def write_redirects(root):
 
 # Contextual "Related guides" links (29 Nov 2026 indexing-first pass: 2+ contextual links into weakly linked pages)
 RELATED = {
+    "padel-court-revenue-calculator.html": [("padel-court-quotes.html", "Numbers look good?", "Plan the courts on your site and get builder quotes: {a}.", "padel court planner and quotes")],  # 2 Jan 2027
     "padel-match-length.html": [("tie-break.html", "Tie-break or super tie-break?", "Which events play a tie-break in every set, and who serves each point: {a}.", "padel tie break rules")],  # 5 Dec striking distance
     "first-padel-tournament.html": [("tie-break.html", "6-6 in your first event?", "Serve order, changing ends and the 10-point super tie-break: {a}.", "padel tie break rules and tracker")],  # 5 Dec striking distance
     "padel-league.html": [("tie-break.html", "Using a super tie-break?", "How the 10-point match tie-break works and who serves: {a}.", "padel tie break rules")],  # 5 Dec striking distance
@@ -216,7 +217,8 @@ RELATED = {
     "positioning.html": [("padel-tactics-board.html", "Draw your own plays", "Drag players, draw runs and shots, animate steps and share a link: {a}.", "padel tactics board")],  # 5 Dec run 46
     "padel-tactics.html": [("padel-tactics-board.html", "Plan it on a board", "Turn a decision into a play you can animate and send to your partner: {a}.", "padel tactics board")],
     "padel-coach.html": [("padel-tactics-board.html", "A free board for sessions", "Draw plays, add steps and send them to your group before the lesson: {a}.", "padel tactics board")],
-    "padel-court-cost.html": [("padel-court-revenue-calculator.html", "Will it pay for itself?", "Hours, prices, occupancy and running costs give profit and payback time: {a}.", "padel court revenue calculator"),  # 5 Dec run 45
+    "padel-court-cost.html": [("padel-court-quotes.html", "Ready to price your own site?", "Check the footprint for 1 to 6 courts and get quotes from builders in your area: {a}.", "padel court planner and quotes"),  # 2 Jan 2027
+                              ("padel-court-revenue-calculator.html", "Will it pay for itself?", "Hours, prices, occupancy and running costs give profit and payback time: {a}.", "padel court revenue calculator"),  # 5 Dec run 45
                               ("padel-statistics.html", "Is there demand for a new court?", "Courts and players over time in Britain, the US and the world: {a}.", "padel statistics 2026")],
     "padel-benefits.html": [("junior-padel.html", "Good for children too", "When kids can start and how junior padel works: {a}.", "junior padel guide"), ("padel-statistics.html", "You are not alone", "How many people play padel worldwide and in the UK: {a}.", "padel statistics")],
     "padel-statistics.html": [("padel-court-revenue-calculator.html", "Thinking of opening a club?", "Test income, costs and payback for your own courts with the {a}.", "padel court revenue calculator")],  # 5 Dec run 45
