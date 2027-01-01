@@ -5091,6 +5091,25 @@
     srender();
   }
 
+  /* ---------- shots: are trick shots legal? (2 Jan 2027) ---------- */
+  var trk = $("#trk");
+  if (trk && $("#trk-out") && $("#trk-o")) {
+    var TK = {};
+    try { TK = JSON.parse(trk.getAttribute("data-t")); } catch (err) { TK = {}; }
+    var tcol = { ok: "#1f8a4c", warn: "#b7791f", no: "#c0392b" };
+    var trender = function (k) {
+      var t = TK[k]; if (!t) return;
+      var pill = $("#trk-pill");
+      pill.textContent = t[2]; pill.style.background = tcol[t[1]] || ""; pill.style.color = "#fff";
+      $("#trk-h").textContent = t[0];
+      $("#trk-p").textContent = t[4];
+      $("#trk-tip").innerHTML = "<b>Tip:</b> " + t[5].replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      $("#trk-r").textContent = "FIP Rules of Padel (2026): " + t[3];
+    };
+    choose($("#trk-o"), trender);
+    var first = $("#trk-o button"); if (first) trender(first.dataset.v);
+  }
+
   /* ---------- positioning: can we go to the net now? (27 Dec 2026) ---------- */
   var gtb = $("#gtn");
   if (gtb && $("#gtn-out")) {

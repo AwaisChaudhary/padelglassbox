@@ -1808,3 +1808,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /padel-statistics, /padel-tactics, /padel-match-length, /padel-mental-game (related cards to #df-data).
 - Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 5 changed pages: no page errors, no overflow; scorecard filled; 390 px screenshot checked; live build.
 - IndexNow pending https://padelglassbox.com/padel-defence https://padelglassbox.com/padel-statistics https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-match-length https://padelglassbox.com/padel-mental-game
+
+## 2027-01-02 (04:44 PKT run) Striking distance: /shots 5th pass (are padel trick shots legal?)
+- Page improved: https://padelglassbox.com/shots (STRIKING DISTANCE item 5; last pass 27 Dec; items 1-4 improved in the last 5 days). No new page this run (a new page /padel-court-quotes was already added earlier today; H2 + FAQ preferred).
+- Target searches: "padel shots", "padel trick shots", "are trick shots legal in padel", "can you hit between your legs in padel", "can you switch hands in padel", "can you use two hands in padel".
+- Added: H2 #shot-trick with "Is my shot legal?" checker #trk (13 shots: verdict, why, tip, FIP rule), 13-row rules table, 3 cards, how-we-check box; quick answer dated 2 Jan 2027 + one sentence on trick shots; jump link; 4 new FAQs (28 total, FAQPage JSON-LD). Title/meta kept (safety rule 4).
+- Sources (read 2 Jan 2027): FIP "Rules of Padel" PDF (padelfip.com, review of application 01.01.2026, last revision Acapulco 28/11/2025): rule 13 a-r, rule 14 a/b/h/j, rule 16, racket item 9 (cord max 35 cm, compulsory), safety area (2 access points, 3 x 4 x 3 m). Demand evidence: Padel Magazine UK, Franck Binisti, "Rare and spectacular padel shots: from the Cazadora to the Scorpion" (20 Aug 2025).
+- Left out: named pro trick shots (cazadora, scorpion by name, "cadet") and the claim that the cazadora was banned (one source only). Two-hands and switch-hands verdicts flagged on page as our reading of silent rules.
+- Links in: /rules, /glossary, /padel-grip, /out-of-court-play (related cards to #shot-trick).
+- Checks: node --check OK; preview build 133 pages; 1280 + 390 px on 5 changed pages: no page errors, no overflow; checker works; screenshots checked (mobile table column widened); live build.
+- IndexNow pending https://padelglassbox.com/shots https://padelglassbox.com/rules https://padelglassbox.com/glossary https://padelglassbox.com/padel-grip https://padelglassbox.com/out-of-court-play
