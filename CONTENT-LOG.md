@@ -1788,3 +1788,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /padel-statistics, /padel-defence, /padel-match-tracker, /padel-footwork (related cards to #glass-data).
 - Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 5 changed pages: no page errors, no overflow; scorecard filled; 390 px screenshot checked; live build.
 - IndexNow pending https://padelglassbox.com/padel-back-glass https://padelglassbox.com/padel-statistics https://padelglassbox.com/padel-defence https://padelglassbox.com/padel-match-tracker https://padelglassbox.com/padel-footwork
+
+## 2027-01-01 (16:44 PKT run) Striking distance: /padel-chiquita 3rd pass (does the chiquita work?)
+- Page improved: https://padelglassbox.com/padel-chiquita (STRIKING DISTANCE item 19; last pass 26 Dec; items above it all improved in the last 5 days). No new page (no demand evidence strong enough; H2 + FAQ preferred).
+- Target searches: "chiquita padel", "does the chiquita work in padel", "how often do pros play a chiquita", "lob or chiquita to win the net", "why do I lose points after my chiquita".
+- Added: H2 #cq-data with chiquita scorecard #cqsc, approach-shot table (WPT vs regional finals), first-net-shot outcome table with our own "decided at once" column, 3 cards, how-we-check box; quick answer + lead dated 1 Jan 2027; jump link; 4 new FAQs (19 total, FAQPage JSON-LD). Title/meta kept (safety rule 4).
+- Source (read 1 Jan 2027, full text): Muñoz, Sánchez-Alcaraz, Courel-Ibáñez, Díaz, Julián, Muñoz, "Diferencias en las acciones de subida a la red en pádel entre jugadores profesionales y avanzados", Journal of Sport and Health Research 9(2) 223-232 (2017), tables 1 and 6 (416 approaches, 8 WPT + 6 Extremadura first-category men's finals). Checked and found no chiquita data: Ramón-Llin et al. Front Psychol 2019 (PMC6546820), PLoS One 2021 (PMC8550361), Ampuero et al. Appl Sci 15(23) 12806 (2025), IJSSC 2024 game transitions abstract.
+- Left out: the abstract's year (2015) vs methods (2014) mismatch - page says "mid-2010s"; no women's or 2026 data exists that we found (stated on page).
+- Links in: /padel-statistics, /padel-lob, /padel-tactics, /padel-match-tracker (related cards to #cq-data).
+- Checks: node --check OK; preview build 133 pages, sitemap 132 (+0 -0); 1280 + 390 px on 5 changed pages: no page errors, no overflow; scorecard filled; 390 px screenshot checked; live build.
+- IndexNow pending https://padelglassbox.com/padel-chiquita https://padelglassbox.com/padel-statistics https://padelglassbox.com/padel-lob https://padelglassbox.com/padel-tactics https://padelglassbox.com/padel-match-tracker

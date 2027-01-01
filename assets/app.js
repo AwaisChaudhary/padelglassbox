@@ -9441,3 +9441,26 @@
   ["bgsc-bi", "bgsc-be", "bgsc-si", "bgsc-se", "bgsc-c"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", run); });
   run();
 })();
+/* Chiquita scorecard: your chiquitas vs match data (#cqsc on /padel-chiquita) */
+(function () {
+  var box = document.getElementById("cqsc"), out = document.getElementById("cqsc-p");
+  if (!box || !out) return;
+  var C = {}; try { C = JSON.parse(box.getAttribute("data-c") || "{}"); } catch (err) { C = {}; }
+  if (!C.won) return;
+  var num = function (id) { var el = document.getElementById(id); var v = el ? parseInt(el.value, 10) : 0; return isNaN(v) || v < 0 ? 0 : v; };
+  var pc = function (x) { return Math.round(x); };
+  var run = function () {
+    var er = num("cqsc-e"), l = num("cqsc-l"), w = num("cqsc-w"), s = num("cqsc-s");
+    var n = er + l + w + s;
+    var h = document.getElementById("cqsc-h"), x = document.getElementById("cqsc-x");
+    if (n < 5) { h.textContent = "Count a few more"; out.textContent = "You have " + n + " chiquitas so far. Count at least 10 for a fair picture."; x.textContent = "In the study, about 1 net approach in 5 or 6 came behind a chiquita."; return; }
+    var lost = er + l, lp = lost / n * 100, wp = w / n * 100;
+    if (w > lost) { h.textContent = "Your chiquita is working"; out.textContent = "You won " + pc(wp) + "% of points on your next shot and lost " + pc(lp) + "% (errors plus volley winners against you). Regional players in the study won " + C.won + "% and lost " + C.lost + "%. Keep mixing it with the lob."; }
+    else if (lost <= w + 1 && lp <= 35) { h.textContent = "About even"; out.textContent = "Won " + pc(wp) + "%, lost " + pc(lp) + "%: close to the study's regional finals (won " + C.won + "%, lost " + C.lost + "%). Play it only when the net pair is 2 to 3 m back or waiting for a lob."; }
+    else { h.textContent = "It is costing you points"; out.textContent = "You lost " + pc(lp) + "% and won " + pc(wp) + "% (study, regional: lost " + C.lost + "%, won " + C.won + "%). Lob more for now and practise the middle target until it stays low."; }
+    var tip = er > l ? "Most losses are your own errors: slow the swing and aim a little higher over the net." : (l > 0 ? "Most losses come from their volleys: the ball floats too high or they are too close to the net." : "No points lost to volleys: good height.");
+    x.textContent = tip + " After a lob the point ended at once only about " + C.lob + "% of the time. Levels are our own guide.";
+  };
+  ["cqsc-e", "cqsc-l", "cqsc-w", "cqsc-s"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", run); });
+  run();
+})();

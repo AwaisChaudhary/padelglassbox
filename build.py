@@ -1088,6 +1088,14 @@ for _f, _row in [
     ("padel-trivia.html", ("is-padel-an-olympic-sport.html#games", "Quiz bonus: padel's big-games medals", "Who won padel gold at the Asian and Mediterranean Games 2026: {a}.", "padel at the Asian and Mediterranean Games")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 1 Jan 2027 striking distance 3rd pass: /padel-chiquita links in (does the chiquita work? match data + scorecard)
+for _f, _row in [
+    ("padel-statistics.html", ("padel-chiquita.html#cq-data", "How often do players use the chiquita?", "About 1 net approach in 6 at pro level, and it ends points far faster than a lob: {a}.", "padel chiquita statistics")),
+    ("padel-lob.html", ("padel-chiquita.html#cq-data", "Lob or chiquita to win the net?", "6 in 10 approaches come behind a lob. What happens after a chiquita instead: {a}.", "lob or chiquita padel")),
+    ("padel-tactics.html", ("padel-chiquita.html#cq-data", "Does the chiquita work?", "Match data on chiquita vs lob vs passing shot, with a scorecard for your own: {a}.", "does the chiquita work in padel")),
+    ("padel-match-tracker.html", ("padel-chiquita.html#cq-data", "Score your chiquitas", "Count errors, points lost and points won after each chiquita and compare with match data: {a}.", "padel chiquita scorecard")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""

@@ -273,10 +273,58 @@ cq_err = [
     ("Standing to watch", "If you wait, a good volley leaves you stuck in the middle. Go forward as you hit."),
     ("Only chiquitas", "Use it with the lob. Once they step in to cover the chiquita, the lob goes over them."),
 ]
+# 1 Jan 2027 striking distance 3rd pass: does the chiquita work? match data (Munoz et al. 2017) + chiquita scorecard (#cq-data / #cqsc)
+# Munoz, Sanchez-Alcaraz, Courel-Ibanez, Diaz, Julian, Munoz (2017) J Sport Health Res 9(2):223-232, tables 1 and 6
+CQ_T1 = [("Lob (globo)", "padel-lob.html", 122, 130), ("Chiquita", "padel-chiquita.html#how", 35, 45), ("Passing shot (fast, low past them)", "padel-defence.html", 49, 35)]
+_cqW, _cqC = sum(r[2] for r in CQ_T1), sum(r[3] for r in CQ_T1)
+assert (_cqW, _cqC) == (206, 210)
+_cq_t1 = "".join(f'<tr><th scope="row"><a href="{href(f)}">{e(n)}</a></th><td>{a}</td><td>{100*a/_cqW:.1f}%</td><td>{b}</td><td>{100*b/_cqC:.1f}%</td></tr>' for n, f, a, b in CQ_T1)
+_cq_t1 += f'<tr><th scope="row"><b>All net approaches</b></th><td><b>{_cqW}</b></td><td><b>100%</b></td><td><b>{_cqC}</b></td><td><b>100%</b></td></tr>'
+# table 6 (regional first-category finals): first action of the approaching pair at the net: won, missed, rally went on, no action
+CQ_T6 = [("Lob (globo)", 130, 7, 7, 106, 10), ("Chiquita", 45, 9, 8, 24, 4), ("Passing shot", 35, 3, 1, 25, 6)]
+for _n, _t, *_r in CQ_T6:
+    assert sum(_r) == _t
+_cq_t6 = "".join(f'<tr><th scope="row">{e(n)}</th><td>{t}</td><td>{g} ({100*g/t:.0f}%)</td><td>{f} ({100*f/t:.0f}%)</td><td>{s} ({100*s/t:.0f}%)</td><td>{na}</td><td><b>{100*(g+f)/t:.0f}%</b></td></tr>' for n, t, g, f, s, na in CQ_T6)
+CQSC = {"won": round(100*9/45, 1), "lost": round(100*8/45, 1), "ended": round(100*17/45, 1), "lob": round(100*14/130, 1), "use_pro": round(100*35/206, 1), "use_club": round(100*45/210, 1)}
+def _cqsc_in(id_, lab, v):
+    return f'<div class="q"><h3><label for="{id_}">{lab}</label></h3><input class="search" id="{id_}" type="number" min="0" max="500" value="{v}" inputmode="numeric"></div>'
+CQ_DATA = f'''<section style="padding-top:0" id="cq-data"><div class="wrap"><div class="sh"><h2>Does the chiquita work? What match data says</h2><p class="muted">Short answer: yes, but it is a high-risk, high-reward shot. In a study of 416 net approaches in men's finals, the chiquita was used for about 1 in 6 approaches at World Padel Tour level and 1 in 5 at regional level; the lob was used about 6 times in 10. At regional level, after a chiquita the point was decided on the very next net shot about 38% of the time (won 20%, lost 18%), against about 11% after a lob. So the chiquita forces the point to end fast: great when you hit it low, costly when it floats.</p></div>
+<div class="gen" id="cqsc" data-c="{e(json.dumps(CQSC))}">
+<div class="gen-main"><div class="card">
+<p class="muted" style="margin-top:0"><b>Your chiquita scorecard.</b> In one match or practice set, count every chiquita you play and what happened next. A friend can tally, or use the <a href="{href("padel-match-tracker.html")}">match tracker</a>.</p>
+<div class="grid" style="gap:12px">
+{_cqsc_in("cqsc-e", "Your chiquita went in the net or long (your error)", 2)}
+{_cqsc_in("cqsc-l", "The net pair won the point off it (volley winner)", 2)}
+{_cqsc_in("cqsc-w", "Your pair won the point on your next shot", 3)}
+{_cqsc_in("cqsc-s", "The rally went on (you got to the net or stayed back)", 7)}
+</div></div></div>
+<aside class="gen-side"><div class="result" id="cqsc-out" aria-live="polite"><h2 id="cqsc-h">Your chiquita</h2><p id="cqsc-p"></p><p id="cqsc-x" class="wr-src"></p></div></aside>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:560px"><caption style="text-align:left;padding:10px 0;font-weight:700">Which shot do players use to win back the net? (416 approaches, 14 men's finals)</caption><thead><tr><th scope="col">Shot used to go to the net</th><th scope="col">World Padel Tour</th><th scope="col">% of approaches</th><th scope="col">Regional top category</th><th scope="col">% of approaches</th></tr></thead><tbody>
+{_cq_t1}
+</tbody></table><p class="muted" style="font-size:.85rem">Source: Muñoz, Sánchez-Alcaraz, Courel-Ibáñez, Díaz, Julián and Muñoz (2017), <i>Journal of Sport and Health Research</i> 9(2) 223-232, table 1: 8 World Padel Tour finals and 6 regional (Extremadura first category) finals. The difference between the two levels was not significant.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:640px"><caption style="text-align:left;padding:10px 0;font-weight:700">What happened on the first shot at the net after each approach? (regional finals, 210 approaches)</caption><thead><tr><th scope="col">Approach shot</th><th scope="col">Times</th><th scope="col">Won the point</th><th scope="col">Missed (lost it)</th><th scope="col">Rally went on</th><th scope="col">No net shot</th><th scope="col">Point decided at once</th></tr></thead><tbody>
+{_cq_t6}
+</tbody></table><p class="muted" style="font-size:.85rem">Source: same study, table 6 (counts). Percentages and the last column are our own sums. The link between the chiquita and a quick finish was significant at regional level; at World Padel Tour level the study found no clear link, so the pros keep more chiquita points going.</p></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>It speeds the point up</h3><p>A good chiquita gives your pair an easy high ball to finish at the net; a poor one gives the net pair an easy volley down. That is why the point ends on the next shot far more often than after a lob.</p></div>
+<div class="card"><h3>The lob is still the main route</h3><p>About 6 in 10 approaches at both levels came behind a lob. Use the chiquita as the change-up, about 1 ball in 5 or 6, so the net pair cannot wait for the lob.</p></div>
+<div class="card"><h3>Judge it by your losses</h3><p>If the net pair wins more points off your chiquitas than you do, it is floating too high or you play it with the net pair too close. Go back to the middle target and the drills above.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>How we check these numbers</h3><p>Last checked 1 Jan 2027. Source: Muñoz, Sánchez-Alcaraz, Courel-Ibáñez, Díaz, Julián and Muñoz, "Diferencias en las acciones de subida a la red en pádel entre jugadores profesionales y avanzados" (Differences in winning the net zone in padel between professional and advanced players), <i>Journal of Sport and Health Research</i> 9(2) 223-232 (2017): 416 net approaches picked at random from 14 men's finals. The study defines the chiquita as a soft ball dropped between the net and the attacking pair so they must hit below net height. It is one study of men's matches from the mid-2010s, it does not say how often each shot reached the net, and the regional sample is small (45 chiquitas), so read it as a guide. We found no study of women's matches or of the 2026 Premier Padel tour that counts chiquitas. The scorecard's levels are our own guide.</p></div>
+</div></section>
+'''
+cq_faq_data = [
+    ("Does the chiquita work in padel?", "Yes, as a change-up. In a study of men's finals, about 38% of regional-level chiquitas led to the point being decided on the next shot at the net: 20% won by the pair that played it, 18% lost. After a lob only about 11% ended that fast. It works when it is low and the net pair is not right on the net."),
+    ("How often do pros play a chiquita?", "In a study of 8 World Padel Tour finals, 17% of net approaches came behind a chiquita, 59% behind a lob and 24% behind a fast passing shot. At regional top level it was 21% chiquitas and 62% lobs."),
+    ("Is the lob or the chiquita better for winning the net?", "The lob is the safer, more used option (about 6 in 10 approaches). The chiquita ends points faster, for better or worse. Mix them: a pair that only lobs is easy to read, and a pair that only plays chiquitas gets volleyed."),
+    ("Why do I lose points after my chiquita?", "Usually because it floats too high, so the net player volleys down, or because the net pair was already close to the net. Keep it just over the 0.88 m net, aim for the middle, and play it when they are 2 to 3 m back or expecting a lob."),
+]
+
 cq = f'''<header class="hero"><div class="wrap"><h1>Chiquita in padel: what it is, how to hit it and when to play it</h1>
-{quick("A chiquita (chee-KEE-ta, Spanish for 'small one') is a soft, slow, low shot from the back of the court that just clears the net and drops at the feet of the opponents at the net, so they have to volley up. Play it from a ball you can reach comfortably when the net pair is a little back or expects a lob, then move forward with your partner at once; never play it with your back against the glass. If you face one at the net, bend and play it soft and low; only volley down if it sits above the net.", "2026-12-26")}
-<p class="lead" style="margin-top:12px">The chiquita is the low partner of the lob: the lob sends the net pair back, the chiquita makes them bend. Below: a side-view drawing of a good and a bad chiquita, a chiquita-or-lob picker, a practice tracker, the five steps, where to aim, chiquita vs lob vs drive, the rules that matter, how to deal with one, an answer helper for the net player and five drills.</p>
-<p class="muted" style="margin-top:12px">Jump to: <a href="#path">ball path</a> · <a href="#cqp">chiquita or lob?</a> · <a href="#cqt">practice tracker</a> · <a href="#how">how to hit it</a> · <a href="#aim">where to aim</a> · <a href="#vs">chiquita vs lob</a> · <a href="#rules">rules</a> · <a href="#facing">facing a chiquita</a> · <a href="#answer">answer helper</a> · <a href="#drills">drills</a></p></div></header>
+{quick("A chiquita (chee-KEE-ta, Spanish for 'small one') is a soft, slow, low shot from the back of the court that just clears the net and drops at the feet of the opponents at the net, so they have to volley up. Play it from a ball you can reach comfortably when the net pair is a little back or expects a lob, then move forward with your partner at once; never play it with your back against the glass. If you face one at the net, bend and play it soft and low; only volley down if it sits above the net. In men's finals about 1 net approach in 6 comes behind a chiquita (6 in 10 behind a lob), and it ends the point much faster than a lob, for better or worse.", "2027-01-01")}
+<p class="lead" style="margin-top:12px">The chiquita is the low partner of the lob: the lob sends the net pair back, the chiquita makes them bend. Below: a side-view drawing of a good and a bad chiquita, a chiquita-or-lob picker, a practice tracker, the five steps, where to aim, chiquita vs lob vs drive, the rules that matter, how to deal with one, an answer helper for the net player, five drills and what match data says about whether the chiquita works.</p>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#path">ball path</a> · <a href="#cqp">chiquita or lob?</a> · <a href="#cqt">practice tracker</a> · <a href="#how">how to hit it</a> · <a href="#aim">where to aim</a> · <a href="#vs">chiquita vs lob</a> · <a href="#rules">rules</a> · <a href="#facing">facing a chiquita</a> · <a href="#answer">answer helper</a> · <a href="#drills">drills</a> · <a href="#cq-data">does it work?</a></p></div></header>
 <section style="padding-top:10px" id="path"><div class="wrap"><div class="sh"><h2>What does a good chiquita look like?</h2><p class="muted">Side view (simplified, not to scale). You hit from the back of your half (left); the net player stands about 2 to 3 m from the net on their side (right).</p></div>
 <div class="card"><svg viewBox="0 0 640 230" role="img" aria-label="Side view of a padel court. A good chiquita (yellow) is hit slowly from the back, just clears the 0.88 m net and dips to land at the net player's feet. A bad chiquita (red) floats about a metre above the net into the player's volley zone." style="width:100%;display:block">
 <rect x="0" y="0" width="640" height="230" rx="12" fill="#0b1530"/>
@@ -356,7 +404,8 @@ cq = f'''<header class="hero"><div class="wrap"><h1>Chiquita in padel: what it i
 </div>
 <p class="muted" style="margin-top:14px">Chiquita drill: one pair at the net, one at the back. The back pair must play a chiquita on any ball that bounces in the middle of the court, then move in. Score a point each time the net pair has to volley up. Then switch roles. More drills in the <a href="{href("drills.html")}">drills planner</a>. Every shot: <a href="{href("shots.html")}">padel shots</a>. Words like chiquita and globo: <a href="{href("glossary.html")}">glossary</a>. Using it on the return: <a href="{href("padel-return-of-serve.html")}">return of serve</a>.</p>
 <p class="muted" style="margin-top:14px;font-size:.9rem">Sources, checked 27 Nov 2026: The Padel School "Use the chiquita" and "Learn the chiquita" (slow ball at the feet, reachable ball, not against the back glass, soft so you can close in, cross-court only from a good position); Nox "La chiquita en pádel" (counterattack from mid or back court, prepare like a lob, gentle and flat, move in at once); Padel USA "Learn about the chiquita" (12 May 2025: forehand or backhand, timing when they expect a lob, feet or the gap, use with the lob). Read 11 Dec 2026: HEAD "Beginner's guide to padel shots" (soft, slow, just clears the net, at the feet; not when pushed to the back; needs touch); Padel Addict "Cómo y cuándo hacer la chiquita" (26 Jan 2024: falls just below net level, an alternative to the lob, when opponents are a bit back or volley slow balls badly, when lobs are smashed or it is windy; too high leaves you at their mercy); The Padel School "What is the chiquita?" (not too hard; only when they are not too close to the net); Esprit Padel "When and how to play the chiquita" (28 Nov 2025: transition shot, knees bent and racket low, backspin, middle or slightly cross-court, ten-in-a-row drill). Net heights and rule numbers: FIP Rules of Padel 2026, as checked for our net rules page on 8 Dec 2026. Advice in our own words; the picker, drawing and tracker are our own.</p></div></section>
-{CQ_ANSWER}'''
+{CQ_ANSWER}
+{CQ_DATA}'''
 cq_faq = [
     ("What is a chiquita in padel?", "A soft, slow, low ball played from the back half of the court that just clears the net and drops at the feet of the players at the net. It makes them hit up, so your pair can move forward and take the net."),
     ("How do you pronounce chiquita?", "Chee-KEE-ta. It is Spanish and means 'small one'."),
@@ -372,7 +421,7 @@ cq_faq = [
 ]
 page("padel-chiquita.html", "Chiquita in Padel: What It Is, How to Hit It and When",
      "What is a chiquita in padel? A soft, low shot at the net players' feet. How to hit it, where to aim, chiquita vs lob, rules, and a picker and practice tracker.",
-     cq, cq_faq + cq_faq_answer, "Chiquita")
+     cq, cq_faq + cq_faq_answer + cq_faq_data, "Chiquita")
 
 DEMAND_PAGES += ["padel-smash.html", "padel-chiquita.html"]
 exec((ROOT / "demand8.py").read_text())
