@@ -158,7 +158,7 @@ const t0=Math.floor(Date.now()/1000);
 $('f').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Sending...';
  const proj=$('n').value+' court(s), '+$('kind').selectedOptions[0].text+', '+$('roof').selectedOptions[0].text+', '+$('base').selectedOptions[0].text+', '+ctry.toUpperCase()+'. Estimate shown: '+$('cost').textContent;
  const fd=new FormData();fd.append('name',$('nm').value);fd.append('email',$('em').value);fd.append('message','PROJECT: '+proj+'\nORG: '+$('org').value+'\nLOCATION: '+$('loc').value+'\nTIMING: '+$('when').value+'\nPLANNING: '+$('plan2').value+'\nNOTES: '+$('ms').value);
- fd.append('website',$('hp').value);fd.append('form_ts',String(t0));fd.append('product','Padel court quotes (padelglassbox.com/padel-court-quotes)');
+ fd.append('website',$('hp').value);fd.append('form_ts',String(t0));fd.append('service','Padel court quotes');
  try{await fetch('https://rvparkpilot.com/app/contact/send.php',{method:'POST',mode:'no-cors',body:fd});$('sent').style.display='block';e.target.reset();try{gtag('event','court_quote_request')}catch(_){}}
  catch(_){$('sent').textContent='That did not go through. Please email hello@zawntechnologies.com with your project.';$('sent').style.display='block';}
  b.disabled=false;b.textContent='Send my project';});
