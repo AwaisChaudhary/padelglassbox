@@ -30,12 +30,62 @@ df_faq_fix = [
     ("Why do I get balls at my feet when I come forward after defending?", "You are moving up too early or stopping between the service line and the net. Only move forward when your lob has gone over the net pair, and go with your partner all the way to the net."),
     ("Who takes the middle ball in padel defence?", "Agree it before you play. Many pairs give it to the player who has the forehand in the middle. Call 'mine' or 'yours' before the bounce, and the other player covers behind."),
 ]
+# 1 Jan 2027 striking distance 3rd pass: can you win points from defence? match data + defence scorecard (#df-data / #dfsc)
+# Prieto-Lage et al. (2024) Applied Sciences 14(15) 6642: 980 points, WPT Menorca Master Final 2020 men, first-serve points, section 3.2
+DF_T1 = [("Short (up to 6 shots)", 71, 29), ("Medium (about 7 to 12 shots)", 57, 43), ("Long (13 shots or more)", 47, 53)]
+for _n, _a, _b in DF_T1:
+    assert _a + _b == 100
+_df_t1 = "".join(f'<tr><th scope="row">{e(n)}</th><td>{a}%</td><td><b>{b}%</b></td></tr>' for n, a, b in DF_T1)
+DF_T2 = [("Short rallies", "under 5%", "36%", "74%"), ("Medium rallies", "13%", "39%", "74%"), ("Long rallies", "35%", "61%", "92%")]
+_df_t2 = "".join(f'<tr><th scope="row">{e(n)}</th><td>{a}</td><td>{b}</td><td><b>{c}</b></td></tr>' for n, a, b, c in DF_T2)
+# Courel-Ibanez, Sanchez-Alcaraz, Canas (2017) J Hum Kinet 55:161-169 (PMC5304268): 1,527 rallies, 10 men's matches, WPT Masters Finals 2013, tables 1-2
+DF_T3 = [("Average length of the points they won", "10.4 s", "8.4 s"), ("Points won from the back of the court", "11.0 s", "8.9 s"), ("Points won after 11 seconds", "124", "69"), ("Unforced errors in the first 4 seconds", "74", "127")]
+_df_t3 = "".join(f'<tr><th scope="row">{e(n)}</th><td>{a}</td><td>{b}</td></tr>' for n, a, b in DF_T3)
+assert 74 + 127 == 201 and round(100 * 201 / 496) == 41
+DFSC = {"short": 29, "med": 43, "long": 53, "ue_w": 74, "ue_l": 127}
+def _dfsc_in(id_, lab, v):
+    return f'<div class="q"><h3><label for="{id_}">{lab}</label></h3><input class="search" id="{id_}" type="number" min="0" max="500" value="{v}" inputmode="numeric"></div>'
+DF_DATA = f'''<section style="padding-top:0" id="df-data"><div class="wrap"><div class="sh"><h2>Can you win points from defence in padel? What match data says</h2><p class="muted">Short answer: yes, if you are patient. In a study of 980 points at a men's World Padel Tour final, the returning pair (the pair that starts the point at the back) won only 29% of short rallies but 53% of rallies of 13 shots or more. Points are still mostly won close to the net: when the returning pair's last shot came from near the net they won 74% to 92% of those points, against 35% or less from the back. So defend to survive, then win the net back and finish there.</p></div>
+<div class="gen" id="dfsc" data-c="{e(json.dumps(DFSC))}">
+<div class="gen-main"><div class="card">
+<p class="muted" style="margin-top:0"><b>Your defence scorecard.</b> In one match or practice set, count every point where your pair was pushed to the back and had to defend. Sort each one into one of the four boxes. A friend can tally, or use the <a href="{href("padel-match-tracker.html")}">match tracker</a>.</p>
+<div class="grid" style="gap:12px">
+{_dfsc_in("dfsc-e", "Lost early: we missed in our first 2 or 3 balls at the back", 4)}
+{_dfsc_in("dfsc-l", "Lost later: they finally won it with a smash or volley", 5)}
+{_dfsc_in("dfsc-n", "We won the net back (lob went over them)", 4)}
+{_dfsc_in("dfsc-w", "We won the point from the back (their error or our winner)", 2)}
+</div></div></div>
+<aside class="gen-side"><div class="result" id="dfsc-out" aria-live="polite"><h2 id="dfsc-h">Your defence</h2><p id="dfsc-p"></p><p id="dfsc-x" class="wr-src"></p></div></aside>
+</div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:480px"><caption style="text-align:left;padding:10px 0;font-weight:700">Who wins the point as the rally gets longer? (first-serve points, men's pro final)</caption><thead><tr><th scope="col">Rally length</th><th scope="col">Serving pair (starts at the net)</th><th scope="col">Returning pair (starts at the back)</th></tr></thead><tbody>
+{_df_t1}
+</tbody></table><p class="muted" style="font-size:.85rem">Source: Prieto-Lage, Reguera-López-de-la-Osa, Durán-Rodríguez, Silva-Pinto, Argibay-González and Gutiérrez-Santiago (2024), <i>Applied Sciences</i> 14(15) 6642, section 3.2: 980 points from 7 matches (quarter-finals on) of the 2020 World Padel Tour Master Final in Menorca, men. The serving pair's figures are the paper's; the returning pair's are the rest of 100%. The paper's text and tables differ slightly on where "medium" starts (6 or 7 shots).</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:560px"><caption style="text-align:left;padding:10px 0;font-weight:700">Returning pair: chance of winning the point, by where their last shot was hit</caption><thead><tr><th scope="col">Rally</th><th scope="col">Back (back glass to service line)</th><th scope="col">Middle (service line to 3 m from the net)</th><th scope="col">Net (last 3 m)</th></tr></thead><tbody>
+{_df_t2}
+</tbody></table><p class="muted" style="font-size:.85rem">Source: same study, section 3.2 (first-serve points). For short rallies from the back the paper gives 0.5% in its text and a slightly higher figure in its table, so we show "under 5%". Zones as described in the paper's table 1.</p></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:18px"><table class="mt" style="min-width:480px"><caption style="text-align:left;padding:10px 0;font-weight:700">Match winners vs match losers: patience in numbers (1,527 rallies)</caption><thead><tr><th scope="col">Measure</th><th scope="col">Pairs that won the match</th><th scope="col">Pairs that lost the match</th></tr></thead><tbody>
+{_df_t3}
+</tbody></table><p class="muted" style="font-size:.85rem">Source: Courel-Ibáñez, Sánchez-Alcaraz and Cañas (2017), "Game performance and length of rally in professional padel players", <i>Journal of Human Kinetics</i> 55, 161-169, tables 1 and 2: 10 men's matches at the 2013 World Padel Tour Masters Finals. About 40% of all 496 unforced errors came in the first 4 seconds of a rally, and most of those were made by the losing pairs.</p></div>
+<div class="grid" style="margin-top:18px">
+<div class="card"><h3>Survive the first balls</h3><p>Losing pairs made far more quick unforced errors. The first 2 or 3 balls at the back are for getting the ball back deep, not for winners.</p></div>
+<div class="card"><h3>Long points favour the defender</h3><p>The longer the rally, the less the net pair's edge. In rallies of 13 shots or more the returning pair won just over half, so one more lob is often the right shot.</p></div>
+<div class="card"><h3>But finish at the net</h3><p>From the back the returning pair won 35% at best; from the net, 74% to 92%. Defence buys time; a deep lob that gets you to the net is what wins the point.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h3>How we check these numbers</h3><p>Last checked 1 Jan 2027. Both studies are of professional men's matches (2013 and 2020), so read them as a guide for club play, not a rule. The returning pair is not always defending, but in padel the server usually goes to the net, so it is the closest measure of "starting the point in defence" we found. We found no study that counts how often club or women's pairs win the net back. The scorecard's levels are our own guide.</p></div>
+</div></section>
+'''
+df_faq_data = [
+    ("Can you win points from defence in padel?", "Yes, but mostly by winning the net back first. In a study of a men's pro final, the pair starting at the back won 53% of rallies of 13 shots or more, but only 35% or less of points whose last shot they hit from the back, against 74% to 92% from near the net."),
+    ("Do long rallies help the defending pair in padel?", "Yes. In the same study the returning pair won 29% of short rallies (up to 6 shots), 43% of medium ones and 53% of long ones. The longer you keep the ball in play, the smaller the net pair's edge."),
+    ("Do winning padel pairs play longer points?", "In 10 men's matches at the 2013 World Padel Tour Masters Finals, the points won by match winners lasted 10.4 seconds on average against 8.4 seconds for the losers, and winners scored 124 points after 11 seconds against 69."),
+    ("When do most unforced errors happen in padel?", "Early. About 40% of unforced errors in the 2013 Masters Finals study came in the first 4 seconds of a rally, and losing pairs made 127 of those against 74 for winning pairs. Go for depth, not winners, on your first balls in defence."),
+]
 df_in = [("flat", "Hard flat smash"), ("band", "Bandeja (slow, sliced)"), ("vib", "Víbora (sidespin)"), ("drive", "Hard ball at me at the net"), ("corner", "Ball into the back corner"), ("low", "Low ball at my feet")]
 df_time = [("lots", "Plenty of time"), ("little", "Very little time")]
 df = f'''<header class="hero"><div class="wrap"><h1>Padel defence: how to defend a smash, block a hard ball and lob back</h1>
-{quick("Good padel defence keeps the point alive until you can win back the net: stand about a metre in front of the back glass, behind the service line, relaxed and side-on, and let fast smashes come off the glass before you play them. Then answer with a <strong>high, deep lob</strong> when you have time, a <strong>block</strong> (no backswing, low and deep) when you don't, or a soft ball at the net players' feet against a slow bandeja.", "2026-12-26")}
-<p class="lead" style="margin-top:12px">Below: a court drawing of where the two defenders stand, a defence picker for each attacking shot, a smash defence tracker for practice, how to read the overhead early, the block volley, the FIP rules that matter when you defend, a defence mistakes checker and drills.</p>
-<p class="muted" style="margin-top:12px">Jump to: <a href="#where">where to stand</a> · <a href="#df">defence picker</a> · <a href="#dft">defence tracker</a> · <a href="#smash">defend a smash</a> · <a href="#read">read the overhead</a> · <a href="#block">block volley</a> · <a href="#rules">rules</a> · <a href="#fix">defence mistakes</a> · <a href="#drills">drills</a></p></div></header>
+{quick("Good padel defence keeps the point alive until you can win back the net: stand about a metre in front of the back glass, behind the service line, relaxed and side-on, and let fast smashes come off the glass before you play them. Then answer with a <strong>high, deep lob</strong> when you have time, a <strong>block</strong> (no backswing, low and deep) when you don't, or a soft ball at the net players' feet against a slow bandeja. In a men's pro final the pair starting at the back won just 29% of short rallies but 53% of rallies of 13 shots or more: patience pays.", "2027-01-01")}
+<p class="lead" style="margin-top:12px">Below: a court drawing of where the two defenders stand, a defence picker for each attacking shot, a smash defence tracker for practice, how to read the overhead early, the block volley, the FIP rules that matter when you defend, a defence mistakes checker, drills and what match data says about winning points from defence, with a scorecard.</p>
+<p class="muted" style="margin-top:12px">Jump to: <a href="#where">where to stand</a> · <a href="#df">defence picker</a> · <a href="#dft">defence tracker</a> · <a href="#smash">defend a smash</a> · <a href="#read">read the overhead</a> · <a href="#block">block volley</a> · <a href="#rules">rules</a> · <a href="#fix">defence mistakes</a> · <a href="#drills">drills</a> · <a href="#df-data">does defence win points?</a></p></div></header>
 <section style="padding-top:10px" id="where"><div class="wrap"><div class="sh"><h2>Where should you stand when defending in padel?</h2><p class="muted">Top view of your half, simplified (10 m from net to back glass, 10 m wide). The service line is 6.95 m from the net, 3.05 m from the back glass.</p></div>
 <div class="card"><svg viewBox="0 0 640 360" role="img" aria-label="Top view of one padel half. The net is at the top, the back glass at the bottom. Two defenders stand side by side about one metre in front of the back glass, behind the service line. The area between the service line and about two metres from the net is marked as the transition zone, where you should not stop. A curved arrow shows a lob going high over the net players." style="width:100%;display:block">
 <rect x="0" y="0" width="640" height="360" rx="12" fill="#0b1530"/>
@@ -136,6 +186,7 @@ df = f'''<header class="hero"><div class="wrap"><h1>Padel defence: how to defend
     ("Defend the net game", "One pair at the net, one at the back. The back pair starts with a lob; the net pair must land a bandeja past the service line, then play the point out. Swap ends every two points; first to 10."),
 ], "Drill")}</div>
 <p class="muted" style="margin-top:12px">More drills: <a href="{href("drills.html")}">padel drills planner</a>. Partner calls: <a href="{href("padel-communication.html")}">partner calls and the middle ball</a>.</p></div></section>
+{DF_DATA}
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What next?</h2></div><div class="grid">
 <div class="card"><h3>Win the net back</h3><p>The lob is your way back to the attack: <a href="{href("padel-lob.html")}">lob picker</a>.</p></div>
 <div class="card"><h3>Where to stand</h3><p>Defending positions for both players: <a href="{href("positioning.html")}">where to stand in padel</a>.</p></div>
@@ -156,7 +207,7 @@ df_faq = [
 ]
 page("padel-defence.html", "Padel Defence: How to Defend a Smash, Block and Lob",
      "Padel defence: where to stand, how to defend a smash, the block volley and defensive lob, FIP rules, the 7 most common mistakes, plus a defence picker.",
-     df, df_faq + df_faq_fix, "Padel defence")
+     df, df_faq + df_faq_fix + df_faq_data, "Padel defence")
 DEMAND_PAGES += ["padel-defence.html"]
 
 # ---------- 2. HOW LONG DOES A PADEL RACKET LAST? (lifespan checker) ----------

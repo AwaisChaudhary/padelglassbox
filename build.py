@@ -1096,6 +1096,14 @@ for _f, _row in [
     ("padel-match-tracker.html", ("padel-chiquita.html#cq-data", "Score your chiquitas", "Count errors, points lost and points won after each chiquita and compare with match data: {a}.", "padel chiquita scorecard")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 1 Jan 2027 striking distance 3rd pass: /padel-defence links in (can you win points from defence? match data + scorecard)
+for _f, _row in [
+    ("padel-statistics.html", ("padel-defence.html#df-data", "Can you win points from defence?", "The pair starting at the back won 29% of short rallies but 53% of long ones: {a}.", "padel defence statistics")),
+    ("padel-tactics.html", ("padel-defence.html#df-data", "Is patience worth it in defence?", "Match data on rally length, where points are won and a defence scorecard: {a}.", "can you win points from defence in padel")),
+    ("padel-match-length.html", ("padel-defence.html#df-data", "Do longer points favour the defender?", "Winners' points lasted 10.4 s vs 8.4 s for losers in a pro study: {a}.", "padel rally length and defence")),
+    ("padel-mental-game.html", ("padel-defence.html#df-data", "Stay patient at the back", "40% of unforced errors come in the first 4 seconds of a rally: {a}.", "patience in padel defence")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 def related_html(file):
     rows = RELATED.get(file)
     if not rows: return ""

@@ -9464,3 +9464,25 @@
   ["cqsc-e", "cqsc-l", "cqsc-w", "cqsc-s"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", run); });
   run();
 })();
+/* Defence scorecard: your defensive points vs match data (#dfsc on /padel-defence) */
+(function () {
+  var box = document.getElementById("dfsc"), out = document.getElementById("dfsc-p");
+  if (!box || !out) return;
+  var C = {}; try { C = JSON.parse(box.getAttribute("data-c") || "{}"); } catch (err) { C = {}; }
+  if (!C.long) return;
+  var num = function (id) { var el = document.getElementById(id); var v = el ? parseInt(el.value, 10) : 0; return isNaN(v) || v < 0 ? 0 : v; };
+  var run = function () {
+    var er = num("dfsc-e"), l = num("dfsc-l"), n = num("dfsc-n"), w = num("dfsc-w");
+    var t = er + l + n + w;
+    var h = document.getElementById("dfsc-h"), x = document.getElementById("dfsc-x");
+    if (t < 5) { h.textContent = "Count a few more"; out.textContent = "You have " + t + " defensive points so far. Count at least 10 for a fair picture."; x.textContent = "In a men's pro final the pair starting at the back won " + C.short + "% of short rallies and " + C.long + "% of long ones."; return; }
+    var turned = Math.round((n + w) / t * 100), early = er + l > 0 ? Math.round(er / (er + l) * 100) : 0;
+    if (turned >= 50) { h.textContent = "Strong defence"; out.textContent = "You turned " + turned + "% of your defensive points around (won the net back or won the point). That is as good as the pros manage in long rallies (" + C.long + "%)."; }
+    else if (turned >= 30) { h.textContent = "Solid, keep it going longer"; out.textContent = "You turned " + turned + "% of defensive points around. Pros starting at the back won " + C.med + "% of medium rallies and " + C.long + "% of long ones: one more deep lob often tips it."; }
+    else { h.textContent = "Your defence is leaking points"; out.textContent = "You turned only " + turned + "% of defensive points around. Aim to keep the ball in play longer: the pros won just " + C.short + "% of short rallies from the back."; }
+    var tip = er + l === 0 ? "No points lost in defence: great." : (early >= 50 ? early + "% of your lost points came early. Stop going for winners from the back and lob deep instead (in the study, losing pairs made " + C.ue_l + " quick unforced errors to winners' " + C.ue_w + ")." : "Most lost points came late, off their smash or volley: check your lobs land past the service line and that you move up together.");
+    x.textContent = tip + " Levels are our own guide.";
+  };
+  ["dfsc-e", "dfsc-l", "dfsc-n", "dfsc-w"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", run); });
+  run();
+})();
