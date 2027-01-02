@@ -1818,3 +1818,13 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /rules, /glossary, /padel-grip, /out-of-court-play (related cards to #shot-trick).
 - Checks: node --check OK; preview build 133 pages; 1280 + 390 px on 5 changed pages: no page errors, no overflow; checker works; screenshots checked (mobile table column widened); live build.
 - IndexNow pending https://padelglassbox.com/shots https://padelglassbox.com/rules https://padelglassbox.com/glossary https://padelglassbox.com/padel-grip https://padelglassbox.com/out-of-court-play
+
+## 2 Jan 2027 10:44 PKT run - striking distance: /court-sizes-compared 5th pass
+- Improved: /court-sizes-compared (STRIKING DISTANCE item 6, pos ~37.5; first list page not improved in the last 5 days, last pass 27 Dec). No new page.
+- Target searches: "court sizes compared", "padel court vs basketball court", "how many padel courts fit on a basketball court", "padel courts on a futsal / 5-a-side pitch", "is a padel court bigger than a volleyball court".
+- Added: H2 #other-sports with a 6-row table (area, x padel, padel + pickleball courts that fit, our planner maths), 3 cards, 2 planner presets (basketball court with run-off 32 x 19 m, biggest futsal pitch 42 x 25 m), lead + jump link, 4 FAQs (24 total). Title/meta kept (safety rule 4).
+- Sources (read 2 Jan 2027): FIBA venue guide (court 28 x 15 m, boundary at least 2 m, 7 m clear height), FIVB Official Volleyball Rules via worldofvolley (18 x 9 m, free zone at least 3 m, 7 m height), The FA futsal Law 1 + WA sports dimensions guide (25-42 x 16-25 m; international 38-42 x 20-25 m), LTA Padel court construction guidance note 2025 (20.80 x 10.80 m per court, +11.5 m per extra court side by side). NBA 94 x 50 ft stated in one FAQ (NBA rule 1).
+- Left out: a "5-a-side pitch size" (no single official size; Favaretti conversion article redirected and was not read).
+- Links in: /padel-court-cost, /court-dimensions, /padel-court-revenue-calculator (related cards to #other-sports).
+- Checks: node --check OK; preview build 133 pages; 1280 + 390 px on 4 changed pages: no page errors, no overflow; planner preset gives 3 courts for 42 x 25 m; screenshot checked; live build.
+- IndexNow pending https://padelglassbox.com/court-sizes-compared https://padelglassbox.com/padel-court-cost https://padelglassbox.com/court-dimensions https://padelglassbox.com/padel-court-revenue-calculator

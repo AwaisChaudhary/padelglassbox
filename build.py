@@ -695,6 +695,13 @@ for _f, _row in [
     ("court-dimensions.html", ("wall-rules.html", "What the walls are for", "Which glass and fence you may play off, and when: {a}.", "padel glass and fence rules")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 2 Jan 2027 striking distance: /court-sizes-compared 5th pass ("padel court vs basketball court", "padel courts on a 5-a-side / futsal pitch") links in to #other-sports
+for _f, _row in [
+    ("padel-court-cost.html", ("court-sizes-compared.html#other-sports", "Converting a basketball court or pitch?", "How many padel courts fit on a basketball court, volleyball court or futsal pitch: {a}.", "padel courts on a basketball court or futsal pitch")),
+    ("court-dimensions.html", ("court-sizes-compared.html#other-sports", "Will your space take two courts?", "Basketball courts take one, a 42 × 25 m pitch takes three: {a}.", "how many padel courts fit in my space")),
+    ("padel-court-revenue-calculator.html", ("court-sizes-compared.html#other-sports", "How many courts can you build?", "Padel courts on a sports hall, basketball court or futsal pitch, counted: {a}.", "padel court vs basketball and futsal courts")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 27 Dec 2026 striking distance: /court-sizes-compared 4th pass ("ceiling height for padel / badminton / tennis") links in to #ceiling
 for _f, _row in [
     ("court-dimensions.html", ("court-sizes-compared.html#ceiling", "Ceiling height by sport", "Padel needs 6 m, tennis 9 m, badminton up to 12 m: check your hall: {a}.", "ceiling height for padel, tennis and badminton")),
