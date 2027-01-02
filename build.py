@@ -1054,6 +1054,14 @@ for _f, _row in [
     ("padel-smash.html", ("padel-footwork.html#by-shot", "Get behind the ball", "Side steps back, then into the smash: footwork shot by shot: {a}.", "padel footwork for the smash")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 2 Jan 2027 striking distance 5th pass: /padel-grip grip strength (#strength) links in
+for _f, _row in [
+    ("padel-fitness-test.html", ("padel-grip.html#strength", "How strong is your grip?", "Compare your dynamometer score with pro padel players and UK averages: {a}.", "padel grip strength")),
+    ("padel-workout.html", ("padel-grip.html#strength", "Grip strength: what pros squeeze", "Pro men about 47-52 kg, pro women about 32-35 kg. Check yours: {a}.", "padel grip strength check")),
+    ("padel-wrist-pain.html", ("padel-grip.html#strength", "One hand much weaker?", "Compare both hands with the pro padel numbers: {a}.", "padel grip strength")),
+    ("padel-statistics.html", ("padel-grip.html#strength", "Pro grip strength in numbers", "Playing hand vs other hand for top-50 pros: {a}.", "padel player grip strength")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 27 Dec 2026 striking distance 4th pass: /padel-grip wrist strap (#strap) links in
 for _f, _row in [
     ("rules.html", ("padel-grip.html#strap", "The wrist strap rule", "It is compulsory, not stretchy and 35 cm at most. How to wear it, plus a strap check: {a}.", "how to wear a padel wrist strap")),
@@ -5620,8 +5628,8 @@ HANDLE_SVG = '''<svg id="gp-svg" viewBox="0 0 220 220" role="img" aria-label="Ha
 </svg>'''
 grip = f'''<header class="hero"><div class="wrap"><h1>How to hold a padel racket.</h1>
 <p class="lead">One grip does almost everything in padel. Find it with the steps below, tap a shot to see which grip it uses, set your grip pressure, and run the grip check to fix what is making your hand tired or the ball fly.</p>
-{quick("Hold a padel racket with the continental grip: stand the racket on its edge and shake hands with the handle, like holding a hammer, so the V between your thumb and first finger sits on the top edge. Use that one grip for forehands, backhands, volleys, the serve and overheads. Put the wrist strap on first (slide the stopper down so it sits snug), hold at about half strength between shots and squeeze a little more only as you hit. If the handle feels thin, add an overgrip: one to three is normal.", "2026-12-27")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#gp">shot grip finder</a> · <a href="#gw">what grip am I using?</a> · <a href="#continental">continental grip in 6 steps</a> · <a href="#grip-types">grip types</a> · <a href="#vs-tennis">padel vs tennis grip</a> · <a href="#pressure">grip pressure</a> · <a href="#size">grip size</a> · <a href="#fit">handle fit planner</a> · <a href="#strap">wrist strap</a> · <a href="#nederlands">Nederlands</a></p></div></header>
+{quick("Hold a padel racket with the continental grip: stand the racket on its edge and shake hands with the handle, like holding a hammer, so the V between your thumb and first finger sits on the top edge. Use that one grip for forehands, backhands, volleys, the serve and overheads. Put the wrist strap on first (slide the stopper down so it sits snug), hold at about half strength between shots and squeeze a little more only as you hit. If the handle feels thin, add an overgrip: one to three is normal.", "2027-01-02")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#gp">shot grip finder</a> · <a href="#gw">what grip am I using?</a> · <a href="#continental">continental grip in 6 steps</a> · <a href="#grip-types">grip types</a> · <a href="#vs-tennis">padel vs tennis grip</a> · <a href="#pressure">grip pressure</a> · <a href="#size">grip size</a> · <a href="#fit">handle fit planner</a> · <a href="#strap">wrist strap</a> · <a href="#strength">grip strength</a> · <a href="#nederlands">Nederlands</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap"><div class="quiz" id="gp">
 <div class="card">
 <div class="q"><h3>Which hand do you play with?</h3><div class="seg" id="gp-hand" role="group" aria-label="Playing hand" style="background:#dfe8f7"><button type="button" data-v="r" aria-pressed="true">Right hand</button><button type="button" data-v="l" aria-pressed="false">Left hand</button></div></div>
@@ -5746,6 +5754,29 @@ grip = f'''<header class="hero"><div class="wrap"><h1>How to hold a padel racket
 <tr><td>You are changing the overgrip</td><td>Move the strap out of the way first and wrap the overgrip up to, not over, the cord</td></tr>
 </tbody></table></div>
 <p class="muted" style="margin-top:12px">Sources: FIP Rules of Padel 2026 (racket cord and rule 13.1(m)); The Padel School, "4 padel rules you probably didn't know about" (the cord is part of the equipment rules and should be worn); Padel Magazine, 16 Oct 2024 (broken strap at FIP Gold Lyon, referee comment on let vs lost point); NOX on replacing a worn safety cord; HEAD interchangeable wrist cord; Wilson detachable cords. Rules on a broken strap can vary by event, so check with the referee or organiser.</p></div></section>
+<section style="padding-top:0" id="strength"><div class="wrap"><div class="sh"><h2>How strong is a padel player's grip? Grip strength check</h2><p class="muted">Quick answer: professional men in two studies squeezed about 47 to 52 kg with their playing hand and professional women about 32 to 35 kg, close to the average peak for British adults (about 51 kg for men and 31 kg for women). Their other hand was roughly 10 to 20% weaker. You do not need a strong grip to hold the racket well; you need a relaxed one.</p></div>
+<div class="quiz" id="gst"><div class="card">
+<div class="q"><h3>Compare with</h3><div class="seg" id="gst-sex" role="group" aria-label="Compare with" style="background:#dfe8f7"><button type="button" data-v="m" aria-pressed="true">Men</button><button type="button" data-v="f" aria-pressed="false">Women</button></div></div>
+<div class="gen-nums"><div class="q"><h3><label for="gst-d">Playing hand (kg)</label></h3><input class="search" id="gst-d" type="number" min="5" max="100" step="0.5" value="40" inputmode="decimal"></div>
+<div class="q"><h3><label for="gst-n">Other hand (kg)</label></h3><input class="search" id="gst-n" type="number" min="5" max="100" step="0.5" value="36" inputmode="decimal"></div></div>
+<p class="muted" style="margin:0;font-size:.92rem">Use a hand dynamometer (many gyms and physios have one). Take the best of two or three hard 3 to 5 second squeezes with each hand, resting in between. Saved on this device. A general guide, not a medical test.</p>
+</div>
+<aside class="result" id="gst-out" aria-live="polite"><h2 id="gst-h">Your grip</h2><p id="gst-p"></p><p id="gst-a"></p><p class="wr-src" id="gst-x"></p></aside></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:16px"><table class="mt mt-plain"><thead><tr><th scope="col">Group</th><th scope="col">Playing hand</th><th scope="col">Other hand</th><th scope="col">Other hand weaker by</th></tr></thead><tbody>
+<tr><td>Pro men, left side (top 50, 8 players)</td><td>50.6 kg</td><td>46.1 kg</td><td>9%</td></tr>
+<tr><td>Pro men, right side (top 50, 7 players)</td><td>51.8 kg</td><td>46.3 kg</td><td>11%</td></tr>
+<tr><td>Pro women, left side (top 50, 8 players)</td><td>35.4 kg</td><td>28.3 kg</td><td>20%</td></tr>
+<tr><td>Pro women, right side (top 50, 7 players)</td><td>31.6 kg</td><td>26.3 kg</td><td>17%</td></tr>
+<tr><td>Pro men, world top 20 (7 players, before a match)</td><td>47.0 kg</td><td>37.8 kg</td><td>20%</td></tr>
+<tr><td>British men, peak (about age 30 to 39)</td><td colspan="2">51 kg (median, stronger hand)</td><td>-</td></tr>
+<tr><td>British women, peak (about age 26 to 42)</td><td colspan="2">31 kg (median, stronger hand)</td><td>-</td></tr>
+</tbody></table></div>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>Strong is not the same as tight</h3><p>Pros are strong, but they still hold the racket at about half strength between shots. Strength helps you stay loose for longer without the racket twisting. Set how hard you hold it with the <a href="#pressure">grip pressure meter</a>.</p></div>
+<div class="card"><h3>One hand stronger is normal</h3><p>Padel is a one-handed sport, so the playing hand is usually stronger. The studies did not find that left-side and right-side pros differed much. If your playing hand is weaker than the other, check for pain first: see <a href="{href("padel-wrist-pain.html")}">wrist pain</a> and <a href="{href("padel-elbow.html")}">padel elbow</a>.</p></div>
+<div class="card"><h3>Want a stronger grip?</h3><p>Add forearm and grip work to your strength sessions rather than squeezing harder on court. Build a session with the <a href="{href("padel-workout.html")}">padel workout builder</a> and track it with the <a href="{href("padel-fitness-test.html")}">fitness test</a>.</p></div>
+</div>
+<p class="muted" style="margin-top:12px">How we check (2 Jan 2027): Pradas et al., "Physical fitness in professional padel", Biology of Sport 2025 (30 World Padel Tour top-50 players, Takei dynamometer, best of two 5-second squeezes per hand); Bustamante-Sánchez et al., Padel Scientific Journal 2024 (7 world top-20 men, best of two); Dodds et al., "Grip strength across the life course", PLoS ONE 2014 (normative data from 12 British studies; weak grip = 2.5 SD below the peak mean, about 27 kg for men and 16 kg for women). The "weaker by" column is our own arithmetic from the published means. Studies are small, so treat the pro numbers as a rough guide.</p></div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sh"><h2>What grip mistakes do new players make?</h2></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Mistake</th><th scope="col">What happens</th><th scope="col">Fix</th></tr></thead><tbody>
 <tr><td>Tennis forehand grip</td><td>Volleys and balls off the glass get awkward</td><td>Continental for everything</td></tr>
@@ -5786,10 +5817,14 @@ grip_faq = [
     ("Do you have to wear the wrist strap in padel?", "Yes. Under the FIP Rules of Padel every racket must have a cord fixed to the handle that is not stretchy and no longer than 35 cm, and it must be worn on the wrist. Many clubs ask for it too, because a racket that flies out can hurt someone."),
     ("What happens if your padel wrist strap breaks during a point?", "Stop and tell the referee or your opponents. Scoring can differ: a referee at an FIP event said it is a let the first time and a lost point after that, while some national rules give the point to the other pair. In a friendly match, agree it before you start."),
     ("Can you throw your racket at the ball in padel?", "No. If you throw the racket and it hits the ball, you lose the point (FIP rule 13.1(m)). That is one reason the wrist strap must be worn."),
+    ("How strong is a professional padel player's grip?", "In a 2025 Biology of Sport study of 30 World Padel Tour top-50 players, the men squeezed about 51 to 52 kg with their playing hand and the women about 32 to 35 kg. A 2024 study of seven world top-20 men measured 47 kg before a match. That is close to the average peak for British adults, about 51 kg for men and 31 kg for women."),
+    ("Is it normal for one hand to be stronger in padel?", "Yes. Padel is played with one hand, so the playing hand is usually stronger. In the pro studies the other hand was roughly 10 to 20% weaker. If your playing hand is clearly weaker than your other hand, or it hurts, get it checked."),
+    ("Do you need a strong grip to play padel?", "No. Good padel players hold the racket loosely, at about half strength, and squeeze a little more only at contact. A stronger forearm helps you stay relaxed for longer, but squeezing hard on court tires the arm and is linked to elbow pain."),
+    ("What is a weak grip strength?", "In research on British adults, weak grip is set at 2.5 standard deviations below the peak average, which works out at about 27 kg for men and 16 kg for women. It is used as a health marker in older adults. If you measure below it, or your grip has got weaker, talk to a doctor or physio."),
     ("Hoe houd je een padel racket vast?", "Met de continentale grip (hamergreep): zet het racket op de rand en geef het handvat een hand, alsof je een hamer vasthoudt. De V tussen duim en wijsvinger ligt op de bovenste rand. Gebruik deze grip voor bijna elke slag, doe eerst het polskoord om en houd het racket los vast tussen de slagen."),
 ]
 page("padel-grip.html", "How to Hold a Padel Racket: Padel Grip Guide + Grip Checker",
-     "How to hold a padel racket: the continental grip in 6 steps, a grip checker, padel vs tennis grip, how tight to hold it and how many overgrips to use.",
+     "How to hold a padel racket: the continental grip in 6 steps, a grip checker, padel vs tennis grip, how tight to hold it, how many overgrips to use and how strong pro grips are.",
      grip, grip_faq, "Padel grip")
 
 # ---------------- OVERHEADS: BANDEJA vs VIBORA vs SMASH ----------------

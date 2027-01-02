@@ -1828,3 +1828,11 @@ Next: /padel-rankings after the Finals (14 Dec) + Monday GSC refresh.
 - Links in: /padel-court-cost, /court-dimensions, /padel-court-revenue-calculator (related cards to #other-sports).
 - Checks: node --check OK; preview build 133 pages; 1280 + 390 px on 4 changed pages: no page errors, no overflow; planner preset gives 3 courts for 42 x 25 m; screenshot checked; live build.
 - IndexNow pending https://padelglassbox.com/court-sizes-compared https://padelglassbox.com/padel-court-cost https://padelglassbox.com/court-dimensions https://padelglassbox.com/padel-court-revenue-calculator
+
+## 2 Jan 2027 16:44 PKT run - striking distance: /padel-grip 5th pass (grip strength)
+- Improved https://padelglassbox.com/padel-grip : new H2 #strength "How strong is a padel player's grip? Grip strength check" with quick answer, grip strength tool (#gst: men/women, both hands in kg -> band vs pro range, UK peak, weak-grip line, hand difference vs pros), 7-row pro vs UK table, 3 cards, how-we-check line; jump link; quick answer date 2 Jan 2027; meta updated (title kept, safety rule 4); 4 new FAQs (26 total).
+- Target searches: "padel grip strength", "how strong is a padel player's grip", "is one hand stronger in padel", "do you need a strong grip for padel", "what is a weak grip strength".
+- Sources: Pradas et al., Physical fitness in professional padel, Biology of Sport 2025;42(4):231-239 (30 WPT top-50 players; Table 2 handgrip by side); Bustamante-Sánchez et al., Padel Scientific Journal 2024;2(1):7-19 (7 top-20 men, 47.0/37.8 kg pre-match); Dodds et al., PLoS ONE 2014;9(12):e113637 (peak median 51 kg men / 31 kg women; weak grip 2.5 SD below peak mean, ~27/16 kg). "Weaker by" % is our arithmetic.
+- Links in: /padel-fitness-test, /padel-workout, /padel-wrist-pain, /padel-statistics (related cards to #strength).
+- Fix during build: first draft reused id #gs, which the group stage generator JS also uses; renamed to #gst.
+- IndexNow pending https://padelglassbox.com/padel-grip https://padelglassbox.com/padel-fitness-test https://padelglassbox.com/padel-workout https://padelglassbox.com/padel-wrist-pain https://padelglassbox.com/padel-statistics

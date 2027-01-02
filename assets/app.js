@@ -9505,3 +9505,35 @@
   ["dfsc-e", "dfsc-l", "dfsc-n", "dfsc-w"].forEach(function (id) { var el = document.getElementById(id); if (el) el.addEventListener("input", run); });
   run();
 })();
+
+/* ---------- padel grip: grip strength check (2 Jan 2027) ---------- */
+(function () {
+  var out = document.getElementById("gst-out"), d = document.getElementById("gst-d"), n = document.getElementById("gst-n"), seg = document.getElementById("gst-sex");
+  if (!out || !d || !n || !seg) return;
+  var btns = Array.prototype.slice.call(seg.querySelectorAll("button"));
+  var st = { s: "m", d: 40, n: 36 };
+  try { var sv = JSON.parse(localStorage.getItem("pp-gs") || "null"); if (sv && (sv.s === "m" || sv.s === "f")) st = sv; } catch (e) {}
+  d.value = st.d; n.value = st.n;
+  var REF = { m: { pro: [47, 52], peak: 51, low: 27, who: "men" }, f: { pro: [32, 35], peak: 31, low: 16, who: "women" } };
+  var run = function () {
+    btns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.v === st.s ? "true" : "false"); });
+    var dv = parseFloat(d.value), nv = parseFloat(n.value), r = REF[st.s];
+    var h = document.getElementById("gst-h"), p = document.getElementById("gst-p"), a = document.getElementById("gst-a"), x = document.getElementById("gst-x");
+    if (!(dv > 0) || !(nv > 0)) { h.textContent = "Enter both hands"; p.textContent = "Type the best squeeze for each hand in kg."; a.textContent = ""; x.textContent = ""; return; }
+    st.d = dv; st.n = nv;
+    try { localStorage.setItem("pp-gs", JSON.stringify(st)); } catch (e) {}
+    var pct = Math.round(dv / r.peak * 100);
+    if (dv < r.low) { h.textContent = "Below the weak-grip line"; p.textContent = dv + " kg is under about " + r.low + " kg, the level research uses to flag a weak grip in " + r.who + ". If your grip has got weaker or you also feel weak, talk to a doctor or physio. You can still play padel: a light racket and a relaxed grip help."; }
+    else if (dv < r.pro[0]) { h.textContent = "Below pro level, and that is fine"; p.textContent = dv + " kg is " + pct + "% of the average peak for British " + r.who + " (" + r.peak + " kg) and below the pro padel range (about " + r.pro[0] + " to " + r.pro[1] + " kg). Technique and a relaxed grip matter far more than strength for club players."; }
+    else if (dv <= r.pro[1]) { h.textContent = "In the pro padel range"; p.textContent = dv + " kg sits in the range measured in top pro " + r.who + " (about " + r.pro[0] + " to " + r.pro[1] + " kg). Strength is not holding you back, so spend your time on technique and staying loose."; }
+    else { h.textContent = "Above the pro padel average"; p.textContent = dv + " kg is above the average measured in top pro " + r.who + " (about " + r.pro[0] + " to " + r.pro[1] + " kg). Strong hands are useful, but watch that you do not squeeze hard on every shot."; }
+    var diff = Math.round((dv - nv) / dv * 100);
+    if (diff < 0) a.textContent = "Your other hand is " + Math.abs(diff) + "% stronger than your playing hand. That is unusual for padel players. If your playing hand or arm hurts, get it checked before you train harder.";
+    else if (diff <= 20) a.textContent = "Your other hand is " + diff + "% weaker. That is in line with the pros, whose other hand was about 10 to 20% weaker.";
+    else a.textContent = "Your other hand is " + diff + "% weaker, a bigger gap than the pros (about 10 to 20%). Not a problem on its own, but some easy work with the other hand keeps you balanced.";
+    x.textContent = "Pro ranges: Pradas et al. 2025 and Bustamante-Sánchez et al. 2024. UK peak and weak-grip line: Dodds et al. 2014. Our own bands, not a medical test.";
+  };
+  btns.forEach(function (b) { b.addEventListener("click", function () { st.s = b.dataset.v; run(); }); });
+  d.addEventListener("input", run); n.addEventListener("input", run);
+  run();
+})();
