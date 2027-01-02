@@ -727,6 +727,14 @@ for _f, _row in [
     ("padel-rules-quiz.html", ("court-dimensions.html", "Missed a court question?", "Net height, line width and wall heights from the FIP rules: {a}.", "official padel court dimensions")),
 ]:
     RELATED.setdefault(_f, []).append(_row)
+# 2 Jan 2027 striking distance (4th pass): /court-dimensions lighting and height links in with query wording
+for _f, _row in [
+    ("padel-court-cost.html", ("court-dimensions.html#lighting", "How much light does a court need?", "300 lux for club play, 500 lux for national events, and the running cost of LED lights: {a}.", "padel court lighting requirements")),
+    ("padel-court-revenue-calculator.html", ("court-dimensions.html#lighting", "Budget for the lights", "LED court lights draw 1.2 to 2.4 kW: work out your yearly bill: {a}.", "padel court lighting cost")),
+    ("padel-court-quotes.html", ("court-dimensions.html#lighting", "Lighting and height to ask for", "Lux levels and clear height by standard, before you get quotes: {a}.", "padel court lux and ceiling height")),
+    ("padel-weather.html", ("court-dimensions.html#lighting", "Playing in the dark?", "How much light a padel court should have, and how to check it: {a}.", "padel court lighting")),
+]:
+    RELATED.setdefault(_f, []).append(_row)
 # 27 Dec 2026 striking distance (3rd pass): /court-dimensions printable plan links in with query wording
 for _f, _row in [
     ("padel-court-cost.html", ("court-dimensions.html#plan", "Need a court drawing?", "Print a 1:100 padel court plan or download it as SVG or PNG: {a}.", "padel court dimensions drawing")),
@@ -2535,8 +2543,8 @@ NOTAPE = f'''<section style="padding-top:0" id="no-tape"><div class="wrap"><div 
 </div></section>'''
 court = f'''<header class="hero"><div class="wrap"><h1>Padel court dimensions: size in metres and feet</h1>
 <p class="lead">Every official measurement from the FIP rules (in force from 1 January 2026) on one court you can explore, a full table in metres and feet, the distance between any two spots, the space you need to build one, and simple ways to check a court is right.</p>
-{quick("A padel court is 20 m long and 10 m wide inside the walls (65 ft 7 in × 32 ft 10 in), with the service lines 6.95 m from the net. The net is 0.88 m high in the middle and 0.92 m at the posts, the back walls are 4 m high (3 m glass + 1 m mesh), and indoor courts need at least 6 m of clear height.", "21 December 2026")}
-<p class="muted" style="margin-top:12px">Jump to: <a href="#dim-table">full table (m + ft)</a> · <a href="#distance">distance between two spots</a> · <a href="#no-tape">check with your racket</a> · <a href="#square">check a court</a> · <a href="#plan">printable plan</a> · <a href="#space">space to build</a> · <a href="#walls">wall types</a> · <a href="#singles">singles court</a></p></div></header>
+{quick("A padel court is 20 m long and 10 m wide inside the walls (65 ft 7 in × 32 ft 10 in), with the service lines 6.95 m from the net. The net is 0.88 m high in the middle and 0.92 m at the posts, the back walls are 4 m high (3 m glass + 1 m mesh), and indoor courts need at least 6 m of clear height. For lighting, UK guidance asks for 300 lux for club play and 500 lux for national events.", "2 January 2027")}
+<p class="muted" style="margin-top:12px">Jump to: <a href="#dim-table">full table (m + ft)</a> · <a href="#distance">distance between two spots</a> · <a href="#no-tape">check with your racket</a> · <a href="#square">check a court</a> · <a href="#plan">printable plan</a> · <a href="#space">space to build</a> · <a href="#lighting">lighting and height</a> · <a href="#walls">wall types</a> · <a href="#singles">singles court</a></p></div></header>
 <section style="padding-top:10px"><div class="wrap">
 <div class="dim-bar"><div class="seg" id="unit" role="group" aria-label="Units"><button type="button" data-v="m" aria-pressed="true">Metres</button><button type="button" data-v="ft" aria-pressed="false">Feet</button></div></div>
 <div class="dims-layout">
@@ -2605,6 +2613,33 @@ court = f'''<header class="hero"><div class="wrap"><h1>Padel court dimensions: s
 <div class="card"><h3>Paths and extras</h3><p>Add room for access paths, benches, lighting poles outside the court and, outdoors, drainage. Outdoor courts are best laid north to south (FIP), so the sun is not in anyone's eyes for long.</p></div>
 <div class="card"><h3>Planning a build?</h3><p>Count courts for your plot with the <a href="{href("court-sizes-compared.html")}#csp">court space planner</a>, and price it with the <a href="{href("padel-court-cost.html")}">padel court cost calculator</a>.</p></div>
 </div></div></section>
+<section style="padding-top:0" id="lighting"><div class="wrap"><div class="sh"><h2>Padel court lighting and ceiling height: how much light and room do you need?</h2><p class="muted">Quick answer: in the UK, LTA guidance asks for an average of 300 lux (uniformity 0.5) for club and regional play and 500 lux (uniformity 0.7) for national and international events, with at least 6 m of clear height above the court and no light fitting inside it. France's federation asks for at least 300 lux and 7 m of clear height. Check your own court below.</p></div>
+<div class="tool card" id="clx-tool">
+<div class="grid">
+<div class="q"><h3>What is the court for?</h3><div class="seg" id="clx-lvl" role="group" aria-label="Level of play"><button type="button" data-v="rec" aria-pressed="true">Club</button><button type="button" data-v="reg" aria-pressed="false">Regional</button><button type="button" data-v="nat" aria-pressed="false">National</button></div></div>
+<div class="q"><h3>Indoor or outdoor?</h3><div class="seg" id="clx-in" role="group" aria-label="Indoor or outdoor"><button type="button" data-v="out" aria-pressed="true">Outdoor</button><button type="button" data-v="in" aria-pressed="false">Indoor</button></div></div>
+<div class="q"><h3><label for="clx-avg">Average light on the court (lux, optional)</label></h3><input id="clx-avg" class="search" type="number" step="1" min="0" placeholder="e.g. 320"></div>
+<div class="q"><h3><label for="clx-min">Darkest spot you measured (lux, optional)</label></h3><input id="clx-min" class="search" type="number" step="1" min="0" placeholder="e.g. 180"></div>
+<div class="q"><h3><label for="clx-h">Clear height above the court (m, optional)</label></h3><input id="clx-h" class="search" type="number" step="0.1" min="0" placeholder="e.g. 6.5"></div>
+<div class="q"><h3><label for="clx-hrs">Hours with the lights on per week</label></h3><input id="clx-hrs" class="search" type="number" step="1" min="0" value="30"></div>
+<div class="q"><h3><label for="clx-kwh">Electricity price per kWh</label></h3><input id="clx-kwh" class="search" type="number" step="0.01" min="0" value="0.25"></div>
+</div>
+<div class="result" id="clx-out" aria-live="polite"></div></div>
+<div class="card" style="padding:8px 24px;overflow-x:auto;margin-top:14px"><h3 style="margin-top:14px">Padel court lighting levels by standard</h3><table class="mt mt-plain"><thead><tr><th scope="col">Standard</th><th scope="col">Club and training</th><th scope="col">Regional events</th><th scope="col">National / international</th><th scope="col">Clear height</th></tr></thead><tbody>
+<tr><td>LTA Padel construction guidance (UK, 2025), same in the SAPCA code (Sept 2025)</td><td>300 lux, uniformity 0.5</td><td>300 lux, uniformity 0.5</td><td>500 lux, uniformity 0.7</td><td>6 m over the court; 8 m over the net for elite events</td></tr>
+<tr><td>FFT padel specification (France, Feb 2020)</td><td>300 lux kept up over time, uniformity 0.7 advised</td><td>300 lux, 0.7 advised</td><td>Centre court: 300 lux, 350 to 400 advised, 0.7</td><td>7 m; 9 m for a centre court</td></tr>
+<tr><td>EN 12193 sports lighting, as reported by Padel Magazine and Ledkia (indoor)</td><td>300 lux, 0.5</td><td>500 lux, 0.7 (Ledkia only)</td><td>750 lux, 0.7</td><td>-</td></tr>
+<tr><td>EN 12193, as reported (outdoor)</td><td>200 lux, 0.5 to 0.6</td><td>300 lux, 0.7 (Ledkia only)</td><td>500 lux, 0.7</td><td>-</td></tr>
+<tr><td>FIP Rules of Padel (2026)</td><td colspan="3">No lux figure in the rulebook</td><td>6 m; 8 m suggested for new venues</td></tr>
+</tbody></table><p class="muted">Lux is the average light on the floor. Uniformity is the darkest spot divided by the average (0.5 means no spot is under half the average). The LTA measures on a 1 × 1 m grid at ground level, centred on the net line; the FFT measures 13 set points at 1 m high. We could not read the EN 12193 standard itself (it is sold by standards bodies), so its rows come from two outlets and their outdoor lower classes do not fully agree: check the current standard before you order lights.</p></div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><h3>Where the lights go</h3><p>On extended frame posts or on their own columns outside the court, about 4 m in from each back wall along the sides (LTA, SAPCA). The FFT bans masts and lights inside the playing area. Lights along the long sides, aimed inward, keep the glare out of players' eyes on lobs and smashes.</p></div>
+<div class="card"><h3>What it costs to run</h3><p>LED lighting for one court usually draws 1.2 to 2.4 kW (SAPCA code, Sept 2025). The LTA puts LED running costs at about £1 per court per hour. The checker above turns your hours and price into a yearly range.</p></div>
+<div class="card"><h3>Neighbours and planning</h3><p>In the UK, light posts and fittings need planning consent, and with a house within 50 m a light survey (and a noise survey) is likely to be asked for (LTA). Outdoors, lay the court north to south so the low sun is not in anyone's eyes (FIP, FFT).</p></div>
+<div class="card"><h3>Measuring it yourself</h3><p>A cheap lux meter, or a phone app as a rough guide, at floor level on a grid of spots. Note the average and the darkest spot, then use the checker. A phone reading is only a first check: for an official event, ask your federation or the lighting installer for a survey.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>How we check this section</h3><p>Last checked 2 January 2027. We read the LTA Padel Court Construction Guidance Note (2025), the SAPCA Code of Practice for padel courts (5th edition, Sept 2025, on the LTA site), the FFT "cahier des charges padel" (Feb 2020), the FIP Rules of Padel (in force from 1 January 2026), Padel Magazine UK's lighting guide (Feb 2025) and Ledkia's padel lighting article (Dec 2021). The checker, the cost maths and the combined table are our own work. Lighting standards change: for a real build, follow your national federation and a qualified lighting designer.</p></div>
+</div></section>
 <section style="padding-top:0" id="walls"><div class="wrap"><div class="sh"><h2>Stepped vs crystal padel courts</h2><p class="muted">The FIP rules allow two side wall layouts. The playing area is the same 20 × 10 m on both.</p></div>
 <div class="card" style="padding:8px 24px;overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col"></th><th scope="col">Stepped (variant 1)</th><th scope="col">Crystal (variant 2)</th></tr></thead><tbody>
 <tr><td>Side glass at each end</td><td>3 m high for 2 m, then 2 m high for 2 m</td><td>3 m high for the full 4 m, no step</td></tr>
@@ -2652,6 +2687,11 @@ court_faq = [
     ("How far is it from the net to the back wall in padel?", "10 m (32 ft 10 in): 6.95 m from the net to the service line, then 3.05 m from the service line to the back wall. From the middle of the net to a back corner it is 11.18 m (36 ft 8 in)."),
     ("How can you check the net height without a tape measure?", "Stand two padel rackets end to end at the middle of the net. The FIP allows a racket up to 45.5 cm long, so two full-length rackets reach 91 cm and the top of the net should be about 3 cm below that (0.88 m). At the posts it should be about 1 cm above (0.92 m). Measure your own racket first, as some are shorter."),
     ("How long is a padel court from corner to corner?", "22.36 m (73 ft 4 in) inside the walls. That is 2.36 m longer than the 20 m straight down the court, so a cross-court ball has about 12% more room."),
+    # 2 Jan 2027 striking distance 4th pass: lighting and clear height
+    ("How many lux does a padel court need?", "In the UK, LTA guidance asks for an average of 300 lux with a uniformity of 0.5 for club, training and regional play, and 500 lux with a uniformity of 0.7 for national and international events. France's FFT asks for at least 300 lux, kept up over time. Lighting firms quoting the EN 12193 standard give up to 750 lux for top indoor events."),
+    ("How high should padel court lights be?", "High enough that nothing hangs lower than 6 m above the court: the FIP rules and UK guidance ask for 6 m of clear height, and France asks for 7 m. The lights sit on frame posts or columns outside the court, usually about 4 m in from each back wall along the sides."),
+    ("How much does it cost to run padel court lights?", "LED lights for one court usually draw 1.2 to 2.4 kW, and the LTA puts the running cost at about £1 per court per hour. At 30 hours a week and 0.25 per kWh, that is roughly 470 to 940 per year for one court. Use the checker on this page with your own hours and price."),
+    ("What ceiling height do you need for indoor padel?", "At least 6 m of clear height over the whole court under the FIP rules and UK guidance, including any lights. The FIP suggests 8 m for new venues, the LTA asks for 8 m over the net for elite events, and France's FFT asks for 7 m (9 m for a centre court)."),
     ("How thick is the glass on a padel court?", "In the UK, the LTA's 2025 guidance gives 10 mm toughened glass for indoor courts and 12 mm for outdoor courts. The FIP rulebook gives no thickness: it sends builders to its separate court approval document, so check with your own federation."),
 ]
 page("court-dimensions.html", "Padel Court Dimensions: Size in Metres and Feet (FIP 2026)",

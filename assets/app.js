@@ -756,6 +756,43 @@
     });
     sqRun();
   }
+  /* ---------- court lighting + clear height checker (/court-dimensions #lighting) ---------- */
+  var clx = $("#clx-tool");
+  if (clx) {
+    var clL = "rec", clI = "out";
+    var clStd = function () {
+      var r = [];
+      r.push({ n: "LTA / SAPCA (UK)", lux: clL === "nat" ? 500 : 300, u: clL === "nat" ? 0.7 : 0.5, h: clL === "nat" ? 8 : 6, hn: clL === "nat" ? "8 m over the net for elite events, 6 m over the rest" : "6 m" });
+      r.push({ n: "FFT (France)", lux: 300, u: 0.7, soft: true, h: clL === "nat" ? 9 : 7, hn: clL === "nat" ? "9 m for a centre court" : "7 m", note: clL === "nat" ? "350 to 400 lux advised for a centre court" : "uniformity 0.7 is advised, not required" });
+      var en = clI === "in" ? { rec: [300, 0.5], reg: [500, 0.7], nat: [750, 0.7] } : { rec: [200, 0.5], reg: [300, 0.7], nat: [500, 0.7] };
+      r.push({ n: "EN 12193 (as reported)", lux: en[clL][0], u: en[clL][1], h: null, note: "check the current standard" });
+      return r;
+    };
+    var clNum = function (id) { var v = parseFloat($("#clx-" + id).value); return isFinite(v) && v >= 0 ? v : null; };
+    var clRun = function () {
+      var avg = clNum("avg"), mn = clNum("min"), ht = clNum("h"), hrs = clNum("hrs"), pr = clNum("kwh");
+      var u = avg && mn !== null && avg > 0 ? mn / avg : null;
+      var rows = "", pass = 0, tested = 0;
+      clStd().forEach(function (d) {
+        var bits = [];
+        if (avg !== null) { tested++; var okL = avg >= d.lux; var okU = u === null || u >= d.u; if (okL && (okU || d.soft)) pass++; bits.push((okL ? "Light level OK" : "Too dark by " + Math.round(d.lux - avg) + " lux") + (u !== null ? "; uniformity " + u.toFixed(2) + (okU ? " OK" : (d.soft ? " below the advised " + d.u : " too uneven")) : "")); }
+        if (ht !== null && d.h) bits.push(ht >= d.h ? "height OK" : "height short by " + (d.h - ht).toFixed(1) + " m");
+        rows += "<tr><td>" + d.n + "</td><td>" + d.lux + " lux, " + d.u + (d.note ? " <span class=\"muted\">(" + d.note + ")</span>" : "") + "</td><td>" + (d.hn || "-") + "</td><td>" + (bits.length ? bits.join("; ") : '<span class="muted">enter a reading</span>') + "</td></tr>";
+      });
+      var h = '<h3 style="margin-top:0">' + (avg === null ? "Your targets" : (pass === tested ? "Your lights meet all three" : pass ? "You meet " + pass + " of 3 standards" : "Below every standard for this level")) + "</h3>";
+      h += '<div style="overflow-x:auto"><table class="mt mt-plain"><thead><tr><th scope="col">Standard</th><th scope="col">Target (average, uniformity)</th><th scope="col">Clear height</th><th scope="col">Your court</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+      if (ht !== null && ht < 6) h += "<p><strong>Under 6 m:</strong> below the FIP minimum, so lobs will hit the roof or lights and the court cannot host official play.</p>";
+      if (hrs !== null && pr !== null) {
+        var k1 = 1.2 * hrs * 52, k2 = 2.4 * hrs * 52;
+        h += "<p><strong>Running cost, one court:</strong> about " + Math.round(k1).toLocaleString() + " to " + Math.round(k2).toLocaleString() + " kWh a year, so roughly " + Math.round(k1 * pr).toLocaleString() + " to " + Math.round(k2 * pr).toLocaleString() + " a year at your price (LED at 1.2 to 2.4 kW, SAPCA).</p>";
+      }
+      $("#clx-out").innerHTML = h + '<p class="muted">A guide, not a survey. Uniformity = darkest spot ÷ average.</p>';
+    };
+    $$("input", clx).forEach(function (i) { i.addEventListener("input", clRun); });
+    choose($("#clx-lvl"), function (v) { clL = v; clRun(); });
+    choose($("#clx-in"), function (v) { clI = v; clRun(); });
+    clRun();
+  }
   /* ---------- court distance tool + racket check (/court-dimensions) ---------- */
   var cdd = $("#cdd");
   if (cdd) {
